@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sleep Calculator - Toolneat</title>
   <meta name="description" content="Calculate optimal wake-up and bedtime based on 90-minute sleep cycles. Find the best time to sleep or wake up feeling refreshed.">
@@ -23,27 +23,26 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
   <script src="/assets/js/components.js?v=0d3e6437"></script>
   <style>
-    .cycle-card { background: linear-gradient(135deg, #fff4ec, #ffe4cc); border-radius: 12px; padding: 16px; text-align: center; transition: all 0.2s; cursor: pointer; }
-    .cycle-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(255, 138, 61, 0.2); }
-    .dark .cycle-card { background: linear-gradient(135deg, #4a2a10, #a3360b); }
-    .cycle-card.recommended { border: 2px solid #ff8a3d; background: linear-gradient(135deg, #ffc89e, #ffa66b); }
-    .dark .cycle-card.recommended { background: linear-gradient(135deg, #bf3f0c, #d9480f); }
-    .time-display { font-size: 1.75rem; font-weight: 700; color: #d9480f; }
-    .dark .time-display { color: #ffa66b; }
+    .cycle-card { background: var(--tn-surface); border: 1px solid var(--tn-line); border-radius: 6px; padding: 16px 8px; text-align: center; cursor: pointer; }
+    .cycle-card:hover { border-color: var(--tn-primary); }
+    .cycle-card.recommended { border: 2px solid var(--tn-primary); }
+    .time-display { font-size: 1.75rem; font-weight: 700; color: var(--tn-primary); white-space: nowrap; }
+    .dark .time-display { color: var(--tn-primary); }
     .cycle-label { font-size: 0.875rem; color: #74777d; margin-top: 4px; }
     .dark .cycle-label { color: #9a9ca1; }
-    .recommended-badge { background: #d9480f; color: white; padding: 2px 8px; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; display: inline-block; margin-bottom: 8px; }
-    .mode-toggle { display: flex; background: #eeeeeb; border-radius: 8px; padding: 4px; }
+    .recommended-badge { background: #d9480f; color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; display: inline-block; margin-bottom: 8px; }
+    .mode-toggle { display: flex; gap: 4px; background: #eeeeeb; border-radius: 6px; padding: 4px; }
     .dark .mode-toggle { background: #2e3035; }
-    .mode-btn { flex: 1; padding: 8px 16px; border-radius: 6px; font-weight: 500; transition: all 0.2s; cursor: pointer; text-align: center; }
-    .mode-btn.active { background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .mode-btn { flex: 1; padding: 8px 6px; min-height: 44px; font-size: 14px; line-height: 1.25; border-radius: 6px; font-weight: 500; transition: all 0.2s; cursor: pointer; text-align: center; }
+    .mode-btn.active { background: white; border: 1px solid var(--tn-line); }
     .dark .mode-btn.active { background: #5d6067; }
+  @media (max-width:520px){.mode-toggle{flex-direction:column}.mode-btn{min-height:40px;font-size:15px}}
   </style>
 <script type="application/ld+json">
 {
@@ -116,7 +115,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/life">Life tools</a></nav>
         <h1 data-i18n="tools.sleepCalculator.title">Sleep Calculator</h1>
-        <p class="tn-lede" data-i18n="tools.sleepCalculator.descriptionLong">Calculate optimal wake-up time based on 90-minute sleep cycles to wake up feeling refreshed.</p>
+        <p class="tn-lede">Enter when you need to wake up and get bedtimes worked out in 90-minute sleep cycles.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -154,45 +153,19 @@
         </div>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="what-is-a-sleep-calculator">What is a Sleep Calculator?</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <p>A sleep calculator helps you find the ideal bedtime or wake-up time based on natural sleep cycles. Human sleep follows roughly 90-minute cycles consisting of light sleep, deep sleep, and REM stages. Waking at the end of a complete cycle leaves you feeling refreshed rather than groggy. This tool factors in the average sleep onset time of about 15 minutes, so the recommendations reflect when you actually fall asleep rather than when you get into bed.</p>
-
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-        </div>
-      </section>
-        <section class="tn-sec">
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <h3 class="text-lg font-semibold mt-6 mb-3">How It Works</h3>
-          <p>The sleep calculator computes optimal bedtime/wake times based on sleep cycles (~90 minutes each). A typical cycle repeats non-REM (N1→N2→N3) and REM stages, totaling ~90 minutes. Accounting for sleep onset time (~14 minutes), waking after completing 4-6 cycles (6-9 hours) feels most refreshed.</p>
-
-          
-          
-
-          
-          
-        </div>
-      </section>
-      
-        <nav class="tn-more" aria-label="Related reading"><h2>Related reading</h2><a href="/en/blog/sleep-science-guide">Sleep Science: How to Calculate Optimal Sleep Time and Sleep Better</a></nav>
+        <p>Sleep repeats a loop of light sleep, deep sleep and REM. This calculator assumes a 90-minute cycle and 15 minutes to fall asleep, and shows times for 1 to 6 cycles. It reads your device clock and everything stays on this page.</p>
+<p>Click Wake up at a specific time to get a wake-up field, which starts at 07:00. Subtract 90 minutes per cycle, then another 15 for falling asleep, and you have the bedtime.</p>
+<table><tbody><tr><th>Cycles</th><th>Sleep</th><th>Bedtime</th></tr>
+<tr><td>6 (Recommended)</td><td>9 hours</td><td>9:45 PM</td></tr>
+<tr><td>5 (Recommended)</td><td>7.5 hours</td><td>11:15 PM</td></tr>
+<tr><td>4</td><td>6 hours</td><td>12:45 AM</td></tr>
+<tr><td>3</td><td>4.5 hours</td><td>2:15 AM</td></tr></tbody></table>
+<p>Five and six cycles are marked Recommended because they give 7.5 hours or more. If the time you enter has already passed today, it counts as tomorrow morning.</p>
+<h2 id="setting-an-alarm-if-you-lie-down-now">Setting an alarm if you lie down now</h2>
+<p>If I sleep now... adds 15 minutes to the time you opened the page, then adds 90 minutes per cycle. Opened at 11 PM, 5 cycles gives 6:45 AM and 6 cycles gives 8:15 AM. This mode does not tick like a clock, so press the button again when you actually lie down.</p>
+<p>The 90 and 15 are averages with no field to change them. If you take over 30 minutes to fall asleep, go to bed 15 minutes earlier than the table says. Total time matters more than cycles, and the usual 7 to 9 hours is 5 to 6 cycles.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More life tools"><h2>More life tools</h2><a href="/en/tools/life/fake-chat">Fake Chat Generator</a><a href="/en/tools/life/fancy-text">Fancy Text Generator</a><a href="/en/tools/life/webcam-test">Webcam Test</a><a href="/en/tools/life/mic-test">Microphone Test</a><a href="/en/tools/life/image-blur">Image Blur/Mosaic</a><a href="/en/tools/life/korean-name-generator">Korean Name Generator</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

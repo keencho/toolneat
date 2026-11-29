@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Base64 Encoder/Decoder - Toolneat</title>
   <meta name="description" content="Free online Base64 encoder and decoder tool. Convert text to Base64 encoded strings or decode Base64 data back to original text instantly. Supports URL-safe encoding option, perfect for creating image Data URIs, decoding API tokens, and handling file data in web development.">
@@ -30,7 +30,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
 
   <!-- JS -->
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
@@ -120,7 +120,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/dev">Dev tools</a></nav>
         <h1>Base64 Encoder/Decoder</h1>
-        <p class="tn-lede">Base64 encodes binary data into ASCII characters. Widely used for email attachments, data URIs, and API tokens. The URL-safe option converts +/= characters to URL-friendly alternatives.</p>
+        <p class="tn-lede">Turn text into Base64 or decode it back. Non-English text goes through as UTF-8.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -179,58 +179,29 @@
         </div>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="what-is-base64-encoderdecoder">What is Base64 Encoder/Decoder?</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <p>Base64 is a binary-to-text encoding scheme that converts binary data into an ASCII string format using 64 printable characters (A-Z, a-z, 0-9, +, /). It is widely used in email attachments (SMTP/MIME), image data URIs for web development, JWT tokens, HTTP Basic Authentication, and anywhere binary data needs to travel through text-only channels. While the encoded output is roughly 33% larger than the original, Base64 guarantees lossless round-trip conversion and remains one of the most essential encoding tools for developers. The name "Base64" comes from the fact that the encoding uses exactly 64 characters. It was first standardized in 1987 as part of PEM (Privacy-Enhanced Mail) in RFC 989, and the most widely referenced specification today is RFC 4648, published in 2006, which defines both standard Base64 and its URL-safe variant. Compared to alternatives like percent-encoding (URL encoding) or hexadecimal encoding, Base64 strikes a good balance between encoding efficiency and readability.</p>
+        <p>Base64 writes data using only 64 characters: letters, digits, <code>+</code> and <code>/</code>. This page turns your text into UTF-8 bytes, runs it through the browser's <code>btoa()</code>, and keeps the result in the page. Nothing is uploaded.</p>
 
-          <h3 class="text-lg font-semibold mt-6 mb-3">How It Works</h3>
-          <p>Base64 encoding processes input data in groups of 3 bytes (24 bits). The 24 bits are divided into four 6-bit groups, and each 6-bit value (0 through 63) is mapped to a character from a predefined 64-character lookup table. For example, the string "Hi" is two bytes in UTF-8: <code class="bg-gray-100 dark:bg-gray-700 px-1 rounded">0x48 0x69</code>. In binary, that becomes <code class="bg-gray-100 dark:bg-gray-700 px-1 rounded">01001000 01101001</code>. To fill a complete 3-byte group, a zero-padding byte is appended: <code class="bg-gray-100 dark:bg-gray-700 px-1 rounded">01001000 01101001 00000000</code>. Splitting into 6-bit chunks gives <code class="bg-gray-100 dark:bg-gray-700 px-1 rounded">010010 000110 100100 000000</code>, which maps to the characters S, G, k, and A respectively. Because the last byte was padding, the final character is replaced with "=", producing "SGk=". This 3-bytes-to-4-characters expansion is exactly why Base64 output is approximately 33% larger than the original data.</p>
+<h2 id="padding-and-the-url-safe-switch">Padding and the URL-safe switch</h2>
+<p>Base64 turns every 3 bytes into 4 characters. If bytes are left over, <code>=</code> pads the end to a multiple of 4. Type these into the Encode tab to get the same results.</p>
+<table>
+<tbody><tr><th>Input</th><th>UTF-8 bytes</th><th>Result</th><th>With URL-safe on</th></tr>
+<tr><td><code>A</code></td><td>1</td><td><code>QQ==</code></td><td><code>QQ</code></td></tr>
+<tr><td><code>AB</code></td><td>2</td><td><code>QUI=</code></td><td><code>QUI</code></td></tr>
+<tr><td><code>ABC</code></td><td>3</td><td><code>QUJD</code></td><td><code>QUJD</code></td></tr>
+<tr><td><code>é</code></td><td>2 (<code>C3 A9</code>)</td><td><code>w6k=</code></td><td><code>w6k</code></td></tr>
+<tr><td><code>€</code></td><td>3 (<code>E2 82 AC</code>)</td><td><code>4oKs</code></td><td><code>4oKs</code></td></tr>
+<tr><td><code>&lt;&lt;??&gt;&gt;</code></td><td>6</td><td><code>PDw/Pz4+</code></td><td><code>PDw_Pz4-</code></td></tr>
+</tbody></table>
+<p>With URL-safe on, encoding swaps <code>+</code> for <code>-</code>, <code>/</code> for <code>_</code>, and drops the trailing <code>=</code>. Decoding with it on reverses that and restores the padding first. Use it for values without padding, such as the middle part of a JWT. To read a whole token, the <a href="/en/tools/dev/jwt-decoder">JWT decoder</a> is easier.</p>
 
-          <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">Using the Tool Step by Step</h3>
-          <ol class="list-decimal ml-5 space-y-2">
-            <li>Choose a direction with the <strong>Encode</strong> / <strong>Decode</strong> tabs at the top left. The input and output labels update to match the selected mode.</li>
-            <li>Type or paste your content into the left panel. Because <strong>Live</strong> conversion is on by default, the result appears in the right panel immediately — no button press needed.</li>
-            <li>Check <strong>URL-safe</strong> if the output will travel inside a URL, filename, or JWT. This swaps <code>+</code> for <code>-</code>, <code>/</code> for <code>_</code>, and drops the trailing <code>=</code> padding. The same box must be checked when decoding a URL-safe string.</li>
-            <li>If you turned Live off, click the <strong>Encode</strong> (or <strong>Decode</strong>) button to run the conversion manually.</li>
-            <li>The arrow swap button moves the output back into the input and flips the mode — convenient for round-trip checks: encode a string, swap, decode, and confirm you get the original back.</li>
-            <li>Finish with <strong>Copy</strong> to grab the result or <strong>Clear</strong> to start over.</li>
-          </ol>
+<h2 id="building-a-basic-auth-header">Building a Basic auth header</h2>
+<p>Encoding <code>user:pass1234</code> gives <code>dXNlcjpwYXNzMTIzNA==</code>, which goes into the request as <code>Authorization: Basic dXNlcjpwYXNzMTIzNA==</code>. That is handy when you test an API by hand. A Kubernetes Secret value pasted into the Decode tab shows its original text.</p>
+<p>Base64 is an encoding, not encryption. Anyone can reverse it without a key, so it cannot hide a password. Percent-encoding for URLs is a different job, handled by the <a href="/en/tools/dev/url-encoder">URL encoder</a>.</p>
 
-          <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">Practical Scenarios</h3>
-          <p><strong>Building a Basic Auth header for API testing.</strong> HTTP Basic Authentication is just <code>username:password</code> encoded as Base64. Encode <code>admin:s3cret</code> here, and you get <code>YWRtaW46czNjcmV0</code>, ready to drop into a request: <code>curl -H "Authorization: Basic YWRtaW46czNjcmV0" https://api.example.com</code>. The reverse is equally useful — decode a Basic header captured in a log to see which account made the call.</p>
-          <p><strong>Embedding small assets as data URIs.</strong> A tiny SVG or PNG can live directly inside CSS: <code>background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0i...")</code>. That eliminates an HTTP request at the cost of a 33% size increase, so reserve the technique for assets of a few kilobytes.</p>
-          <p><strong>Inspecting configuration and secrets pipelines.</strong> Kubernetes stores Secret values Base64-encoded, and many CI systems expect multiline credentials (like service-account JSON) to be passed as a single Base64 string in an environment variable. Encoding here first lets you verify the exact value before pasting it into a manifest. And remember: this is transport encoding, not protection — anyone with the string can decode it.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">FAQ</h3>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Does my input leave the browser?</h4>
-          <p>No. Encoding and decoding run locally using the browser's native <code>btoa()</code> and <code>atob()</code> functions. Nothing is transmitted to any server, so credentials and tokens are safe to paste here.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Why do some outputs end with = or ==?</h4>
-          <p>Base64 emits output in 4-character blocks representing 3 input bytes. When the input length is not a multiple of 3, the final block is padded: one leftover byte produces <code>==</code>, two leftover bytes produce <code>=</code>. Padding carries no data — it only keeps the length aligned so decoders know where the content ends.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">What exactly does URL-safe change?</h4>
-          <p>Standard Base64 uses <code>+</code> and <code>/</code>, both of which have special meaning in URLs (<code>+</code> can be read as a space in query strings, <code>/</code> as a path separator). The URL-safe alphabet from RFC 4648 substitutes <code>-</code> and <code>_</code> and typically omits padding. JWTs use this variant, which is why a raw JWT segment sometimes fails in a standard decoder.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Is Base64 a form of encryption or compression?</h4>
-          <p>Neither. It is a reversible representation change that anyone can undo without a key, and it makes data larger, not smaller. Use real encryption (e.g., AES) for confidentiality and a compression algorithm (e.g., gzip) for size reduction; Base64 is only for moving binary data through text-only channels.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">How are emoji and non-Latin characters handled?</h4>
-          <p>The tool converts your text to UTF-8 bytes before encoding, so emoji, Korean, Japanese, and any other Unicode text round-trip correctly. If another system decodes the same string into garbled text, it is almost certainly interpreting the bytes with a different character encoding rather than UTF-8.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Why does decoding fail with an error?</h4>
-          <p>Common causes: stray whitespace or line breaks picked up while copying, a string whose length is not a multiple of 4, characters outside the Base64 alphabet, or a URL-safe string decoded without the URL-safe option enabled. Trimming the input and toggling URL-safe resolves the vast majority of failures.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Is there a limit on input size?</h4>
-          <p>There is no hard-coded limit; practical capacity depends on your browser's memory since the whole string is processed at once. Text up to several megabytes converts fine, but for very large binary files a command-line tool such as <code>base64</code> on Linux/macOS or <code>certutil</code> on Windows is the better fit.</p>
-
-          
-          
-
-          
-          
-        </div>
-      </section>
-      
-        <nav class="tn-more" aria-label="Related reading"><h2>Related reading</h2><a href="/en/blog/base64-encoding">How Base64 Encoding Works and When to Use It</a></nav>
+<h2 id="when-decoding-fails">When decoding fails</h2>
+<p>A value containing <code>-</code> or <code>_</code> is URL-safe and needs that option on. A <code>data:image/png;base64,</code> string fails even if you keep only the part after the comma, because it is image data and cannot be shown as text. A value made from non-UTF-8 text, such as Korean in EUC-KR, also fails, since decoded bytes are read as UTF-8 only. The tool takes text, not files. Live is on by default, so the output updates as you type.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More dev tools"><h2>More dev tools</h2><a href="/en/tools/dev/url-encoder">URL Encoder</a><a href="/en/tools/dev/html-entity">HTML Entity Encoder</a><a href="/en/tools/dev/uuid-generator">UUID Generator</a><a href="/en/tools/dev/hash-generator">Hash Generator</a><a href="/en/tools/dev/lorem-ipsum">Lorem Ipsum Generator</a><a href="/en/tools/dev/jwt-generator">JWT Generator</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

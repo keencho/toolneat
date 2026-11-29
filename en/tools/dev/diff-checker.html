@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Diff Checker - Toolneat</title>
   <meta name="description" content="Compare two texts and find differences online. Highlights added, deleted, and modified lines with color coding. Perfect for code review, document version comparison, and config file change tracking. Supports line-by-line or word-by-word detailed comparison.">
@@ -30,7 +30,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
 
   <!-- JS -->
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
@@ -287,7 +287,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/dev">Dev tools</a></nav>
         <h1>Diff Checker</h1>
-        <p class="tn-lede">Compare two texts and find differences. Added, removed, and changed lines are color-coded for easy identification.</p>
+        <p class="tn-lede">Paste an original and a modified text side by side to see added, removed and changed lines.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -362,44 +362,22 @@
         </div>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">What is a Diff Checker?</h3>
-          <p>A Diff Checker is a utility that places two pieces of text side by side and highlights every difference between them on a line-by-line basis. In software development it is indispensable for reviewing code changes before merging branches, and in everyday work it is equally useful for comparing contract revisions, verifying manuscript edits, or auditing configuration files between environments. Added lines appear in green, deleted lines in red, and modified lines in yellow, so even in documents hundreds of lines long you can instantly see what changed and where. The concept of automated text comparison dates back to the 1970s Unix diff utility. The Hunt-McIlroy algorithm and later Eugene Myers' O(ND) difference algorithm form the foundation of virtually every modern diff tool. Version control systems like Git and SVN, as well as GitHub's pull request review interface, all rely on variations of these algorithms. This online tool brings the same capability to your browser with zero setup, making it ideal for quick comparisons when a full development environment is not available.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">How It Works</h3>
-          <p>Under the hood, this diff checker uses the Longest Common Subsequence (LCS) algorithm. It first splits both texts into individual lines, then compares them to classify each line as identical, added, or deleted. For example, if the original is "A, B, C" and the modified version is "A, D, C", the algorithm recognizes A and C as common and determines that B was removed while D was inserted. Lines that exist on both sides but differ in content undergo an additional character-level comparison to pinpoint exactly which parts changed, highlighted in yellow. When the Ignore Whitespace option is enabled, leading and trailing whitespace is stripped and consecutive spaces are normalized before comparison, ensuring that only meaningful content differences are reported.</p>
-
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-        
-          
-          
-</div>
-      </section>
-      
-        <span class="tn-more" hidden=""></span>
+        <p>The tool splits both texts into lines and finds changes with an LCS match on the lines both sides share. The comparison runs in the page, and pasted text is not uploaded or stored.</p>
+<p>Two YAML versions compared:</p>
+<table>
+<tbody><tr><th>Original</th><th>Modified</th><th>Shown as</th></tr>
+<tr><td><code>server:</code></td><td><code>server:</code></td><td>Unmarked, line 1</td></tr>
+<tr><td><code>  port: 8080</code></td><td><code>  port: 9090</code></td><td>Changed; 8080 and 9090 are highlighted</td></tr>
+<tr><td><code>debug: false</code></td><td><code>debug: true</code></td><td>Changed; only false and true highlighted</td></tr>
+<tr><td>(none)</td><td><code>log: info</code></td><td>Added, line <code>+5</code></td></tr>
+</tbody></table>
+<p>The stats read <code>+1</code> added, <code>-0</code> removed and <code>~2</code> changed.</p>
+<h2 id="when-two-lines-count-as-one-change">When two lines count as one change</h2>
+<p>When a line disappears and a new one appears right after, the tool counts how many characters of the shorter line occur in the longer. Above 30% of the longer line's length, it is a change. So <code>port: 8080</code> against <code>port: 9090</code> is a change, while <code>B</code> against <code>D</code> is a removal plus an addition. Inside a changed line, words are matched by position, so adding <code>a</code> before <code>the quick brown fox</code> makes the whole line look different.</p>
+<p>Ignore Whitespace treats runs of spaces and tabs as one space and trims line ends. Ignore Case lowercases before comparing. A moved paragraph shows up as a removal and an addition. A paragraph on one line is flagged for a single changed letter, so put one sentence per line.</p>
+<p>Thousands of lines get slow, because the work grows with the product of both line counts. For big files use <code>git diff --no-index a.txt b.txt</code>. For two JSON documents, align them first with the <a href="/en/tools/dev/json-formatter">JSON formatter</a>.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More dev tools"><h2>More dev tools</h2><a href="/en/tools/dev/meta-tag-generator">Meta Tag Generator</a><a href="/en/tools/dev/utm-generator">UTM Link Generator</a><a href="/en/tools/dev/xml-json">XML to JSON Converter</a><a href="/en/tools/dev/json-csv">JSON to CSV Converter</a><a href="/en/tools/dev/js-minifier">JavaScript Minifier</a><a href="/en/tools/dev/html-minifier">HTML Minifier</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

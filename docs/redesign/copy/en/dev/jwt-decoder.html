@@ -1,0 +1,26 @@
+<!-- lede: Paste a JWT to expand its header and payload and see how long until it expires. -->
+<p>A JWT is a token in three parts split by two dots. The first two parts are not encrypted; they are JSON written in Base64URL. The tool decodes them the moment you paste, and if you enter a secret key it checks an HMAC signature in this browser. The token is not sent anywhere.</p>
+
+<h2>Decoding the sample token</h2>
+<table>
+<tr><th>Part</th><th>Raw text (start)</th><th>Decoded</th></tr>
+<tr><td>Header</td><td><code>eyJhbGciOiJIUzI1NiIs...</code></td><td><code>{"alg": "HS256", "typ": "JWT"}</code></td></tr>
+<tr><td>Payload</td><td><code>eyJzdWIiOiIxMjM0NTY3...</code></td><td><code>{"sub": "1234567890", "name": "John Doe", "iat": 1516239022}</code></td></tr>
+<tr><td>Signature</td><td><code>SflKxwRJSMeKKF2QT4fw...</code></td><td>Shown as is, not decoded</td></tr>
+</table>
+<p>Next to <code>iat</code> you see a readable time converted to your device's time zone. This token has no <code>exp</code>, so the status reads "no expiry". Enter <code>your-256-bit-secret</code> as the Secret Key and press Verify to see the signature match; change one character and it will not.</p>
+
+<h2>How the status line is chosen</h2>
+<p>The tool compares <code>exp</code> and <code>nbf</code> with the current time and shows the first row that matches.</p>
+<table>
+<tr><th>Condition</th><th>Status</th></tr>
+<tr><td><code>exp</code> is in the past</td><td>Expired (2 days 3 hours ago)</td></tr>
+<tr><td><code>nbf</code> is in the future</td><td>Not yet valid (nbf)</td></tr>
+<tr><td><code>exp</code> is in the future</td><td>Valid (45 minutes left)</td></tr>
+<tr><td>No <code>exp</code></td><td>No expiry</td></tr>
+</table>
+<p>"Valid" here is only about time. The signature is checked only when you press Verify. The status is computed at the moment you decode, so press Decode again if the page has been open a while. An <code>exp</code> far in the future usually means the token used milliseconds; JWT times are in seconds.</p>
+
+<h2>When decoding or verifying fails</h2>
+<p>There must be exactly two dots. A token missing its end, or one with four dots, is an encrypted JWE. A leading <code>Bearer </code> or surrounding quotes cause an <code>Invalid Base64 encoding</code> error, and a value that is not a JWT, such as a session cookie, produces a JSON error.</p>
+<p>Only HS256, HS384 and HS512 can be verified. RS256 and ES256 need a public key, so you can only read their contents. The secret is used exactly as typed, as UTF-8, so a server that Base64-decodes its key will give a different result. An unexpired token is a working login, so be careful when sharing your screen. A signature proves the payload was not altered but does not hide it, so keep passwords out of the payload. To make a test token, use the <a href="/en/tools/dev/jwt-generator">JWT generator</a>.</p>

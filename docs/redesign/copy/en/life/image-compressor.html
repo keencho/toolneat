@@ -1,0 +1,19 @@
+<!-- lede: Pick a quality level and shrink an image's file size while keeping its pixel dimensions. -->
+<p>The tool re-saves a JPG, PNG or WebP image to cut its file size, and shows the original and the result side by side with the size of each and the percentage saved. Re-saving happens in the browser canvas on this page and the file is never uploaded. It takes one image at a time, up to 10MB.</p>
+
+<h2>What each format does with the slider</h2>
+<p>A new file is compressed once right away at 80% quality. The slider runs from 10% to 100%, and after moving it you press Compress to rebuild at the new value. The result is named like <code>trip_compressed.jpg</code>.</p>
+<table><tr><th>You add</th><th>Quality slider</th></tr>
+<tr><td>JPG</td><td>Lower values give smaller files</td></tr>
+<tr><td>WebP</td><td>Lower values give smaller files, and transparency is kept</td></tr>
+<tr><td>PNG</td><td>No effect. It is saved again losslessly, so it can even grow</td></tr></table>
+<p>If the result shows red text such as <code>+12.0% increase</code>, keep the original. In browsers that cannot save WebP (Safari, for example) the output is a JPG and transparent areas turn white. Compress in Chrome or Edge to keep transparency.</p>
+
+<h2>How low can quality go</h2>
+<table><tr><th>Use</th><th>Try first</th></tr>
+<tr><td>Blog photos</td><td>75 to 85%</td></tr>
+<tr><td>Small thumbnails</td><td>60 to 70%</td></tr>
+<tr><td>Prints or large enlargements</td><td>90% or more</td></tr>
+<tr><td>Screenshots full of text</td><td>Keep PNG rather than JPG</td></tr></table>
+<p>Banding on flat areas like sky or walls means you went too low. A JPG that was already compressed hard can grow if you raise it to 100%, and if the result is bigger than the original, try 60 to 70%. Each press compresses from the original, so trying several values does not wear the image down further. The preview is scaled to fit its box and hides differences, so zoom in on the downloaded file in a photo viewer to compare.</p>
+<p>Pixel dimensions never change, so a 4000 pixel photo stays 4000 pixels. To shrink much more, reduce it first with <a href="/en/tools/life/image-resizer">Image Resizer</a>. Re-saving drops EXIF data such as capture date and location. HEIC, GIF and BMP are not accepted, so convert them first with <a href="/en/tools/life/image-converter">Image Format Converter</a>.</p>

@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aspect Ratio Calculator - Toolneat</title>
   <meta name="description" content="Calculate aspect ratios and convert between different resolutions. Supports common presets like 16:9, 4:3, 21:9 and custom calculations.">
@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -36,20 +36,23 @@
   {"@context":"https://schema.org","@type":"WebApplication","name":"Aspect Ratio Calculator","description":"Calculate aspect ratios and convert between different resolutions.","url":"https://toolneat.com/en/tools/life/aspect-ratio","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Toolneat"}}
   </script>
   <style>
-    .ratio-preview{background:#eeeeeb;border-radius:8px;display:flex;align-items:center;justify-content:center;transition:all .3s;max-width:100%;margin:0 auto}
+    .ratio-preview{background:#eeeeeb;border-radius:6px;display:flex;align-items:center;justify-content:center;transition:all .3s;max-width:100%;margin:0 auto 24px}
     .dark .ratio-preview{background:#2e3035}
-    .ratio-box{background:linear-gradient(135deg,#ff8a3d,#d9480f);border-radius:4px;transition:all .3s}
-    .preset-btn{padding:8px 16px;border-radius:9999px;font-size:13px;font-weight:500;background:#eeeeeb;color:#2e3035;border:none;cursor:pointer;transition:all .2s}
+    .ratio-box{background:var(--tn-primary);border-radius:4px;transition:all .3s}
+    .preset-btn{padding:8px 16px;min-height:36px;border-radius:6px;font-size:13px;font-weight:500;background:#eeeeeb;color:#2e3035;border:none;cursor:pointer;transition:all .2s}
     .preset-btn:hover{background:#e1e1dd}
     .preset-btn.active{background:#ff8a3d;color:#fff}
     .dark .preset-btn{background:#2e3035;color:#c9cac5}
     .dark .preset-btn:hover{background:#5d6067}
     .dark .preset-btn.active{background:#ff8a3d;color:#fff}
     .resolution-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
-    .resolution-item{background:#f6f6f4;border-radius:8px;padding:12px;text-align:center;cursor:pointer;transition:all .2s;border:2px solid transparent}
+    .resolution-item{background:#f6f6f4;border-radius:6px;padding:12px;text-align:left;cursor:pointer;transition:all .2s;border:2px solid transparent}
     .resolution-item:hover{border-color:#ff8a3d}
     .dark .resolution-item{background:#1b1c1f}
     .result-display{font-size:2.5rem;font-weight:bold;color:#ff8a3d}
+  .resolution-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+    .resolution-item{text-align:left}
+    .resolution-item > *{text-align:left}
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -105,7 +108,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/life">Life tools</a></nav>
         <h1>Aspect Ratio Calculator</h1>
-        <p class="tn-lede">Calculate aspect ratios and convert between resolutions.</p>
+        <p class="tn-lede">Enter a width and height to reduce them to the simplest ratio, or find the missing side for a ratio you need.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -173,45 +176,20 @@
         </div>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="what-is-aspect-ratio">What is Aspect Ratio?</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <p>Aspect ratio describes the proportional relationship between the width and height of a screen, image, or video frame. Getting the right ratio matters in video editing, web design, photography, and more, since it directly affects how your content looks on different platforms. This calculator helps you quickly find the exact resolution for any aspect ratio you need.</p>
-
-          
-
-          
-
-          
-          
-
-          
-          
-
-          
-          
-        
-          </div>
-      </section>
-        <section class="tn-sec">
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <h3 class="text-lg font-semibold mt-6 mb-3">How It Works</h3>
-          <p>The aspect ratio calculator uses the Euclidean algorithm to find the GCD (Greatest Common Divisor) of width and height, simplifying the ratio. For example, 1920×1080 has a GCD of 120, yielding 16:9. Given one dimension and a ratio, it automatically calculates the other, with presets for common ratios (16:9, 4:3, 21:9, etc.).</p>
-
-          
-          
-        
-          
-          
-</div>
-      </section>
-      
-        <nav class="tn-more" aria-label="Related tools"><h2>Related tools</h2><a href="/en/tools/life/screen-recorder">Screen Recorder</a><a href="/en/tools/life/screen-burn-test">Screen Burn-in Test</a></nav>
-        <nav class="tn-more" aria-label="Related reading"><h2>Related reading</h2><a href="/en/blog/screen-recorder-guide">How to Record Your Screen: Free Screen Recording Guide</a></nav>
+        <p>Enter 1920 and 1080 and the tool divides both by their greatest common divisor, 120, and shows 16:9. It also shows the decimal ratio (1.778), a shape preview and a list of common resolutions with a similar ratio. It all runs in this page.</p>
+<p>To find a missing side, pick "Based on Width" in the lower box, enter a width, then press a ratio button. The height is rounded.</p>
+<table>
+<tbody><tr><th>Input</th><th>Button</th><th>Filled in</th><th>Math</th></tr>
+<tr><td>Width 1280</td><td>16:9</td><td>Height 720</td><td>1280 × 9 ÷ 16</td></tr>
+<tr><td>Width 1080</td><td>9:16</td><td>Height 1920</td><td>1080 × 16 ÷ 9</td></tr>
+<tr><td>Width 1024</td><td>4:3</td><td>Height 768</td><td>1024 × 3 ÷ 4</td></tr>
+<tr><td>Height 1080</td><td>21:9</td><td>Width 2520</td><td>1080 × 21 ÷ 9</td></tr>
+</tbody></table>
+<h2 id="why-a-219-monitor-shows-6427">Why a 21:9 monitor shows 64:27</h2>
+<p>The tool shows the exact reduced ratio, which can differ from the marketing name. 2560 × 1080 reduces to 64:27 (2.370) and 3440 × 1440 to 43:18 (2.389), while 21:9 is 2.333. The names are approximations, so compare the decimal to see whether two ratios really match.</p>
+<p>When the division is not exact the result is rounded: width 2560 at 21:9 gives a height of 1097.14, shown as 1097. The resolution list holds eight fixed entries, so type any other size directly. To resize an image to these numbers, use the <a href="/en/tools/life/image-resizer">Image Resizer</a>.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More life tools"><h2>More life tools</h2><a href="/en/tools/life/ai-detector">AI Text Detector</a><a href="/en/tools/life/youtube-thumbnail">YouTube Thumbnail Downloader</a><a href="/en/tools/life/morse-code">Morse Code Converter</a><a href="/en/tools/life/noise-generator">White Noise Generator</a><a href="/en/tools/life/sleep-calculator">Sleep Calculator</a><a href="/en/tools/life/fake-chat">Fake Chat Generator</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

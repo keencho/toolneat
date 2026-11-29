@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Compress PDF - Toolneat</title>
   <meta name="description" content="Free online PDF compressor tool. Reduce PDF file size by up to 80% by adjusting image quality. Perfect for email attachments and web uploads. All processing in browser for privacy.">
@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -99,7 +99,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/pdf">PDF tools</a></nav>
         <h1>Compress PDF</h1>
-        <p class="tn-lede">Reduce PDF file size for email attachments and web uploads.</p>
+        <p class="tn-lede">Shrink a PDF with one quality slider, right in your browser.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -149,84 +149,40 @@
         </div>
       </div>
         </div></div>
-      
+      <nav class="tn-tocline" aria-label="On this page"><span>On this page</span><a href="#what-the-slider-does">What the slider does</a><a href="#what-you-lose-by-compressing">What you lose by compressing</a><a href="#hitting-an-upload-limit">Hitting an upload limit</a><a href="#scans-versus-text-pdfs">Scans versus text PDFs</a></nav>
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="what-is-pdf-compression">What is PDF Compression?</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <p class="text-gray-600 dark:text-gray-400 mb-4">PDF compression reduces the overall file size by adjusting the resolution and quality of images embedded within the document. Each page is rendered and re-encoded as a JPEG image at the quality level you choose, which means the output is optimized for viewing and sharing rather than text editing. This is particularly useful when you hit email attachment limits (typically 10-25MB), need faster upload speeds, or want to save storage space.</p>
+        <p>This tool draws each page to a canvas, saves it as a JPEG, and builds a new PDF from those images. Page drawing uses pdf.js and the new file is assembled by pdf-lib. Both libraries are downloaded from a CDN, but your file never leaves the page.</p>
 
-          <h3 class="text-lg font-bold mt-8 mb-2">User Guide</h3>
-          <ol class="list-decimal pl-5 space-y-1.5 text-gray-600 dark:text-gray-400 mb-4">
-            <li>Drag and drop a PDF file or click the upload area to select one</li>
-            <li>Adjust the quality slider -- lower values mean smaller files, higher values preserve more detail</li>
-            <li>Click the "Compress" button and wait while each page is processed</li>
-            <li>Review the compression results (original size, new size, and percentage saved)</li>
-            <li>Click "Download" to save the compressed PDF to your device</li>
-          </ol>
+<h2 id="what-the-slider-does">What the slider does</h2>
+<p>Compression Quality runs from 10% to 100% and starts at 70%. The value is used directly as the JPEG quality, and it also changes how large each page is drawn. For an A4 page:</p>
+<table>
+<tbody><tr><th>Slider</th><th>Draw scale</th><th>Image size for one A4 page</th></tr>
+<tr><td>10% to 49%</td><td>1x</td><td>about 595 x 841 px (72 dpi)</td></tr>
+<tr><td>50% to 100%</td><td>1.5x</td><td>about 892 x 1262 px (108 dpi)</td></tr>
+</tbody></table>
+<p>The paper size of the result matches the original either way. The jump between 49% and 50% is why small text and file size change so sharply there.</p>
 
-          <h3 class="text-lg font-bold mt-8 mb-2">Core Features</h3>
-          <ul class="list-disc pl-5 space-y-1.5 text-gray-600 dark:text-gray-400 mb-4">
-            <li>Fine-grained quality slider from 10% to 100%</li>
-            <li>Real-time display of original size, compressed size, and reduction percentage</li>
-            <li>Supports files up to 50MB</li>
-            <li>Complete privacy with in-browser processing -- no server uploads</li>
-            <li>Instant download after compression completes</li>
-          </ul>
+<h2 id="what-you-lose-by-compressing">What you lose by compressing</h2>
+<p>Every page in the result is a single JPEG picture, so the page looks the same but the file behaves differently.</p>
+<table>
+<tbody><tr><th>In the original</th><th>In the compressed file</th></tr>
+<tr><td>Selecting, copying, searching text</td><td>Gone. The text is now part of the picture.</td></tr>
+<tr><td>Links and bookmarks</td><td>Links keep their look but do not click. Bookmarks are removed.</td></tr>
+<tr><td>Form fields</td><td>Filled values are flattened into the image.</td></tr>
+<tr><td>Password protection</td><td>Protected files cannot be read at all.</td></tr>
+</tbody></table>
+<p>Keep the original and send the compressed copy. The result is named after the original with <code>_compressed</code> added.</p>
 
-          <h3 class="text-lg font-bold mt-8 mb-2">When This Comes in Handy</h3>
-          <ul class="list-disc pl-5 space-y-1.5 text-gray-600 dark:text-gray-400 mb-4">
-            <li>Shrinking email attachments to stay under service limits</li>
-            <li>Meeting file size requirements for government portals or university submissions</li>
-            <li>Speeding up PDF loading on websites and blogs</li>
-            <li>Saving cloud storage space when archiving documents</li>
-            <li>Optimizing large batches of scanned documents for long-term storage</li>
-          </ul>
+<h2 id="hitting-an-upload-limit">Hitting an upload limit</h2>
+<p>If a form accepts only 5 MB, compress at 70% first. The result screen shows the original size, the new size, and the percentage saved. If it is still too big, click "New File", upload the same original again, and try 60%, then 50%. Dropping to 49% shrinks the file much more, but check that the text is still readable. Lowering the value on the original gives better quality than compressing a compressed file again.</p>
+<p>If it says the file grew, the PDF was already light and text-based, so converting it to pictures made it bigger. Use the original. Files over 50 MB are refused; split them with <a href="/en/tools/pdf/split-pdf">Split PDF</a> and compress each part.</p>
 
-          <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">What to Expect from the Compressed File</h3>
-          <p>Under the hood, this tool renders each page and re-encodes it as a JPEG image at the quality you pick on the slider. That approach shrinks scanned documents and image-heavy reports dramatically, but it also means the output behaves like a stack of pictures: text in the compressed copy can no longer be selected, copied, or searched. Keep the original whenever you might need those features later, and treat the compressed version as a lightweight copy for sending and viewing.</p>
-          <p>Quality settings below 50% also lower the rendering resolution, which is why the size drops so sharply at the left end of the slider. Fine print and dense tables are the first things to suffer, so if your document contains small text, stay at 70% or above and check the result before sharing it. One more tip: compressing an already-compressed file mostly stacks JPEG artifacts without saving much space — if you need a smaller file, go back to the original and pick a lower quality instead of compressing twice.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">Typical Workflows</h3>
-          <p>Suppose a job portal rejects your 18MB scanned certificate bundle because uploads are capped at 5MB. Load the file, start at 60% quality, and check the result screen — if the compressed size still misses the cap, click "New File", reload the original, and step the slider down by ten points at a time until the number on the results screen fits. Because the source file on your disk is never altered, this trial-and-error costs nothing.</p>
-          <p>Another common flow is archiving. Say you have a year of scanned utility bills taking up space in cloud storage. Compress each statement at 50-60%, verify a couple of them are still readable, and replace the bulky originals in your archive folder — for documents you only ever skim on screen, the visual difference is minor while the storage savings add up.</p>
-          <p>For files above the 50MB upload cap, pair this tool with <a href="/en/tools/pdf/split-pdf" class="text-blue-600 dark:text-blue-400 hover:underline">Split PDF</a>: cut the document into parts, compress each part, then reassemble them with <a href="/en/tools/pdf/merge-pdf" class="text-blue-600 dark:text-blue-400 hover:underline">Merge PDF</a>.</p>
-
-          <h3 class="text-lg font-bold mt-8 mb-2">Common Questions</h3>
-          <div class="space-y-3">
-            <div><h4 class="font-semibold text-gray-800 dark:text-gray-200">Q: Will compression damage the text in my PDF?</h4><p class="text-gray-500 dark:text-gray-400 mt-1">The text stays perfectly readable at normal quality settings, but because each page is converted to an image, it can no longer be selected, copied, or searched. Keep the original file if you need editable text.</p></div>
-            <div><h4 class="font-semibold text-gray-800 dark:text-gray-200">Q: How much can I reduce the file size?</h4><p class="text-gray-500 dark:text-gray-400 mt-1">Image-heavy PDFs can shrink by up to 80%. The actual reduction depends on the type and quality of images in the original file.</p></div>
-            <div><h4 class="font-semibold text-gray-800 dark:text-gray-200">Q: Can I compress password-protected PDFs?</h4><p class="text-gray-500 dark:text-gray-400 mt-1">Encrypted PDFs cannot be processed directly. You need to remove the password protection first, then compress the file.</p></div>
-            <div><h4 class="font-semibold text-gray-800 dark:text-gray-200">Q: Can I compress multiple PDFs at once?</h4><p class="text-gray-500 dark:text-gray-400 mt-1">Currently the tool handles one file at a time. After finishing, click "New File" to compress the next document.</p></div>
-            <div><h4 class="font-semibold text-gray-800 dark:text-gray-200">Q: Could the file actually get larger after compression?</h4><p class="text-gray-500 dark:text-gray-400 mt-1">Rarely, if the original is already highly optimized or mostly text, the output may be slightly larger. In that case, try a lower quality setting or use the original as-is.</p></div>
-            <div><h4 class="font-semibold text-gray-800 dark:text-gray-200">Q: Does this work on mobile devices?</h4><p class="text-gray-500 dark:text-gray-400 mt-1">Yes, it works in mobile browsers. However, larger files may take longer to process on mobile devices.</p></div>
-            <div><h4 class="font-semibold text-gray-800 dark:text-gray-200">Q: Is my file uploaded to a server?</h4><p class="text-gray-500 dark:text-gray-400 mt-1">No. All processing happens entirely in your browser. Your file never leaves your device.</p></div>
-            <div><h4 class="font-semibold text-gray-800 dark:text-gray-200">Q: What does the quality percentage mean?</h4><p class="text-gray-500 dark:text-gray-400 mt-1">It represents the JPEG encoding quality. 100% means maximum quality with minimal compression, while 10% means maximum compression with lower image quality. Around 70% is a good balance for most uses.</p></div>
-            <div><h4 class="font-semibold text-gray-800 dark:text-gray-200">Q: What if I'm not happy with the result?</h4><p class="text-gray-500 dark:text-gray-400 mt-1">Simply adjust the quality slider to a different value and compress again. The original file is never modified, so you can try as many times as you like.</p></div>
-          </div>
-        </div>
-          
-          
-
-      </section>
-        <section class="tn-sec">
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          
-          <h3 class="text-lg font-semibold mt-6 mb-3">Optimal Compression Settings Guide</h3>
-          <p>The key to PDF compression is choosing the right quality for your purpose. For email attachments, 50-60% quality usually meets service attachment limits (10-25MB). For web uploads, 60-70% works well. For printing, maintain 80% or higher.</p><p>Compression effectiveness depends heavily on image content within the PDF. Scanned photo-heavy documents can shrink by 50% or more, while text-heavy documents see minimal reduction. Since the original file is never modified, experiment with different quality settings freely. Always keep originals separate for important documents and use compressed versions for sharing. When facing size limits for government submissions, gradually lower quality to find the optimal setting.</p>
-
-          
-          
-
-          
-          
-        </div>
-      </section>
-      
-        <nav class="tn-more" aria-label="Related tools"><h2>Related tools</h2><a href="/en/tools/pdf/reorder-pdf">Reorder PDF Pages</a><a href="/en/tools/pdf/delete-pdf">Delete PDF Pages</a><a href="/en/tools/pdf/watermark-pdf">PDF Watermark</a><a href="/en/tools/pdf/rotate-pdf">Rotate PDF Pages</a></nav>
-        <nav class="tn-more" aria-label="Related reading"><h2>Related reading</h2><a href="/en/blog/image-compress-guide">How to Compress Images: Reduce File Size Without Quality Loss</a></nav>
+<h2 id="scans-versus-text-pdfs">Scans versus text PDFs</h2>
+<div class="tn-qa">
+  <details open=""><summary>Which shrinks more, a scan or a Word export?</summary><p>Scans and photo-heavy files shrink a lot because they hold large images. A text-based PDF saved straight from Word barely changes and can even grow.</p></details>
+  <details><summary>Can I compress several files at once?</summary><p>One file at a time. When it finishes, click "New File" to load the next one.</p></details>
+</div>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More pdf tools"><h2>More pdf tools</h2><a href="/en/tools/pdf/pdf-to-image">PDF to Image</a><a href="/en/tools/pdf/image-to-pdf">Image to PDF</a><a href="/en/tools/pdf/rotate-pdf">Rotate PDF Pages</a><a href="/en/tools/pdf/watermark-pdf">PDF Watermark</a><a href="/en/tools/pdf/delete-pdf">Delete PDF Pages</a><a href="/en/tools/pdf/reorder-pdf">Reorder PDF Pages</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

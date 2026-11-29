@@ -1,0 +1,29 @@
+<!-- lede: Expand one-line JSON with indentation and fold blocks to follow the structure. -->
+<p>Paste JSON that arrives without line breaks, such as an API response, and the formatter indents it so it is readable. It parses with the browser's <code>JSON.parse</code> and writes the result back, so invalid syntax produces an error location instead of a formatted result. Pasted JSON never leaves the page.</p>
+
+<h2>Turning Sort Keys on and off</h2>
+<p>Paste the line below. Live is on, so the result appears immediately. Indentation starts as Tab and can be 2 or 4 spaces.</p>
+<pre><code>{"b":1,"a":[true,null],"C":"x","10":0,"2":0}</code></pre>
+<table>
+<tr><th>Setting</th><th>Key order</th><th>Stats</th></tr>
+<tr><td>Sort Keys off</td><td><code>2</code>, <code>10</code>, <code>b</code>, <code>a</code>, <code>C</code></td><td><code>5 keys, 1 arrays</code></td></tr>
+<tr><td>Sort Keys on</td><td><code>2</code>, <code>10</code>, <code>C</code>, <code>a</code>, <code>b</code></td><td><code>5 keys, 1 arrays</code></td></tr>
+<tr><td>Minify</td><td>One line, no spaces, no sorting</td><td>Result size <code>44 B</code></td></tr>
+</table>
+<p>Sorting follows character codes, so capital <code>C</code> comes before lowercase <code>a</code>. Number-like keys such as <code>2</code> and <code>10</code> go first in numeric order even with sorting off, because that is how JavaScript objects store keys. Array order is never changed. When comparing a dev and a production response, sort both and paste them into the <a href="/en/tools/dev/diff-checker">diff checker</a>, and only the lines with different values remain.</p>
+
+<h2>Finding the line and column of an error</h2>
+<p>For invalid JSON, the browser's English message is shown followed by a line and column the tool calculates. These are common Chrome messages.</p>
+<table>
+<tr><th>Input</th><th>Message begins</th><th>Cause</th></tr>
+<tr><td><code>{"a":1,}</code></td><td><code>Expected double-quoted property name</code></td><td>Trailing comma</td></tr>
+<tr><td><code>{'a':1}</code></td><td><code>Expected property name or '}'</code></td><td>Single quotes</td></tr>
+<tr><td><code>[1,2</code></td><td><code>Expected ',' or ']' after array element</code></td><td>Missing bracket, common when a response is cut off</td></tr>
+<tr><td>Two objects on separate lines</td><td><code>Unexpected non-whitespace character after JSON</code></td><td>JSON Lines; paste one line at a time</td></tr>
+<tr><td><code>{"a": 01}</code></td><td><code>Unexpected number</code></td><td>Leading zero</td></tr>
+</table>
+<p>Line and column refer to the input box. The <code>position</code> in the message counts from 0, so it is one less than the column. To check syntax only, there is the <a href="/en/tools/dev/json-validator">JSON validator</a>.</p>
+
+<h2>Large inputs and big numbers</h2>
+<p>Above 500,000 bytes, folding is turned off and only the first 20,000 characters are displayed; Copy still copies the full result. An integer beyond 2 to the 53rd power, such as <code>9007199254740993</code>, becomes <code>9007199254740992</code> the moment it is parsed, so send such values as strings. JSON stored inside a string (<code>{"payload":"{\"id\":42}"}</code>) is shown as a plain value. Changing the input or options redraws the result and unfolds your folded blocks, so press Collapse All again.</p>
+<p>Standard JSON allows no comments, single quotes or trailing commas. Remove the comments from files like <code>tsconfig.json</code> before pasting.</p>

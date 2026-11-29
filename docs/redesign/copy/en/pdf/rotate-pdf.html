@@ -1,0 +1,15 @@
+<!-- lede: Turn sideways PDF pages upright in 90-degree steps, all at once or one by one. -->
+<p>Upload a PDF and each page gets a numbered tile with rotate buttons. Turn everything or just the pages you pick, then download. pdf-lib, loaded from a CDN, does the rotation in your browser, and the file is not uploaded.</p>
+<p>The left button under a tile turns the page 90 degrees counter-clockwise and the right one turns it clockwise. A rotated tile shows its angle measured clockwise.</p>
+<table>
+<tr><th>You press</th><th>Tile shows</th><th>Result</th></tr>
+<tr><td>Right 90° once</td><td>90°</td><td>Quarter turn clockwise</td></tr>
+<tr><td>Left 90° once</td><td>270°</td><td>Same as three clockwise turns</td></tr>
+<tr><td>Right 90° twice</td><td>180°</td><td>Upside down</td></tr>
+<tr><td>Right 90°, then Left 90°</td><td>no label</td><td>Back to the start</td></tr>
+</table>
+<p>Suppose a scanner fed a 10-page stack badly: pages 3 and 7 are upside down and page 9 is on its side. Press the right button twice on 3 and 7, and once on 9. If almost every page is sideways, use "All Pages:" first and turn the correct ones back. "Reset" returns everything to 0°.</p>
+
+<h2>Why text and size stay the same</h2>
+<p>Each PDF page carries a value that says how many degrees to turn it on display. This tool changes only that value and never redraws the page, so text search, copying and links work as before and the size barely moves. The download is named with <code>_rotated</code> added.</p>
+<p>Tiles show page numbers, not contents, so check in a PDF viewer which pages are sideways. Only 90° steps are possible, so straighten crooked scans in your scanning software. To keep only some pages, pull them out with <a href="/en/tools/pdf/split-pdf">Split PDF</a>.</p>

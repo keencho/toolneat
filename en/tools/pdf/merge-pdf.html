@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n-title="tools.mergePdf.title">Merge PDF - Toolneat</title>
   <meta name="description" data-i18n-desc="tools.mergePdf.description" content="Free online tool to merge multiple PDF files into one. Drag and drop support, reorder files easily. All processing is done in your browser for complete privacy.">
@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -155,7 +155,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/pdf">PDF tools</a></nav>
         <h1 data-i18n="tools.mergePdf.title">Merge PDF</h1>
-        <p class="tn-lede" data-i18n="tools.mergePdf.descriptionLong">Combine multiple PDF files into one. Drag to reorder files.</p>
+        <p class="tn-lede">Join several PDFs into one file, in the order you set.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -200,70 +200,45 @@
         </div>
       </div>
         </div></div>
-      
+      <nav class="tn-tocline" aria-label="On this page"><span>On this page</span><a href="#ordering-three-files">Ordering three files</a><a href="#what-carries-over-and-what-does-not">What carries over and what does not</a><a href="#when-merging-fails">When merging fails</a><a href="#limits-and-partial-merges">Limits and partial merges</a></nav>
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="what-is-pdf-merge">What is PDF Merge?</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <p class="text-gray-600 dark:text-gray-400 mb-4">PDF Merge is the process of combining multiple PDF files into a single document. Whether you need to consolidate contracts, reports, receipts, or scanned paperwork, this tool lets you do it instantly in your browser without installing any software. Since all processing happens locally on your device, your files are never uploaded to external servers, keeping sensitive and confidential documents completely private.</p>
+        <p>Upload two or more PDFs, arrange the list, and click "Merge PDFs". pdf-lib, loaded from a CDN, joins them in your browser, and the files are not sent anywhere.</p>
 
-          <h3 class="text-lg font-semibold mt-6 mb-3">How It Works</h3>
-          <p>PDF merging combines page trees from multiple PDF files into one. It parses each PDF's cross-reference table to extract page objects, then inserts them sequentially into a new PDF document's page tree. Metadata like bookmarks, annotations, and form fields are also merged. All processing occurs client-side using the PDF.js library in your browser.</p>
+<h2 id="ordering-three-files">Ordering three files</h2>
+<p>Say you need to send a quote, a contract and a registration copy as one file. The top file comes first, and the page order inside each file stays the same.</p>
+<table>
+<tbody><tr><th>List position</th><th>File</th><th>Pages</th><th>In the merged file</th></tr>
+<tr><td>1</td><td>quote.pdf</td><td>2</td><td>pages 1 to 2</td></tr>
+<tr><td>2</td><td>contract.pdf</td><td>5</td><td>pages 3 to 7</td></tr>
+<tr><td>3</td><td>registration.pdf</td><td>1</td><td>page 8</td></tr>
+</tbody></table>
+<p>The result screen shows the total page count and size, such as 8 pages and 1.2 MB. Drag rows to reorder them and use the X beside a name to remove one. Files added with "+ Add More" go to the bottom, and adding the same file twice puts its pages in twice.</p>
 
-          
-          
+<h2 id="what-carries-over-and-what-does-not">What carries over and what does not</h2>
+<p>The tool builds an empty PDF and copies each file's pages into it, so page content survives while file-level information does not.</p>
+<table>
+<tbody><tr><th>In the original</th><th>In the merged file</th></tr>
+<tr><td>Text, images, text search</td><td>Unchanged. Pages are copied, not redrawn.</td></tr>
+<tr><td>Web links</td><td>Mostly still clickable.</td></tr>
+<tr><td>Bookmarks, title, author</td><td>Dropped.</td></tr>
+<tr><td>Fillable forms</td><td>Look the same but may not accept input.</td></tr>
+</tbody></table>
+<p>Page size and orientation also stay as they were, so a landscape slide deck after an A4 report keeps its wider pages. Nothing is recompressed, so the size is close to the sum of the inputs. If it is over an email limit, <a href="/en/tools/pdf/compress-pdf">Compress PDF</a> can shrink it, though that turns text into pictures.</p>
 
-          
-          
+<h2 id="when-merging-fails">When merging fails</h2>
+<ul>
+<li>If "Merge PDFs" is greyed out, you have only one file. It needs two or more.</li>
+<li>One password-protected or damaged file makes the whole merge fail without saying which. Remove files one at a time to find it.</li>
+<li>Drag and drop accepts only PDFs and silently skips everything else.</li>
+<li>If dragging rows does not work on a touch screen, add the files one by one in the order you want.</li>
+</ul>
 
-          
-          
-
-          
-          
-
-          
-          
-        <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">How to Use This Tool</h3>
-          <ol class="list-decimal ml-5 space-y-2">
-            <li>Drop your PDF files onto the dashed upload area, or click it to open a file picker. You can select several PDFs in one go by holding Ctrl (or Cmd on a Mac) while clicking.</li>
-            <li>Forgot a file? Use the "+ Add More" button above the selected files list to append additional PDFs at any point before merging.</li>
-            <li>Drag the entries in the file list to arrange them. The document at the top of the list becomes the first section of the merged PDF, so double-check the order before you continue.</li>
-            <li>Click "Merge PDFs". Once processing finishes, the page shows the total page count and file size of the combined document.</li>
-            <li>Hit "Download" to save the result, or "New Merge" to clear everything and start over with a different set of files.</li>
-          </ol>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">Real-World Scenarios</h3>
-          <p>Job applications are a classic case. Recruiters often ask for a single attachment, yet your resume, cover letter, and reference list usually live in separate files exported from different apps. Merging them into one PDF in the order the posting requests makes your application easier to review and prevents an attachment from being overlooked.</p>
-          <p>Expense reporting is another everyday use. Instead of emailing your finance team a dozen individual receipt PDFs, sort them by date, merge them into one file, and submit a single tidy document. The same trick works for invoices, bank statements, or any monthly paperwork bundle.</p>
-          <p>Writers and students often export long documents chapter by chapter from Word or Google Docs. When it is time to share the full draft, merging the chapter PDFs produces one continuous manuscript without having to rebuild the document in the original editor.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">Frequently Asked Questions</h3>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Is there a limit on how many files I can merge?</h4>
-          <p>There is no hard cap built into the tool. Because everything runs in your browser's memory, the practical limit depends on your device — merging dozens of typical documents is fine, but combining several very large files (hundreds of MB) at once can slow things down. For huge jobs, merge in smaller batches.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Do my files get uploaded anywhere?</h4>
-          <p>No. A JavaScript PDF library reads, combines, and packages the files right on your own device. Skeptical? Open your browser's network tab while merging — you won't see a single upload request. That is why contracts, medical records, and other confidential paperwork are fine here; you could even disconnect from the internet after the page loads and merging would still work.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Will merging reduce the quality of my documents?</h4>
-          <p>No. Pages are copied into the new document exactly as they are — text stays sharp, images keep their original resolution, and page dimensions are preserved. Merging does not re-render or recompress anything, so the output is visually identical to the sources.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Can I merge password-protected PDFs?</h4>
-          <p>Files locked with an open password cannot be read by the merger and will produce an error. Open the protected file in a PDF viewer with its password first, save an unprotected copy, and merge that copy instead. Note that the merged output will not carry over any password from the originals.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">How do I control the page order in the result?</h4>
-          <p>The merged PDF follows the order of the file list from top to bottom, and you can rearrange it by dragging entries before clicking merge. If you later need to move individual pages around inside the combined file, the <a href="/en/tools/pdf/reorder-pdf" class="text-blue-600 dark:text-blue-400 hover:underline">Reorder PDF Pages</a> tool handles that.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Does it work on phones and tablets?</h4>
-          <p>Yes. Tap the upload area, pick your PDFs from the files app, drag them into order, and download the combined result. A handful of everyday documents merges in a second or two on any recent phone — the only jobs worth moving to a desktop are batches of heavy scans running into the hundreds of megabytes.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">What happens to bookmarks and internal links?</h4>
-          <p>Content inside each page — including text, images, and links within a page — comes through intact. Document-level outlines (the bookmark sidebar) may not transfer into the combined file, so if a table of contents matters for your document, open the result and verify it after merging.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">A Practical Example</h3>
-          <p>Say a hiring manager asks for your application as "one PDF, resume first." Drop resume.pdf, cover-letter.pdf, and references.pdf into the tool, drag resume.pdf to the top of the list, keep the cover letter second and references last, then click merge. Before attaching the download to your reply, open it and confirm the page count equals the three originals combined — a ten-second check that catches a missed file or an accidental duplicate.</p>
-          </div>
-      </section>
-        
-      
-        <nav class="tn-more" aria-label="Related tools"><h2>Related tools</h2><a href="/en/tools/pdf/watermark-pdf">PDF Watermark</a><a href="/en/tools/pdf/rotate-pdf">Rotate PDF Pages</a><a href="/en/tools/pdf/image-to-pdf">Image to PDF</a><a href="/en/tools/pdf/pdf-to-image">PDF to Image</a></nav>
-        <nav class="tn-more" aria-label="Related reading"><h2>Related reading</h2><a href="/en/blog/pdf-merge-guide">How to Merge PDFs Free: Combine Multiple PDF Files into One</a></nav>
+<h2 id="limits-and-partial-merges">Limits and partial merges</h2>
+<div class="tn-qa">
+  <details open=""><summary>How many files can I merge?</summary><p>There is no set limit. Everything is held in browser memory, so a combined size near several hundred MB can be slow or freeze the tab.</p></details>
+  <details><summary>Can I merge only some pages of a file?</summary><p>No, whole files are joined. Pull out the pages you need with <a href="/en/tools/pdf/split-pdf">Split PDF</a> first. The download is always named <code>merged.pdf</code>.</p></details>
+</div>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More pdf tools"><h2>More pdf tools</h2><a href="/en/tools/pdf/split-pdf">Split PDF</a><a href="/en/tools/pdf/compress-pdf">Compress PDF</a><a href="/en/tools/pdf/pdf-to-image">PDF to Image</a><a href="/en/tools/pdf/image-to-pdf">Image to PDF</a><a href="/en/tools/pdf/rotate-pdf">Rotate PDF Pages</a><a href="/en/tools/pdf/watermark-pdf">PDF Watermark</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

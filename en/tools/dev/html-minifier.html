@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HTML Minifier - Toolneat</title>
   <meta name="description" content="Minify HTML code to reduce file size. Remove whitespace, comments, and unnecessary attributes to improve web page loading speed. Free online HTML Minifier tool.">
@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -41,7 +41,7 @@
     .dark .stat-card{background:#1b1c1f}
     .stat-value{font-size:1.5rem;font-weight:bold;color:#ff8a3d}
     .stat-label{font-size:0.75rem;color:#74777d;margin-top:4px}
-    .reduction{color:#10b981}
+    .reduction{color:var(--tn-ink)}
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -97,7 +97,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/dev">Dev tools</a></nav>
         <h1>HTML Minifier</h1>
-        <p class="tn-lede">Minify HTML code to reduce file size.</p>
+        <p class="tn-lede">Strip comments and line breaks from HTML to shrink it, with four options to switch on and off.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -170,41 +170,24 @@
         <div id="error-msg" class="hidden p-3 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-lg text-sm"></div>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <h3 class="text-lg font-semibold mt-6 mb-3">How It Works</h3>
-          <p>The HTML minifier performs multiple optimization passes. It removes comments, collapses consecutive whitespace and line breaks into single spaces, strips unnecessary attribute quotes, and omits values from boolean attributes (checked, disabled, etc.). Inline CSS and JavaScript can be minified simultaneously. These transformations typically reduce HTML file size by 20-40%, resulting in faster page load times.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">What is HTML Minification?</h3>
-          <p>HTML minification is the process of removing unnecessary characters from HTML code without changing its functionality. Whitespace, line breaks, indentation, and comments make code easier for humans to read, but browsers do not need them to render the page. By stripping out these extra characters, you reduce file size and improve page load times. Typical HTML files see a 10-30% size reduction after minification, with heavily commented or deeply indented files benefiting the most.</p>
-
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-        <h3 class="text-lg font-semibold mt-6 mb-3">Real-World Use</h3>
-          <p>Minify and optimize HTML code is needed more often than expected. While collaborating, verifying API responses, exchanging data between systems, or during code reviews when you need a quick check, this kind of tool removes friction.</p>
-          </div>
-      </section>
-        
-      
-        <nav class="tn-more" aria-label="Related tools"><h2>Related tools</h2><a href="/en/tools/pdf/compress-pdf">Compress PDF</a></nav>
-        <nav class="tn-more" aria-label="Related reading"><h2>Related reading</h2><a href="/en/blog/image-compress-guide">How to Compress Images: Reduce File Size Without Quality Loss</a></nav>
+        <p>The minifier removes comments, indentation and line breaks that a browser never draws, then reports the size before and after in UTF-8 bytes. The code stays in the page. Korean characters take 3 bytes each, so deleting a Korean comment saves a lot.</p>
+<p>This snippet is 81 bytes. Turning options on one by one gives:</p>
+<pre><code>&lt;p title="note"&gt;
+  &lt;!-- hint --&gt;
+  &lt;input type="checkbox" checked="checked"&gt;
+&lt;/p&gt;</code></pre>
+<table>
+<tbody><tr><th>Options on</th><th>Result</th><th>Size</th></tr>
+<tr><td>Remove Comments, Remove Whitespace (default)</td><td><code>&lt;p title="note"&gt;&lt;input type="checkbox" checked="checked"&gt;&lt;/p&gt;</code></td><td>61 bytes</td></tr>
+<tr><td>plus Remove Unnecessary Quotes</td><td><code>&lt;p title=note&gt;&lt;input type=checkbox checked=checked&gt;&lt;/p&gt;</code></td><td>55 bytes</td></tr>
+<tr><td>plus Optimize Boolean Attrs</td><td><code>&lt;p title=note&gt;&lt;input type=checkbox checked&gt;&lt;/p&gt;</code></td><td>47 bytes (42% smaller)</td></tr>
+</tbody></table>
+<p>Quotes are dropped only when the value is letters, digits, <code>-</code> or <code>_</code>; <code>title="About us"</code> and <code>href="/about"</code> keep them. Boolean optimization strips <code>="checked"</code>, <code>="true"</code> and <code>=""</code> from 13 attributes such as <code>disabled</code>, <code>checked</code> and <code>hidden</code>.</p>
+<h2 id="what-it-leaves-alone">What it leaves alone</h2>
+<p>The insides of <code>&lt;pre&gt;</code>, <code>&lt;code&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;script&gt;</code> and <code>&lt;style&gt;</code> are untouched, which means scripts and styles are not shortened either. Minify them with the <a href="/en/tools/dev/js-minifier">JavaScript minifier</a> or the CSS one first, then paste. Elsewhere, line breaks and runs of spaces collapse to one space, and spaces around block tags like <code>&lt;div&gt;</code>, <code>&lt;li&gt;</code> and <code>&lt;br&gt;</code> are removed. Only conditional comments starting <code>&lt;!--[if</code> survive.</p>
+<p>So a gap between <code>&lt;li&gt;</code> items set to <code>display: inline-block</code> disappears; use <code>margin</code> or <code>gap</code> instead. If your server sends gzip or brotli, the real transfer saving is much smaller than the percentage shown. Download saves <code>index.min.html</code>.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More dev tools"><h2>More dev tools</h2><a href="/en/tools/dev/robots-txt">Robots.txt Generator</a><a href="/en/tools/dev/og-preview">Open Graph Preview</a><a href="/en/tools/dev/box-shadow">Box Shadow Generator</a><a href="/en/tools/dev/text-escape">Text Escape</a><a href="/en/tools/dev/color-contrast">Color Contrast Checker</a><a href="/en/tools/dev/json-validator">JSON Validator</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

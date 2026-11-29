@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>Typing Game - Toolneat</title>
   <meta name="description" content="Type the falling words before they hit the bottom. Choose English or Korean words, speed goes up with each level, and you get your typing speed and accuracy at the end.">
@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -56,12 +56,12 @@
     .tg-toolbar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 12px; font-size: 14px; }
     .tg-group { display: inline-flex; align-items: center; gap: 6px; }
     .tg-group-label { color: var(--tg-dim); font-size: 13px; }
-    .tg-seg { display: inline-flex; border: 1px solid var(--tg-line); border-radius: 8px; overflow: hidden; }
-    .tg-seg button { padding: 5px 10px; background: transparent; color: var(--tg-dim); font-size: 13px; border: 0; cursor: pointer; }
+    .tg-seg { display: inline-flex; border: 1px solid var(--tg-line); border-radius: 6px; overflow: hidden; }
+    .tg-seg button { padding: 5px 12px; min-height: 36px; background: transparent; color: var(--tg-dim); font-size: 13px; border: 0; cursor: pointer; }
     .tg-seg button + button { border-left: 1px solid var(--tg-line); }
     .tg-seg button.active { background: var(--tg-accent); color: #fff; }
     .tg-seg button:disabled { cursor: default; opacity: .55; }
-    .tg-pause { margin-left: auto; padding: 5px 12px; border: 1px solid var(--tg-line); border-radius: 8px; background: transparent; color: var(--tg-ink); font-size: 13px; cursor: pointer; }
+    .tg-pause { margin-left: auto; padding: 5px 14px; min-height: 36px; border: 1px solid var(--tg-line); border-radius: 6px; background: transparent; color: var(--tg-ink); font-size: 13px; cursor: pointer; }
     .tg-pause:disabled { opacity: .4; cursor: default; }
 
     .tg-hud { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
@@ -109,7 +109,7 @@
       .tg-word { font-size: 15px; padding: 2px 8px; }
       .tg-hud { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .tg-hud .tg-hud-opt { display: none; }
-      .tg-pause { margin-left: 0; }
+      .tg-pause { margin-left: 0; flex: 1 1 100%; }
     }
   </style>
 </head>
@@ -166,7 +166,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/game">Games</a></nav>
         <h1 data-i18n="tools.typingGame.title">Typing Game</h1>
-        <p class="tn-lede" data-i18n="tools.typingGame.description">Type the falling words before they hit the bottom</p>
+        <p class="tn-lede">Type each falling word before it hits the bottom, in English or Korean.</p>
       </div>
     </div>
     <div class="container-main">
@@ -228,61 +228,24 @@
       <!-- embed-share:end -->
 
       </div>
-      <nav class="tn-tocline" aria-label="On this page"><span>On this page</span><a href="#how-the-typing-game-works">How the typing game works</a><a href="#reading-your-results-and-a-few-tips">Reading your results, and a few tips</a></nav>
+      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="how-the-typing-game-works">How the typing game works</h2>
-        <div class="text-gray-600 dark:text-gray-400 space-y-3 leading-relaxed">
-          <p>Words drop from the top of the board one at a time. Type a word exactly as shown in the box below and press Enter or Space. The word disappears and you score points. If the same word is on screen twice, the one closer to the bottom goes first.</p>
-          <p>When a word touches the red line at the bottom, you lose a life. You start with five, and the game ends when they are gone. While you type, any word that starts with the letters you have entered gets a blue outline, so you can see which word you are aiming at.</p>
+        <p>Words drop from the top one at a time. Type the same word in the box and press Enter or Space to clear it and score. A word that reaches the bottom costs one of your five lives, and when they are gone you see your score, speed in keystrokes per minute, and accuracy.</p>
 
-          <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-2">Levels and speed</h3>
-          <p>Every 10 words you clear, the level goes up by one. Higher levels make words fall faster, bring new words in more often, and mix in longer words. If you want a faster start, pick start level 3 or 5.</p>
-          <p>From level 2, a teal word shows up now and then. Typing it slows every word on the board for 4 seconds. It is most useful when the screen is crowded.</p>
+<h2 id="scoring-a-word">Scoring a word</h2>
+<p>A word scores its letters x 10 x level, times a combo bonus. Each correct word in a row adds 10%, stopping at double from the 11th.</p>
+<table>
+<tbody><tr><th>Case</th><th>Calculation</th><th>Points</th></tr>
+<tr><td>Level 1, a 2-letter Korean word, first</td><td>2 x 10 x 1 x 1.0</td><td>20</td></tr>
+<tr><td>Level 5, "apple", 11th in a row or more</td><td>5 x 10 x 5 x 2.0</td><td>500</td></tr>
+</tbody></table>
+<p>A wrong word or a word hitting the bottom resets the combo. Every 10 words raise the level, and you choose a start level of 1, 3 or 5 before playing. At level 1 new words arrive every 2.3 seconds, at level 10 every 0.86.</p>
 
-          <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-2">Scoring</h3>
-          <p>Each word is worth <strong>letters × 10 × current level</strong>. Clearing words in a row without a mistake adds 10% per word, up to double. Submitting a word that is not on screen, or letting a word hit the bottom, resets the combo.</p>
-
-          <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-2">Controls</h3>
-          <ul class="list-disc list-inside space-y-1">
-            <li>Enter or Space: submit the word</li>
-            <li>Esc: pause and resume</li>
-            <li>Switching to another tab pauses the game</li>
-            <li>Tapping the board puts the cursor back in the input box</li>
-          </ul>
-        </div>
-      </section>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="reading-your-results-and-a-few-tips">Reading your results, and a few tips</h2>
-        <div class="text-gray-600 dark:text-gray-400 space-y-3 leading-relaxed">
-          <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-2 mb-2">How speed is counted</h3>
-          <p>At the end you get keystrokes per minute, based on the words you cleared. For English words, each letter is one keystroke. For Korean words, each consonant and vowel counts as one, and the compound vowels and final consonants that take two key presses count as two. Time spent paused is left out.</p>
-          <p>Accuracy is the share of your submissions that matched a word on screen. Words that hit the bottom do not count against accuracy; only submitting a word that is not there does.</p>
-
-          <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-2">Tips for lasting longer</h3>
-          <ul class="list-disc list-inside space-y-1">
-            <li>Clear the lowest words first. The ones near the top can wait.</li>
-            <li>If a long word is close to the bottom, clear the short ones quickly and then focus on it.</li>
-            <li>When you mistype, it is often faster to submit and start over than to fix it, though the combo resets.</li>
-            <li>Save the teal word for when the board gets busy.</li>
-          </ul>
-
-          <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-2">Questions</h3>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4">Where is my high score saved?</h4>
-          <p>Only in the browser you are using. English and Korean words keep separate high scores. Clearing your browser data removes them.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4">Does it work on a phone?</h4>
-          <p>Yes. The board gets a little shorter when the on-screen keyboard is open, and the keyboard's space key also submits.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4">What are the words?</h4>
-          <p>Everyday nouns and simple words: food, places, animals, weather, things around the house and office. Low levels favor short words.</p>
-
-          
-          
-        </div>
-      </section>
-      
-        <nav class="tn-more" aria-label="Related tools"><h2>Related tools</h2><a href="/en/tools/life/typing-test">Typing Test</a><a href="/en/tools/game/tetris">Tetris</a><a href="/en/tools/game/snake">Snake</a></nav>
+<h2 id="blue-words-and-keystroke-counting">Blue words and keystroke counting</h2>
+<p>From level 2, about 8 words in 100 are blue. Clearing one slows every word to 35% speed for 4 seconds. Esc pauses, and switching tabs pauses automatically.</p>
+<p>In Korean each consonant or vowel is one keystroke, and compound vowels count as two. English is one per letter, so "keyboard" is 8. Accuracy is correct submissions out of all Enter presses.</p>
+<p>Best scores are saved per word set in the browser, as <code>tn-typing-game-best-ko</code> and <code>tn-typing-game-best-en</code>. Word set and start level are not saved.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More games"><h2>More games</h2><a href="/en/tools/game/sudoku">Sudoku</a><a href="/en/tools/game/solitaire">Solitaire</a><a href="/en/tools/game/gomoku">Gomoku</a><a href="/en/tools/game/block-puzzle">Block Puzzle</a><a href="/en/tools/game/2048">2048</a><a href="/en/tools/game/minesweeper">Minesweeper</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

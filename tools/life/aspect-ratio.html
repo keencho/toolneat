@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -35,20 +35,23 @@
   {"@context":"https://schema.org","@type":"WebApplication","name":"화면 비율 계산기","description":"화면 비율(Aspect Ratio)을 계산하고 다양한 해상도를 변환합니다.","url":"https://toolneat.com/tools/life/aspect-ratio","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"author":{"@type":"Organization","name":"Toolneat"}}
   </script>
   <style>
-    .ratio-preview{background:#eeeeeb;border-radius:8px;display:flex;align-items:center;justify-content:center;transition:all .3s;max-width:100%;margin:0 auto}
+    .ratio-preview{background:#eeeeeb;border-radius:6px;display:flex;align-items:center;justify-content:center;transition:all .3s;max-width:100%;margin:0 auto 24px}
     .dark .ratio-preview{background:#2e3035}
-    .ratio-box{background:linear-gradient(135deg,#ff8a3d,#d9480f);border-radius:4px;transition:all .3s}
-    .preset-btn{padding:8px 16px;border-radius:9999px;font-size:13px;font-weight:500;background:#eeeeeb;color:#2e3035;border:none;cursor:pointer;transition:all .2s}
+    .ratio-box{background:var(--tn-primary);border-radius:4px;transition:all .3s}
+    .preset-btn{padding:8px 16px;min-height:36px;border-radius:6px;font-size:13px;font-weight:500;background:#eeeeeb;color:#2e3035;border:none;cursor:pointer;transition:all .2s}
     .preset-btn:hover{background:#e1e1dd}
     .preset-btn.active{background:#ff8a3d;color:#fff}
     .dark .preset-btn{background:#2e3035;color:#c9cac5}
     .dark .preset-btn:hover{background:#5d6067}
     .dark .preset-btn.active{background:#ff8a3d;color:#fff}
     .resolution-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
-    .resolution-item{background:#f6f6f4;border-radius:8px;padding:12px;text-align:center;cursor:pointer;transition:all .2s;border:2px solid transparent}
+    .resolution-item{background:#f6f6f4;border-radius:6px;padding:12px;text-align:left;cursor:pointer;transition:all .2s;border:2px solid transparent}
     .resolution-item:hover{border-color:#ff8a3d}
     .dark .resolution-item{background:#1b1c1f}
     .result-display{font-size:2.5rem;font-weight:bold;color:#ff8a3d}
+  .resolution-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+    .resolution-item{text-align:left}
+    .resolution-item > *{text-align:left}
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -172,57 +175,20 @@
         </div>
       </div>
         </div></div>
-      <nav class="tn-tocline" aria-label="이 페이지에서"><span>이 페이지에서</span><a href="#너비만-알-때-높이-구하기">너비만 알 때 높이 구하기</a><a href="#219-모니터가-6427로-나오는-이유">21:9 모니터가 64:27로 나오는 이유</a><a href="#대표-해상도-목록-쓰는-법">대표 해상도 목록 쓰는 법</a><a href="#숫자가-엉뚱하게-바뀔-때">숫자가 엉뚱하게 바뀔 때</a><a href="#자주-묻는-질문">자주 묻는 질문</a></nav>
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">toolneat에서 만들고 직접 확인했어요. 마지막 확인 2026년 11월 29일</p>
-        <p>1920과 1080을 넣으면 두 수를 최대공약수 120으로 나눠 16:9로 보여 줘요. 소수점 비율(1.778)과 비율 모양 미리보기, 같은 비율의 대표 해상도 목록도 함께 나와요.</p>
-
-<h2 id="너비만-알-때-높이-구하기">너비만 알 때 높이 구하기</h2>
-<p>가장 확실한 방법은 비율 버튼을 쓰는 거예요. 아래쪽 칸에서 "너비 기준"을 고르고 너비를 넣은 다음 비율 버튼을 누르면, 너비는 그대로 두고 높이를 반올림해서 채워요. "높이 기준"이면 반대로 높이를 두고 너비를 바꿔요.</p>
+        <p>1920과 1080을 넣으면 최대공약수 120으로 나눠 16:9로 보여 줘요. 소수점 비율(1.778), 비율 모양 미리보기, 같은 비율의 대표 해상도 목록도 함께 나와요. 계산은 이 페이지 안에서 해요.</p>
+<p>너비만 알 때는 아래쪽에서 "너비 기준"을 고르고 너비를 넣은 뒤 비율 버튼을 눌러요. 높이는 반올림해서 채워요.</p>
 <table>
-<tbody><tr><th>기준과 입력</th><th>누른 버튼</th><th>채워지는 값</th><th>계산</th></tr>
+<tbody><tr><th>입력</th><th>버튼</th><th>채워지는 값</th><th>계산</th></tr>
 <tr><td>너비 1280</td><td>16:9</td><td>높이 720</td><td>1280 × 9 ÷ 16</td></tr>
 <tr><td>너비 1080</td><td>9:16</td><td>높이 1920</td><td>1080 × 16 ÷ 9</td></tr>
 <tr><td>너비 1024</td><td>4:3</td><td>높이 768</td><td>1024 × 3 ÷ 4</td></tr>
-<tr><td>너비 1500</td><td>3:2</td><td>높이 1000</td><td>1500 × 2 ÷ 3</td></tr>
 <tr><td>높이 1080</td><td>21:9</td><td>너비 2520</td><td>1080 × 21 ÷ 9</td></tr>
 </tbody></table>
-<p>나눠떨어지지 않으면 반올림해서 비율이 아주 조금 어긋나요. 너비 2560에 21:9를 누르면 높이가 1097.14에서 1097이 돼요. 결과 칸에는 누른 비율 21:9가 그대로 남고, 비율 고정이 켜져 있으면 이후 계산도 21:9로 해요.</p>
-<p>비율 고정을 켜 둔 채 너비 칸을 지우고 새 숫자를 쳐도 돼요. 칸이 빈 동안에는 높이를 건드리지 않고, 숫자를 치는 대로 고정한 비율에 맞춰 높이를 다시 채워요.</p>
-
-<h2 id="219-모니터가-6427로-나오는-이유">21:9 모니터가 64:27로 나오는 이유</h2>
-<p>이 도구는 두 수를 최대공약수로 나눈 값을 그대로 보여 줘요. 그래서 이름으로 부르는 비율과 실제 계산값이 다를 때가 있어요.</p>
-<table>
-<tbody><tr><th>해상도</th><th>이 도구의 결과</th><th>소수점</th><th>흔히 부르는 이름</th></tr>
-<tr><td>2560 × 1080</td><td>64:27</td><td>2.370</td><td>21:9 울트라와이드</td></tr>
-<tr><td>3440 × 1440</td><td>43:18</td><td>2.389</td><td>21:9 울트라와이드</td></tr>
-<tr><td>1366 × 768</td><td>683:384</td><td>1.779</td><td>16:9 노트북</td></tr>
-<tr><td>854 × 480</td><td>427:240</td><td>1.779</td><td>16:9 480p</td></tr>
-<tr><td>1080 × 1350</td><td>4:5</td><td>0.800</td><td>세로형 사진</td></tr>
-</tbody></table>
-<p>21:9를 소수로 바꾸면 2.333이에요. 비율 이름은 마케팅용 어림값이라, 두 비율이 정말 같은지는 소수점 칸을 비교해 보는 편이 정확해요. 1366 × 768처럼 소수점이 1.778에 거의 붙으면 16:9 화면에 넣어도 눈에 띄는 여백이 생기지 않아요.</p>
-
-<h2 id="대표-해상도-목록-쓰는-법">대표 해상도 목록 쓰는 법</h2>
-<p>오른쪽 목록에는 4K UHD, 1440p QHD, 1080p FHD, 720p HD, 480p SD, Instagram 1080 × 1080, TikTok 1080 × 1920, Twitter 1200 × 675가 들어 있어요. 지금 비율과 소수점 차이가 0.01 안쪽인 것만 추리고, 하나도 없으면 여덟 개를 다 보여 줘요. 항목을 누르면 그 해상도가 위 칸에 들어가요.</p>
-<p>이미 가진 그림의 크기를 바꿔야 하면 <a href="/tools/life/image-resizer">이미지 크기 조절</a>에서 여기서 구한 숫자를 넣으면 돼요. 비율이 다른 그림을 늘리면 찌그러지니, 비율부터 맞추려면 먼저 잘라 내야 해요.</p>
-
-<h2 id="숫자가-엉뚱하게-바뀔-때">숫자가 엉뚱하게 바뀔 때</h2>
-<table>
-<tbody><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td>비율 고정을 켰는데 다른 비율로 바꾸고 싶어요</td><td>비율 버튼을 누르거나 해상도 목록에서 항목을 고르면 그 비율로 다시 고정돼요. 숫자 두 개를 직접 넣으려면 비율 고정을 끄고 넣은 뒤 다시 켜세요.</td></tr>
-<tr><td>너비를 바꿨더니 비율이 1000:563처럼 이상해져요</td><td>높이를 반올림한 값으로 비율을 다시 계산해서 생겨요. 원하는 비율 버튼을 한 번 더 누르면 깔끔하게 맞아요.</td></tr>
-<tr><td>너비 기준, 높이 기준을 바꿔도 변화가 없어요</td><td>이 선택은 비율 버튼을 누를 때만 쓰여요. 바꾼 뒤 버튼을 다시 누르세요.</td></tr>
-<tr><td>목록에 내가 찾는 해상도가 없어요</td><td>목록은 여덟 개로 정해져 있어요. 원하는 해상도는 너비와 높이 칸에 직접 넣으면 비율과 소수점이 바로 계산돼요.</td></tr>
-<tr><td>미리보기 상자가 너무 가늘어요</td><td>긴 변을 200픽셀로 맞춰 그려서 32:9 같은 비율은 얇게 보여요. 계산값에는 영향이 없어요.</td></tr>
-</tbody></table>
-
-<h2 id="자주-묻는-질문">자주 묻는 질문</h2>
-<div class="tn-qa">
-  <details open=""><summary>비율은 어떻게 줄이나요?</summary><p>너비와 높이의 최대공약수로 둘 다 나눠요. 1920과 1080의 최대공약수는 120이라 16:9가 돼요. 소수를 넣으면 반올림한 정수로 최대공약수를 구해요.</p></details>
-  <details><summary>이미지 파일을 올려서 비율을 볼 수 있나요?</summary><p>여기서는 숫자만 넣어요. 사진 크기는 파일 속성이나 이미지 편집기에서 확인한 뒤 옮겨 적으세요.</p></details>
-  <details><summary>입력한 값이 어딘가에 저장되나요?</summary><p>저장되지 않아요. 계산은 이 페이지 안에서만 하고, 새로고침하면 1920 × 1080으로 돌아가요.</p></details>
-</div>
+<h2 id="219-모니터가-6427로-나오는-까닭">21:9 모니터가 64:27로 나오는 까닭</h2>
+<p>이 도구는 최대공약수로 나눈 값을 그대로 보여 줘서, 이름으로 부르는 비율과 달라 보일 때가 있어요. 2560 × 1080은 64:27(2.370), 3440 × 1440은 43:18(2.389)이고 21:9는 2.333이에요. 이름은 어림값이니 같은 비율인지는 소수점 칸으로 비교하세요.</p>
+<p>나눠떨어지지 않으면 반올림해서 조금 어긋나요. 너비 2560에 21:9를 누르면 높이가 1097.14에서 1097이 돼요. 해상도 목록은 여덟 개로 정해져 있어요. 없는 해상도는 직접 넣으면 돼요. 그림 크기를 바꿀 때는 <a href="/tools/life/image-resizer">이미지 크기 조절</a>에 이 숫자를 넣으세요.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="다른 생활 도구"><h2>다른 생활 도구</h2><a href="/tools/life/ai-detector">AI 글 감지기</a><a href="/tools/life/youtube-thumbnail">유튜브 썸네일 다운로드</a><a href="/tools/life/morse-code">모스 부호 변환기</a><a href="/tools/life/noise-generator">백색소음 생성기</a><a href="/tools/life/sleep-calculator">수면 계산기</a><a href="/tools/life/fake-chat">가짜 카톡 생성기</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>광고</span><div></div></div></aside>
       </div>

@@ -1,0 +1,12 @@
+<!-- lede: Upload a photo and AI removes the background, leaving a transparent PNG or a solid color behind your subject. -->
+<p>An AI model separates the subject from the background and makes the background transparent. The work happens in your browser, but on first use it downloads the open-source <code>@imgly/background-removal</code> library (version 1.4.5) and its model files from external servers. Your photo itself is never uploaded.</p>
+<p>Downloaded files stay in the browser cache, so later photos start faster. The first run needs an internet connection, and a network that blocks external scripts may keep the upload area from opening.</p>
+<table>
+<tr><th>Background Color</th><th>Output Format</th><th>You get</th></tr>
+<tr><td>Transparent</td><td>PNG (Transparent)</td><td>A PNG with a transparent background</td></tr>
+<tr><td>Transparent</td><td>WEBP (Best quality)</td><td>Transparency kept, smaller than PNG; the quality slider starts at 90%</td></tr>
+<tr><td>Transparent</td><td>JPG (Small size)</td><td>JPG cannot hold transparency, so the removed area is filled white</td></tr>
+<tr><td>A custom color</td><td>Any</td><td>The background is painted with that color</td></tr>
+</table>
+<p>"Max 1000px" under Resize shrinks the photo only when its long side is over 1000 pixels, keeping the ratio. A 3000 × 2000 photo becomes 1000 × 667, and an 800 × 600 photo stays as it is. Only one file is handled at a time, so press New Image to continue.</p>
+<p>Cutouts are cleanest when the backdrop is a plain color that contrasts with the subject. Dark hair against a dark background, glass and similar see-through objects can come out ragged. To shrink the result further, run it through the <a href="/en/tools/life/image-compressor">Image Compressor</a>.</p>

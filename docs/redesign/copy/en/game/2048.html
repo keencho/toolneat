@@ -1,0 +1,13 @@
+<!-- lede: Slide matching number tiles together to build 2048, with arrow keys, WASD or a swipe. -->
+<p>Merge equal numbers on a 4 x 4 board. Gabriele Cirulli published the original in 2014, and this page runs the same rules. Each move slides every tile as far as it can go, and two equal tiles that meet become one, adding the new number to your score.</p>
+<table>
+<tr><th>Row before</th><th>After sliding left</th><th>Points</th></tr>
+<tr><td><code>2 2 4 4</code></td><td><code>4 8 _ _</code></td><td>4 + 8 = 12</td></tr>
+<tr><td><code>4 4 8 _</code></td><td><code>8 8 _ _</code></td><td>8</td></tr>
+<tr><td><code>2 4 8 16</code></td><td><code>2 4 8 16</code></td><td>0, nothing moves</td></tr>
+</table>
+<p>With three in a row, the two nearest the direction of the slide merge first, and a tile made by a merge cannot merge again in the same move. That is why <code>4 4 8</code> gives <code>8 8</code>, not 16. After a move a new tile appears in an empty cell: a 2 nine times out of ten and a 4 the rest.</p>
+<p>Use the arrow keys or W, A, S, D, or swipe on the board on a phone. A swipe must be longer than 30 pixels,.</p>
+
+<h2>Game over and saved score</h2>
+<p>The game ends when the board is full and no neighbors match. Reaching the 2048 tile shows a message for 2 seconds and play continues, so you can aim for 4096. Only your best score is saved in the browser, under <code>2048-best</code>. The current board is not saved.</p>

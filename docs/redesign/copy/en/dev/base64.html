@@ -1,0 +1,22 @@
+<!-- lede: Turn text into Base64 or decode it back. Non-English text goes through as UTF-8. -->
+<p>Base64 writes data using only 64 characters: letters, digits, <code>+</code> and <code>/</code>. This page turns your text into UTF-8 bytes, runs it through the browser's <code>btoa()</code>, and keeps the result in the page. Nothing is uploaded.</p>
+
+<h2>Padding and the URL-safe switch</h2>
+<p>Base64 turns every 3 bytes into 4 characters. If bytes are left over, <code>=</code> pads the end to a multiple of 4. Type these into the Encode tab to get the same results.</p>
+<table>
+<tr><th>Input</th><th>UTF-8 bytes</th><th>Result</th><th>With URL-safe on</th></tr>
+<tr><td><code>A</code></td><td>1</td><td><code>QQ==</code></td><td><code>QQ</code></td></tr>
+<tr><td><code>AB</code></td><td>2</td><td><code>QUI=</code></td><td><code>QUI</code></td></tr>
+<tr><td><code>ABC</code></td><td>3</td><td><code>QUJD</code></td><td><code>QUJD</code></td></tr>
+<tr><td><code>é</code></td><td>2 (<code>C3 A9</code>)</td><td><code>w6k=</code></td><td><code>w6k</code></td></tr>
+<tr><td><code>€</code></td><td>3 (<code>E2 82 AC</code>)</td><td><code>4oKs</code></td><td><code>4oKs</code></td></tr>
+<tr><td><code>&lt;&lt;??&gt;&gt;</code></td><td>6</td><td><code>PDw/Pz4+</code></td><td><code>PDw_Pz4-</code></td></tr>
+</table>
+<p>With URL-safe on, encoding swaps <code>+</code> for <code>-</code>, <code>/</code> for <code>_</code>, and drops the trailing <code>=</code>. Decoding with it on reverses that and restores the padding first. Use it for values without padding, such as the middle part of a JWT. To read a whole token, the <a href="/en/tools/dev/jwt-decoder">JWT decoder</a> is easier.</p>
+
+<h2>Building a Basic auth header</h2>
+<p>Encoding <code>user:pass1234</code> gives <code>dXNlcjpwYXNzMTIzNA==</code>, which goes into the request as <code>Authorization: Basic dXNlcjpwYXNzMTIzNA==</code>. That is handy when you test an API by hand. A Kubernetes Secret value pasted into the Decode tab shows its original text.</p>
+<p>Base64 is an encoding, not encryption. Anyone can reverse it without a key, so it cannot hide a password. Percent-encoding for URLs is a different job, handled by the <a href="/en/tools/dev/url-encoder">URL encoder</a>.</p>
+
+<h2>When decoding fails</h2>
+<p>A value containing <code>-</code> or <code>_</code> is URL-safe and needs that option on. A <code>data:image/png;base64,</code> string fails even if you keep only the part after the comma, because it is image data and cannot be shown as text. A value made from non-UTF-8 text, such as Korean in EUC-KR, also fails, since decoded bytes are read as UTF-8 only. The tool takes text, not files. Live is on by default, so the output updates as you type.</p>

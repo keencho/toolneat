@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Robots.txt Generator - Toolneat</title>
   <meta name="description" content="Easily generate robots.txt files for your website. Control search engine crawlers, specify sitemaps, set crawl delays, and more for better SEO.">
@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -40,6 +40,7 @@
     .rule-item{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#f6f6f4;border-radius:8px;margin-bottom:8px}
     .dark .rule-item{background:#2e3035}
     .bot-tag{font-size:0.75rem;padding:2px 8px;border-radius:9999px;background:#ffe4cc;color:#bf3f0c}
+    @media (max-width:640px){.rule-add{flex-wrap:wrap}.rule-add #rule-type{flex:1 1 0;width:auto!important}.rule-add #rule-path{flex:1 1 100%!important;order:3}}
     .dark .bot-tag{background:#4a2a10;color:#ffc89e}
   </style>
 </head>
@@ -96,7 +97,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/dev">Dev tools</a></nav>
         <h1>Robots.txt Generator</h1>
-        <p class="tn-lede">Generate robots.txt files to control search engine crawlers.</p>
+        <p class="tn-lede">Pick bots and path rules to build a robots.txt file and download it.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -136,7 +137,7 @@
           <!-- Rules -->
           <div class="mb-4">
             <label class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">Add Rule</label>
-            <div class="flex items-center gap-2 mb-2">
+            <div class="flex items-center gap-2 mb-2 rule-add">
               <select id="rule-type" class="input" style="width:120px;flex-shrink:0">
                 <option value="Disallow">Disallow</option>
                 <option value="Allow">Allow</option>
@@ -187,34 +188,20 @@
         </div>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="what-is-a-robotstxt-generator">What is a Robots.txt Generator?</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <p>A robots.txt file is a plain text file placed in the root directory of your website that instructs search engine crawlers which pages or sections they are allowed to access. It is the first file bots check when visiting your site, making it a fundamental part of any SEO strategy. This generator lets you create a properly formatted robots.txt file using an intuitive GUI without memorizing the syntax.</p>
-
-          
-
-          
-
-          
-          
-
-          
-          
-
-          
-          
-        
-          </div>
-      </section>
-        
-      
-        <nav class="tn-more" aria-label="Related tools"><h2>Related tools</h2><a href="/en/tools/dev/jwt-generator">JWT Generator</a><a href="/en/tools/life/lottery-generator">Lottery Number Generator</a></nav>
-        <nav class="tn-more" aria-label="Related reading"><h2>Related reading</h2><a href="/en/blog/robots-txt-seo-guide">robots.txt and SEO: How Search Engines Crawl Your Site</a></nav>
+        <p>A robots.txt file lives at the top of your domain (<code>https://example.com/robots.txt</code>), and well-behaved crawlers skip the paths it lists. The file is built in this page, and the domain you type is not sent anywhere.</p>
+<p>Choose the Standard preset and enter <code>https://example.com/sitemap.xml</code> as Sitemap URL to get this.</p>
+<pre>User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+Disallow: /*.json$
+Disallow: /api/
+Sitemap: https://example.com/sitemap.xml</pre>
+<p><code>*</code> matches any characters and <code>$</code> marks the end of a URL, so <code>/*.json$</code> blocks URLs ending in .json. Changing the preset erases rules you added, so pick the preset first. Add Rule attaches the rule to whatever bot is in the User-agent box at that moment, so choose the bot before typing the path.</p>
+<p>Block AI Crawlers adds <code>Disallow: /</code> for GPTBot, ChatGPT-User, Claude-Web, Bytespider, CCBot, anthropic-ai and Google-Extended. It has no <code>*</code> block, so search bots like Googlebot still crawl normally.</p>
+<p>A bot with its own named block ignores the <code>*</code> block, so repeat the paths there. Rules match by prefix: <code>/private</code> also blocks <code>/private-notes.html</code>. Disallow stops crawling but not indexing, so use a noindex meta tag to keep a page out of search. The file is public, so do not list admin addresses you want hidden.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More dev tools"><h2>More dev tools</h2><a href="/en/tools/dev/og-preview">Open Graph Preview</a><a href="/en/tools/dev/box-shadow">Box Shadow Generator</a><a href="/en/tools/dev/text-escape">Text Escape</a><a href="/en/tools/dev/color-contrast">Color Contrast Checker</a><a href="/en/tools/dev/json-validator">JSON Validator</a><a href="/en/tools/dev/base64">Base64 Encoder</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

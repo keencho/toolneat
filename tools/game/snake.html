@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -71,10 +71,11 @@
       min-width: 140px;
     }
     .stats-panel {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      border-radius: 12px;
+      background: var(--tn-sunk);
+      border: 1px solid var(--tn-line);
+      border-radius: 6px;
       padding: 16px;
-      color: white;
+      color: var(--tn-ink);
     }
     .stats-panel h4 {
       font-size: 12px;
@@ -99,7 +100,7 @@
     }
     .options-panel {
       background: #1b1c1f;
-      border-radius: 12px;
+      border-radius: 6px;
       padding: 16px;
     }
     .options-panel h4 {
@@ -132,7 +133,7 @@
       transition: background 0.2s;
     }
     .toggle-switch.active {
-      background: #22c55e;
+      background: var(--tn-primary);
     }
     .toggle-switch::after {
       content: '';
@@ -158,11 +159,11 @@
       cursor: pointer;
     }
     .speed-select:focus {
-      outline: 2px solid #22c55e;
+      outline: 2px solid var(--tn-primary);
     }
     #gameCanvas {
-      border: 4px solid #22c55e;
-      border-radius: 8px;
+      border: 4px solid var(--tn-line);
+      border-radius: 6px;
       background: #1a1a2e;
       max-width: 100%;
       height: auto;
@@ -184,10 +185,11 @@
     .pause-btn {
       margin-top: 12px;
       padding: 8px 20px;
-      background: linear-gradient(135deg, #ff8a3d, #d9480f);
-      color: white;
+      background: var(--tn-primary);
+      color: var(--tn-primary-ink);
       border: none;
-      border-radius: 8px;
+      border-radius: 6px;
+      min-height: 40px;
       font-size: 14px;
       cursor: pointer;
       display: flex;
@@ -196,7 +198,7 @@
       transition: transform 0.1s;
     }
     .pause-btn:hover {
-      transform: scale(1.05);
+      opacity: 0.9;
     }
     .mobile-controls {
       display: none;
@@ -216,6 +218,7 @@
       }
     }
     @media (max-width: 640px) {
+      .pause-btn { display: none; }
       .mobile-controls {
         display: flex;
         flex-direction: column;
@@ -235,12 +238,11 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        background: linear-gradient(135deg, #22c55e, #16a34a);
-        color: white;
-        border-radius: 12px;
+        background: var(--tn-sunk);
+        color: var(--tn-ink);
+        border-radius: 6px;
         font-size: 24px;
-        border: none;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        border: 1px solid var(--tn-line);
       }
       .mobile-controls button .label {
         font-size: 10px;
@@ -248,15 +250,16 @@
         opacity: 0.9;
       }
       .mobile-controls button:active {
-        transform: scale(0.95);
-        box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        background: var(--tn-line);
       }
       .mobile-controls button.pause-mobile {
         width: 130px;
         height: 44px;
         flex-direction: row;
         gap: 6px;
-        background: linear-gradient(135deg, #ff8a3d, #d9480f);
+        background: var(--tn-primary);
+        color: var(--tn-primary-ink);
+        border-color: var(--tn-primary);
         font-size: 18px;
       }
       .mobile-controls button.pause-mobile .label {
@@ -281,7 +284,7 @@
       background: #2e3035;
       border-radius: 4px;
       font-size: 11px;
-      color: #22c55e;
+      color: var(--tn-primary);
       margin: 0 2px;
     }
   </style>
@@ -353,7 +356,7 @@
               <div id="gameOverlay" class="game-overlay">
                 <div class="text-3xl font-bold mb-2">🐍 스네이크</div>
                 <div class="text-lg mb-4" id="overlayMessage">스페이스바 또는 터치로 시작</div>
-                <button onclick="startGame()" class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-medium">시작하기</button>
+                <button onclick="startGame()" style="background:var(--tn-primary);color:var(--tn-primary-ink);min-height:40px;border-radius:6px" class="px-6 py-2 font-medium">시작하기</button>
               </div>
             </div>
             <button class="pause-btn" onclick="togglePause()">
@@ -434,76 +437,30 @@
       <section class="tn-embed" id="embed-share">
         <h2>내 블로그에 스네이크 넣기</h2>
         <p class="tn-hint">코드를 복사해 글쓰기 화면의 HTML 모드에 붙여 넣으면 글 안에서 바로 할 수 있습니다. 티스토리, 워드프레스, 개인 홈페이지에서 됩니다. 네이버 블로그는 외부 게임을 막아서 링크만 남습니다.</p>
-        <textarea id="embed-code" class="tn-area" readonly="" rows="4" aria-label="퍼가기 코드">&lt;iframe src="https://toolneat.com/embed/snake" data-toolneat="snake" width="100%" height="1070" style="max-width:800px;border:0;border-radius:12px;display:block" loading="lazy" title="스네이크 게임"&gt;&lt;/iframe&gt;
-&lt;p style="font-size:13px;margin-top:6px"&gt;&lt;a href="https://toolneat.com/tools/game/snake"&gt;무료 온라인 스네이크&lt;/a&gt; · Toolneat&lt;/p&gt;
-&lt;script&gt;addEventListener("message",function(e){var d=e.data;if(e.origin!=="https://toolneat.com"||!d||!d.toolneatEmbed)return;document.querySelectorAll('iframe[data-toolneat="'+d.toolneatEmbed+'"]').forEach(function(f){if(f.contentWindow===e.source)f.style.height=d.height+"px"})});&lt;/script&gt;</textarea>
-        <button type="button" class="tn-btn" data-copy="#embed-code"><svg class="tn-check" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 7.5 2.5 2.5L11 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="tn-label">코드 복사</span></button>
+        <textarea id="embed-code" class="tn-area" readonly rows="4" aria-label="퍼가기 코드">&lt;iframe src=&quot;https://toolneat.com/embed/snake&quot; data-toolneat=&quot;snake&quot; width=&quot;100%&quot; height=&quot;1070&quot; style=&quot;max-width:800px;border:0;border-radius:12px;display:block&quot; loading=&quot;lazy&quot; title=&quot;스네이크 게임&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin-top:6px&quot;&gt;&lt;a href=&quot;https://toolneat.com/tools/game/snake&quot;&gt;무료 온라인 스네이크&lt;/a&gt; · Toolneat&lt;/p&gt;
+&lt;script&gt;addEventListener(&quot;message&quot;,function(e){var d=e.data;if(e.origin!==&quot;https://toolneat.com&quot;||!d||!d.toolneatEmbed)return;document.querySelectorAll('iframe[data-toolneat=&quot;'+d.toolneatEmbed+'&quot;]').forEach(function(f){if(f.contentWindow===e.source)f.style.height=d.height+&quot;px&quot;})});&lt;/script&gt;</textarea>
+        <button type="button" class="tn-btn" data-copy="#embed-code"><svg class="tn-check" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 7.5 2.5 2.5L11 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tn-label">코드 복사</span></button>
       </section>
       <!-- embed-share:end -->
 
       </div>
-      <nav class="tn-tocline" aria-label="이 페이지에서"><span>이 페이지에서</span><a href="#속도-세-가지와-한-칸에-걸리는-시간">속도 세 가지와 한 칸에 걸리는 시간</a><a href="#점수와-길이가-늘어나는-방식">점수와 길이가 늘어나는 방식</a><a href="#길어진-뒤에-버티는-길-만들기">길어진 뒤에 버티는 길 만들기</a><a href="#벽-통과-옵션과-몸에-부딪히는-경우">벽 통과 옵션과 몸에 부딪히는 경우</a><a href="#방향-바꾸기와-일시정지">방향 바꾸기와 일시정지</a><a href="#자주-묻는-질문">자주 묻는 질문</a></nav>
+      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">toolneat에서 만들고 직접 확인했어요. 마지막 확인 2026년 11월 29일</p>
-        <p>20×20 칸 판에서 뱀 머리를 조종해 먹이를 먹는 게임이에요. 뱀은 멈추지 않고 앞으로 가고, 벽이나 자기 몸에 부딪히면 끝나요.</p>
-<p>시작할 때 뱀은 판 가운데에서 한 칸 길이로 오른쪽을 보고 있어요. 시작하기 버튼이나 스페이스바를 누르면 바로 움직이기 시작해요.</p>
-
-<h2 id="속도-세-가지와-한-칸에-걸리는-시간">속도 세 가지와 한 칸에 걸리는 시간</h2>
-<p>옆 칸의 속도 메뉴에서 고르면 돼요. 숫자는 뱀이 한 칸 나아가는 데 걸리는 시간이에요.</p>
+        <p>20×20 칸 판에서 뱀 머리를 조종해 먹이를 먹는 게임이에요. 뱀은 멈추지 않고 앞으로 가고, 벽이나 자기 몸에 부딪히면 끝나요. 시작할 때 뱀은 판 가운데에서 한 칸 길이로 오른쪽을 보고 있고, 시작하기 버튼이나 스페이스바를 누르면 움직여요. 먹이 하나에 10점이고 몸이 한 칸 길어져요.</p>
 <table>
-<tbody><tr><th>속도</th><th>한 칸</th><th>1초에 가는 칸</th><th>판 끝에서 끝까지 (20칸)</th></tr>
-<tr><td>느림</td><td>0.15초</td><td>약 6.7칸</td><td>3초</td></tr>
-<tr><td>보통 (기본)</td><td>0.1초</td><td>10칸</td><td>2초</td></tr>
-<tr><td>빠름</td><td>0.06초</td><td>약 16.7칸</td><td>1.2초</td></tr>
+<tbody><tr><th>속도</th><th>한 칸</th><th>판 끝에서 끝까지 (20칸)</th></tr>
+<tr><td>느림</td><td>0.15초</td><td>3초</td></tr>
+<tr><td>보통 (기본)</td><td>0.1초</td><td>2초</td></tr>
+<tr><td>빠름</td><td>0.06초</td><td>1.2초</td></tr>
 </tbody></table>
-<p>뱀이 길어져도 속도는 저절로 빨라지지 않아요. 고른 속도가 끝까지 유지돼요. 게임 중에 메뉴를 바꾸면 그다음 칸부터 바로 새 속도가 적용돼요.</p>
+<p>뱀이 길어져도 속도는 저절로 빨라지지 않고 고른 속도가 유지돼요. 게임 중에 메뉴를 바꾸면 그다음 칸부터 새 속도가 적용돼요.</p>
 
-<h2 id="점수와-길이가-늘어나는-방식">점수와 길이가 늘어나는 방식</h2>
-<p>먹이 하나에 10점이고, 뱀은 한 칸 길어져요. 먹이를 먹으면 곧바로 뱀 몸이 없는 빈칸 중 한 곳에 새 먹이가 생겨요.</p>
-<table>
-<tbody><tr><th>먹은 먹이</th><th>점수</th><th>길이</th></tr>
-<tr><td>0개 (시작)</td><td>0</td><td>1</td></tr>
-<tr><td>5개</td><td>50</td><td>6</td></tr>
-<tr><td>20개</td><td>200</td><td>21</td></tr>
-<tr><td>399개 (판이 다 참)</td><td>3990</td><td>400</td></tr>
-</tbody></table>
-<p>마지막 줄은 이론상 한계예요. 판이 400칸이라 길이 400이면 빈칸이 남지 않아요. 점수가 최고 점수를 넘으면 그 순간 최고 점수 칸도 함께 바뀌어요.</p>
-
-<h2 id="길어진-뒤에-버티는-길-만들기">길어진 뒤에 버티는 길 만들기</h2>
-<p>먹이는 빈칸 어디에나 무작위로 생겨요. 몸이 길어지면 먹이가 몸 사이 좁은 틈에 나오는 일이 잦아져요. 그럴 때 곧장 달려들면 들어갈 수는 있어도 나올 길이 없어 막히기 쉬워요.</p>
-<p>몸이 판의 4분의 1쯤 차면 판 가장자리를 따라 크게 돌면서 가운데를 비워 두는 편이 안전해요. 몸을 지그재그로 촘촘히 접어 두면 빈 공간이 한 덩어리로 남아요. 먹이를 쫓을 때는 먹고 나서 빠져나올 방향까지 미리 정해 두세요.</p>
-<p>느림으로 연습해 길을 익힌 뒤 보통으로 올리면 덜 당황해요. 빠름은 한 칸이 0.06초라 키를 미리 누르는 습관이 없으면 벽 앞에서 손이 따라가지 못해요.</p>
-
-<h2 id="벽-통과-옵션과-몸에-부딪히는-경우">벽 통과 옵션과 몸에 부딪히는 경우</h2>
-<p>벽 통과는 기본으로 꺼져 있어요. 끈 상태에서는 머리가 판 밖으로 나가는 순간 게임 오버예요. 켜면 오른쪽 끝을 지나 왼쪽 끝으로, 위쪽 끝을 지나 아래쪽 끝으로 이어져 나와요. 남는 위험은 자기 몸뿐이에요.</p>
-<p>몸에 부딪히는 판정은 머리가 들어갈 칸에 몸의 어느 부분이라도 있으면 일어나요. 꼬리 끝 칸도 포함돼요. 꼬리가 곧 비켜 줄 칸이라도 머리를 바로 들이밀면 끝나니, 꼬리를 쫓아 빙빙 돌 때는 한 칸 여유를 두세요.</p>
-<p>그리드 표시는 판의 칸 선을 그리거나 지우는 옵션이에요. 기본은 켜져 있고, 판정에는 영향이 없어요.</p>
-
-<h2 id="방향-바꾸기와-일시정지">방향 바꾸기와 일시정지</h2>
-<table>
-<tbody><tr><th>할 일</th><th>키보드</th><th>휴대폰</th></tr>
-<tr><td>방향 바꾸기</td><td>방향키 또는 W, A, S, D</td><td>판 위 쓸기, 아래 방향 버튼</td></tr>
-<tr><td>일시정지, 계속</td><td>P 또는 Esc</td><td>일시정지 버튼</td></tr>
-<tr><td>시작, 다시 시작</td><td>스페이스바 (멈춰 있을 때만)</td><td>시작하기 버튼</td></tr>
-</tbody></table>
-<p>지금 가는 방향의 정반대로는 바로 돌 수 없어요. 오른쪽으로 가는 중에 왼쪽 키를 누르면 무시돼요. 뱀이 한 칸 가는 사이에 키를 두 번 누르면 마지막에 누른 방향 하나만 반영돼요. 빠름에서 ㄷ자로 꺾을 때는 한 칸 간격을 두고 차례로 눌러야 해요.</p>
-<table>
-<tbody><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td>방향키를 누르면 페이지가 내려가요</td><td>판이나 시작하기 버튼을 먼저 한 번 누른 뒤 키를 쓰세요.</td></tr>
-<tr><td>재빨리 두 번 꺾었는데 한 번만 돌아요</td><td>한 칸 사이에는 한 방향만 들어가요. 조금 간격을 두고 누르세요.</td></tr>
-<tr><td>일시정지 중에 방향키가 안 먹어요</td><td>멈춘 동안에는 방향을 받지 않아요. P나 Esc로 먼저 풀어 주세요.</td></tr>
-<tr><td>쓸었는데 방향이 안 바뀌어요</td><td>30픽셀보다 길게, 판 위에서 쓸어야 해요.</td></tr>
-</tbody></table>
-
-<h2 id="자주-묻는-질문">자주 묻는 질문</h2>
-<div class="tn-qa">
-  <details open=""><summary>최고 점수는 어디에 남나요?</summary><p>브라우저 localStorage에 <code>snake-best</code>로 남아요. 속도, 벽 통과, 그리드 같은 옵션은 저장하지 않아서 새로고침하면 기본값으로 돌아가요.</p></details>
-  <details><summary>벽 통과를 켜고 얻은 점수도 최고 점수에 들어가나요?</summary><p>들어가요. 옵션별로 기록을 나누지 않고 하나의 최고 점수만 남겨요.</p></details>
-  <details><summary>게임 중에 옵션을 바꿔도 되나요?</summary><p>돼요. 속도와 벽 통과 모두 판을 새로 시작하지 않고 바로 적용돼요.</p></details>
-  <details><summary>먹이가 몸 위에 생길 수도 있나요?</summary><p>생기지 않아요. 무작위로 고른 칸이 몸과 겹치면 다시 골라서, 늘 빈칸에만 놓여요.</p></details>
-  <details><summary>방향키로 하는 다른 게임도 있나요?</summary><p>같은 방향키로 타일을 미는 <a href="/tools/game/2048">2048</a>이 있어요.</p></details>
-</div>
+<h2 id="벽-통과와-몸-부딪힘">벽 통과와 몸 부딪힘</h2>
+<p>벽 통과는 기본으로 꺼져 있어서 머리가 판 밖으로 나가면 끝나요. 켜면 한쪽 끝으로 나가 반대쪽 끝에서 나오고, 남는 위험은 자기 몸뿐이에요. 몸 판정은 머리가 들어갈 칸에 몸의 어느 부분이든 있으면 일어나고, 꼬리 끝 칸도 포함돼요. 꼬리를 쫓아 돌 때는 한 칸 여유를 두세요. 그리드 표시는 칸 선만 그리거나 지우고 판정에는 영향이 없어요.</p>
+<p>방향은 방향키나 W, A, S, D, 휴대폰은 판 위 쓸기나 아래 방향 버튼으로 바꿔요. P나 Esc, 일시정지 버튼으로 멈춰요. 정반대 방향으로는 바로 돌 수 없고, 한 칸 가는 사이에 키를 두 번 누르면 마지막 하나만 반영돼요. 쓸기는 판 위에서 30픽셀보다 길게 해야 해요.</p>
+<p>최고 점수만 브라우저에 <code>snake-best</code>로 남아요. 벽 통과를 켜고 얻은 점수도 같은 기록에 들어가고, 속도와 옵션은 새로고침하면 기본값으로 돌아가요.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="다른 게임"><h2>다른 게임</h2><a href="/tools/game/memory-game">기억력 테스트</a><a href="/tools/game/tetris">테트리스</a><a href="/tools/game/typing-game">타자 게임</a><a href="/tools/game/sudoku">스도쿠</a><a href="/tools/game/solitaire">솔리테어</a><a href="/tools/game/gomoku">오목</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>광고</span><div></div></div></aside>
       </div>

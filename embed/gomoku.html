@@ -6,8 +6,8 @@
   <title>오목 - Toolneat</title>
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://toolneat.com/tools/game/gomoku">
-  <link rel="icon" href="/favicon.ico?v=efd170bd" sizes="any">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XFC6R4YHXS"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XFC6R4YHXS',{page_path:'/embed/gomoku',page_referrer:document.referrer});</script>
   <style>
@@ -16,32 +16,32 @@
     .gm-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .gm-label { font-size: 13px; color: #5d6067; }
     .dark .gm-label { color: #9a9ca1; }
-    .gm-seg { display: inline-flex; border-radius: 8px; overflow: hidden; border: 1px solid #c9cac5; }
+    .gm-seg { display: inline-flex; border-radius: 6px; overflow: hidden; border: 1px solid #c9cac5; }
     .dark .gm-seg { border-color: #5d6067; }
-    .gm-seg button { padding: 6px 12px; font-size: 14px; border: none; cursor: pointer; background: #eeeeeb; color: #333; }
+    .gm-seg button { padding: 6px 12px; min-height: 36px; font-size: 14px; border: none; cursor: pointer; background: #eeeeeb; color: #333; }
     .gm-seg button + button { border-left: 1px solid #c9cac5; }
     .dark .gm-seg button { background: #2e3035; color: #e1e1dd; }
     .dark .gm-seg button + button { border-left-color: #5d6067; }
     .gm-seg button:hover { background: #e1e1dd; }
     .dark .gm-seg button:hover { background: #5d6067; }
     .gm-seg button.active, .dark .gm-seg button.active { background: #d9480f; color: #fff; }
-    .gm-check { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #2e3035; cursor: pointer; }
+    .gm-check { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; font-size: 14px; color: #2e3035; cursor: pointer; }
     .dark .gm-check { color: #c9cac5; }
-    .gm-status { font-size: 15px; font-weight: 600; margin: 4px 0 8px; color: #111214; min-height: 22px; }
+    .gm-status { font-size: 15px; font-weight: 600; margin: 4px 0 8px; color: #111214; height: 22px; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .dark .gm-status { color: #eeeeeb; }
     .gm-boardwrap { position: relative; width: 100%; max-width: 600px; margin: 0 auto; }
-    .gm-boardwrap canvas { display: block; width: 100%; border-radius: 6px; touch-action: manipulation; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
+    .gm-boardwrap canvas { display: block; width: 100%; border-radius: 6px; touch-action: manipulation; cursor: pointer; }
     .gm-toast { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); background: rgba(17,18,20,0.92); color: #fff; font-size: 14px; padding: 6px 14px; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity 0.2s; white-space: nowrap; }
     .gm-toast.show { opacity: 1; }
     .gm-overlay { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,0.38); border-radius: 6px; }
-    .gm-overlay-box { background: #fff; color: #111214; border-radius: 12px; padding: 20px 24px; text-align: center; min-width: 220px; box-shadow: 0 6px 24px rgba(0,0,0,0.35); }
+    .gm-overlay-box { background: #fff; color: #111214; border-radius: 6px; padding: 20px 24px; text-align: center; min-width: 220px; }
     .dark .gm-overlay-box { background: #1b1c1f; color: #eeeeeb; }
     .gm-overlay-title { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
     .gm-overlay-sub { font-size: 14px; color: #74777d; margin-bottom: 14px; }
     .dark .gm-overlay-sub { color: #9a9ca1; }
     .gm-overlay-btns, .gm-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
     .gm-actions { margin-top: 12px; }
-    .gm-btn { padding: 8px 16px; border-radius: 8px; font-size: 14px; border: 1px solid #c9cac5; cursor: pointer; background: #eeeeeb; color: #333; }
+    .gm-btn { padding: 8px 16px; min-height: 36px; border-radius: 6px; font-size: 14px; border: 1px solid #c9cac5; cursor: pointer; background: #eeeeeb; color: #333; }
     .gm-btn:hover { background: #e1e1dd; }
     .gm-btn:disabled { opacity: 0.45; cursor: default; }
     .gm-btn.primary { background: #d9480f; border-color: #d9480f; color: #fff; }
@@ -53,7 +53,7 @@
     .dark .gm-stats { color: #9a9ca1; }
     .gm-stats-title { font-weight: 700; }
     @media (max-width: 400px) {
-      .gm-seg button { padding: 6px 9px; font-size: 13px; }
+      .gm-seg button { padding: 6px 9px; min-height: 36px; font-size: 13px; }
     }
   </style>
   <style>
@@ -509,7 +509,7 @@
       return T.turnOf(colorName(S.turn));
     }
     function updateUI() {
-      gid('gmStatus').textContent = statusText() + ' · ' + T.moves(S.hist.length) + (S.hint ? ' · ' + S.hint : '');
+      gid('gmStatus').textContent = statusText() + ' · ' + T.moves(S.hist.length);
       var canUndo = !S.over && !S.thinking && (S.mode === 'pvp' ? S.hist.length > 0 : S.hist.some(function (m) { return m.p === S.human; }));
       gid('gmUndo').disabled = !canUndo;
       gid('gmCpuRow').style.display = S.mode === 'cpu' ? '' : 'none';
@@ -716,7 +716,7 @@
       if (S.turn === BLACK && S.forbid && S.fb[p.r * N + p.c]) {
         toast(S.fb[p.r * N + p.c] === '33' ? T.fb33 : T.fb44); return;
       }
-      S.preview = p; S.hint = T.tapAgain; render();
+      S.preview = p; S.hint = T.tapAgain; toast(T.tapAgain); render();
     });
 
     function setSeg(id, attr, val) {

@@ -29,7 +29,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
 
   <!-- JS -->
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
@@ -60,6 +60,7 @@
 </script>  <script src="/assets/js/tools-data.js?v=709bd272"></script>
   <script src="/assets/js/search.js?v=0eb82b2e" defer=""></script>
   <script src="/assets/js/tn.js?v=eb222d14" defer></script>
+<style>.tn-chip{background:var(--tn-sunk);color:var(--tn-ink);border:1px solid var(--tn-line)}.tn-chip:hover{border-color:var(--tn-dim)}</style>
 </head>
 <body class="min-h-screen flex flex-col">
   <!-- Header -->
@@ -115,7 +116,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="위치"><a href="/">홈</a><span aria-hidden="true">/</span><a href="/tools/dev">개발 도구</a></nav>
         <h1>개행문자 변환기</h1>
-        <p class="tn-lede">파일의 줄바꿈이 LF인지 CRLF인지 알아내고, 원하는 형식으로 바꿔 봐요.</p>
+        <p class="tn-lede">파일의 줄바꿈이 LF, CRLF, CR 중 무엇인지 세어 보고 하나로 통일해요.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -158,10 +159,10 @@
           <!-- Sample buttons for testing -->
           <div class="flex flex-wrap items-center gap-2 mt-2">
             <span class="text-xs text-gray-500 dark:text-gray-400">테스트 샘플:</span>
-            <button id="sample-lf" class="text-xs px-2 py-1 rounded bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 hover:bg-green-200 dark:hover:bg-green-900/50">LF 샘플</button>
-            <button id="sample-crlf" class="text-xs px-2 py-1 rounded bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 hover:bg-blue-200 dark:hover:bg-blue-900/50">CRLF 샘플</button>
-            <button id="sample-cr" class="text-xs px-2 py-1 rounded bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 hover:bg-purple-200 dark:hover:bg-purple-900/50">CR 샘플</button>
-            <button id="sample-mixed" class="text-xs px-2 py-1 rounded bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 hover:bg-yellow-200 dark:hover:bg-yellow-900/50">Mixed 샘플</button>
+            <button id="sample-lf" class="text-xs px-2 py-1 rounded tn-chip">LF 샘플</button>
+            <button id="sample-crlf" class="text-xs px-2 py-1 rounded tn-chip">CRLF 샘플</button>
+            <button id="sample-cr" class="text-xs px-2 py-1 rounded tn-chip">CR 샘플</button>
+            <button id="sample-mixed" class="text-xs px-2 py-1 rounded tn-chip">Mixed 샘플</button>
           </div>
         </div>
 
@@ -179,7 +180,7 @@
           <div class="flex items-center justify-between mb-2">
             <span class="text-sm font-medium text-gray-700 dark:text-gray-300">출력</span>
             <div class="flex items-center gap-2">
-              <span id="output-format" class="px-2 py-0.5 text-xs font-medium rounded bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 hidden">-</span>
+              <span id="output-format" class="px-2 py-0.5 text-xs font-medium rounded tn-chip hidden">-</span>
               <span id="output-size" class="text-xs text-gray-400"></span>
               <button id="copy-btn" class="text-xs text-blue-600 dark:text-blue-400 hover:underline">복사</button>
               <button id="download-btn" class="text-xs text-blue-600 dark:text-blue-400 hover:underline">다운로드</button>
@@ -189,54 +190,13 @@
         </div>
       </div>
         </div></div>
-      <nav class="tn-tocline" aria-label="이 페이지에서"><span>이 페이지에서</span><a href="#섞인-줄바꿈-샘플로-감지와-변환-따라-하기">섞인 줄바꿈 샘플로 감지와 변환 따라 하기</a><a href="#붙여-넣기-대신-파일-불러오기를-써야-하는-이유">붙여 넣기 대신 파일 불러오기를 써야 하는 이유</a><a href="#현재-형식-표시를-읽는-법">현재 형식 표시를 읽는 법</a><a href="#줄바꿈-때문에-생기는-문제와-고치는-곳">줄바꿈 때문에 생기는 문제와 고치는 곳</a><a href="#자주-묻는-질문">자주 묻는 질문</a></nav>
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">toolneat에서 만들고 직접 확인했어요. 마지막 확인 2026년 11월 29일</p>
-        <p>줄바꿈 문자는 운영체제마다 달라서, 리눅스와 macOS는 LF(<code>\n</code>) 한 글자를, Windows는 CR과 LF 두 글자(<code>\r\n</code>)를 써요. 이 도구는 불러온 파일에 어떤 줄바꿈이 섞여 있는지 세어 보여 주고, 모든 줄 끝을 LF, CRLF, CR 중 하나로 통일한 결과를 만들어요.</p>
-
-<h2 id="섞인-줄바꿈-샘플로-감지와-변환-따라-하기">섞인 줄바꿈 샘플로 감지와 변환 따라 하기</h2>
-<p>Mixed 샘플 버튼을 누르면 첫 줄은 LF, 둘째 줄은 CRLF, 셋째 줄은 CR로 끝나는 네 줄짜리 글이 들어가요. 위쪽 현재 형식에는 Mixed, 줄 수에는 4가 나오고 입력 크기는 81 B예요.</p>
-<table>
-<tbody><tr><th>누른 버튼</th><th>줄 끝 세 곳</th><th>출력 크기</th></tr>
-<tr><td>LF (Unix/Linux/Mac)</td><td><code>\n</code> <code>\n</code> <code>\n</code></td><td>80 B</td></tr>
-<tr><td>CRLF (Windows)</td><td><code>\r\n</code> <code>\r\n</code> <code>\r\n</code></td><td>83 B</td></tr>
-<tr><td>CR (Old Mac)</td><td><code>\r</code> <code>\r</code> <code>\r</code></td><td>80 B</td></tr>
-</tbody></table>
-<p>변환은 먼저 모든 줄 끝을 LF로 맞춘 뒤 고른 형식으로 다시 바꾸는 순서라, 섞여 있던 줄도 한 가지로 정리돼요. CRLF는 줄마다 1바이트가 늘어서 네 줄이면 3바이트 차이가 나요. 마지막 줄 뒤에 줄바꿈이 없으면 새로 붙이지 않아요.</p>
-<p>출력 칸은 브라우저 입력 칸이라 화면에는 줄바꿈이 LF처럼 보여요. 복사와 다운로드는 화면 글이 아니라 변환해 둔 결과를 그대로 써요. 다운로드는 <code>converted-crlf.txt</code>처럼 고른 형식이 들어간 이름으로 받아져요.</p>
-
-<h2 id="붙여-넣기-대신-파일-불러오기를-써야-하는-이유">붙여 넣기 대신 파일 불러오기를 써야 하는 이유</h2>
-<p>브라우저의 글 입력 칸은 붙여 넣은 글의 줄바꿈을 모두 LF로 바꿔 받아요. 그래서 Windows 메모장에서 복사해 붙여 넣어도 현재 형식은 LF로 나와요. 원래 줄바꿈을 보려면 파일 불러오기로 파일을 직접 읽어야 해요. 이렇게 읽은 원본은 따로 보관하고 화면에는 LF로 바꿔 보여 주기 때문에, 입력 칸이 평범해 보여도 감지 결과는 실제 파일 기준이에요.</p>
-<p>파일을 불러온 뒤 입력 칸에 글자를 하나라도 치면 보관한 원본은 버리고 화면의 글로 다시 세요. 그때부터 형식은 LF로 바뀌어요. 불러올 수 있는 확장자는 <code>.txt</code>, <code>.csv</code>, <code>.json</code>, <code>.md</code>, <code>.sh</code>, <code>.bat</code>, <code>.py</code>, <code>.java</code> 같은 텍스트 파일이에요.</p>
-
-<h2 id="현재-형식-표시를-읽는-법">현재 형식 표시를 읽는 법</h2>
-<table>
-<tbody><tr><th>표시</th><th>뜻</th></tr>
-<tr><td>LF</td><td>모든 줄이 <code>\n</code>으로 끝나요. Git 저장소와 리눅스 서버에서 쓰는 형식이에요.</td></tr>
-<tr><td>CRLF</td><td>모든 줄이 <code>\r\n</code>으로 끝나요. Windows에서 만든 파일이 대부분 이래요.</td></tr>
-<tr><td>CR</td><td><code>\r</code>만 써요. 아주 오래된 Mac 파일이나 일부 장비 로그에서 볼 수 있어요.</td></tr>
-<tr><td>Mixed</td><td>두 가지 이상이 섞였어요. 여러 사람이 다른 편집기로 고친 파일에서 자주 생겨요.</td></tr>
-<tr><td>-</td><td>줄바꿈이 없는 한 줄짜리 글이거나 입력이 비었어요.</td></tr>
-</tbody></table>
-
-<h2 id="줄바꿈-때문에-생기는-문제와-고치는-곳">줄바꿈 때문에 생기는 문제와 고치는 곳</h2>
-<table>
-<tbody><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td>리눅스에서 셸 스크립트가 <code>/bin/bash^M</code> 오류를 내요</td><td>CRLF로 저장된 스크립트예요. 파일을 불러와 형식을 확인한 뒤, 편집기나 <code>dos2unix</code>로 LF로 바꿔 저장해요.</td></tr>
-<tr><td>Git diff에서 모든 줄이 바뀌었다고 나와요</td><td>한쪽 편집기가 줄바꿈을 바꿔 저장한 경우예요. 저장소에 <code>.gitattributes</code>로 <code>* text=auto</code>를 두면 커밋할 때 맞춰 줘요.</td></tr>
-<tr><td>CSV를 읽으면 마지막 열 값 끝에 이상한 글자가 붙어요</td><td>CRLF 파일을 LF 기준으로 읽어 <code>\r</code>이 값에 남은 거예요. 형식을 확인하고 읽는 쪽 설정을 맞춰요.</td></tr>
-<tr><td>복사한 CRLF 결과가 붙여 넣으니 LF로 나와요</td><td>복사 버튼은 CRLF를 그대로 클립보드에 넣지만, 붙여 넣는 곳이 브라우저 입력 칸이면 거기서 LF로 바뀌어요. 다운로드 버튼으로 파일을 받아 쓰면 줄바꿈이 그대로 남아요.</td></tr>
-<tr><td>현재 형식이 늘 LF로만 나와요</td><td>붙여 넣거나 직접 친 글이에요. 파일 불러오기로 다시 읽어요.</td></tr>
-</tbody></table>
-
-<h2 id="자주-묻는-질문">자주 묻는 질문</h2>
-<div class="tn-qa">
-  <details open=""><summary>불러온 파일이 업로드되나요?</summary><p>업로드되지 않아요. 파일은 브라우저가 글자로 읽고 감지와 변환도 이 페이지 안에서 끝나요.</p></details>
-  <details><summary>줄 수가 편집기보다 하나 많게 나와요</summary><p>줄 수는 줄바꿈 개수에 1을 더해 세요. 파일이 줄바꿈으로 끝나면 그 뒤의 빈 줄까지 한 줄로 세어 편집기보다 하나 많아져요.</p></details>
-  <details><summary>EUC-KR로 저장된 파일도 읽나요?</summary><p>파일은 UTF-8로 읽어요. EUC-KR 파일은 한글이 깨져 보이지만 줄바꿈 감지에는 영향이 없어요.</p></details>
-  <details><summary>VS Code에서는 어디서 확인하나요?</summary><p>오른쪽 아래 상태 표시줄에 LF나 CRLF가 보여요. 누르면 바로 바꿀 수 있어요. 두 파일의 줄 단위 차이를 보려면 <a href="/tools/dev/diff-checker">텍스트 비교</a>도 쓸 수 있어요.</p></details>
-</div>
+        <p>Linux와 macOS는 줄 끝에 LF(<code>\n</code>), Windows는 CRLF(<code>\r\n</code>)를 써요. 파일을 불러오면 어떤 줄바꿈이 몇 번 섞여 있는지 보여 주고, 원하는 형식으로 바꾼 결과를 만들어요. 파일은 업로드되지 않고 브라우저 안에서만 읽어요.</p>
+<p>Mixed 샘플은 LF, CRLF, CR로 끝나는 줄이 섞인 네 줄이에요. 현재 형식은 Mixed, 입력은 81 B로 나와요. LF로 바꾸면 80 B, CRLF로 바꾸면 줄마다 1바이트가 늘어 83 B, CR로 바꾸면 80 B예요. 마지막 줄 뒤에 줄바꿈이 없으면 새로 붙이지 않아요.</p>
+<h2 id="붙여-넣으면-늘-lf로-보이는-이유">붙여 넣으면 늘 LF로 보이는 이유</h2>
+<p>브라우저 입력 칸은 붙여 넣은 글의 줄바꿈을 모두 LF로 바꿔요. 원래 줄바꿈을 보려면 파일 불러오기를 써야 해요. 불러온 뒤 입력 칸을 한 글자라도 고치면 화면의 글 기준으로 다시 세요.</p>
+<p>복사한 CRLF 결과를 다른 입력 칸에 붙이면 거기서 LF로 바뀌어요. 줄바꿈을 지키려면 다운로드로 받으세요. 리눅스에서 스크립트가 <code>/bin/bash^M</code> 오류를 낸다면 CRLF로 저장된 파일이라는 뜻이에요.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="다른 개발 도구"><h2>다른 개발 도구</h2><a href="/tools/dev/regex-tester">정규식 테스터</a><a href="/tools/dev/diff-checker">텍스트 비교</a><a href="/tools/dev/meta-tag-generator">메타 태그 생성기</a><a href="/tools/dev/utm-generator">UTM 링크 생성기</a><a href="/tools/dev/xml-json">XML ↔ JSON 변환</a><a href="/tools/dev/json-csv">JSON ↔ CSV 변환</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>광고</span><div></div></div></aside>
       </div>
@@ -403,18 +363,7 @@
         inputSize.textContent = formatBytes(new Blob([text]).size);
 
         // Update format badge color
-        currentFormat.className = 'px-2 py-0.5 text-sm font-medium rounded';
-        if (format === 'Mixed') {
-          currentFormat.classList.add('bg-yellow-100', 'dark:bg-yellow-900/30', 'text-yellow-700', 'dark:text-yellow-400');
-        } else if (format === 'LF') {
-          currentFormat.classList.add('bg-green-100', 'dark:bg-green-900/30', 'text-green-700', 'dark:text-green-400');
-        } else if (format === 'CRLF') {
-          currentFormat.classList.add('bg-blue-100', 'dark:bg-blue-900/30', 'text-blue-700', 'dark:text-blue-400');
-        } else if (format === 'CR') {
-          currentFormat.classList.add('bg-purple-100', 'dark:bg-purple-900/30', 'text-purple-700', 'dark:text-purple-400');
-        } else {
-          currentFormat.classList.add('bg-gray-100', 'dark:bg-gray-700', 'text-gray-700', 'dark:text-gray-300');
-        }
+        currentFormat.className = 'px-2 py-0.5 text-sm font-medium rounded tn-chip';
       }
 
       // Handle conversion
@@ -540,7 +489,7 @@
         outputSize.textContent = '';
         outputFormat.classList.add('hidden');
         currentFormat.textContent = '-';
-        currentFormat.className = 'px-2 py-0.5 text-sm font-medium rounded bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300';
+        currentFormat.className = 'px-2 py-0.5 text-sm font-medium rounded tn-chip';
         lineCount.textContent = '0';
         input.focus();
       });

@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Open Graph Preview - Toolneat</title>
   <meta name="description" content="Preview how your links will appear on social media. Check Facebook, Twitter, LinkedIn previews and generate OG meta tags for better social sharing.">
@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -39,6 +39,7 @@
     .dark .preview-card{border-color:#2e3035}
     .preview-image{width:100%;height:260px;object-fit:cover;background:#eeeeeb}
     .dark .preview-image{background:#2e3035}
+    .dark .preview-image.is-ph{filter:invert(.88)}
     .preview-content{padding:12px}
     .preview-site{font-size:12px;color:#65676b;text-transform:uppercase}
     .preview-title{font-size:16px;font-weight:600;color:#1c1e21;margin:4px 0;line-height:1.3}
@@ -121,7 +122,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/dev">Dev tools</a></nav>
         <h1>Open Graph Preview</h1>
-        <p class="tn-lede">Preview how your links will appear when shared on social media.</p>
+        <p class="tn-lede">Type your og: values to preview Facebook, X and LinkedIn share cards and get the tag code.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -176,7 +177,7 @@
               <div class="space-y-3">
                 <div>
                   <label class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 block">twitter:card</label>
-                  <select id="tw-card" class="input w-full">
+                  <select id="tw-card" class="input w-full" style="font-size:12px;padding-left:10px;padding-right:26px">
                     <option value="summary_large_image">summary_large_image (Large Image)</option>
                     <option value="summary">summary (Small Image)</option>
                   </select>
@@ -204,7 +205,7 @@
           <!-- Preview -->
           <div id="preview-container" class="mb-6">
             <div id="preview-card" class="preview-card platform-facebook">
-              <img id="preview-img" class="preview-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630'%3E%3Crect fill='%23f3f4f6' width='1200' height='630'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%239ca3af' font-size='24'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Preview">
+              <img id="preview-img" class="preview-image is-ph" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630'%3E%3Crect fill='%23f3f4f6' width='1200' height='630'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%239ca3af' font-size='24'%3ENo Image%3C/text%3E%3C/svg%3E" alt="Preview">
               <div class="preview-content">
                 <div id="preview-site" class="preview-site">example.com</div>
                 <div id="preview-title" class="preview-title">Enter your page title</div>
@@ -224,36 +225,12 @@
         </div>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="what-is-og-preview">What is OG Preview?</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <p>OG (Open Graph) Preview is a tool that lets you check how a web page URL will appear when shared on social media platforms. The Open Graph protocol, developed by Facebook, defines a page's title, description, and representative image. Platforms like Facebook, LinkedIn, Slack, and others all support this standard. By previewing before sharing, you can verify that the information displays exactly as intended.</p>
-
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-        <h3 class="text-lg font-semibold mt-6 mb-3">Real-World Use</h3>
-          <p>Preview Open Graph meta tags is needed more often than expected. While collaborating, verifying API responses, exchanging data between systems, or during code reviews when you need a quick check, this kind of tool removes friction.</p>
-          </div>
-      </section>
-        
-      
-        <nav class="tn-more" aria-label="Related reading"><h2>Related reading</h2><a href="/en/blog/og-tag-guide">Complete Guide to Open Graph Tags: Optimize Social Media Sharing</a></nav>
+        <p>This tool does not read a live page. It draws a card from the title, description and URL you type and writes matching <code>og:</code> and <code>twitter:</code> tags. Text stays in the page, but if you enter an og:image address, your browser requests that image directly to draw the preview.</p>
+<p>Enter <code>https://blog.example.com/post/12</code> as og:url, leave og:site_name empty, and the Facebook card shows <code>BLOG.EXAMPLE.COM</code> in capitals. With no image you see a gray box labeled No Image. The Twitter/X and LinkedIn tabs hide the description and show the domain taken from the URL.</p>
+<p>The cards are simplified imitations, so font sizes and spacing differ from the real services. An image that is not 1.91:1 may be cropped around the center, and about 60 characters for titles and 155 for descriptions is a safe length. For the exact look, upload the page and test it in each service's sharing debugger. Services cache cards, so use their refresh button after you change tags.</p>
+<p>If a messenger shows an empty image, the file may need a login or use <code>http://</code>. For the search-result title and description as well, use the <a href="/en/tools/dev/meta-tag-generator">Meta Tag Generator</a>.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More dev tools"><h2>More dev tools</h2><a href="/en/tools/dev/box-shadow">Box Shadow Generator</a><a href="/en/tools/dev/text-escape">Text Escape</a><a href="/en/tools/dev/color-contrast">Color Contrast Checker</a><a href="/en/tools/dev/json-validator">JSON Validator</a><a href="/en/tools/dev/base64">Base64 Encoder</a><a href="/en/tools/dev/url-encoder">URL Encoder</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>
@@ -374,9 +351,10 @@
         previewSite.textContent = host || (url ? url.toLowerCase() : '') || sitename || 'example.com';
       }
 
+      previewImg.classList.toggle('is-ph', !image);
       if (image) {
         previewImg.src = image;
-        previewImg.onerror = () => { previewImg.src = defaultImage; };
+        previewImg.onerror = () => { previewImg.classList.add('is-ph'); previewImg.src = defaultImage; };
       } else {
         previewImg.src = defaultImage;
       }

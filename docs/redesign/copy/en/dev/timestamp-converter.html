@@ -1,0 +1,19 @@
+<!-- lede: Convert a Unix timestamp to a date and back, with seconds and milliseconds told apart automatically. -->
+<p>A Unix timestamp counts the seconds since 00:00 UTC on 1 January 1970. Enter one and the tool shows ISO 8601, UTC, your computer's local time, and how long ago it was. All calculation happens in your browser.</p>
+<h2>The same number as Korean time</h2>
+<p>Pressing the quick buttons on a computer set to Korea (UTC+9) gives this.</p>
+<table>
+<tr><th>Timestamp</th><th>ISO 8601 (UTC)</th><th>Korean time</th></tr>
+<tr><td>0</td><td>1970-01-01T00:00:00.000Z</td><td>9:00 AM, 1 Jan 1970</td></tr>
+<tr><td>1000000000</td><td>2001-09-09T01:46:40.000Z</td><td>10:46:40 AM, 9 Sep 2001</td></tr>
+<tr><td>1704067200</td><td>2024-01-01T00:00:00.000Z</td><td>9:00 AM, 1 Jan 2024</td></tr>
+<tr><td>2147483647</td><td>2038-01-19T03:14:07.000Z</td><td>12:14:07 PM, 19 Jan 2038</td></tr>
+</table>
+<p>The last value is the largest signed 32-bit integer; older systems storing time in 32 bits wrap to a negative number one second later, known as the Year 2038 problem. The Z at the end of ISO means UTC, and the badge at the top names the time zone used.</p>
+<h2>Where seconds end and milliseconds begin</h2>
+<p>With Auto, a number above 9999999999 is read as milliseconds and anything else as seconds, so up to 10 digits is seconds and 11 or more is milliseconds. <code>1704067200</code> and <code>1704067200000</code> are the same instant. Commas are removed and decimals dropped. JavaScript's <code>Date.now()</code> and Java's <code>System.currentTimeMillis()</code> return 13-digit milliseconds, while <code>date +%s</code> on Linux and PHP's <code>time()</code> return 10-digit seconds.</p>
+<p>Going from date to timestamp, the time zone changes the answer. 00:00:00 on 1 January 2024 is <code>1704067200</code> read as UTC, but <code>1704034800</code> read as local time on a Korean computer, 9 hours (32,400 seconds) less. For values going to a server or database, UTC causes fewer surprises. The date boxes accept years 1970 to 2100.</p>
+<h2>When a number gives a strange date</h2>
+<p>A date near January 1970 means a 10-digit seconds value was entered with milliseconds selected. A date tens of thousands of years away means a 16-digit microsecond value; drop the last three digits. A 9-hour gap against server logs means the log is in UTC, so compare with the ISO line. Relative time treats a month as 30 days and a year as 365. A date that does not exist, like 30 February, rolls into the next month and becomes 2 March in 2026.</p>
+<div class="tn-qa"><details open><summary>Do negative timestamps work?</summary><p>Yes. Entering <code>-86400</code> gives 00:00 UTC on 31 December 1969.</p></details>
+<details open><summary>Does a timestamp have a time zone?</summary><p>The number itself does not. The same instant gives the same number anywhere, and time zones only matter when converting to a date people read.</p></details></div>

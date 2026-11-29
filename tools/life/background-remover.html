@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -171,51 +171,19 @@
         </div>
       </div>
         </div></div>
-      <nav class="tn-tocline" aria-label="이 페이지에서"><span>이 페이지에서</span><a href="#사진은-기기에-있고-모델만-내려받아요">사진은 기기에 있고 모델만 내려받아요</a><a href="#저장-옵션-조합별-결과">저장 옵션 조합별 결과</a><a href="#경계가-깔끔하게-나오는-사진">경계가 깔끔하게 나오는 사진</a><a href="#멈추거나-결과가-이상할-때">멈추거나 결과가 이상할 때</a><a href="#자주-묻는-질문">자주 묻는 질문</a></nav>
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">toolneat에서 만들고 직접 확인했어요. 마지막 확인 2026년 11월 29일</p>
-        <p>사진 한 장을 올리면 피사체와 배경을 나누는 AI 모델이 배경 부분을 투명하게 만들어요. 계산은 이 기기의 브라우저가 하지만, 그 전에 라이브러리와 모델 파일을 외부 저장소에서 내려받아야 해요.</p>
-
-<h2 id="사진은-기기에-있고-모델만-내려받아요">사진은 기기에 있고 모델만 내려받아요</h2>
-<p>페이지를 열면 IMG.LY의 오픈소스 라이브러리 <code>@imgly/background-removal</code> 1.4.5 버전을 esm.sh에서 불러와요. 이게 끝나기 전에는 올리는 칸이 잠겨 있고 "AI 모델 로딩 중"이라는 줄이 보여요.</p>
-<p>사진을 처음 넣으면 라이브러리가 기본 설정대로 IMG.LY 쪽 저장소에서 모델과 WebAssembly 파일을 받아요. 진행 표시의 "모델 다운로드" 단계가 이때예요. 받은 파일은 브라우저 캐시에 남아서 두 번째 사진부터는 이 단계가 짧아져요.</p>
-<p>사진 자체는 어디에도 올리지 않아요. 외부로 나가는 요청은 코드와 모델 파일을 받아 오는 것뿐이고, 배경을 지우는 계산과 저장할 파일 만들기는 모두 이 페이지 안에서 해요.</p>
-
-<h2 id="저장-옵션-조합별-결과">저장 옵션 조합별 결과</h2>
-<p>미리보기는 늘 원본 크기의 결과예요. 아래 옵션은 다운로드 버튼을 누를 때 적용되고, 파일 이름은 <code>background-removed</code> 뒤에 형식 확장자가 붙어요.</p>
+        <p>피사체와 배경을 나누는 AI 모델이 배경을 투명하게 만들어 줘요. 계산은 이 기기의 브라우저가 하지만, 처음에는 IMG.LY의 오픈소스 라이브러리(<code>@imgly/background-removal</code> 1.4.5)와 모델 파일을 외부 저장소에서 내려받아요. 사진 자체는 어디에도 올라가지 않아요.</p>
+<p>받은 파일은 브라우저 캐시에 남아서 두 번째 사진부터는 빨라요. 처음에는 인터넷이 있어야 하고, 외부 스크립트를 막는 회사망에서는 올리는 칸이 열리지 않을 수 있어요.</p>
 <table>
 <tbody><tr><th>배경 색상</th><th>출력 형식</th><th>받는 파일</th></tr>
-<tr><td>투명</td><td>PNG</td><td>배경이 투명한 PNG예요. 품질 슬라이더는 쓰지 않아요.</td></tr>
-<tr><td>투명</td><td>WEBP</td><td>투명도를 유지한 채 PNG보다 작게 저장돼요. 품질 슬라이더(기본 90%)가 적용돼요.</td></tr>
-<tr><td>투명</td><td>JPG</td><td>JPG는 투명을 담지 못해서 지운 자리를 흰색으로 채워 저장해요. 받을 때 그렇다는 알림이 떠요.</td></tr>
-<tr><td>흰색</td><td>JPG</td><td>흰 바탕 상품 사진처럼 저장돼요. 용량이 가장 작아요.</td></tr>
-<tr><td>직접 고른 색</td><td>아무 형식</td><td>색 상자(처음 값 빨간색 #ff0000)에서 고른 색으로 바탕을 칠한 뒤 저장해요.</td></tr>
+<tr><td>투명</td><td>PNG</td><td>배경이 투명한 PNG</td></tr>
+<tr><td>투명</td><td>WEBP</td><td>투명을 유지한 채 PNG보다 작게 저장. 품질 슬라이더는 기본 90%</td></tr>
+<tr><td>투명</td><td>JPG</td><td>JPG는 투명을 담지 못해 지운 자리를 흰색으로 채워요</td></tr>
+<tr><td>직접 고른 색</td><td>아무 형식</td><td>고른 색으로 바탕을 칠해 저장해요</td></tr>
 </tbody></table>
-<p>크기 조절에서 "최대 1000px"를 고르면 긴 변이 1000픽셀보다 클 때만 비율을 지켜 줄여요. 3000 × 2000 사진은 1000 × 667이 되고, 800 × 600 사진은 그대로예요. 키우는 기능은 없어요. 받은 파일을 더 줄이려면 <a href="/tools/life/image-compressor">이미지 압축</a>을 이어서 쓰면 돼요.</p>
-
-<h2 id="경계가-깔끔하게-나오는-사진">경계가 깔끔하게 나오는 사진</h2>
-<p>모델은 화면에서 주인공으로 보이는 대상을 골라 남겨요. 배경 벽이 단색이고 피사체와 색이 확실히 다르면 경계가 매끄러워요. 초점이 피사체에 맞아 있을수록 좋아요.</p>
-<p>어려워하는 사진도 있어요. 검은 머리카락이 어두운 배경과 섞인 사진, 유리컵처럼 비치는 물건, 사람이 여러 명 겹친 단체 사진은 가장자리가 뭉개지거나 일부가 잘려 나갈 수 있어요. 결과가 아쉬우면 조명이 밝은 다른 사진으로 다시 해 보는 편이 빨라요.</p>
-
-<h2 id="멈추거나-결과가-이상할-때">멈추거나 결과가 이상할 때</h2>
-<table>
-<tbody><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td>칸을 눌러도 파일 선택 창이 안 떠요</td><td>라이브러리를 아직 받는 중이에요. 로딩 문구가 사라진 뒤에 다시 누르세요. 회사망처럼 외부 스크립트를 막는 곳에서는 끝내 열리지 않을 수 있어요.</td></tr>
-<tr><td>"배경 제거 중 오류가 발생했습니다"가 떠요</td><td>모델 파일을 받다가 연결이 끊겼거나 기기 메모리가 모자란 경우가 많아요. 새로고침한 뒤 더 작은 사진으로 해 보세요.</td></tr>
-<tr><td>"AI 분석 중"에서 오래 멈춰 있어요</td><td>이 단계의 퍼센트는 실제 진행률이 아니라 시간에 맞춰 올리는 표시예요. 사양이 낮은 휴대폰이나 큰 사진은 시간이 더 걸려요.</td></tr>
-<tr><td>JPG로 받았더니 배경이 하얘요</td><td>배경 색상을 투명으로 두고 JPG를 고르면 흰색으로 채워져요. 투명이 필요하면 PNG나 WEBP를, 다른 색이 필요하면 검정이나 직접 고른 색 버튼을 누르고 다시 받으세요.</td></tr>
-<tr><td>투명 PNG가 메신저에서 흰 배경으로 보여요</td><td>투명 부분을 흰색으로 그리는 앱이 많아요. 미리보기에 바둑판무늬가 보였다면 파일은 투명하게 저장돼 있어요.</td></tr>
-<tr><td>여러 장을 한꺼번에 넣었는데 하나만 돼요</td><td>한 번에 첫 번째 파일만 처리해요. "새 이미지" 버튼으로 한 장씩 이어서 하세요.</td></tr>
-</tbody></table>
-
-<h2 id="자주-묻는-질문">자주 묻는 질문</h2>
-<div class="tn-qa">
-  <details open=""><summary>사진이 서버로 올라가나요?</summary><p>올라가지 않아요. 외부에서 받는 건 라이브러리 코드와 모델 파일이고, 사진은 이 기기에서만 처리돼요.</p></details>
-  <details><summary>어떤 파일을 넣을 수 있나요?</summary><p>안내 문구는 PNG, JPG, WEBP예요. 파일 형식이 이미지로 표시되는 파일만 받고, 그 밖의 파일은 "이미지 파일만 선택할 수 있습니다"라는 알림과 함께 거절해요.</p></details>
-  <details><summary>인터넷이 끊겨도 쓸 수 있나요?</summary><p>처음에는 안 돼요. 라이브러리와 모델을 받아야 하기 때문이에요. 한 번 받은 뒤에는 캐시가 남아 있는 동안 빠르게 시작돼요.</p></details>
-  <details><summary>횟수 제한이 있나요?</summary><p>없어요. 계산을 기기에서 하니까 몇 장을 처리해도 따로 막지 않아요.</p></details>
-</div>
+<p>크기 조절에서 "최대 1000px"를 고르면 긴 변이 1000픽셀보다 클 때만 비율을 지켜 줄여요. 3000 × 2000은 1000 × 667이 되고 800 × 600은 그대로예요. 한 번에 한 장만 처리하고, 이어서 하려면 "새 이미지"를 눌러요.</p>
+<p>배경이 단색이고 피사체와 색이 뚜렷이 다르면 경계가 깔끔해요. 검은 머리카락이 어두운 배경과 섞였거나 유리컵처럼 비치는 물건은 가장자리가 뭉개질 수 있어요. 결과를 더 줄이려면 <a href="/tools/life/image-compressor">이미지 압축</a>을 이어서 쓰세요.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="다른 생활 도구"><h2>다른 생활 도구</h2><a href="/tools/life/video-to-gif">동영상 → GIF</a><a href="/tools/life/screen-recorder">화면 녹화</a><a href="/tools/life/ocr">OCR 텍스트 인식</a><a href="/tools/life/base-converter">진법 변환기</a><a href="/tools/life/ascii-unicode">ASCII/유니코드 변환</a><a href="/tools/life/emoji-picker">이모지 피커</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>광고</span><div></div></div></aside>
       </div>

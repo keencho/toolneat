@@ -1,0 +1,13 @@
+<!-- lede: Pick bots and path rules to build a robots.txt file and download it. -->
+<p>A robots.txt file lives at the top of your domain (<code>https://example.com/robots.txt</code>), and well-behaved crawlers skip the paths it lists. The file is built in this page, and the domain you type is not sent anywhere.</p>
+<p>Choose the Standard preset and enter <code>https://example.com/sitemap.xml</code> as Sitemap URL to get this.</p>
+<pre>User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+Disallow: /*.json$
+Disallow: /api/
+Sitemap: https://example.com/sitemap.xml</pre>
+<p><code>*</code> matches any characters and <code>$</code> marks the end of a URL, so <code>/*.json$</code> blocks URLs ending in .json. Changing the preset erases rules you added, so pick the preset first. Add Rule attaches the rule to whatever bot is in the User-agent box at that moment, so choose the bot before typing the path.</p>
+<p>Block AI Crawlers adds <code>Disallow: /</code> for GPTBot, ChatGPT-User, Claude-Web, Bytespider, CCBot, anthropic-ai and Google-Extended. It has no <code>*</code> block, so search bots like Googlebot still crawl normally.</p>
+<p>A bot with its own named block ignores the <code>*</code> block, so repeat the paths there. Rules match by prefix: <code>/private</code> also blocks <code>/private-notes.html</code>. Disallow stops crawling but not indexing, so use a noindex meta tag to keep a page out of search. The file is public, so do not list admin addresses you want hidden.</p>

@@ -1,45 +1,17 @@
 <!-- lede: HTML에서 주석과 줄바꿈을 걷어 내 파일 크기를 줄여요. 옵션 네 개를 켜고 끌 수 있어요. -->
-<p>HTML 압축은 브라우저가 화면을 그릴 때 쓰지 않는 주석, 들여쓰기, 줄바꿈을 지워서 바이트 수를 줄이는 일이에요. 이 도구는 붙여 넣은 코드를 정해진 규칙대로 바꾸고, 원본과 결과의 크기를 UTF-8 바이트로 세어 감소율을 보여 줘요.</p>
-
-<h2>옵션을 하나씩 켤 때 83바이트가 47바이트가 되는 과정</h2>
-<p>아래 네 줄짜리 코드를 넣고 옵션을 차례로 켜 보면 각 옵션이 무엇을 지우는지 바로 보여요. 한글 주석이 들어 있어서 원본은 83바이트예요.</p>
-<pre><code>&lt;p class="note"&gt;
+<p>브라우저가 화면을 그릴 때 쓰지 않는 주석, 들여쓰기, 줄바꿈을 지워 바이트 수를 줄여요. 붙여 넣은 코드를 정해진 규칙대로 바꾸고, 원본과 결과 크기를 UTF-8 바이트로 세어 감소율을 보여 줘요. 코드는 이 페이지 밖으로 나가지 않아요. 한글은 3바이트라 한글 주석을 지우면 줄어드는 폭이 커요.</p>
+<p>한글 주석이 든 아래 코드는 83바이트예요. 옵션을 차례로 켜 보면 이렇게 줄어요.</p>
+<pre><code>&lt;p title="note"&gt;
   &lt;!-- 안내 --&gt;
   &lt;input type="checkbox" checked="checked"&gt;
 &lt;/p&gt;</code></pre>
 <table>
 <tr><th>켠 옵션</th><th>결과</th><th>크기</th></tr>
-<tr><td>주석 제거, 공백 제거 (기본값)</td><td><code>&lt;p class="note"&gt;&lt;input type="checkbox" checked="checked"&gt;&lt;/p&gt;</code></td><td>61바이트</td></tr>
-<tr><td>여기에 불필요한 따옴표 제거</td><td><code>&lt;p class=note&gt;&lt;input type=checkbox checked=checked&gt;&lt;/p&gt;</code></td><td>55바이트</td></tr>
-<tr><td>여기에 Boolean 속성 최적화</td><td><code>&lt;p class=note&gt;&lt;input type=checkbox checked&gt;&lt;/p&gt;</code></td><td>47바이트, 감소율 43%</td></tr>
+<tr><td>Remove Comments, Remove Whitespace (기본)</td><td><code>&lt;p title="note"&gt;&lt;input type="checkbox" checked="checked"&gt;&lt;/p&gt;</code></td><td>61바이트</td></tr>
+<tr><td>Remove Unnecessary Quotes 추가</td><td><code>&lt;p title=note&gt;&lt;input type=checkbox checked=checked&gt;&lt;/p&gt;</code></td><td>55바이트</td></tr>
+<tr><td>Optimize Boolean Attrs 추가</td><td><code>&lt;p title=note&gt;&lt;input type=checkbox checked&gt;&lt;/p&gt;</code></td><td>47바이트 (43% 감소)</td></tr>
 </table>
-<p>따옴표는 값이 영문자, 숫자, <code>-</code>, <code>_</code>로만 이뤄졌을 때만 지워요. <code>title="회사 소개"</code>처럼 띄어쓰기나 한글이 든 값, <code>href="/about"</code>처럼 빗금이 든 값은 그대로 둬요. Boolean 최적화는 <code>disabled</code>, <code>checked</code>, <code>hidden</code>, <code>required</code> 같은 13개 속성에서 <code>checked="checked"</code>, <code>="true"</code>, <code>=""</code>를 속성 이름만 남기고 지워요.</p>
-
-<h2>공백 제거가 건드리지 않는 태그와 건드리는 곳</h2>
-<p><code>&lt;pre&gt;</code>, <code>&lt;code&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code> 안쪽은 공백 제거 전에 따로 빼 두었다가 끝나면 그대로 돌려놓아요. 코드 예제의 들여쓰기나 스크립트 안 줄바꿈은 남아요. 그 대신 스크립트와 스타일 내용도 줄어들지 않아요. 그 부분까지 줄이려면 <a href="/tools/dev/js-minifier">JavaScript 압축기</a>나 CSS 압축으로 따로 돌린 뒤 붙여 넣어야 해요.</p>
-<p>그 밖의 곳에서는 줄바꿈과 이어진 공백을 한 칸으로 줄여요. 브라우저도 화면을 그릴 때 이렇게 줄여서 보기 때문에 띄어쓰기는 그대로예요. <code>&lt;p&gt;첫 줄</code> 다음 줄 <code>둘째 줄&lt;/p&gt;</code>은 <code>&lt;p&gt;첫 줄 둘째 줄&lt;/p&gt;</code>가 돼요. <code>&lt;span&gt;가&lt;/span&gt; &lt;span&gt;나&lt;/span&gt;</code>도 가운데 한 칸이 남아요.</p>
-<p><code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;li&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;table&gt;</code> 같은 블록 태그 앞뒤 공백은 화면에 나오지 않아서 아예 지워요. 들여쓴 목록은 <code>&lt;ul&gt;&lt;li&gt;a&lt;/li&gt;&lt;li&gt;b&lt;/li&gt;&lt;/ul&gt;</code>처럼 붙어요.</p>
-<p>주석 제거는 <code>&lt;!--[if</code>로 시작하는 조건부 주석은 남겨 둬요. 그 외 주석은 내용과 상관없이 지워요.</p>
-
-<h2>압축 결과가 화면에서 달라 보일 때</h2>
-<table>
-<tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td>가로로 늘어놓은 메뉴 항목 사이 간격이 사라졌어요</td><td><code>display: inline-block</code>을 준 <code>&lt;li&gt;</code> 사이 공백은 블록 태그 옆이라 지워져요. 간격은 CSS <code>margin</code>이나 <code>gap</code>으로 주세요.</td></tr>
-<tr><td>줄을 나눠 보여 주던 글이 한 줄로 이어졌어요</td><td>CSS <code>white-space: pre</code>를 준 <code>&lt;div&gt;</code>처럼 줄바꿈을 그대로 보여 주는 곳이에요. 그 내용은 <code>&lt;pre&gt;</code>로 감싸거나 공백 제거를 꺼요.</td></tr>
-<tr><td>감소율이 0%로 나와요</td><td>이미 압축된 코드이거나 주석과 들여쓰기가 거의 없는 코드예요. 결과 칸 내용이 원본과 같은지 확인해 보세요.</td></tr>
-<tr><td>스크립트 안 코드가 그대로예요</td><td>정상이에요. <code>&lt;script&gt;</code>와 <code>&lt;style&gt;</code> 안은 보존 대상이라 손대지 않아요.</td></tr>
-<tr><td>따옴표를 지웠더니 검사기에서 경고가 나와요</td><td>HTML 문법상 따옴표 없는 속성값은 허용되지만 XHTML이나 일부 템플릿 엔진은 따옴표를 요구해요. 그 경우 따옴표 제거를 끄세요.</td></tr>
-<tr><td>‘입력 코드가 없습니다’라고 떠요</td><td>입력 칸이 비었거나 공백만 들어 있는 경우예요. 코드를 붙여 넣으면 0.5초 뒤 자동으로 압축돼요.</td></tr>
-</table>
-
-<h2>파일로 받을 때와 크기 숫자 읽는 법</h2>
-<p>원본 크기와 압축 크기는 글자 수가 아니라 UTF-8 바이트 수예요. 영문은 한 글자에 1바이트, 한글은 3바이트라 한글 주석을 지우면 줄어드는 폭이 커요. 다운로드 버튼을 누르면 결과가 <code>index.min.html</code> 이름으로 저장돼요.</p>
-<p>서버가 gzip이나 brotli로 보내는 사이트라면 실제 전송량 차이는 감소율보다 훨씬 작아요. 반복되는 공백은 그 압축에서도 거의 자리를 차지하지 않기 때문이에요. 압축한 결과는 배포용으로만 쓰고, 저장소에는 원본을 두는 편이 고치기 쉬워요.</p>
-
-<h2>자주 묻는 질문</h2>
-<div class="tn-qa">
-  <details open><summary>붙여 넣은 코드가 어딘가로 전송되나요?</summary><p>전송되지 않아요. 정규식으로 바꾸는 작업이 이 페이지 안에서 끝나고 네트워크 요청이 생기지 않아요.</p></details>
-  <details><summary>압축한 HTML을 다시 펼칠 수 있나요?</summary><p>들여쓰기를 다시 넣는 정렬 도구로 펼칠 수는 있지만 지운 주석과 원래 줄 나눔은 돌아오지 않아요. 원본 파일을 따로 남겨 두세요.</p></details>
-  <details><summary>인라인 style 속성 안의 CSS도 줄여 주나요?</summary><p>속성값 안은 건드리지 않아요. 연속된 공백이 한 칸으로 줄어드는 정도만 적용돼요.</p></details>
-  <details><summary>템플릿 문법이 섞인 파일도 되나요?</summary><p><code>{{ }}</code> 같은 문법은 글자로만 보고 지나가요. 다만 템플릿 주석이 HTML 주석 형식이면 지워지니 결과를 확인하세요.</p></details>
-</div>
+<p>따옴표는 값이 영문자, 숫자, <code>-</code>, <code>_</code>로만 이뤄졌을 때만 지워요. <code>title="회사 소개"</code>나 <code>href="/about"</code>은 그대로예요. Boolean 최적화는 <code>disabled</code>, <code>checked</code>, <code>hidden</code> 같은 13개 속성에서 <code>="checked"</code>, <code>="true"</code>, <code>=""</code>를 지워요.</p>
+<h2>건드리지 않는 곳과 건드리는 곳</h2>
+<p><code>&lt;pre&gt;</code>, <code>&lt;code&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code> 안쪽은 그대로 두어서 스크립트와 스타일도 줄어들지 않아요. 그 부분은 <a href="/tools/dev/js-minifier">JavaScript 압축기</a>나 CSS 압축으로 따로 줄인 뒤 붙여 넣으세요. 그 밖에서는 줄바꿈과 이어진 공백을 한 칸으로 줄이고, <code>&lt;div&gt;</code>, <code>&lt;li&gt;</code>, <code>&lt;br&gt;</code> 같은 블록 태그 앞뒤 공백은 지워요. <code>&lt;!--[if</code>로 시작하는 조건부 주석만 남겨요.</p>
+<p>그래서 <code>display: inline-block</code>을 준 <code>&lt;li&gt;</code> 사이 간격은 사라지니 <code>margin</code>이나 <code>gap</code>으로 주세요. 서버가 gzip이나 brotli로 보낸다면 실제 전송량 차이는 감소율보다 훨씬 작아요. 다운로드 파일 이름은 <code>index.min.html</code>이에요.</p>

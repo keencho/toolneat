@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Color Converter - Toolneat</title>
   <meta name="description" content="Convert between HEX, RGB, HSL, RGBA, HSLA color formats online. Pick colors visually or enter color codes to convert to all formats instantly. Get automatic suggestions for complementary and related colors. Essential tool for web design and CSS styling.">
@@ -30,7 +30,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
 
   <!-- JS -->
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
@@ -190,7 +190,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/dev">Dev tools</a></nav>
         <h1>Color Converter</h1>
-        <p class="tn-lede">Convert HEX, RGB, and HSL color codes in real-time. Use the color picker to easily find your desired color.</p>
+        <p class="tn-lede">Enter one color and get it as HEX, RGB, HSL and three alpha formats at once.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -377,38 +377,22 @@
         </ul>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="what-is-color-converter">What is Color Converter?</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <p>Color Converter is a tool that instantly translates color values between HEX, RGB, HSL, RGBA, HSLA, and HEX8 formats. Whether you need to convert a HEX code from a Figma design into HSL for your CSS theme system, or turn an RGB value from a JavaScript calculation into a HEX string, this tool handles it in real time. Enter one color and see all six format conversions at once, along with complementary colors, brightness variations, and saturation adjustments to help you build complete color palettes.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">How It Works</h3>
-          <p>The color converter parses your input color value and internally normalizes it to the RGB color space. From RGB, it applies mathematical formulas to convert to other spaces like HSL, HSV, and CMYK. For example, entering HEX #FF6B35 first splits into R=255, G=107, B=53, then the HSL formula yields H=16°, S=100%, L=60%. CMYK conversion normalizes RGB to a 0-1 range and applies K=1-max(R,G,B), C=(1-R-K)/(1-K) to produce print-ready values.</p>
-
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-        </div>
-      </section>
-        
-      
-        <nav class="tn-more" aria-label="Related tools"><h2>Related tools</h2><a href="/en/tools/dev/case-converter">Case Converter</a></nav>
-        <nav class="tn-more" aria-label="Related reading"><h2>Related reading</h2><a href="/en/blog/color-theory-guide">Color Theory Guide for Web Design</a></nav>
+        <p>The input color is read as RGB numbers and written back as HEX, RGB, HSL, RGBA, HSLA and HEX8. The math runs in the page and no color value leaves it. Starting from the default <code>#3b82f6</code>, the opacity slider changes the output like this.</p>
+<table>
+<tbody><tr><th>Format</th><th>Opacity 100%</th><th>Opacity 50%</th></tr>
+<tr><td>HEX</td><td><code>#3b82f6</code></td><td><code>#3b82f6</code></td></tr>
+<tr><td>RGB</td><td><code>rgb(59, 130, 246)</code></td><td><code>rgb(59, 130, 246)</code></td></tr>
+<tr><td>HSL</td><td><code>hsl(217, 91%, 60%)</code></td><td><code>hsl(217, 91%, 60%)</code></td></tr>
+<tr><td>RGBA</td><td><code>rgba(59, 130, 246, 1)</code></td><td><code>rgba(59, 130, 246, 0.5)</code></td></tr>
+<tr><td>HSLA</td><td><code>hsla(217, 91%, 60%, 1)</code></td><td><code>hsla(217, 91%, 60%, 0.5)</code></td></tr>
+<tr><td>HEX8</td><td><code>#3b82f6ff</code></td><td><code>#3b82f680</code></td></tr>
+</tbody></table>
+<p>The last two digits of HEX8 are the opacity times 255, written in hexadecimal. 50% is 127.5, rounded to 128, which is <code>80</code>.</p>
+<h2 id="what-the-input-box-reads">What the input box reads</h2>
+<p><code>#f00</code> or <code>f00</code> becomes <code>#ff0000</code>. <code>#3b82f680</code> is read as a color plus an alpha, and <code>rgb(255, 107, 53)</code> is clamped at 255. <code>hsl(16, 100%, 60%)</code> is read as whole numbers and gives <code>#ff6933</code>. Color names such as <code>red</code> and the comma-free <code>rgb(59 130 246)</code> are not understood. HSL is shown rounded to integers, so feeding it back can shift a value by 1.</p>
+<p>The related swatches below shift HSL: complementary adds 180 to hue, lighter and darker add or subtract 15 lightness, and the saturated swatch adds 20 saturation. In Chrome and Edge an eyedropper button samples any color on screen. To check whether a color reads on white, use the <a href="/en/tools/dev/color-contrast">contrast checker</a>.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More dev tools"><h2>More dev tools</h2><a href="/en/tools/dev/color-palette">Color Palette Extractor</a><a href="/en/tools/dev/timestamp-converter">Timestamp Converter</a><a href="/en/tools/dev/yaml-json">YAML to JSON Converter</a><a href="/en/tools/dev/markdown-preview">Markdown Preview</a><a href="/en/tools/dev/case-converter">Case Converter</a><a href="/en/tools/dev/sql-formatter">SQL Formatter</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

@@ -1,0 +1,12 @@
+<!-- lede: Strip comments and spaces from CSS into one line, or expand packed CSS with indentation. -->
+<p>Minify removes comments and needless whitespace to shrink a stylesheet; Beautify expands one-line CSS so it is readable. Both are regex replacements, so they are fast, and the code never leaves the page.</p>
+<p>Sample CSS loads a stylesheet with 6 comments and 11 rules. These are the stats after each button.</p>
+<table>
+<tr><th>Button</th><th>Original</th><th>Result</th><th>Saved</th></tr>
+<tr><td>Minify</td><td>1,130 bytes</td><td>742 bytes</td><td>-34%</td></tr>
+<tr><td>Beautify (2 spaces)</td><td>1,130 bytes</td><td>898 bytes</td><td>-21%</td></tr>
+</table>
+<p>Minify does about four things: removes comments, removes spaces around <code>{ } : ;</code>, removes spaces after commas, and drops the last semicolon in a block. <code>.header { margin: 0; }</code> becomes <code>.header{margin:0}</code>. It does not shorten <code>#ffffff</code> to <code>#fff</code> or merge rules; a build tool such as cssnano or esbuild does that.</p>
+<h2>A selector that changes meaning</h2>
+<p><code>.card :first-child</code> loses the space before the colon and becomes <code>.card:first-child</code>, which changes the meaning from "first child inside a card" to "a card that is a first child". Rewrite the original as <code>.card *:first-child</code> before minifying. Spaces inside quotes are collapsed too, so <code>content: "a  ;  b"</code> turns into <code>"a;b"</code>, and a <code>/*! ... */</code> license comment is removed. Spaces in <code>calc(100% - 20px)</code> are kept.</p>
+<p>Beautify minifies first and then adds line breaks, so deleted comments do not return. SCSS features such as <code>//</code> comments, variables and nesting are not CSS; compile first. To shrink markup as well, pair it with the <a href="/en/tools/dev/html-minifier">HTML minifier</a>.</p>

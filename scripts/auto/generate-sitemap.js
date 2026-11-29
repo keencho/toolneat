@@ -17,7 +17,7 @@ const ROOT_DIR = path.join(__dirname, '..', '..');
 // sitemap에서도 빼둔다. EN 페이지는 noindex 상태이므로 hreflang alternate도 함께 뺀다.
 // KO 승인 후 되돌리기: 이 값을 true로 바꾸고 재생성 + node scripts/auto/en-noindex.js --remove
 // 참고: docs/redesign/adsense-seo.md (영어 페이지 색인 제외 결정)
-const INCLUDE_EN = false;
+const INCLUDE_EN = true; // 2026-11-29 영어 글을 새로 쓰고 다시 색인에 넣음
 
 // Configuration for different page types
 const config = {

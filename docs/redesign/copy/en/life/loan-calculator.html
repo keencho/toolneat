@@ -1,0 +1,26 @@
+<!-- lede: Enter a loan amount, annual rate and term to see the monthly payment and total interest for each repayment type. -->
+<p>Choose Amortized, Equal Principal or Interest Only and the tool works out the monthly payment and the total interest. The calculation runs on this page, nothing you enter is sent anywhere, and a refresh brings back the starting values.</p>
+
+<h2>Borrowing 100 million won at 4.5% for 30 years</h2>
+<p>The starting values are a principal of 100,000,000, 4.5% a year and 30 years. Changing only the type gives:</p>
+<table><tr><th>Type</th><th>Monthly payment</th><th>Total interest</th></tr>
+<tr><td>Amortized</td><td>506,685, the same every month</td><td>82,406,712</td></tr>
+<tr><td>Equal Principal</td><td>Falls from 652,778 to 278,819</td><td>67,687,500</td></tr>
+<tr><td>Interest Only</td><td>375,000 each month, and 100,375,000 in the last</td><td>135,000,000</td></tr></table>
+<p>Amortized payments come from this formula, where P is the principal, r the monthly rate (annual rate / 12) and n the number of months:</p>
+<pre>payment = P x r x (1+r)^n / ((1+r)^n - 1)
+r = 0.045 / 12 = 0.00375,  n = 360
+100,000,000 x 0.00375 x 3.8477 / 2.8477 = about 506,685</pre>
+<p>The first month's interest is 100,000,000 x 0.00375 = 375,000, so only 131,685 of the payment reduces the principal. In month two, interest on the remaining 99,868,315 is 374,506. By payment 360 the interest is just 1,893.</p>
+
+<h2>How much the type changes the interest</h2>
+<p>With these inputs, Equal Principal costs 14,719,212 less interest than Amortized, but the first payment is 146,093 higher. Interest Only never reduces the balance, so its interest of 135,000,000 exceeds the loan itself. It suits short loans where you will have the lump sum at maturity. Shorter terms narrow the gap: 30,000,000 at 5% for 36 months costs 2,368,569 in interest when amortized (899,127 a month) and 2,312,500 with equal principal. For savings growth instead, see the <a href="/en/tools/life/compound-calculator">Compound Interest Calculator</a>.</p>
+
+<h2>Schedule and CSV</h2>
+<p>View Amortization Schedule lists payment, principal, interest and balance for each month. Up to 36 months it shows every row, and above that only the first 12 and last 12. Export CSV saves the complete schedule as <code>loan_schedule_date.csv</code>. Your bank's figure can differ by a few hundred to a few thousand won, because this tool charges one twelfth of the annual rate each month, while many banks count the actual days. The type buttons only change the selection, so press Calculate again. A 0% rate is not accepted, and the term is capped at 50 years (600 months).</p>
+
+<h2>One fixed rate</h2>
+<div class="tn-qa">
+  <details open><summary>What about variable rates or grace periods?</summary><p>Only one rate is used. When a rate changes, recalculate with the remaining principal, the remaining term and the new rate. There is no grace period box, so for that stretch pay the Interest Only amount and calculate the rest afterward.</p></details>
+  <details><summary>Are early repayment fees included?</summary><p>No. Fees, guarantees and stamp duty vary by product, so only interest is calculated.</p></details>
+</div>

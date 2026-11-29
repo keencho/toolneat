@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Color Contrast Checker - Toolneat</title>
   <meta name="description" content="Check color contrast ratio according to WCAG web accessibility guidelines. Test AA, AAA compliance with real-time preview. Essential tool for web accessibility.">
@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -103,7 +103,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/dev">Dev tools</a></nav>
         <h1>Color Contrast Checker</h1>
-        <p class="tn-lede">Check color contrast ratio according to WCAG accessibility guidelines.</p>
+        <p class="tn-lede">Enter a text color and a background to see the contrast ratio and WCAG AA and AAA results.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -140,7 +140,7 @@
 
         <!-- Preview -->
         <div id="color-preview" class="color-preview mb-6">
-          Sample Text 샘플 텍스트 123
+          Sample Text 123
         </div>
 
         <!-- Contrast Ratio -->
@@ -205,45 +205,21 @@
         </div>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">All About Color Contrast Checking</h3>
-          <p>The Color Contrast Checker measures the contrast ratio between a foreground (text) color and a background color according to WCAG 2.1 (Web Content Accessibility Guidelines). Maintaining proper color contrast ensures that people with visual impairments, color blindness, or age-related vision loss can read your content. It also improves readability for everyone using mobile devices in bright sunlight. This tool calculates the relative luminance of both colors, determines the contrast ratio, and grades the result against WCAG AA and AAA standards. WCAG is an international standard created by the W3C (World Wide Web Consortium), first published as WCAG 1.0 in 1999 and now widely applied in its 2.1 version. Legal frameworks such as the ADA (Americans with Disabilities Act) in the US, EN 301 549 in Europe, and South Korea's KWCAG all reference WCAG criteria. This means color contrast checking is not merely a design preference but a requirement that can carry legal implications for public-facing websites.</p>
-
-          
-          
-
-          
-          
-
-          <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">WCAG Grade Requirements</h3>
-          <ul class="list-disc ml-5 space-y-2">
-            <li><strong>AA Normal Text</strong> - Minimum 4.5:1 contrast ratio required. This is the baseline web accessibility standard.</li>
-            <li><strong>AA Large Text</strong> - Minimum 3:1 ratio required (18pt+ or 14pt bold).</li>
-            <li><strong>AAA Normal Text</strong> - Minimum 7:1 contrast ratio required. This is the enhanced accessibility standard.</li>
-            <li><strong>AAA Large Text</strong> - Minimum 4.5:1 contrast ratio required.</li>
-          </ul>
-
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-        </div>
-      </section>
-      
-        <span class="tn-more" hidden=""></span>
+        <p>The tool compares the brightness of two colors with the WCAG 2.1 formula and shows a ratio between 1:1 and 21:1. The math runs in the page and your colors are never sent anywhere. With the background fixed at <code>#FFFFFF</code>, these are the results for different text colors.</p>
+<table>
+<tbody><tr><th>Text color</th><th>Ratio</th><th>Normal AA (4.5:1)</th><th>Normal AAA (7:1)</th><th>Large AA (3:1)</th></tr>
+<tr><td><code>#000000</code></td><td>21.00:1</td><td>Pass</td><td>Pass</td><td>Pass</td></tr>
+<tr><td><code>#595959</code></td><td>7.00:1</td><td>Pass</td><td>Pass</td><td>Pass</td></tr>
+<tr><td><code>#767676</code></td><td>4.54:1</td><td>Pass</td><td>Fail</td><td>Pass</td></tr>
+<tr><td><code>#777777</code></td><td>4.48:1</td><td>Fail</td><td>Fail</td><td>Pass</td></tr>
+<tr><td><code>#999999</code></td><td>2.85:1</td><td>Fail</td><td>Fail</td><td>Fail</td></tr>
+</tbody></table>
+<p><code>#767676</code> and <code>#777777</code> look identical, yet one passes and one fails. On white, body gray should not be lighter than <code>#767676</code>.</p>
+<h2 id="what-counts-as-large-text">What counts as large text</h2>
+<p>Large text means 18pt or bigger, or 14pt bold. In CSS that is roughly 24px, or 18.66px bold, so a 14px bold button label still needs 4.5:1. Large text needs 3:1 for AA and 4.5:1 for AAA. Graphics such as icons and input borders also need 3:1, so read the Large AA column for them.</p>
+<p>Only HEX with 3 or 6 digits is accepted. <code>rgb(0,0,0)</code> and <code>black</code> are not, and a semi-transparent color has to be entered as the opaque HEX you see over the real background. Order does not change the ratio, so the swap button only flips the preview. To build candidate colors, try the <a href="/en/tools/dev/color-converter">color converter</a>.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More dev tools"><h2>More dev tools</h2><a href="/en/tools/dev/json-validator">JSON Validator</a><a href="/en/tools/dev/base64">Base64 Encoder</a><a href="/en/tools/dev/url-encoder">URL Encoder</a><a href="/en/tools/dev/html-entity">HTML Entity Encoder</a><a href="/en/tools/dev/uuid-generator">UUID Generator</a><a href="/en/tools/dev/hash-generator">Hash Generator</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

@@ -1,0 +1,7 @@
+<!-- lede: Drop in one image and get favicon PNGs from 16 to 512 pixels. -->
+<p>Add a picture and the tool makes eight square PNGs at 16, 32, 48, 64, 128, 180, 192 and 512 pixels. Resizing happens on this page with the browser canvas. Only the JSZip library code is fetched from cdnjs for the ZIP file, and your image is never uploaded.</p>
+<p>Each size has its own Download button, and Download All (ZIP) gives you <code>favicons.zip</code>. The 16 and 32 sizes are for browser tabs, 180 is for the iPhone home screen, and 192 and 512 are for Android and web apps. After uploading the files, link them in your <code>&lt;head&gt;</code>:</p>
+<pre><code>&lt;link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"&gt;
+&lt;link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png"&gt;</code></pre>
+<p>A non-square image is cropped to a centered square, not stretched. A 1200 x 800 picture loses 200 pixels on each side. If your logo sits off to one side, crop it to 1:1 first with <a href="/en/tools/life/image-crop">Image Crop</a>.</p>
+<p>At 16 pixels, thin lines and small text turn to mush, so a bold initial or shape reads best. A transparent PNG stays transparent. Sources smaller than 512 pixels look soft at the large sizes. Download ICO makes a <code>favicon.ico</code> holding the 16, 32 and 48 pixel PNGs. If a live site still shows the old icon, rename the file and update the link, since browsers cache favicons for a long time.</p>

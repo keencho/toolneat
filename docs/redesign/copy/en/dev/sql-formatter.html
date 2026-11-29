@@ -1,0 +1,10 @@
+<!-- lede: Format SQL with one clause per line or minify it, with eight dialects to choose from. -->
+<p>Paste a query and press Format or Ctrl+Enter to split it by clause. The sql-formatter library does the work; only its file is downloaded from jsDelivr on first load, and your query stays in the page.</p>
+<p>Indentation is 2 spaces, 4 spaces or Tab. Dialects are Standard SQL, MySQL, PostgreSQL, MariaDB, SQLite, SQL Server, Oracle PL/SQL and BigQuery. Turning keyword uppercase off leaves your own casing as it is and does not lowercase anything. Table and column names are never changed.</p>
+<p>Minify skips the library: it finds quoted strings first, then removes comments and extra spaces outside them.</p>
+<pre>SELECT id, name -- name
+FROM users
+WHERE status = 'active'
+  AND age &gt;= 20;</pre>
+<p>This becomes <code>SELECT id,name FROM users WHERE status='active' AND age&gt;=20;</code>, 73 characters down to 60. Text inside quotes and inside PostgreSQL <code>$$</code> blocks keeps every space. The space in <code>a - -1</code> is kept on purpose so it does not turn into a <code>--</code> comment.</p>
+<p>If formatting reports an error, check the dialect: MySQL backticks and SQL Server brackets only parse under their own dialect. Typing does not format automatically. Neither button changes what the query does, but Minify deletes comments.</p>

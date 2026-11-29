@@ -61,12 +61,13 @@ function writeMain(file, html, main) {
   const out = s.replace(/<main\b[^>]*>[\s\S]*<\/main>/, main);
   fs.writeFileSync(file, crlf ? out.replace(/\n/g, '\r\n') : out);
 }
-// 원본은 git 의 HEAD(바꾸기 전 커밋)에서 읽는다. 그래서 여러 번 돌려도 같은 결과가 나온다.
+// 원본은 리디자인 직전 커밋(b91508e)에서 읽는다. 그래서 여러 번 돌려도 같은 결과가 나온다.
+const SRC_COMMIT = process.env.REDESIGN_BASE || 'b91508e';
 const { execFileSync } = require('child_process');
 function source(file) {
   const rel = path.relative(ROOT, file).split(path.sep).join('/');
-  const s = execFileSync('git', ['show', 'HEAD:' + rel], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 << 20 });
-  if (s.includes('tn-page')) throw new Error('HEAD 가 이미 새 틀입니다: ' + rel);
+  const s = execFileSync('git', ['show', SRC_COMMIT + ':' + rel], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 << 20 });
+  if (s.includes('tn-page')) throw new Error(SRC_COMMIT + ' 가 이미 새 틀입니다: ' + rel);
   return cheerio.load(s.match(/<main\b[^>]*>[\s\S]*<\/main>/)[0], null, false);
 }
 // 옛 페이지의 설명 글 section 들을 새 설명 칸으로
@@ -91,10 +92,9 @@ function pOf($el) {
 }
 
 /* ───────── 시안 E 도우미 ───────── */
-// 다시 쓴 글 조각 (docs/redesign/copy/ko/category/<name>.html). 한국어만 있다.
+// 다시 쓴 글 조각 (docs/redesign/copy/<언어>/category/<name>.html). 그 언어 조각이 없으면 예전 글을 쓴다.
 function fragment(lang, name) {
-  if (lang !== 'ko') return null;
-  const f = path.join(ROOT, 'docs/redesign/copy/ko/category', name + '.html');
+  const f = path.join(ROOT, 'docs/redesign/copy', lang, 'category', name + '.html');
   if (!fs.existsSync(f)) return null;
   const h = fs.readFileSync(f, 'utf8');
   return { lede: ((h.match(/<!--\s*lede:\s*([\s\S]*?)-->/) || [])[1] || '').trim(), body: h.replace(/<!--[\s\S]*?-->/g, '').trim() };
@@ -122,6 +122,9 @@ function docHtmlFrom($, sections) {
 }
 // 게임 미리보기 그림 (시안에서 가져옴, 색 이름만 사이트 토큰으로)
 const THUMBS = (() => { try { const t = require('../docs/redesign/mockup/thumbs.js'); const o = {}; for (const [k, v] of Object.entries(t)) o[k] = v.split('var(--ink)').join('var(--tn-ink)').split('var(--line)').join('var(--tn-line)').split('var(--surface)').join('var(--tn-surface)').replace(' style="width:62%;height:auto"', ''); return o; } catch (e) { return {}; } })();
+// 썸네일 안 낱말은 언어마다 바꾼다 (타자 게임 그림의 사과/바다)
+const THUMB_WORDS = { en: { '사과': 'apple', '바다': 'ocean' } };
+const thumbFor = (name, lang) => { let t = THUMBS[name]; if (!t) return ''; for (const [k, v] of Object.entries(THUMB_WORDS[lang] || {})) t = t.split(k).join(v); return t; };
 
 /* ───────── 분류 페이지 ───────── */
 function category(lang, cat) {
@@ -151,7 +154,7 @@ function category(lang, cat) {
   const frag = fragment(lang, cat);
   const isGame = cat === 'game';
   const gameTiles = isGame ? `
-      <div class="tn-tiles">${groups.flatMap((g) => g.links).filter((h, i, a) => a.indexOf(h) === i).map((h) => { const t = byPath.get(h); return `<a class="tn-tile" href="${T.pre}${t.path}"><div class="tn-pic" aria-hidden="true">${THUMBS[t.name.ko] || svg(cat)}</div><b>${esc(t.name[lang] || t.name.ko)}</b><span>${esc(t.description[lang] || t.description.ko)}</span></a>`; }).join('')}</div>` : '';
+      <div class="tn-tiles">${groups.flatMap((g) => g.links).filter((h, i, a) => a.indexOf(h) === i).map((h) => { const t = byPath.get(h); return `<a class="tn-tile" href="${T.pre}${t.path}"><div class="tn-pic" aria-hidden="true">${thumbFor(t.name.ko, lang) || svg(cat)}</div><b>${esc(t.name[lang] || t.name.ko)}</b><span>${esc(t.description[lang] || t.description.ko)}</span></a>`; }).join('')}</div>` : '';
   const body = isGame ? gameTiles : groups.map((g) => `
       <section class="tn-group" data-group="${esc(g.filter)}"${g.id ? ` id="${esc(g.id)}"` : ''}>
         <h2>${esc(g.title)}</h2>

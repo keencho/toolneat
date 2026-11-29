@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SQL Formatter - Toolneat</title>
   <meta name="description" content="Format SQL queries for better readability online. Supports all SQL statements including SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER with auto-indentation and keyword uppercasing. Works with MySQL, PostgreSQL, SQL Server, Oracle, and all SQL dialects.">
@@ -30,7 +30,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
 
   <!-- JS -->
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
@@ -156,7 +156,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/dev">Dev tools</a></nav>
         <h1>SQL Formatter</h1>
-        <p class="tn-lede">Format and beautify your SQL queries. Supports multiple SQL dialects.</p>
+        <p class="tn-lede">Format SQL with one clause per line or minify it, with eight dialects to choose from.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -174,9 +174,9 @@
                 <option value="tab">Tab</option>
               </select>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2" style="grid-column:1/-1">
               <span class="text-sm text-gray-600 dark:text-gray-400 whitespace-nowrap">Dialect</span>
-              <select id="sql-dialect" class="input py-1.5 px-2 w-28 text-sm">
+              <select id="sql-dialect" class="input py-1.5 px-2 text-sm" style="flex:1;min-width:0;max-width:14rem">
                 <option value="sql">Standard SQL</option>
                 <option value="mysql">MySQL</option>
                 <option value="postgresql">PostgreSQL</option>
@@ -231,53 +231,17 @@
         </div>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="what-is-sql-formatter">What is SQL Formatter?</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <p>SQL Formatter is an online tool that transforms complex or hard-to-read SQL queries into a consistent, well-structured format. It automatically adds proper indentation and line breaks to make query structure easy to understand at a glance. It also includes a Minify feature to compress formatted SQL into a single line. Whether you are developing databases, debugging queries, reviewing code, or writing documentation, this tool helps you work more efficiently with SQL.</p>
-
-          
-          
-
-          
-          
-
-          
-          
-
-          <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">Supported SQL Statements</h3>
-          <ul class="list-disc list-inside space-y-1">
-            <li>SELECT, INSERT, UPDATE, DELETE basic statements</li>
-            <li>JOIN (INNER, LEFT, RIGHT, FULL, CROSS)</li>
-            <li>Subqueries and nested SELECT</li>
-            <li>CREATE TABLE, ALTER TABLE, DROP TABLE</li>
-            <li>CREATE INDEX, CREATE VIEW</li>
-            <li>UNION, INTERSECT, EXCEPT</li>
-            <li>GROUP BY, HAVING, ORDER BY</li>
-            <li>WITH (CTE - Common Table Expression)</li>
-          </ul>
-
-          
-          
-
-          
-          
-        
-          <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">Real-World Use</h3>
-          <p>Format SQL queries is needed more often than expected. While collaborating, verifying API responses, exchanging data between systems, or during code reviews when you need a quick check, this kind of tool removes friction.</p>
-          
-          
-        
-          
-          
-</div>
-      </section>
-      
-        <nav class="tn-more" aria-label="Related reading"><h2>Related reading</h2><a href="/en/blog/image-format-guide">Image Format Comparison: JPG vs PNG vs WebP Selection Guide</a></nav>
+        <p>Paste a query and press Format or Ctrl+Enter to split it by clause. The sql-formatter library does the work; only its file is downloaded from jsDelivr on first load, and your query stays in the page.</p>
+<p>Indentation is 2 spaces, 4 spaces or Tab. Dialects are Standard SQL, MySQL, PostgreSQL, MariaDB, SQLite, SQL Server, Oracle PL/SQL and BigQuery. Turning keyword uppercase off leaves your own casing as it is and does not lowercase anything. Table and column names are never changed.</p>
+<p>Minify skips the library: it finds quoted strings first, then removes comments and extra spaces outside them.</p>
+<pre>SELECT id, name -- name
+FROM users
+WHERE status = 'active'
+  AND age &gt;= 20;</pre>
+<p>This becomes <code>SELECT id,name FROM users WHERE status='active' AND age&gt;=20;</code>, 73 characters down to 60. Text inside quotes and inside PostgreSQL <code>$$</code> blocks keeps every space. The space in <code>a - -1</code> is kept on purpose so it does not turn into a <code>--</code> comment.</p>
+<p>If formatting reports an error, check the dialect: MySQL backticks and SQL Server brackets only parse under their own dialect. Typing does not format automatically. Neither button changes what the query does, but Minify deletes comments.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More dev tools"><h2>More dev tools</h2><a href="/en/tools/dev/css-minifier">CSS Minifier</a><a href="/en/tools/dev/line-ending">Line Ending Converter</a><a href="/en/tools/dev/regex-tester">Regex Tester</a><a href="/en/tools/dev/diff-checker">Diff Checker</a><a href="/en/tools/dev/meta-tag-generator">Meta Tag Generator</a><a href="/en/tools/dev/utm-generator">UTM Link Generator</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

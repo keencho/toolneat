@@ -1,0 +1,12 @@
+<!-- lede: Read a QR code with your camera or from an uploaded image, and see the text before anything opens. -->
+<p>The Camera tab reads a QR code through your device camera, and the Upload Image tab finds a code in a saved photo or screenshot. Decoding is done in your browser by the html5-qrcode library, loaded from the unpkg CDN. Video and images are not uploaded.</p>
+<p>After a scan the decoded text appears with a Copy button. Open shows up only when the result starts with <code>http</code>.</p>
+<table><tr><th>Text inside the QR</th><th>Open button</th></tr>
+<tr><td><code>https://toolneat.com</code></td><td>Shown. Opens in a new tab.</td></tr>
+<tr><td><code>WIFI:T:WPA;S:MyWiFi;P:password123;;</code></td><td>Not shown. The network is MyWiFi and the password is whatever sits between <code>P:</code> and the next <code>;</code>, here password123.</td></tr></table>
+<p>A Wi-Fi code is only displayed, never joined.</p>
+<h2>QR codes on a screen</h2>
+<p>Pointing the camera at a monitor or another phone often fails because of moire stripes and glare. Screenshot it and use the Upload Image tab. The camera looks for a code inside a 250 x 250 square in the middle of the view and stops after the first read. Click Scan again to read another.</p>
+<p>A scratched or partly covered code is still restored, but if one of the three large corner squares is hidden it cannot be read.</p>
+<h2>Check the domain before opening</h2>
+<p>Fake QR stickers on parking signs or menus can lead to fake payment pages, so read the domain in the result first. Be careful with an odd domain claiming to be a bank, a short link that hides the destination, or <code>http://</code> asking for personal details. To make your own, use the <a href="/en/tools/life/qr-generator">QR Code Generator</a>.</p>

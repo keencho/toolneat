@@ -6,8 +6,8 @@
   <title>스네이크 - Toolneat</title>
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://toolneat.com/tools/game/snake">
-  <link rel="icon" href="/favicon.ico?v=efd170bd" sizes="any">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XFC6R4YHXS"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XFC6R4YHXS',{page_path:'/embed/snake',page_referrer:document.referrer});</script>
   <style>
@@ -34,10 +34,11 @@
       min-width: 140px;
     }
     .stats-panel {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      border-radius: 12px;
+      background: var(--tn-sunk);
+      border: 1px solid var(--tn-line);
+      border-radius: 6px;
       padding: 16px;
-      color: white;
+      color: var(--tn-ink);
     }
     .stats-panel h4 {
       font-size: 12px;
@@ -62,7 +63,7 @@
     }
     .options-panel {
       background: #1b1c1f;
-      border-radius: 12px;
+      border-radius: 6px;
       padding: 16px;
     }
     .options-panel h4 {
@@ -95,7 +96,7 @@
       transition: background 0.2s;
     }
     .toggle-switch.active {
-      background: #22c55e;
+      background: var(--tn-primary);
     }
     .toggle-switch::after {
       content: '';
@@ -121,11 +122,11 @@
       cursor: pointer;
     }
     .speed-select:focus {
-      outline: 2px solid #22c55e;
+      outline: 2px solid var(--tn-primary);
     }
     #gameCanvas {
-      border: 4px solid #22c55e;
-      border-radius: 8px;
+      border: 4px solid var(--tn-line);
+      border-radius: 6px;
       background: #1a1a2e;
       max-width: 100%;
       height: auto;
@@ -147,10 +148,11 @@
     .pause-btn {
       margin-top: 12px;
       padding: 8px 20px;
-      background: linear-gradient(135deg, #ff8a3d, #d9480f);
-      color: white;
+      background: var(--tn-primary);
+      color: var(--tn-primary-ink);
       border: none;
-      border-radius: 8px;
+      border-radius: 6px;
+      min-height: 40px;
       font-size: 14px;
       cursor: pointer;
       display: flex;
@@ -159,7 +161,7 @@
       transition: transform 0.1s;
     }
     .pause-btn:hover {
-      transform: scale(1.05);
+      opacity: 0.9;
     }
     .mobile-controls {
       display: none;
@@ -179,6 +181,7 @@
       }
     }
     @media (max-width: 640px) {
+      .pause-btn { display: none; }
       .mobile-controls {
         display: flex;
         flex-direction: column;
@@ -198,12 +201,11 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        background: linear-gradient(135deg, #22c55e, #16a34a);
-        color: white;
-        border-radius: 12px;
+        background: var(--tn-sunk);
+        color: var(--tn-ink);
+        border-radius: 6px;
         font-size: 24px;
-        border: none;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        border: 1px solid var(--tn-line);
       }
       .mobile-controls button .label {
         font-size: 10px;
@@ -211,15 +213,16 @@
         opacity: 0.9;
       }
       .mobile-controls button:active {
-        transform: scale(0.95);
-        box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        background: var(--tn-line);
       }
       .mobile-controls button.pause-mobile {
         width: 130px;
         height: 44px;
         flex-direction: row;
         gap: 6px;
-        background: linear-gradient(135deg, #ff8a3d, #d9480f);
+        background: var(--tn-primary);
+        color: var(--tn-primary-ink);
+        border-color: var(--tn-primary);
         font-size: 18px;
       }
       .mobile-controls button.pause-mobile .label {
@@ -244,7 +247,7 @@
       background: #2e3035;
       border-radius: 4px;
       font-size: 11px;
-      color: #22c55e;
+      color: var(--tn-primary);
       margin: 0 2px;
     }
   </style>
@@ -270,7 +273,7 @@
               <div id="gameOverlay" class="game-overlay">
                 <div class="text-3xl font-bold mb-2">🐍 스네이크</div>
                 <div class="text-lg mb-4" id="overlayMessage">스페이스바 또는 터치로 시작</div>
-                <button onclick="startGame()" class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-medium">시작하기</button>
+                <button onclick="startGame()" style="background:var(--tn-primary);color:var(--tn-primary-ink);min-height:40px;border-radius:6px" class="px-6 py-2 font-medium">시작하기</button>
               </div>
             </div>
             <button class="pause-btn" onclick="togglePause()">

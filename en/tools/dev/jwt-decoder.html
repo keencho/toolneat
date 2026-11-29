@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JWT Decoder - Toolneat</title>
   <meta name="description" content="Decode and analyze JWT (JSON Web Tokens) online for free. View Header, Payload, and Signature components separately with human-readable claim information including expiration, issued time, and permissions. Verify signature validity with your secret key.">
@@ -30,7 +30,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
 
   <!-- JS -->
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
@@ -206,7 +206,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/dev">Dev tools</a></nav>
         <h1>JWT Decoder</h1>
-        <p class="tn-lede">Decode JSON Web Tokens (JWT) to view the Header, Payload, and Signature. Easily check token expiration and claim information.</p>
+        <p class="tn-lede">Paste a JWT to expand its header and payload and see how long until it expires.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -326,107 +326,33 @@
         </div>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
+        <p>A JWT is a token in three parts split by two dots. The first two parts are not encrypted; they are JSON written in Base64URL. The tool decodes them the moment you paste, and if you enter a secret key it checks an HMAC signature in this browser. The token is not sent anywhere.</p>
 
-          <h3 class="text-lg font-bold mt-8 mb-2">About a JWT (JSON Web Token)</h3>
-          <p>JWT is an open standard (RFC 7519) for securely transmitting JSON-formatted data between parties. It is widely used for authentication, authorization, and information exchange in web applications. A JWT consists of three parts separated by dots: Header (algorithm info), Payload (actual data/claims), and Signature (integrity check). The server verifies the signature with a secret key to confirm the token has not been tampered with. During API development and debugging, you frequently need to inspect token contents to diagnose authentication issues. This tool lets you instantly view the Header and Payload without manually performing Base64 decoding. It also automatically checks expiration status, significantly reducing the time spent troubleshooting token-related problems.</p>
+<h2 id="decoding-the-sample-token">Decoding the sample token</h2>
+<table>
+<tbody><tr><th>Part</th><th>Raw text (start)</th><th>Decoded</th></tr>
+<tr><td>Header</td><td><code>eyJhbGciOiJIUzI1NiIs...</code></td><td><code>{"alg": "HS256", "typ": "JWT"}</code></td></tr>
+<tr><td>Payload</td><td><code>eyJzdWIiOiIxMjM0NTY3...</code></td><td><code>{"sub": "1234567890", "name": "John Doe", "iat": 1516239022}</code></td></tr>
+<tr><td>Signature</td><td><code>SflKxwRJSMeKKF2QT4fw...</code></td><td>Shown as is, not decoded</td></tr>
+</tbody></table>
+<p>Next to <code>iat</code> you see a readable time converted to your device's time zone. This token has no <code>exp</code>, so the status reads "no expiry". Enter <code>your-256-bit-secret</code> as the Secret Key and press Verify to see the signature match; change one character and it will not.</p>
 
-          <h3 class="text-lg font-bold mt-8 mb-2">How It Works</h3>
-          <p>The JWT Decoder splits the input token string into three parts using the dot (.) delimiter. The Header and Payload are each Base64URL-encoded, so the tool converts them to standard Base64, decodes them with <code>atob()</code>, and parses the result with <code>JSON.parse()</code>. Base64URL differs from standard Base64 by replacing + with -, / with _, and omitting padding characters (=). The third part, the Signature, is a hash generated using the algorithm specified in the Header and the secret key. During signature verification, the tool uses the Web Crypto API to recompute the signature with HMAC-SHA256/384/512 and compares it byte-by-byte against the original. Time-related claims like exp, iat, and nbf are automatically converted from Unix timestamps to human-readable date formats and compared against the current time to determine the token's validity status.</p>
+<h2 id="how-the-status-line-is-chosen">How the status line is chosen</h2>
+<p>The tool compares <code>exp</code> and <code>nbf</code> with the current time and shows the first row that matches.</p>
+<table>
+<tbody><tr><th>Condition</th><th>Status</th></tr>
+<tr><td><code>exp</code> is in the past</td><td>Expired (2 days 3 hours ago)</td></tr>
+<tr><td><code>nbf</code> is in the future</td><td>Not yet valid (nbf)</td></tr>
+<tr><td><code>exp</code> is in the future</td><td>Valid (45 minutes left)</td></tr>
+<tr><td>No <code>exp</code></td><td>No expiry</td></tr>
+</tbody></table>
+<p>"Valid" here is only about time. The signature is checked only when you press Verify. The status is computed at the moment you decode, so press Decode again if the page has been open a while. An <code>exp</code> far in the future usually means the token used milliseconds; JWT times are in seconds.</p>
 
-          <h3 class="text-lg font-bold mt-8 mb-2">User Guide</h3>
-          <ol class="list-decimal pl-5 space-y-1.5">
-            <li>Paste your JWT token string into the input field. It will auto-decode when pasted from the clipboard.</li>
-            <li>Click the "Decode" button to see the Header, Payload, and Signature displayed as formatted JSON.</li>
-            <li>Check the token status indicator to see whether the token is currently valid or expired.</li>
-            <li>Review the claims detail section for each claim's key, value, and meaning.</li>
-            <li>To verify the signature, enter the secret key and click the "Verify" button.</li>
-          </ol>
-
-          <h3 class="text-lg font-bold mt-8 mb-2">Core Features</h3>
-          <ul class="list-disc pl-5 space-y-1.5">
-            <li>Splits JWT tokens into Header, Payload, and Signature with formatted JSON display</li>
-            <li>Automatically detects token status: valid, expired, or not yet valid</li>
-            <li>Shows remaining validity time or how long ago the token expired</li>
-            <li>Explains registered claims (sub, iss, aud, exp, iat, nbf, jti) with descriptions</li>
-            <li>Verifies HMAC-based signatures (HS256, HS384, HS512)</li>
-            <li>Auto-decodes on paste for a fast workflow</li>
-          </ul>
-
-          <h3 class="text-lg font-bold mt-8 mb-2">When This Comes in Handy</h3>
-          <ul class="list-disc pl-5 space-y-1.5">
-            <li>Quickly inspecting the payload of an authentication token during API development</li>
-            <li>Debugging token expiration times or checking validity periods</li>
-            <li>Analyzing the claim structure of JWTs received from third-party services</li>
-            <li>Examining access tokens issued during OAuth 2.0 flows</li>
-            <li>Verifying the signing algorithm is correct and validating with a secret key</li>
-          </ul>
-
-          <h3 class="text-lg font-bold mt-8 mb-2">Common Questions</h3>
-          <div class="space-y-3">
-            <div>
-              <h4 class="font-semibold text-gray-800 dark:text-gray-200">Q: Can anyone read a JWT since it is only Base64-encoded?</h4>
-              <p class="text-gray-500 dark:text-gray-400 mt-1">Yes, the Header and Payload of a JWT can be decoded by anyone. This is by design. The security of a JWT relies on the signature, not on hiding the payload. Never include sensitive information like passwords in a JWT.</p>
-            </div>
-            <div>
-              <h4 class="font-semibold text-gray-800 dark:text-gray-200">Q: What do the claims exp, iat, and nbf mean?</h4>
-              <p class="text-gray-500 dark:text-gray-400 mt-1">exp (Expiration) is when the token expires, iat (Issued At) is when it was created, and nbf (Not Before) is when it becomes valid. All are expressed as Unix timestamps in seconds. This tool converts these values into human-readable dates for convenience.</p>
-            </div>
-            <div>
-              <h4 class="font-semibold text-gray-800 dark:text-gray-200">Q: What is the difference between RS256 and HS256?</h4>
-              <p class="text-gray-500 dark:text-gray-400 mt-1">HS256 is a symmetric algorithm that uses the same secret key for both signing and verification. RS256 is an asymmetric algorithm that signs with a private key and verifies with a public key. This tool supports verification for HMAC-based algorithms (HS256/384/512) only.</p>
-            </div>
-            <div>
-              <h4 class="font-semibold text-gray-800 dark:text-gray-200">Q: What are sub, iss, and aud claims used for?</h4>
-              <p class="text-gray-500 dark:text-gray-400 mt-1">sub (Subject) identifies the principal the token represents (usually a user ID), iss (Issuer) identifies who issued the token, and aud (Audience) specifies the intended recipients. All are optional but recommended for proper security and token management.</p>
-            </div>
-            <div>
-              <h4 class="font-semibold text-gray-800 dark:text-gray-200">Q: Can I decode a token after it has expired?</h4>
-              <p class="text-gray-500 dark:text-gray-400 mt-1">Yes, expiration does not prevent decoding. You can always view the contents of any JWT regardless of its validity. Expiration determines whether a server should accept the token, not whether it can be read.</p>
-            </div>
-            <div>
-              <h4 class="font-semibold text-gray-800 dark:text-gray-200">Q: What does a failed signature verification mean?</h4>
-              <p class="text-gray-500 dark:text-gray-400 mt-1">It means either the secret key you entered does not match the one used to create the token, or the token contents may have been tampered with. A token with a failed signature should not be trusted.</p>
-            </div>
-            <div>
-              <h4 class="font-semibold text-gray-800 dark:text-gray-200">Q: What is the jti claim?</h4>
-              <p class="text-gray-500 dark:text-gray-400 mt-1">jti (JWT ID) is a unique identifier for the token. It is used to prevent token replay attacks. Servers can track used jti values to block reuse of the same token.</p>
-            </div>
-            <div>
-              <h4 class="font-semibold text-gray-800 dark:text-gray-200">Q: Is my token or secret key sent anywhere?</h4>
-              <p class="text-gray-500 dark:text-gray-400 mt-1">No. All decoding and signature verification happens entirely in your browser. Your tokens and keys are never transmitted to any server, so you can use this tool with confidence.</p>
-            </div>
-          </div>
-          <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">Decoding Is Not Verification</h3>
-          <p>It is worth being precise about what this tool does. Decoding simply reverses the Base64URL encoding so you can read the Header and Payload -- anyone can do it, no secrets required. Verification is a separate cryptographic step: the signature is recomputed from the Header and Payload using the secret key and compared with the signature attached to the token. Only a successful verification tells you the token is authentic and untampered. A decoded payload that "looks right" proves nothing by itself, because an attacker can craft a token with any claims they like; what they cannot do without the key is produce a valid signature. So treat the decode view as a reading aid for debugging, and treat the Verify button (or your server's middleware) as the actual security check. And a firm rule: never paste a production signing secret into any online tool. Everything here runs locally in your browser, but building the habit of using test keys for experimentation costs nothing and protects you everywhere else.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">Real-World Debugging Scenarios</h3>
-          <p><strong>The sudden 401:</strong> A request that worked ten minutes ago now returns 401 Unauthorized. Paste the bearer token from the request header into the decoder and look at the status banner first -- an expired <code>exp</code> claim is by far the most common culprit, and the tool shows exactly how long ago it lapsed. If the token is still valid, compare <code>iss</code> and <code>aud</code> against what the server expects; a token minted by the staging identity provider being sent to production fails in exactly this quiet way.</p>
-          <p><strong>Missing permissions after login:</strong> When a user authenticates successfully but gets 403 errors on specific endpoints, decode their access token and inspect the custom claims -- roles, scopes, or tenant IDs. Nine times out of ten the claim your authorization middleware checks is either absent, misspelled, or nested differently than the code assumes. Seeing the actual JSON removes all guesswork.</p>
-          <p><strong>Sanity-checking token lifetimes:</strong> After changing token issuance code, decode a freshly issued token and subtract <code>iat</code> from <code>exp</code>. If you configured a 15-minute lifetime but the difference comes out to 900,000 instead of 900, someone wrote milliseconds where the spec expects seconds — and you have caught it before your users did. The same check catches millisecond timestamps accidentally written where seconds belong, which show up here as dates thousands of years in the future.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">Handling Tokens and Secrets Safely</h3>
-          <p>A JWT is a credential. Whoever holds a valid access token can act as its subject until it expires, so tokens deserve the same care as passwords even though their contents are readable. A few practices worth adopting: keep access token lifetimes short and rely on refresh tokens for longevity; avoid logging full tokens in application logs (log the <code>jti</code> or a truncated prefix instead); and never commit tokens captured during debugging into version control or paste them into shared chat channels. On the payload side, remember that everything you put in a claim is visible to the client and to anyone who intercepts the token over a misconfigured connection -- user IDs and roles are fine, but email addresses are borderline and anything more sensitive belongs server-side. Finally, be suspicious of any token whose Header reports <code>"alg": "none"</code> or an algorithm your server does not explicitly allow; accepting attacker-chosen algorithms is one of the oldest and most damaging JWT implementation mistakes.</p>
-
-          
-          
-
-          
-          
-        </div>
-          
-          
-
-      </section>
-      
-        <nav class="tn-more" aria-label="Related tools"><h2>Related tools</h2><a href="/en/tools/life/qr-scanner">QR Code Scanner</a></nav>
-        <nav class="tn-more" aria-label="Related reading"><h2>Related reading</h2><a href="/en/blog/jwt-explained">Understanding JWT Tokens: The Core of Web Authentication</a></nav>
+<h2 id="when-decoding-or-verifying-fails">When decoding or verifying fails</h2>
+<p>There must be exactly two dots. A token missing its end, or one with four dots, is an encrypted JWE. A leading <code>Bearer </code> or surrounding quotes cause an <code>Invalid Base64 encoding</code> error, and a value that is not a JWT, such as a session cookie, produces a JSON error.</p>
+<p>Only HS256, HS384 and HS512 can be verified. RS256 and ES256 need a public key, so you can only read their contents. The secret is used exactly as typed, as UTF-8, so a server that Base64-decodes its key will give a different result. An unexpired token is a working login, so be careful when sharing your screen. A signature proves the payload was not altered but does not hide it, so keep passwords out of the payload. To make a test token, use the <a href="/en/tools/dev/jwt-generator">JWT generator</a>.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More dev tools"><h2>More dev tools</h2><a href="/en/tools/dev/password-generator">Password Generator</a><a href="/en/tools/dev/cron-generator">Cron Expression Generator</a><a href="/en/tools/dev/gradient-generator">Gradient Generator</a><a href="/en/tools/dev/json-formatter">JSON Formatter</a><a href="/en/tools/dev/color-converter">Color Converter</a><a href="/en/tools/dev/color-palette">Color Palette Extractor</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

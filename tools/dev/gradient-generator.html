@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -108,7 +108,7 @@
         <div class="card">
           <div id="preview" class="preview-box mb-6"></div>
           <div class="bg-gray-900 rounded-xl p-4 mb-4">
-            <code id="css-code" class="text-green-400 text-sm break-all"></code>
+            <code id="css-code" class="text-sm break-all" style="color:var(--tn-ink)"></code>
           </div>
           <button id="copy-btn" class="btn btn-primary w-full">CSS 복사</button>
         </div>
@@ -160,55 +160,22 @@
         </div>
       </div>
         </div></div>
-      <nav class="tn-tocline" aria-label="이 페이지에서"><span>이 페이지에서</span><a href="#방향-버튼이-만드는-각도">방향 버튼이 만드는 각도</a><a href="#radial-탭과-색-추가">Radial 탭과 색 추가</a><a href="#파랑과-노랑-사이가-회색이-되는-이유">파랑과 노랑 사이가 회색이 되는 이유</a><a href="#만든-그라데이션이-생각과-다를-때">만든 그라데이션이 생각과 다를 때</a><a href="#자주-묻는-질문">자주 묻는 질문</a></nav>
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">toolneat에서 만들고 직접 확인했어요. 마지막 확인 2026년 11월 29일</p>
-        <p>그라데이션 생성기는 고른 색을 같은 간격으로 늘어놓아 CSS <code>background</code> 한 줄로 적어 줘요. 미리보기와 코드는 이 페이지 안에서 바로 바뀌고, 다 만들면 CSS 복사 버튼으로 가져가면 돼요.</p>
-
-<h2 id="방향-버튼이-만드는-각도">방향 버튼이 만드는 각도</h2>
-<p>Linear 탭에는 방향 버튼 8개와 0부터 360까지 움직이는 각도 슬라이더가 있어요. 방향 버튼을 누르면 슬라이더가 그 각도로 옮겨 가고, 코드에는 늘 <code>deg</code> 숫자로 적혀요. 처음 열면 90도, 색은 <code>#667eea</code>와 <code>#764ba2</code>예요.</p>
+        <p>고른 색을 같은 간격으로 늘어놓아 CSS <code>background</code> 한 줄로 적어 줘요. 미리보기와 코드는 이 페이지 안에서 바로 바뀌고, 다 만들면 Copy CSS로 가져가세요. conic-gradient는 만들지 않아요.</p>
+<p>Linear 탭에는 방향 버튼 8개와 0~360 각도 슬라이더가 있어요. 처음 값은 90도, 색은 <code>#667eea</code>와 <code>#764ba2</code>예요.</p>
 <table>
-<tbody><tr><th>누른 방향</th><th>각도</th><th>만들어지는 코드</th></tr>
+<tbody><tr><th>누른 방향</th><th>각도</th><th>코드</th></tr>
 <tr><td>위쪽</td><td>0</td><td><code>linear-gradient(0deg, #667eea, #764ba2)</code></td></tr>
 <tr><td>오른쪽 (처음 값)</td><td>90</td><td><code>linear-gradient(90deg, #667eea, #764ba2)</code></td></tr>
 <tr><td>오른쪽 아래</td><td>135</td><td><code>linear-gradient(135deg, #667eea, #764ba2)</code></td></tr>
 <tr><td>아래쪽</td><td>180</td><td><code>linear-gradient(180deg, #667eea, #764ba2)</code></td></tr>
 <tr><td>왼쪽 위</td><td>315</td><td><code>linear-gradient(315deg, #667eea, #764ba2)</code></td></tr>
 </tbody></table>
-<p>각도는 첫 색에서 마지막 색으로 흘러가는 방향이에요. 0도는 아래에서 위로, 90도는 왼쪽에서 오른쪽으로 가고, 숫자가 커질수록 시계 방향으로 돌아요. 그래서 180도는 위가 첫 색, 아래가 마지막 색이에요.</p>
-<p>정사각형이 아닌 상자에서는 <code>135deg</code>와 <code>to bottom right</code>가 조금 달라요. <code>to bottom right</code>는 상자 모서리를 향해 각도를 맞추고, <code>135deg</code>는 상자 모양과 상관없이 대각선 45도로 고정돼요. 가로로 긴 배너에서 모서리 끝까지 정확히 이어야 한다면 복사한 코드의 각도를 키워드로 바꿔 쓰세요.</p>
-
-<h2 id="radial-탭과-색-추가">Radial 탭과 색 추가</h2>
-<p>Radial 탭으로 바꾸면 각도 대신 원형과 타원형 중 하나를 골라요. 처음에는 원형이고, 코드는 <code>radial-gradient(circle, #667eea, #764ba2)</code>처럼 나와요. 가운데에서 첫 색이 시작해 바깥으로 마지막 색이 퍼져요. 타원형은 상자 비율을 따라 가로나 세로로 늘어나요.</p>
-<p>색은 + 색상 추가 버튼으로 늘릴 수 있어요. 새 칸은 흰색 <code>#ffffff</code>로 들어오니 색상 칸이나 글자 칸에서 바꿔 주세요. 글자 칸은 <code>#</code>과 6자리 HEX만 받아요. 색이 세 개 이상이면 각 칸 옆에 × 버튼이 생겨서 지울 수 있고, 두 개일 때는 지울 수 없어요.</p>
-<p>아래 프리셋 6개는 두 가지 색으로 된 조합이에요. 누르면 색만 바뀌고 고른 각도나 모양은 그대로 남아요. 색 값을 HSL로 바꿔 밝기를 맞추고 싶다면 <a href="/tools/dev/color-converter">색상 변환기</a>에서 다듬은 HEX를 가져와 넣으면 돼요.</p>
-
+<p>0도는 아래에서 위로, 90도는 왼쪽에서 오른쪽으로 가고, 숫자가 커질수록 시계 방향으로 돌아요. 정사각형이 아닌 상자에서 <code>135deg</code>는 대각선 45도로 고정이고 <code>to bottom right</code>는 모서리를 향해요. 모서리까지 정확히 이으려면 키워드로 바꿔 쓰세요.</p>
 <h2 id="파랑과-노랑-사이가-회색이-되는-이유">파랑과 노랑 사이가 회색이 되는 이유</h2>
-<p>브라우저는 기본으로 sRGB 숫자를 그대로 반씩 섞어요. <code>#0000ff</code>와 <code>#ffff00</code>을 이으면 가운데가 R, G, B 모두 128 안팎인 회색이 돼요. 색상환에서 맞은편에 있는 색일수록 가운데가 탁해져요.</p>
-<table>
-<tbody><tr><th>색 조합</th><th>가운데 색</th><th>고치는 방법</th></tr>
-<tr><td><code>#0000ff</code>, <code>#ffff00</code></td><td>회색 (<code>#808080</code> 근처)</td><td>색 추가로 가운데에 <code>#00c0c0</code> 같은 청록을 넣어요</td></tr>
-<tr><td><code>#ff0000</code>, <code>#00ff00</code></td><td>어두운 올리브색</td><td>가운데에 노랑 <code>#ffff00</code>을 넣어요</td></tr>
-<tr><td><code>#667eea</code>, <code>#764ba2</code></td><td>자연스러운 보라</td><td>가까운 색끼리라 그대로 써도 돼요</td></tr>
-</tbody></table>
-
-<h2 id="만든-그라데이션이-생각과-다를-때">만든 그라데이션이 생각과 다를 때</h2>
-<table>
-<tbody><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td>색이 바뀌는 지점을 옮기고 싶어요</td><td>이 도구는 색을 같은 간격으로만 놓아요. 복사한 코드에서 <code>#667eea 20%</code>처럼 색 뒤에 위치를 직접 적어 주세요.</td></tr>
-<tr><td>줄무늬처럼 끊긴 경계를 만들고 싶어요</td><td>코드에서 두 색에 같은 위치를 주면 돼요. <code>#f00 50%, #00f 50%</code>처럼요.</td></tr>
-<tr><td>글자 칸에 색을 넣었는데 반영이 안 돼요</td><td><code>#</code>까지 7글자를 다 써야 반영돼요. 3자리 HEX나 <code>rgb()</code>는 받지 않아요.</td></tr>
-<tr><td>넓은 화면에서 계단처럼 끊겨 보여요</td><td>비슷한 색을 넓게 이을 때 생기는 밴딩이에요. 두 색의 차이를 조금 키우거나 가운데 색을 하나 더 넣어 보세요.</td></tr>
-<tr><td>그라데이션 위 글자가 한쪽에서 안 읽혀요</td><td>가장 밝은 끝과 가장 어두운 끝을 각각 <a href="/tools/dev/color-contrast">색상 대비 검사기</a>에 넣어 확인하세요.</td></tr>
-</tbody></table>
-
-<h2 id="자주-묻는-질문">자주 묻는 질문</h2>
-<div class="tn-qa">
-<details open=""><summary>글자에도 그라데이션을 넣을 수 있나요?</summary><p>복사한 <code>background</code>에 <code>background-clip: text</code>와 <code>color: transparent</code>를 더하면 글자 모양으로 잘려 보여요. 이 도구의 미리보기는 상자 배경으로만 보여 줘요.</p></details>
-<details><summary>conic-gradient도 만들 수 있나요?</summary><p>여기서는 linear와 radial 두 가지만 만들어요.</p></details>
-<details><summary>이미지 배경보다 무엇이 좋은가요?</summary><p>파일을 따로 내려받지 않고 코드 한 줄로 그려져요. 화면 크기가 바뀌어도 늘 선명해요.</p></details>
-</div>
+<p>브라우저는 sRGB 숫자를 그대로 반씩 섞어서, <code>#0000ff</code>와 <code>#ffff00</code>을 이으면 가운데가 R, G, B 모두 128 안팎인 회색이 돼요. <code>#ff0000</code>과 <code>#00ff00</code>은 어두운 올리브색이 돼요. 가운데에 <code>#00c0c0</code>이나 <code>#ffff00</code> 같은 색을 하나 더 넣으면 해결돼요. 색 추가 버튼으로 늘리고, 새 칸은 흰색으로 들어와요. 두 개일 때는 지울 수 없고 글자 칸은 <code>#</code>과 6자리 HEX만 받아요.</p>
+<p>Radial 탭은 원형과 타원형 중 골라요. 색이 바뀌는 위치는 같은 간격으로만 놓여서, 위치를 옮기거나 줄무늬를 만들려면 복사한 코드에 <code>#667eea 20%</code>, <code>#f00 50%, #00f 50%</code>처럼 직접 적어요. 그라데이션 위 글자는 가장 밝은 끝과 어두운 끝을 <a href="/tools/dev/color-contrast">색상 대비 검사기</a>에 넣어 보세요.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="다른 개발 도구"><h2>다른 개발 도구</h2><a href="/tools/dev/json-formatter">JSON 포매터</a><a href="/tools/dev/color-converter">색상 변환기</a><a href="/tools/dev/color-palette">색상 팔레트 추출</a><a href="/tools/dev/timestamp-converter">타임스탬프 변환기</a><a href="/tools/dev/yaml-json">YAML ↔ JSON 변환</a><a href="/tools/dev/markdown-preview">마크다운 미리보기</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>광고</span><div></div></div></aside>
       </div>

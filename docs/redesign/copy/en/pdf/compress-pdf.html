@@ -1,0 +1,32 @@
+<!-- lede: Shrink a PDF with one quality slider, right in your browser. -->
+<p>This tool draws each page to a canvas, saves it as a JPEG, and builds a new PDF from those images. Page drawing uses pdf.js and the new file is assembled by pdf-lib. Both libraries are downloaded from a CDN, but your file never leaves the page.</p>
+
+<h2>What the slider does</h2>
+<p>Compression Quality runs from 10% to 100% and starts at 70%. The value is used directly as the JPEG quality, and it also changes how large each page is drawn. For an A4 page:</p>
+<table>
+<tr><th>Slider</th><th>Draw scale</th><th>Image size for one A4 page</th></tr>
+<tr><td>10% to 49%</td><td>1x</td><td>about 595 x 841 px (72 dpi)</td></tr>
+<tr><td>50% to 100%</td><td>1.5x</td><td>about 892 x 1262 px (108 dpi)</td></tr>
+</table>
+<p>The paper size of the result matches the original either way. The jump between 49% and 50% is why small text and file size change so sharply there.</p>
+
+<h2>What you lose by compressing</h2>
+<p>Every page in the result is a single JPEG picture, so the page looks the same but the file behaves differently.</p>
+<table>
+<tr><th>In the original</th><th>In the compressed file</th></tr>
+<tr><td>Selecting, copying, searching text</td><td>Gone. The text is now part of the picture.</td></tr>
+<tr><td>Links and bookmarks</td><td>Links keep their look but do not click. Bookmarks are removed.</td></tr>
+<tr><td>Form fields</td><td>Filled values are flattened into the image.</td></tr>
+<tr><td>Password protection</td><td>Protected files cannot be read at all.</td></tr>
+</table>
+<p>Keep the original and send the compressed copy. The result is named after the original with <code>_compressed</code> added.</p>
+
+<h2>Hitting an upload limit</h2>
+<p>If a form accepts only 5 MB, compress at 70% first. The result screen shows the original size, the new size, and the percentage saved. If it is still too big, click "New File", upload the same original again, and try 60%, then 50%. Dropping to 49% shrinks the file much more, but check that the text is still readable. Lowering the value on the original gives better quality than compressing a compressed file again.</p>
+<p>If it says the file grew, the PDF was already light and text-based, so converting it to pictures made it bigger. Use the original. Files over 50 MB are refused; split them with <a href="/en/tools/pdf/split-pdf">Split PDF</a> and compress each part.</p>
+
+<h2>Scans versus text PDFs</h2>
+<div class="tn-qa">
+  <details open><summary>Which shrinks more, a scan or a Word export?</summary><p>Scans and photo-heavy files shrink a lot because they hold large images. A text-based PDF saved straight from Word barely changes and can even grow.</p></details>
+  <details><summary>Can I compress several files at once?</summary><p>One file at a time. When it finishes, click "New File" to load the next one.</p></details>
+</div>

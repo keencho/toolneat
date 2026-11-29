@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JSON CSV Converter - Toolneat</title>
   <meta name="description" content="Convert between JSON and CSV formats easily. Transform JSON arrays to CSV or CSV files to JSON arrays. Supports drag &amp; drop and clipboard copy.">
@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -100,7 +100,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/dev">Dev tools</a></nav>
         <h1>JSON CSV Converter</h1>
-        <p class="tn-lede">Convert between JSON and CSV formats.</p>
+        <p class="tn-lede">Convert a JSON array to a CSV table, or CSV back to a JSON array, with a delimiter you choose.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -164,35 +164,23 @@
         <div id="error-msg" class="hidden p-3 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-lg text-sm"></div>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <h3 class="text-base font-bold text-gray-800 dark:text-gray-200 mt-6 mb-2">Understanding JSON CSV Converter</h3>
-          <p>JSON and CSV are two of the most common data formats. JSON (JavaScript Object Notation) supports nested structures and is widely used in APIs and configuration files. CSV (Comma-Separated Values) represents tabular data as plain text and is the standard import/export format for spreadsheets and data analysis tools. This converter handles the transformation between these two formats seamlessly. When converting JSON to CSV, object keys become column headers and each object becomes a row. When converting CSV to JSON, each row becomes a JSON object with column headers as keys.</p>
-
-          
-
-          
-
-          
-          
-
-          
-          
-
-          
-          
-        
-          </div>
-      </section>
-        
-      
-        <nav class="tn-more" aria-label="Related tools"><h2>Related tools</h2><a href="/en/tools/dev/xml-json">XML to JSON Converter</a><a href="/en/tools/dev/color-converter">Color Converter</a></nav>
-        <nav class="tn-more" aria-label="Related reading"><h2>Related reading</h2><a href="/en/blog/json-yaml-xml">JSON vs YAML vs XML: When to Use What?</a></nav>
+        <p>The keys of the first JSON object become the CSV header, and each object becomes one row. Going the other way, each CSV row becomes an object in a JSON array indented by 2 spaces. Conversion happens in the page. The direction switches by file extension.</p>
+<pre><code>[{"id":1,"name":"Kim","tags":["a","b"],"addr":{"city":"Seoul"},"memo":"15\" monitor","ok":false,"x":null},
+ {"id":2,"name":"Lee","phone":"010"}]</code></pre>
+<table>
+<tbody><tr><th>Column</th><th>First-row value</th><th>Why</th></tr>
+<tr><td><code>id</code>, <code>name</code></td><td><code>1</code>, <code>Kim</code></td><td>Copied as is</td></tr>
+<tr><td><code>tags</code></td><td><code>"a,b"</code></td><td>Arrays are joined with commas, then quoted because of the comma</td></tr>
+<tr><td><code>addr</code></td><td><code>[object Object]</code></td><td>Objects are not flattened</td></tr>
+<tr><td><code>memo</code></td><td><code>"15"" monitor"</code></td><td>Double quotes inside a value are doubled</td></tr>
+<tr><td><code>ok</code>, <code>x</code></td><td><code>false</code>, empty</td><td><code>null</code> becomes empty</td></tr>
+</tbody></table>
+<p>The header comes from the first object only. The second object's <code>phone</code> gets no column, and <code>010</code> is dropped without a warning, so put the object with the most keys first. Flatten nested objects yourself, for example <code>"addr_city":"Seoul"</code>.</p>
+<h2 id="csv-to-json">CSV to JSON</h2>
+<p>Cells that look like numbers become numbers; everything else stays a string. <code>007</code> turns into <code>7</code> and loses its leading zero, <code>1e3</code> becomes <code>1000</code>, <code>true</code> stays the string <code>"true"</code>, and an empty cell becomes <code>""</code>. Excel may strip leading zeros from exported IDs, so import that column as text.</p>
+<p>CSV is cut into lines first, so a line break inside quotes is not understood. Turning First Row as Header off names columns <code>col1</code>, <code>col2</code>. If Korean text looks garbled in Excel, import with UTF-8; if everything lands in one column, set Delimiter to <code>;</code>. Downloads are <code>converted.csv</code> or <code>converted.json</code>. For YAML, feed the JSON to the <a href="/en/tools/dev/yaml-json">YAML JSON converter</a>.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More dev tools"><h2>More dev tools</h2><a href="/en/tools/dev/js-minifier">JavaScript Minifier</a><a href="/en/tools/dev/html-minifier">HTML Minifier</a><a href="/en/tools/dev/robots-txt">Robots.txt Generator</a><a href="/en/tools/dev/og-preview">Open Graph Preview</a><a href="/en/tools/dev/box-shadow">Box Shadow Generator</a><a href="/en/tools/dev/text-escape">Text Escape</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

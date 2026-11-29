@@ -294,7 +294,8 @@ main.tn-page { padding-bottom: 24px; }
 .tn-doc ul, .tn-doc ol { margin: 0 0 16px; padding-left: 1.4em; }
 .tn-doc ul { list-style: disc; } .tn-doc ol { list-style: decimal; }
 .tn-doc li { margin: 4px 0; } .tn-doc li::marker { color: var(--tn-dim); }
-.tn-doc ul.list-inside, .tn-doc ol.list-inside { padding-left: 0; }
+/* 예전 글의 list-inside 는 번호가 왼쪽 끝에 붙어 보여서 일반 목록처럼 바깥 들여쓰기로 */
+.tn-doc ul.list-inside, .tn-doc ol.list-inside { padding-left: 1.4em; list-style-position: outside; }
 .tn-doc figure { margin: 24px 0; }
 .tn-doc blockquote { margin: 16px 0; padding: 12px 16px; background: var(--tn-sunk); border-radius: var(--tn-r1); color: var(--tn-dim); }
 .tn-article { padding-top: 36px; padding-bottom: 48px; font-size: 1.0625rem; line-height: 1.8; }
@@ -379,3 +380,19 @@ html[data-ads="on"] .tn-rail .tn-ad { display: block; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
 }
+
+/* ───────── 2026-11-29 모바일 검수 반영 ───────── */
+/* 다크에서 체크박스·선택칸·날짜 입력이 흰 칸으로 남지 않게 */
+html.dark { color-scheme: dark; }
+/* 알림: 다크에서 흰 덩어리로 번쩍이지 않게 */
+html.dark .tn-toast { background: #2e3035; color: #eeeeeb; border: 1px solid var(--tn-line); }
+/* 본문 표: 휴대폰에서 칸이 잘리지 않게 가로로 밀어 보기 */
+@media (max-width: 640px) {
+  .tn-doc table, .tn-article table, .prose table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tn-doc th, .tn-doc td { padding: 8px 10px; }
+}
+/* 도구 화면 안의 그림자 덩어리 제거 (디자인 금지 목록) */
+.tn-solo .shadow, .tn-solo .shadow-sm, .tn-solo .shadow-md, .tn-solo .shadow-lg, .tn-solo .shadow-xl, .tn-solo .shadow-2xl { box-shadow: none !important; }
+/* 목차 줄이 없는 페이지에서도 도구 상자와 설명 글 사이를 띄운다 (목차 줄이 있으면 그 여백을 쓴다) */
+.tn-body { margin-top: 36px; }
+.tn-tocline + .tn-body { margin-top: 0; }

@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lottery Number Generator - Toolneat</title>
   <meta name="description" content="Generate random Korean Lotto 6/45 numbers online. Randomly draw 6 unique numbers from 1-45 without duplicates. Generate multiple games at once (up to 10) with option to exclude specific numbers. Uses fair random number generation.">
@@ -30,7 +30,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
 
   <!-- JS -->
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
@@ -267,6 +267,16 @@
         padding: 16px;
       }
     }
+  .lottery-ball{box-shadow:none;text-shadow:none}
+    .lottery-ball::before{display:none}
+    .lottery-ball.ball-yellow{background:#f59e0b}
+    .lottery-ball.ball-blue{background:#2563eb}
+    .lottery-ball.ball-red{background:#dc2626}
+    .lottery-ball.ball-gray{background:#74777d}
+    .lottery-ball.ball-green{background:#16a34a}
+    .lottery-ball.bonus{box-shadow:none;border:3px solid #fbbf24}
+  .balls-container{background:var(--tn-sunk)!important;border:1px solid var(--tn-line);border-radius:6px!important}
+    .btn-generate:hover:not(:disabled){transform:none;box-shadow:none;filter:brightness(1.08)}
   </style>
 <script type="application/ld+json">
 {
@@ -347,7 +357,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/life">Life tools</a></nav>
         <h1>Lottery Number Generator</h1>
-        <p class="tn-lede">Generate your lucky lottery numbers. Randomly pick 6 numbers from 1 to 45 plus a bonus number.</p>
+        <p class="tn-lede">Draw six non-repeating numbers from 1 to 45 plus a bonus ball, with the last five draws kept.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -399,67 +409,42 @@
         <h3 class="font-medium text-blue-800 dark:text-blue-300 mb-2">Ball Color Guide</h3>
         <div class="flex flex-wrap gap-4 text-sm text-blue-700 dark:text-blue-400">
           <span class="flex items-center gap-2">
-            <span class="w-4 h-4 rounded-full bg-gray-100 dark:bg-gray-800"></span>
+            <span class="w-4 h-4 rounded-full" style="background:#f59e0b;flex-shrink:0"></span>
             1-10
           </span>
           <span class="flex items-center gap-2">
-            <span class="w-4 h-4 rounded-full bg-gray-100 dark:bg-gray-800"></span>
+            <span class="w-4 h-4 rounded-full" style="background:#2563eb;flex-shrink:0"></span>
             11-20
           </span>
           <span class="flex items-center gap-2">
-            <span class="w-4 h-4 rounded-full bg-gray-100 dark:bg-gray-800"></span>
+            <span class="w-4 h-4 rounded-full" style="background:#dc2626;flex-shrink:0"></span>
             21-30
           </span>
           <span class="flex items-center gap-2">
-            <span class="w-4 h-4 rounded-full bg-gray-100 dark:bg-gray-800"></span>
+            <span class="w-4 h-4 rounded-full" style="background:#74777d;flex-shrink:0"></span>
             31-40
           </span>
           <span class="flex items-center gap-2">
-            <span class="w-4 h-4 rounded-full bg-gray-100 dark:bg-gray-800"></span>
+            <span class="w-4 h-4 rounded-full" style="background:#16a34a;flex-shrink:0"></span>
             41-45
           </span>
         </div>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-[#4F8A5B] dark:text-[#86BA92] mb-4" id="what-is-the-lottery-number-generator">What is the Lottery Number Generator?</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <p>The Lottery Number Generator randomly picks 6 winning numbers and 1 bonus number from 1 to 45 following the rules of the Korean Lotto 6/45 game. Instead of spending time choosing numbers yourself, you can get a fully random combination with a single click.</p>
-          <p class="mt-3">Every number is selected with equal probability using the browser's cryptographic random number generator, giving you results that are statistically identical to a real draw. The experience is enhanced with draw-style animations and optional sound effects.</p>
+        <p>Press Generate Numbers and six numbers appear in ascending order, followed by a bonus ball. The draw uses the browser's random function on this page, and nothing is sent anywhere. This follows the Korean Lotto 6/45 format.</p>
+<p>A number that comes up twice is thrown away and redrawn until seven are collected. The first six are sorted as the winning numbers and the seventh shows after the <code>+</code> as the bonus. The balls take about three seconds, and the button is locked meanwhile. Sound is off by default.</p>
 
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-        
-          <h3 class="text-lg font-semibold mt-6 mb-3">The Mechanism</h3>
-          <p>The lottery generator uses crypto.getRandomValues() for cryptographically secure random numbers to create non-duplicate combinations. It selects 6 unique numbers from 1-45, using a modified Fisher-Yates shuffle to ensure unbiased random selection. Generated numbers are sorted in ascending order.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">Common Scenarios</h3>
-          <p>Generate random lottery numbers comes up in everyday situations: school assignments, work tasks, or quick checks during conversations with friends or family. Keeping a tool like this bookmarked saves time.</p>
-          
-          
-        
-          
-          
-</div>
-      </section>
-      
-        <nav class="tn-more" aria-label="Related tools"><h2>Related tools</h2><a href="/en/tools/life/fancy-text">Fancy Text Generator</a></nav>
+<h2 id="the-odds-of-matching-6-of-45">The odds of matching 6 of 45</h2>
+<p>There are 8,145,060 possible combinations, and every one has the same chance of winning first prize, including 1, 2, 3, 4, 5, 6. Numbers drawn here are no better or worse, and there is no analysis of past draws.</p>
+<table><tbody><tr><th>Prize</th><th>Match</th><th>Odds per game</th></tr>
+<tr><td>1st</td><td>All 6</td><td>1 in 8,145,060</td></tr>
+<tr><td>2nd</td><td>5 plus bonus</td><td>1 in 1,357,510</td></tr>
+<tr><td>3rd</td><td>5</td><td>about 1 in 35,724</td></tr>
+<tr><td>4th</td><td>4</td><td>about 1 in 733</td></tr>
+<tr><td>5th</td><td>3</td><td>about 1 in 45</td></tr></tbody></table>
+<p>What can differ is how many people share a first prize. Birthday numbers cluster between 1 and 31 and collide often, while random numbers have no such bias. The last five draws are listed under Previous Results, stored only in this browser, so other devices will not have them. Clear History deletes them. To pick from your own names or numbers, use <a href="/en/tools/life/roulette">Roulette</a>.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More life tools"><h2>More life tools</h2><a href="/en/tools/life/roulette">Roulette</a><a href="/en/tools/life/dice-roller">Dice Roller</a><a href="/en/tools/life/coin-flip">Coin Flip</a><a href="/en/tools/life/typing-test">Typing Test</a><a href="/en/tools/life/reaction-test">Reaction Test</a><a href="/en/tools/life/speech-to-text">Speech to Text</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

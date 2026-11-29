@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>QR Code Generator - Toolneat</title>
   <meta name="description" content="Generate QR codes for free online. Convert URLs, text messages, phone numbers, emails, and Wi-Fi credentials into QR codes. Customize size, colors, and error correction level. Download as high-quality PNG or SVG. Perfect for business cards and posters.">
@@ -30,7 +30,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
 
   <!-- JS -->
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
@@ -113,6 +113,10 @@
     .dark .option-group {
       background: #1b1c1f;
     }
+  .type-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+    .type-grid .type-btn{min-width:0;padding:0 2px;min-height:40px;font-size:13px;border-radius:6px}
+    .shape-btn{min-height:36px;padding:6px 14px;font-size:13px;border-radius:6px}
+    .color-preview{border-radius:6px}
   </style>
 <script type="application/ld+json">
 {
@@ -193,7 +197,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/life">Life tools</a></nav>
         <h1>QR Code Generator</h1>
-        <p class="tn-lede">Convert URLs, text, phone numbers, emails, and Wi-Fi information into QR codes. Download the generated QR code as an image.</p>
+        <p class="tn-lede">Turn a link, text, phone number, email or Wi-Fi login into a QR code you can download as PNG or SVG.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -205,7 +209,7 @@
             <!-- Type Selection -->
             <div class="mb-4">
               <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Type</label>
-              <div class="flex flex-wrap gap-2">
+              <div class="type-grid">
                 <button class="type-btn btn btn-primary text-sm py-1.5" data-type="url">URL</button>
                 <button class="type-btn btn btn-secondary text-sm py-1.5" data-type="text">Text</button>
                 <button class="type-btn btn btn-secondary text-sm py-1.5" data-type="phone">Phone</button>
@@ -371,77 +375,32 @@
         </ul>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="what-is-a-qr-code-generator">What is a QR Code Generator?</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <p>A QR code generator converts URLs, text, phone numbers, email addresses, and WiFi credentials into scannable QR code images. The generated codes can be used on business cards, posters, product packaging, storefronts, and much more. You can download them in PNG or SVG format, and customize size, colors, module shape, and error correction level to create QR codes that are perfectly suited to your needs.</p>
+        <p>Choose a type, fill in the fields and click Generate, and the code is drawn on the right. The drawing library, qr-code-styling, loads from the jsDelivr CDN. What you type is turned into a code in your browser and sent nowhere. Pressing Enter in a field also generates.</p>
 
-          
-          
+<h2 id="what-each-type-actually-puts-in-the-code">What each type actually puts in the code</h2>
+<p>The encoded data box under the preview shows the exact text inside the code. A camera app reads the start of that text to decide whether to dial, write an email or join Wi-Fi.</p>
+<table><tbody><tr><th>Type</th><th>You enter</th><th>Encoded data</th></tr>
+<tr><td>URL</td><td>https://toolneat.com</td><td><code>https://toolneat.com</code></td></tr>
+<tr><td>Phone</td><td>010-1234-5678</td><td><code>tel:01012345678</code></td></tr>
+<tr><td>Email</td><td>a@b.com, subject Hello</td><td><code>mailto:a@b.com?subject=Hello</code></td></tr>
+<tr><td>Wi-Fi</td><td>MyWiFi, password123, WPA/WPA2</td><td><code>WIFI:T:WPA;S:MyWiFi;P:password123;;</code></td></tr>
+<tr><td>Wi-Fi, no password</td><td>MyWiFi, No Password</td><td><code>WIFI:T:nopass;S:MyWiFi;;</code></td></tr>
+<tr><td>Wi-Fi, special characters</td><td>Cafe;2F, pass:word</td><td><code>WIFI:T:WPA;S:Cafe\;2F;P:pass\:word;;</code></td></tr></tbody></table>
+<p>Phone numbers keep only digits and <code>+</code>, so hyphens and spaces are dropped. Email subject and body are percent-encoded. In a Wi-Fi name or password, any <code>;</code>, <code>,</code>, <code>:</code>, <code>\</code> or <code>"</code> gets a <code>\</code> in front so a phone does not cut the password short.</p>
 
-          
-          
+<h2 id="how-far-styling-can-go">How far styling can go</h2>
+<p>Style options show up in the preview only after you click Generate again. The data stays the same. Module Shape offers Square, Rounded, Dots and Classy. Size runs from 150 x 150 to 512 x 512, starting at 256 x 256. Colors need a full six-digit HEX value, since a short form like <code>#fff</code> is not accepted.</p>
+<p>Error Correction L (7%), M (15%), Q (25%) and H (30%) is how much of the code can be covered or dirty and still read. Higher levels make denser dots, which are slightly harder to read at the same size. M suits a screen, and Q or H suits something stuck up outside. Scanners look for dark dots on a light background, so inverted colors fail in many apps, and a Margin of None can slow detection by mixing the code with its surroundings.</p>
+<p>PNG is a fixed-size bitmap and blurs when printed large, so use Download SVG for banners and posters. Before printing, scan the preview with your phone or drop the downloaded image into the <a href="/en/tools/life/qr-scanner">QR Code Scanner</a>.</p>
 
-          
-          
-
-          
-          
-
-          
-          
-        </div>
-      </section>
-        <section class="tn-sec">
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <h3 class="text-lg font-semibold mt-6 mb-3">How It Works</h3>
-          <p>The QR code generator encodes input data into a 2D matrix following QR code symbology (ISO/IEC 18004). Data is converted to a bit stream, Reed-Solomon error correction codes are added, then placed in the matrix with finder, timing, and alignment patterns. Mask patterns are applied to optimize readability.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">How to Use This Generator</h3>
-          <ol class="list-decimal ml-5 space-y-2">
-            <li>Pick a data type using the buttons at the top of the tool: <code>URL</code>, <code>Text</code>, <code>Phone</code>, <code>Email</code>, or <code>Wi-Fi</code>. The input form below changes to match your choice.</li>
-            <li>Fill in the fields. A Wi-Fi code needs the network name (SSID), the password, and the encryption type (WPA/WPA2, WEP, or No Password). An email code can optionally pre-fill a subject line and message body, so the person scanning gets a ready-to-send draft.</li>
-            <li>Open the Style Options area to choose a module shape -- Square, Rounded, Dots, or Classy -- and a corner style. These change the look without affecting the encoded data.</li>
-            <li>Set the size (150 to 512 pixels), margin, and error correction level (L, M, Q, or H). You can also recolor the foreground dots and background, either with the color picker or by typing a hex value directly.</li>
-            <li>Press the Generate button, or simply hit Enter in the input field. The preview panel on the right updates immediately, and the Encoded Data box below it shows the exact string stored in the code.</li>
-            <li>Test the preview with your phone camera, then save the result with Download PNG for everyday sharing or Download SVG for print work.</li>
-          </ol>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">Where QR Codes Work Best</h3>
-          <p>Restaurants and cafes lean on QR menus because updating a web page is far cheaper than reprinting laminated menus. Since table-top codes get splashed and scratched, generate them at error correction level H (30%) and print each code at least 2 cm wide so phones can lock onto it under dim lighting.</p>
-          <p>Guest Wi-Fi is another everyday win. A Wi-Fi type code taped near the entrance of an office, rental apartment, or coffee shop lets visitors join the network with one camera scan instead of typing a long password. Just remember the code stores the credentials at generation time -- change the password and you need a fresh code.</p>
-          <p>For event check-in posters, size matters more than style. A common rule of thumb is that a QR code should be about one tenth of the expected scanning distance: if attendees will scan from a meter away, print the code around 10 cm per side. Choose the SVG download for posters and banners, because vector output keeps perfectly clean edges at any print size, while a small PNG will blur when enlarged.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">Frequently Asked Questions</h3>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Does my data leave the browser?</h4>
-          <p>No. Generation happens entirely on your device using client-side JavaScript. URLs, phone numbers, and Wi-Fi passwords are never uploaded to a server, which makes the tool safe even for sensitive credentials.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Which error correction level should I pick?</h4>
-          <p>Higher levels let a scanner recover the code even when part of it is dirty, torn, or covered, at the cost of a denser pattern. M (15%) is a sensible default for screens, while Q (25%) or H (30%) is better for stickers, outdoor signage, and anything people will touch. If you are encoding a very long URL, dropping to L (7%) keeps the modules larger and easier to scan.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Can I put a logo in the middle of the code?</h4>
-          <p>Usually yes, as long as you generate the code at level H first. The 30% redundancy means a modest center overlay still scans, but keep the logo under roughly a fifth of the total area and never cover the three large finder squares in the corners. Always test on a couple of different phones after adding an overlay.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Will the QR code ever expire?</h4>
-          <p>Codes made here are static: the data lives inside the image itself, so the code keeps working forever with no subscription or service behind it. The only thing that can break is the destination -- if the linked page goes offline, the scan still succeeds but the visit fails. Dynamic QR services work differently: they route through a redirect server so the target can be edited later, but the code dies if that service shuts down.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">My custom colors will not scan. What went wrong?</h4>
-          <p>Scanners expect dark modules on a light background. Two common mistakes are choosing colors that are too close in brightness and inverting the scheme entirely (light dots on a dark background). Keep strong light-dark contrast and leave the background lighter than the foreground.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Is there a limit to how much text a QR code can hold?</h4>
-          <p>A single QR code can technically store up to a few thousand characters, but capacity shrinks as the error correction level rises, and dense codes become hard for cameras to read. For anything longer than a short paragraph, host the content on a web page and encode the URL instead.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">PNG or SVG -- which download should I use?</h4>
-          <p>PNG is the safe choice for chat apps, documents, and websites because everything can display it. SVG is a vector format that scales infinitely, so it is the right pick for print shops, banners, and design files in Illustrator or Figma.</p>
-
-          
-          
-
-          
-          
-        </div>
-      </section>
-      
-        <nav class="tn-more" aria-label="Related tools"><h2>Related tools</h2><a href="/en/tools/life/meme-generator">Meme Generator</a><a href="/en/tools/life/fancy-text">Fancy Text Generator</a></nav>
-        <nav class="tn-more" aria-label="Related reading"><h2>Related reading</h2><a href="/en/blog/barcode-qr-business">Barcodes vs QR Codes: Differences and Business Uses</a></nav>
+<h2 id="common-questions">Common questions</h2>
+<div class="tn-qa">
+  <details open=""><summary>Does a QR code expire?</summary><p>No. The content sits inside the code, so it still reads if this site disappears. A URL code only takes you to that address, and fails if the page is gone.</p></details>
+  <details><summary>Is it safe to put a Wi-Fi password in?</summary><p>The input is not sent to a server. But anyone who scans the finished code can see the password, so a separate guest network is the better choice.</p></details>
+  <details><summary>Can I count scans?</summary><p>No. The code holds the address directly, so there is no server in between to count anything.</p></details>
+</div>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More life tools"><h2>More life tools</h2><a href="/en/tools/life/qr-scanner">QR Code Scanner</a><a href="/en/tools/life/barcode-generator">Barcode Generator</a><a href="/en/tools/life/favicon-generator">Favicon Generator</a><a href="/en/tools/life/image-compressor">Image Compressor</a><a href="/en/tools/life/image-resizer">Image Resizer</a><a href="/en/tools/life/image-converter">Image Converter</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

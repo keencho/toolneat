@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>YAML ↔ JSON Converter - Toolneat</title>
   <meta name="description" content="Convert between YAML and JSON formats online for free. Perfect for DevOps tasks with Kubernetes configs, Docker Compose files, Ansible Playbooks, and GitHub Actions workflows. Syntax error detection helps validate your YAML/JSON.">
@@ -30,7 +30,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
 
   <!-- JS -->
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
@@ -150,7 +150,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/dev">Dev tools</a></nav>
         <h1>YAML ↔ JSON Converter</h1>
-        <p class="tn-lede">Convert between YAML and JSON formats. Supports nested objects, arrays, and multiline strings.</p>
+        <p class="tn-lede">Convert YAML to JSON and back with a button or Ctrl+Enter, with error positions shown.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -226,39 +226,20 @@ hobbies:
         </div>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="what-is-yaml-json-converter">What is YAML ↔ JSON Converter?</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <p>YAML and JSON are the most commonly used data serialization formats in modern software development. YAML's indentation-based syntax makes it popular for DevOps configuration files like Kubernetes manifests, Docker Compose, and GitHub Actions workflows, while JSON's lightweight and fast-to-parse structure has made it the standard for REST APIs and web applications. This tool lets you convert between the two formats right in your browser, with no libraries to install or code to write.</p>
-
-          
-
-          
-
-          
-          
-
-          
-          
-
-          
-          
-        
-          
-          
-          
-
-          
-          
-        </div>
-      </section>
-      
-        <nav class="tn-more" aria-label="Related tools"><h2>Related tools</h2><a href="/en/tools/dev/timestamp-converter">Timestamp Converter</a></nav>
-        <nav class="tn-more" aria-label="Related reading"><h2>Related reading</h2><a href="/en/blog/json-yaml-xml">JSON vs YAML vs XML: When to Use What?</a></nav>
+        <p>The left box is YAML and the right is JSON. Paste into the side you want to convert and press a direction button to fill the other. js-yaml 4.1.0 parses it; only its file is downloaded from a CDN on first load, and your config stays in the page.</p>
+<table>
+<tbody><tr><th>YAML</th><th>JSON</th></tr>
+<tr><td><code># a comment</code></td><td>dropped</td></tr>
+<tr><td><code>age: 30</code></td><td><code>"age": 30</code></td></tr>
+<tr><td><code>zip: "12345"</code></td><td><code>"zip": "12345"</code></td></tr>
+<tr><td><code>roles:</code> then <code>- admin</code></td><td><code>"roles": ["admin", "developer"]</code></td></tr>
+<tr><td><code>description: |</code> and three lines</td><td>one string with <code>\n</code> between lines</td></tr>
+</tbody></table>
+<p>Going from JSON back to YAML keeps structure and values but comments do not return. Typing does not convert; press a button or Ctrl+Enter (Cmd+Enter on Mac). With auto-detect on, pasting is enough to detect the format.</p>
+<p>Unquoted values are typed, so <code>version: 1.10</code> becomes 1.1 and <code>2026-11-29</code> becomes a date. Quote them as <code>"1.10"</code> to keep the text. js-yaml 4 follows YAML 1.2, so yes, no, on and off stay strings. Aliases (<code>*</code>) are expanded to their values, and the reverse direction writes no anchors.</p>
+<p>Errors show in a red box with the line and column. An indentation error on a file that looks fine usually means a tab, since YAML indents with spaces only. A file with several documents split by <code>---</code> must be pasted one document at a time, and JSON rejects a comma after the last item.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More dev tools"><h2>More dev tools</h2><a href="/en/tools/dev/markdown-preview">Markdown Preview</a><a href="/en/tools/dev/case-converter">Case Converter</a><a href="/en/tools/dev/sql-formatter">SQL Formatter</a><a href="/en/tools/dev/css-minifier">CSS Minifier</a><a href="/en/tools/dev/line-ending">Line Ending Converter</a><a href="/en/tools/dev/regex-tester">Regex Tester</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

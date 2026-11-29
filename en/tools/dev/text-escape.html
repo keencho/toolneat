@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Text Escape/Unescape - Toolneat</title>
   <meta name="description" content="Free online text escape tool. Escape or unescape special characters for JSON, JavaScript, HTML, URL formats. Essential for handling quotes, backslashes, newlines and other special characters in development.">
@@ -29,7 +29,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
 
   <!-- JS -->
   <script>localStorage.setItem('toolneat-lang', 'en');</script>
@@ -120,7 +120,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/dev">Dev tools</a></nav>
         <h1>Text Escape/Unescape</h1>
-        <p class="tn-lede">Escape or unescape special characters for JSON, JavaScript, HTML, URL and other formats.</p>
+        <p class="tn-lede">Escape or unescape text for JSON, JavaScript, HTML and URL rules.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -176,41 +176,19 @@
         </div>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="what-is-text-escaping">What is Text Escaping?</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <p>Text escaping is the process of converting special characters into a safe format so they can be used within specific contexts without causing errors. In programming, characters like quotes, backslashes, and angle brackets have special meaning. If these characters appear in string data without proper escaping, they can break code parsing, corrupt data structures, or even create security vulnerabilities. Whether you are building JSON APIs, rendering HTML content, writing JavaScript strings, or constructing URL parameters, text escaping is an essential technique for reliable data handling.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">How It Works</h3>
-          <p>The text escape tool applies different escaping rules depending on the target context. For HTML, it converts &lt;, &gt;, &amp;, " to entities. For JSON, it converts ", \, and control characters to backslash sequences. For URLs, it converts reserved characters to %XX percent-encoding. It works by iterating through each character and matching against the escape table for the selected context.</p>
-
-          
-
-          
-
-          
-          
-
-          
-          
-
-          
-          
-        
-          
-          
-          
-        
-          
-          
-</div>
-      </section>
-      
-        <span class="tn-more" hidden=""></span>
+        <p>A raw quote or line break inside a string in code ends the string early. This tool replaces such characters following the rules of the format you choose, and with Live on it updates as you type. Everything runs in the page.</p>
+<p>The input is <code>It's "ok"</code> followed by one Enter.</p>
+<table>
+<tbody><tr><th>Format</th><th>Result</th></tr>
+<tr><td>JSON</td><td><code>It's \"ok\"\n</code></td></tr>
+<tr><td>JavaScript</td><td><code>It\'s \"ok\"\n</code></td></tr>
+<tr><td>HTML</td><td><code>It&amp;#039;s &amp;quot;ok&amp;quot;</code> (line break kept)</td></tr>
+<tr><td>URL</td><td><code>It's%20%22ok%22%0A</code></td></tr>
+</tbody></table>
+<p>JSON strings only use double quotes, so the apostrophe is left alone. Korean characters change only in URL mode, to UTF-8 bytes such as <code>%EA%B0%80</code>. Pick the format by where the text will land: a JSON value needs JSON, a search term after <code>?q=</code> needs URL. If contexts nest, such as JSON inside a URL parameter, escape the inner one first.</p>
+<p>When unescaping as JavaScript, <code>C:\new</code> with single backslashes is treated as original text, so <code>\n</code> becomes a line break. <code>\u{1F600}</code> and <code>\x41</code> are JavaScript syntax and will not decode as JSON. In URL mode only <code>%20</code> is a space, not <code>+</code>. HTML escaping is safe for body text and attribute values, but not inside a <code>&lt;script&gt;</code> block. There is no SQL mode; use parameter binding.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More dev tools"><h2>More dev tools</h2><a href="/en/tools/dev/color-contrast">Color Contrast Checker</a><a href="/en/tools/dev/json-validator">JSON Validator</a><a href="/en/tools/dev/base64">Base64 Encoder</a><a href="/en/tools/dev/url-encoder">URL Encoder</a><a href="/en/tools/dev/html-entity">HTML Entity Encoder</a><a href="/en/tools/dev/uuid-generator">UUID Generator</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

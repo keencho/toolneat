@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hash Generator - Toolneat</title>
   <meta name="description" content="Generate MD5, SHA-1, SHA-256, SHA-384, SHA-512 hash values online for free. Calculate hashes from text input or file upload. Use for file integrity verification, password hashing, and digital signatures. All processing happens in your browser.">
@@ -30,7 +30,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
 
   <!-- JS -->
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
@@ -146,7 +146,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/dev">Dev tools</a></nav>
         <h1>Hash Generator</h1>
-        <p class="tn-lede">Generate hash values from text or files. Supports MD5, SHA-1, SHA-256, SHA-384, and SHA-512 algorithms.</p>
+        <p class="tn-lede">Get the MD5, SHA-1, SHA-256, SHA-384 and SHA-512 hashes of text or a file in one go.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -253,34 +253,23 @@
         </ul>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-
-          <h3 class="text-base font-bold text-gray-800 dark:text-gray-200 mt-6 mb-2">Understanding a Hash Function</h3>
-          <p>A hash function is a cryptographic algorithm that takes data of any length and produces a fixed-length string -- called a hash value, digest, or fingerprint -- that uniquely represents the input. The same input always yields the same hash, yet recovering the original data from the hash alone is computationally infeasible. This one-way property makes hashing fundamental to file integrity verification, secure password storage, digital signatures, blockchain transaction validation, and countless other security-critical systems. This tool generates hashes using five algorithms at once -- MD5, SHA-1, SHA-256, SHA-384, and SHA-512 -- for both text input and file uploads.</p>
-
-          
-
-          
-
-          
-          
-
-          
-          
-
-          
-          
-        
-          </div>
-      </section>
-      
-        <span class="tn-more" hidden=""></span>
+        <p>A hash shrinks any data into a fixed-length hex string. SHA hashes use the browser's Web Crypto API and MD5 uses a script in the page, so neither your text nor your file is uploaded. Text is hashed as UTF-8 bytes; the MD5 of <code>é</code> starts with <code>66ddcd97</code>.</p>
+<p>Entering <code>abc</code> on the Text tab gives these values.</p>
+<table>
+<tbody><tr><th>Algorithm</th><th>Length</th><th>Hash of <code>abc</code></th></tr>
+<tr><td>MD5</td><td>32 chars</td><td><code>900150983cd24fb0d6963f7d28e17f72</code></td></tr>
+<tr><td>SHA-1</td><td>40 chars</td><td><code>a9993e364706816aba3e25717850c26c9cd0d89d</code></td></tr>
+<tr><td>SHA-256</td><td>64 chars</td><td><code>ba7816bf8f01cfea414140de5dae2223…</code></td></tr>
+<tr><td>SHA-384</td><td>96 chars</td><td>96 hex characters</td></tr>
+<tr><td>SHA-512</td><td>128 chars</td><td>128 hex characters</td></tr>
+</tbody></table>
+<p>A tiny change rewrites the whole hash. SHA-256 of <code>Abc</code> starts with <code>06d90109</code>, and <code>abc</code> followed by a newline starts with <code>edeaaff3</code>. That is also why <code>echo abc | sha256sum</code> disagrees with the tool: <code>echo</code> adds a newline. <code>printf 'abc' | sha256sum</code> matches.</p>
+<h2 id="checking-a-downloaded-file">Checking a downloaded file</h2>
+<p>Drop a file on the File tab and the five values fill in when progress reaches 100%. Compare SHA-256 with the publisher's value. In a terminal, <code>shasum -a 256 file</code> (Mac, Linux) or <code>certutil -hashfile file SHA256</code> (Windows) gives the same result. A multi-gigabyte file may fail because the file is read into memory; use the terminal.</p>
+<h2 id="which-algorithm-to-pick">Which algorithm to pick</h2>
+<p>SHA-256 is the default choice for new work. Real collisions exist for MD5 and SHA-1, so use them only to spot accidental corruption, never where someone could swap a file on purpose. For storing passwords even SHA-256 is too fast; use bcrypt, scrypt or Argon2. A hash cannot be reversed by calculation, but short inputs can be found in precomputed tables.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More dev tools"><h2>More dev tools</h2><a href="/en/tools/dev/lorem-ipsum">Lorem Ipsum Generator</a><a href="/en/tools/dev/jwt-generator">JWT Generator</a><a href="/en/tools/dev/jwt-decoder">JWT Decoder</a><a href="/en/tools/dev/password-generator">Password Generator</a><a href="/en/tools/dev/cron-generator">Cron Expression Generator</a><a href="/en/tools/dev/gradient-generator">Gradient Generator</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

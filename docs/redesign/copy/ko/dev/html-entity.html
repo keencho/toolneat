@@ -1,45 +1,19 @@
 <!-- lede: <, &, 따옴표 같은 글자를 HTML 엔티티로 바꾸거나, 엔티티를 원래 글자로 되돌려요. -->
-<p>HTML 엔티티는 <code>&amp;</code>로 시작해 <code>;</code>로 끝나는 글자 표기예요. 이 도구는 고른 형식에 맞춰 글자를 한 자씩 엔티티로 바꾸거나 되돌리고, 변환은 이 페이지 안에서만 일어나요.</p>
-
-<h2>같은 태그를 형식 셋으로 바꿔 보기</h2>
-<p>인코딩 탭에서 옵션을 "특수문자만"으로 두고 <code>&lt;a title="Tom &amp; Jerry's"&gt;</code>를 넣은 뒤 형식만 바꿔 봤어요.</p>
+<p>HTML 엔티티는 <code>&amp;</code>로 시작해 <code>;</code>로 끝나는 글자 표기예요. 고른 형식에 맞춰 글자를 엔티티로 바꾸거나 되돌리고, 변환은 이 페이지 안에서만 일어나요. 옵션을 "특수문자만"으로 두고 <code>&lt;a title="Tom &amp; Jerry's"&gt;</code>를 넣어 형식만 바꿔 봤어요.</p>
 <table>
 <tr><th>형식</th><th>결과</th></tr>
-<tr><td>Named (처음 값)</td><td><code>&amp;lt;a title=&amp;quot;Tom &amp;amp; Jerry&amp;apos;s&amp;quot;&amp;gt;</code></td></tr>
+<tr><td>Named</td><td><code>&amp;lt;a title=&amp;quot;Tom &amp;amp; Jerry&amp;apos;s&amp;quot;&amp;gt;</code></td></tr>
 <tr><td>Numeric</td><td><code>&amp;#60;a title=&amp;#34;Tom &amp;#38; Jerry&amp;#39;s&amp;#34;&amp;#62;</code></td></tr>
 <tr><td>Hex</td><td><code>&amp;#x3C;a title=&amp;#x22;Tom &amp;#x26; Jerry&amp;#x27;s&amp;#x22;&amp;#x3E;</code></td></tr>
 </table>
-<p>"특수문자만"은 <code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code>, 큰따옴표, 작은따옴표 다섯 글자만 바꿔요. HTML에서 태그나 속성 경계로 읽힐 수 있는 글자가 이 다섯 개예요. 나머지 글자는 그대로 둬서 한글 문장 사이에 섞인 코드도 읽기 쉽게 남아요.</p>
-
-<h2>모든 문자 옵션과 이름이 없는 글자</h2>
-<p>옵션을 "모든 문자"로 바꾸면 다섯 글자에 더해 영문 키보드 밖의 글자, 곧 코드 번호 127을 넘는 글자를 모두 바꿔요. 한글, 기호, 이모지가 여기에 들어가요.</p>
+<p>"특수문자만"은 <code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code>, 큰따옴표, 작은따옴표 다섯 글자만 바꿔요. 태그나 속성 경계로 읽힐 수 있는 글자가 이 다섯 개라서, 나머지는 그대로 둬요.</p>
+<h2>모든 문자와 이름 없는 글자</h2>
+<p>"모든 문자"는 코드 번호 127을 넘는 글자까지 바꿔요. Named 형식은 이름을 아는 30개 글자만 이름으로 적고, 나머지는 번호로 적어요. 이모지는 두 조각으로 쪼개지 않고 엔티티 하나로 바꿔요.</p>
 <table>
 <tr><th>글자</th><th>Named</th><th>Numeric</th><th>Hex</th></tr>
 <tr><td><code>가</code></td><td><code>&amp;#44032;</code></td><td><code>&amp;#44032;</code></td><td><code>&amp;#xAC00;</code></td></tr>
 <tr><td><code>©</code></td><td><code>&amp;copy;</code></td><td><code>&amp;#169;</code></td><td><code>&amp;#xA9;</code></td></tr>
 <tr><td><code>é</code></td><td><code>&amp;#233;</code></td><td><code>&amp;#233;</code></td><td><code>&amp;#xE9;</code></td></tr>
-<tr><td>웃는 얼굴 이모지</td><td><code>&amp;#128512;</code></td><td><code>&amp;#128512;</code></td><td><code>&amp;#x1F600;</code></td></tr>
 </table>
-<p>Named 형식은 이름을 아는 30개 글자만 이름으로 적어요. <code>&amp;nbsp;</code>, <code>&amp;copy;</code>, <code>&amp;euro;</code>, <code>&amp;times;</code>, <code>&amp;hellip;</code>, <code>&amp;mdash;</code> 같은 것들이에요. 이름이 없는 한글이나 <code>é</code>는 10진수 번호로 대신 적어요. 이모지는 두 조각으로 쪼개지 않고 엔티티 하나로 바꿔요.</p>
-<p>문서가 UTF-8로 저장되고 <code>&lt;meta charset="UTF-8"&gt;</code>이 있다면 한글은 바꿀 필요가 없어요. 엔티티로 바꾸면 한 글자가 8자 안팎으로 늘어나요. 메일 본문처럼 인코딩을 믿기 어려운 곳에 넣을 때만 "모든 문자"를 쓰면 돼요.</p>
-
-<h2>디코딩 탭이 알아듣는 엔티티</h2>
-<p>디코딩 탭으로 바꾸면 옵션과 형식 상자가 잠기고, 들어온 엔티티를 한 번에 풀어요. <code>&amp;#60;</code> 같은 10진수와 <code>&amp;#x3C;</code> 같은 16진수는 번호가 맞으면 어떤 글자든 풀려요. 이름 엔티티는 인코딩에서 쓰는 30개만 알아들어요.</p>
-<p>가운데 맞바꾸기 버튼은 결과를 입력 칸으로 옮기고 탭을 반대로 바꿔요. 방금 인코딩한 값을 바로 되돌려 같은지 볼 때 편해요. 실시간 옵션은 처음부터 켜져 있고, 끄면 인코딩이나 디코딩 버튼을 눌러야 결과가 바뀌어요. 주소에 넣을 글자를 바꾸는 일은 퍼센트 표기를 쓰는 <a href="/tools/dev/url-encoder">URL 인코딩</a>이 맡아요.</p>
-
-<h2>풀리지 않거나 결과가 이상할 때</h2>
-<table>
-<tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td><code>&amp;middot;</code>, <code>&amp;laquo;</code>가 그대로 남아요</td><td>이름 목록 30개에 없는 엔티티예요. 같은 글자의 번호 표기인 <code>&amp;#183;</code>, <code>&amp;#171;</code>로 바꿔 넣으면 풀려요.</td></tr>
-<tr><td><code>&amp;AMP;</code>나 <code>&amp;nbsp</code>가 안 풀려요</td><td>이름은 소문자로, 끝에 세미콜론까지 있어야 알아들어요.</td></tr>
-<tr><td><code>&amp;amp;#60;</code>을 풀었더니 <code>&lt;</code>까지 풀렸어요</td><td>이름을 푼 다음 번호를 푸는 순서라 두 번 풀린 결과가 나와요. 이중으로 이스케이프된 값은 결과를 다시 확인하세요.</td></tr>
-<tr><td>"변환 오류"가 나와요</td><td>유니코드 범위를 넘는 번호가 들어 있어요. <code>&amp;#99999999;</code>처럼 너무 큰 번호를 찾아 고치세요.</td></tr>
-<tr><td>작은따옴표가 <code>&amp;apos;</code>로 나와 옛 브라우저에서 깨져요</td><td><code>&amp;apos;</code>는 HTML5부터 표준이에요. 형식을 Numeric으로 바꾸면 <code>&amp;#39;</code>로 나와요.</td></tr>
-</table>
-
-<h2>자주 묻는 질문</h2>
-<div class="tn-qa">
-<details open><summary>엔티티로 바꾸면 XSS를 막을 수 있나요?</summary><p>HTML 본문이나 따옴표로 감싼 속성값에 넣는 글은 다섯 글자만 바꿔도 태그로 읽히지 않아요. 하지만 <code>&lt;script&gt;</code> 안이나 <code>href</code>의 <code>javascript:</code> 주소처럼 자리가 다르면 규칙도 달라서 이것만으로는 막히지 않아요.</p></details>
-<details><summary>넣은 글이 어딘가로 전송되나요?</summary><p>전송되지 않아요. 변환은 이 페이지의 스크립트가 처리해요.</p></details>
-<details><summary>&amp;nbsp;는 언제 쓰나요?</summary><p>줄이 바뀌면 안 되는 공백에 써요. <code>10&amp;nbsp;kg</code>처럼 숫자와 단위가 다른 줄로 떨어지지 않게 할 때예요. 여백을 띄우려고 여러 개 이어 쓰는 건 CSS로 하는 편이 나아요.</p></details>
-</div>
+<p>문서가 UTF-8이고 <code>&lt;meta charset="UTF-8"&gt;</code>이 있으면 한글은 바꿀 필요가 없어요. 한 글자가 8자 안팎으로 늘어나니 인코딩을 믿기 어려운 메일 본문 같은 곳에만 쓰세요.</p>
+<p>디코딩은 10진수와 16진수 번호는 모두 풀고, 이름 엔티티는 위 30개만 알아들어요. <code>&amp;middot;</code> 같은 나머지는 <code>&amp;#183;</code>으로 바꿔 넣어야 풀려요. 이름은 소문자에 세미콜론까지 있어야 하고, 이름을 푼 다음 번호를 푸는 순서라서 <code>&amp;amp;#60;</code>은 두 번 풀려 <code>&lt;</code>가 돼요. 이 변환은 <code>&lt;script&gt;</code> 안이나 <code>javascript:</code> 주소에는 방어가 안 되니 XSS 방어용으로 믿으면 안 돼요. 주소용 퍼센트 표기는 <a href="/tools/dev/url-encoder">URL 인코딩</a>이 맡아요.</p>

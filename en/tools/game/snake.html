@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>Snake Game - Toolneat</title>
   <meta name="description" content="Free online Snake game. Control the snake to eat food and achieve the highest score!">
@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -72,10 +72,11 @@
       min-width: 140px;
     }
     .stats-panel {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      border-radius: 12px;
+      background: var(--tn-sunk);
+      border: 1px solid var(--tn-line);
+      border-radius: 6px;
       padding: 16px;
-      color: white;
+      color: var(--tn-ink);
     }
     .stats-panel h4 {
       font-size: 12px;
@@ -100,7 +101,7 @@
     }
     .options-panel {
       background: #1b1c1f;
-      border-radius: 12px;
+      border-radius: 6px;
       padding: 16px;
     }
     .options-panel h4 {
@@ -133,7 +134,7 @@
       transition: background 0.2s;
     }
     .toggle-switch.active {
-      background: #22c55e;
+      background: var(--tn-primary);
     }
     .toggle-switch::after {
       content: '';
@@ -159,11 +160,11 @@
       cursor: pointer;
     }
     .speed-select:focus {
-      outline: 2px solid #22c55e;
+      outline: 2px solid var(--tn-primary);
     }
     #gameCanvas {
-      border: 4px solid #22c55e;
-      border-radius: 8px;
+      border: 4px solid var(--tn-line);
+      border-radius: 6px;
       background: #1a1a2e;
       max-width: 100%;
       height: auto;
@@ -185,10 +186,11 @@
     .pause-btn {
       margin-top: 12px;
       padding: 8px 20px;
-      background: linear-gradient(135deg, #ff8a3d, #d9480f);
-      color: white;
+      background: var(--tn-primary);
+      color: var(--tn-primary-ink);
       border: none;
-      border-radius: 8px;
+      border-radius: 6px;
+      min-height: 40px;
       font-size: 14px;
       cursor: pointer;
       display: flex;
@@ -197,7 +199,7 @@
       transition: transform 0.1s;
     }
     .pause-btn:hover {
-      transform: scale(1.05);
+      opacity: 0.9;
     }
     .mobile-controls {
       display: none;
@@ -217,6 +219,7 @@
       }
     }
     @media (max-width: 640px) {
+      .pause-btn { display: none; }
       .mobile-controls {
         display: flex;
         flex-direction: column;
@@ -236,12 +239,11 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        background: linear-gradient(135deg, #22c55e, #16a34a);
-        color: white;
-        border-radius: 12px;
+        background: var(--tn-sunk);
+        color: var(--tn-ink);
+        border-radius: 6px;
         font-size: 24px;
-        border: none;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        border: 1px solid var(--tn-line);
       }
       .mobile-controls button .label {
         font-size: 10px;
@@ -249,15 +251,16 @@
         opacity: 0.9;
       }
       .mobile-controls button:active {
-        transform: scale(0.95);
-        box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        background: var(--tn-line);
       }
       .mobile-controls button.pause-mobile {
         width: 130px;
         height: 44px;
         flex-direction: row;
         gap: 6px;
-        background: linear-gradient(135deg, #ff8a3d, #d9480f);
+        background: var(--tn-primary);
+        color: var(--tn-primary-ink);
+        border-color: var(--tn-primary);
         font-size: 18px;
       }
       .mobile-controls button.pause-mobile .label {
@@ -282,7 +285,7 @@
       background: #2e3035;
       border-radius: 4px;
       font-size: 11px;
-      color: #22c55e;
+      color: var(--tn-primary);
       margin: 0 2px;
     }
   </style>
@@ -340,7 +343,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/game">Games</a></nav>
         <h1 data-i18n="tools.snake.title">Snake</h1>
-        <p class="tn-lede" data-i18n="tools.snake.description">Control the snake to eat food and achieve high score</p>
+        <p class="tn-lede">Steer the snake to the red food. Each bite adds one cell and 10 points.</p>
       </div>
     </div>
     <div class="container-main">
@@ -354,7 +357,7 @@
               <div id="gameOverlay" class="game-overlay">
                 <div class="text-3xl font-bold mb-2">🐍 Snake</div>
                 <div class="text-lg mb-4" id="overlayMessage">Press Space or Tap to Start</div>
-                <button onclick="startGame()" class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-medium">Start Game</button>
+                <button onclick="startGame()" style="background:var(--tn-primary);color:var(--tn-primary-ink);min-height:40px;border-radius:6px" class="px-6 py-2 font-medium">Start Game</button>
               </div>
             </div>
             <button class="pause-btn" onclick="togglePause()">
@@ -446,51 +449,19 @@
       
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="what-is-snake-game">What is Snake Game?</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <p>Snake is a classic arcade game that originated from the 1976 game Blockade and gained worldwide popularity when it was included on Nokia mobile phones in 1997. You control a snake that grows longer each time it eats food, while avoiding collisions with walls and its own body. Its simple yet addictive gameplay has kept players entertained for decades. Play instantly on Toolneat -- no installation needed, works on both desktop and mobile browsers.</p>
+        <p>You steer the head around a 20 x 20 board and eat food. The snake never stops, and hitting a wall or its own body ends the game. It starts in the middle, one cell long and facing right. Press Space or "Start Game" to begin. Each food gives 10 points and one more cell.</p>
+<table>
+<tbody><tr><th>Speed</th><th>Time per cell</th><th>Edge to edge (20 cells)</th></tr>
+<tr><td>Slow</td><td>0.15 s</td><td>3 s</td></tr>
+<tr><td>Normal (default)</td><td>0.1 s</td><td>2 s</td></tr>
+<tr><td>Fast</td><td>0.06 s</td><td>1.2 s</td></tr>
+</tbody></table>
+<p>Speed stays at the chosen setting as the snake grows.</p>
 
-          <h3 class="text-lg font-semibold mt-6 mb-3">How It Works</h3>
-          <p>Snake is an arcade game where you guide a snake with arrow keys to eat food. Each food item increases the snake's length by one segment and adds to the score. The game loop runs via requestAnimationFrame, updating the head position each tick and having body segments follow. Hitting a wall or the snake's own body ends the game.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">Controls</h3>
-          <ul class="list-disc list-inside space-y-2">
-            <li><strong>Keyboard:</strong> Use arrow keys or WASD to change the snake's direction.</li>
-            <li><strong>Touch/Swipe:</strong> On mobile, swipe the screen to steer the snake.</li>
-            <li><strong>Mobile Buttons:</strong> Tap the directional buttons at the bottom of the screen.</li>
-          </ul>
-          <p>The snake moves forward automatically. You can only change its direction. Note that you cannot instantly reverse into the opposite direction of travel.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">Strategy and Tips</h3>
-          <ol class="list-decimal list-inside space-y-2">
-            <li><strong>Hug the edges:</strong> Moving along the grid borders helps maintain safe pathways.</li>
-            <li><strong>Plan ahead:</strong> Do not rush toward food. Always consider your escape route after eating.</li>
-            <li><strong>Follow your tail:</strong> As the snake grows longer, tracing a spiral pattern behind your tail is a safe approach.</li>
-            <li><strong>Keep space open:</strong> Avoid entering tight corridors where escape becomes impossible.</li>
-            <li><strong>Start slow:</strong> Begin at a lower speed to learn the controls, then increase as you improve.</li>
-          </ol>
-
-          
-          
-        </div>
-      </section>
-        <section class="tn-sec">
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          
-          <h3 class="text-lg font-semibold mt-6 mb-3">Pro Tips for High Scores</h3>
-          <p>Achieving high scores in Snake requires systematic strategy. Early on, move along grid edges to secure safe paths. As the snake grows, moving through the center easily leads to being trapped. When food appears, check your escape route before rushing to eat it.</p><p>In mid-to-late game, a spiral pattern works best. Move in large circles following your own tail to maximize open space. Avoid narrow gaps — entering a dead-end with a long snake means game over. Adjust speed to match your reaction time, gradually increasing as you improve. On touch devices, the on-screen buttons are more precise than swipe controls.</p>
-
-          
-          
-        
-          
-          
-</div>
-      </section>
-      
-        <nav class="tn-more" aria-label="Related tools"><h2>Related tools</h2><a href="/en/tools/game/2048">2048</a><a href="/en/tools/game/tetris">Tetris</a><a href="/en/tools/game/memory-game">Memory Game</a><a href="/en/tools/life/dice-roller">Dice Roller</a></nav>
+<h2 id="wall-wrap-and-body-collisions">Wall Wrap and body collisions</h2>
+<p>Wall Wrap is off by default, so leaving the board ends the game. Turned on, the snake exits one side and enters the opposite one, leaving only its own body as a danger. A collision happens if any part of the body, tail tip included, sits in the cell the head enters. When chasing your tail, keep one cell of space.</p>
+<p>Steer with the arrow keys or W, A, S, D, or swipe on the board or use the buttons below it on a phone. Esc or Pause stops the game. You cannot turn straight back on yourself, and if you press two keys within one cell of movement, only the last counts. A swipe must be over 30 pixels.</p>
+<p>Only the best score is saved, in the browser as <code>snake-best</code>. Scores with Wall Wrap on count toward the same record, and your options reset to defaults on refresh.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More games"><h2>More games</h2><a href="/en/tools/game/memory-game">Memory Game</a><a href="/en/tools/game/tetris">Tetris</a><a href="/en/tools/game/typing-game">Typing Game</a><a href="/en/tools/game/sudoku">Sudoku</a><a href="/en/tools/game/solitaire">Solitaire</a><a href="/en/tools/game/gomoku">Gomoku</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

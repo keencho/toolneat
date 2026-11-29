@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>Solitaire - Toolneat</title>
   <meta name="description" content="Free online Klondike Solitaire. Draw 1 or Draw 3, unlimited undo and auto complete, playable with a mouse or touch.">
@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -51,28 +51,28 @@
   <meta name="theme-color" content="#1c1f24">  <style>
     .game-container { user-select: none; -webkit-user-select: none; }
     .sol [hidden] { display: none !important; }
-    .sol { --sol-felt: #e9f1ec; --sol-felt-line: #c5d8cc; --sol-slot: rgba(21,94,56,0.16); }
-    .dark .sol { --sol-felt: #1b2820; --sol-felt-line: #2c4033; --sol-slot: rgba(167,243,208,0.14); }
+    .sol { --sol-felt: #26282c; --sol-felt-line: #3a3d42; --sol-slot: rgba(255,255,255,0.22); }
+    .dark .sol { --sol-felt: #26282c; --sol-felt-line: #3a3d42; --sol-slot: rgba(255,255,255,0.22); }
     .sol-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
     .sol-modes, .sol-actions { display: flex; flex-wrap: wrap; gap: 6px; }
     .sol-mode, .sol-btn {
-      padding: 6px 12px; border-radius: 6px; font-size: 14px; border: none; cursor: pointer;
+      padding: 6px 12px; min-height: 36px; border-radius: 6px; font-size: 14px; border: none; cursor: pointer;
       background: #e1e1dd; color: #1b1c1f; transition: background 0.15s;
     }
     .sol-mode:hover, .sol-btn:hover:not(:disabled) { background: #c9cac5; }
     .sol-mode.active { background: #d9480f; color: #fff; }
-    .sol-btn-accent { background: #16a34a; color: #fff; }
-    .sol-btn-accent:hover:not(:disabled) { background: #15803d; }
+    .sol-btn-accent { background: #d9480f; color: #fff; }
+    .sol-btn-accent:hover:not(:disabled) { background: #bf3f0c; }
     .sol-btn:disabled { opacity: 0.45; cursor: default; }
     .dark .sol-mode, .dark .sol-btn { background: #5d6067; color: #e1e1dd; }
     .dark .sol-mode:hover, .dark .sol-btn:hover:not(:disabled) { background: #74777d; }
     .dark .sol-mode.active { background: #d9480f; color: #fff; }
-    .dark .sol-btn-accent { background: #16a34a; color: #fff; }
+    .dark .sol-btn-accent { background: #d9480f; color: #fff; }
     .sol-stats { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 10px; font-size: 13px; color: #5d6067; }
     .sol-stats b { color: #111214; font-variant-numeric: tabular-nums; margin-left: 4px; }
     .dark .sol-stats { color: #9a9ca1; }
     .dark .sol-stats b { color: #eeeeeb; }
-    .sol-stage { position: relative; overflow: hidden; border-radius: 10px; background: var(--sol-felt); border: 1px solid var(--sol-felt-line); }
+    .sol-stage { position: relative; overflow: hidden; border-radius: 6px; background: var(--sol-felt); border: 1px solid var(--sol-felt-line); }
     .sol-board { position: relative; width: 100%; --cw: 48px; --ch: 67px; font-size: calc(var(--cw) * 0.3); touch-action: manipulation; }
     .sol-slot {
       position: absolute; left: 0; top: 0; width: var(--cw); height: var(--ch); box-sizing: border-box;
@@ -88,7 +88,6 @@
     .sol-card {
       position: absolute; left: 0; top: 0; width: var(--cw); height: var(--ch); box-sizing: border-box;
       border-radius: 6%; border: 1px solid #b6c0cc; background: #fff; color: #111214;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.18);
       transition: transform 0.16s ease; touch-action: none; cursor: grab; will-change: transform;
     }
     .sol-board.notrans .sol-card { transition: none; }
@@ -97,11 +96,11 @@
     .sol-card .cf-c { position: absolute; right: 0.22em; bottom: 0.05em; font-size: 2em; line-height: 1; }
     .sol-card:not(.up) {
       cursor: default; border-color: #842c0b;
-      background: repeating-linear-gradient(45deg, #d9480f 0 5px, #bf3f0c 5px 10px);
+      background: #d9480f;
     }
     .sol-card:not(.up) > span { visibility: hidden; }
     .sol-card.inert { pointer-events: none; }
-    .sol-card.drag { transition: none; cursor: grabbing; box-shadow: 0 6px 14px rgba(0,0,0,0.35); }
+    .sol-card.drag { transition: none; cursor: grabbing; outline: 2px solid #ff8a3d; }
     .sol-card.nope { animation: solnope 0.3s ease; }
     @keyframes solnope { 0%, 100% { filter: none; } 50% { filter: brightness(0.78); } }
     .sol-win {
@@ -110,7 +109,7 @@
     }
     .sol-win h2 { font-size: 24px; font-weight: 700; margin: 0; }
     .sol-win p { margin: 0; font-size: 15px; }
-    .sol-win .rec { color: #86efac; font-weight: 600; min-height: 1.4em; }
+    .sol-win .rec { color: #ffb480; font-weight: 600; min-height: 1.4em; }
     .sol-win .sol-btn { margin-top: 8px; padding: 8px 20px; background: #d9480f; color: #fff; }
     .sol-win .sol-btn:hover { background: #bf3f0c !important; }
 </style>
@@ -168,7 +167,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/game">Games</a></nav>
         <h1 data-i18n="tools.solitaire.title">Solitaire</h1>
-        <p class="tn-lede" data-i18n="tools.solitaire.description">Drag cards and build each suit from ace to king</p>
+        <p class="tn-lede">Build each suit from ace to king on the four foundations, with Draw 1 or Draw 3.</p>
       </div>
     </div>
     <div class="container-main">
@@ -222,89 +221,22 @@
       <!-- embed-share:end -->
 
       </div>
-      <nav class="tn-tocline" aria-label="On this page"><span>On this page</span><a href="#what-is-solitaire">What Is Solitaire?</a><a href="#tips-for-winning-solitaire">Tips for Winning Solitaire</a></nav>
+      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="what-is-solitaire">What Is Solitaire?</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <p>Solitaire is a card game for one player, and this page uses the best-known version, Klondike. You deal 52 cards into seven columns and win by building all four suits on the foundations, from ace up to king. There is no opponent and no time limit, so you can take as long as you need to think.</p>
+        <p>This is Klondike, the best-known solitaire. Move cards among seven columns and build all four suits on the foundations at the top right, from ace to king. Only the top card of each column starts face up, and 24 cards wait in the pile at the top left.</p>
+<table>
+<tbody><tr><th>Where</th><th>What can go there</th></tr>
+<tr><td>On a face-up card</td><td>An opposite-color card one rank lower (black 6 on red 7)</td></tr>
+<tr><td>An empty column</td><td>A king, or a run starting with a king</td></tr>
+<tr><td>A foundation</td><td>The next card of the same suit</td></tr>
+</tbody></table>
+<p>A correctly ordered run of face-up cards moves together. Tapping the pile turns over one card in Draw 1 or three in Draw 3, and only the top card is playable. When the pile runs out, tap it again to flip the waste back; recycling is unlimited.</p>
 
-          <h3 class="text-lg font-semibold mt-6 mb-3">Basic Rules</h3>
-          <ul class="list-disc list-inside space-y-2">
-            <li><strong>Setup:</strong> The columns get 1, 2, up to 7 cards from left to right, and only the top card of each column is face up. The other 24 cards go face down in the stock, the pile at the top left.</li>
-            <li><strong>Tableau (seven columns):</strong> You can place a card on a face-up card if it is the opposite color and one rank lower. A black 6 goes on a red 7.</li>
-            <li><strong>Empty columns:</strong> Only a king, or a run that starts with a king, can go into an empty column.</li>
-            <li><strong>Moving runs:</strong> Face-up cards that are in order can be moved together.</li>
-            <li><strong>Foundations (four slots, top right):</strong> Each suit is built up from ace, 2, 3 and so on to king. When all four suits reach king, you win.</li>
-            <li><strong>Stock and waste:</strong> Tapping the stock turns over one card, or three in Draw 3, onto the waste. Only the top waste card can be played. When the stock is empty, the waste is flipped back into it, and you can do this as many times as you like.</li>
-            <li><strong>Flipping:</strong> When you move the last face-up card off a column, the face-down card under it turns over by itself.</li>
-          </ul>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">Controls</h3>
-          <ul class="list-disc list-inside space-y-2">
-            <li><strong>Drag and drop:</strong> With a mouse or a finger, drag a card onto a column or a foundation. If the move is not legal, the card returns to where it was.</li>
-            <li><strong>Tap or click:</strong> A tap sends the card to a foundation if it fits there, and otherwise to a column where it can be placed. If there is nowhere to go, the card dims briefly.</li>
-            <li><strong>Undo:</strong> Steps back through your moves and draws, as many as you like, down to the starting deal. Score and move count go back too.</li>
-            <li><strong>Auto Complete:</strong> Once every card in the columns is face up, the button appears and moves the remaining cards to the foundations one after another.</li>
-            <li><strong>Draw mode:</strong> Switching between Draw 1 and Draw 3 starts a new game.</li>
-          </ul>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">Scoring</h3>
-          <p>The game uses standard scoring. The score never drops below zero, and there is no time bonus. The move counter adds one for each card move and one for each draw from the stock.</p>
-          <ul class="list-disc list-inside space-y-2">
-            <li>Waste to a column: +5</li>
-            <li>Waste or a column to a foundation: +10</li>
-            <li>Turning over a face-down card in a column: +5</li>
-            <li>Moving a card from a foundation back to a column: -15</li>
-            <li>Recycling the waste: -100 in Draw 1, -20 in Draw 3</li>
-          </ul>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">Saved Records</h3>
-          <p>The time and move count of each win are saved separately for each draw mode, and only the lowest value of each is kept. Records live in this browser's localStorage and are never sent to a server. Clearing your browser data also clears the records.</p>
-        </div>
-      </section>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="tips-for-winning-solitaire">Tips for Winning Solitaire</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <h3 class="text-lg font-semibold mt-6 mb-3">Open the Columns With the Most Hidden Cards</h3>
-          <p>A column with many face-down cards hides unknown cards, and those are what usually block a game. When you have several possible moves, take cards from the column with the most face-down cards first. Turning over one hidden card is worth more than a move or two that only shuffles visible cards around.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">Keep Empty Columns Empty for a While</h3>
-          <p>Only kings fit in an empty column, so filling it with the first king you find can leave you stuck. If you have no king to move, leave the space open and make other moves first. Emptying a column is not the goal itself. It is a way to reach the face-down cards underneath.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">Deciding When to Move a King</h3>
-          <p>Moving a king that already sits at the bottom of its column gains nothing, and the tap move in this game skips it. A king resting on top of other cards is different, because moving it frees what is underneath. If you have one empty column and see two kings, pick the one covering more face-down cards.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">Do Not Rush the Foundations</h3>
-          <p>Aces and 2s can almost always go up right away. A 5 or higher sent up without thought can strand a card of the opposite color that needed it as a base. Send low cards up, and check whether a high card is still useful in the columns before you move it.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">Remember the Stock Order</h3>
-          <p>If you note where cards sat during one pass through the stock, you can plan the next pass. Recycling is unlimited but costs points, so try to play every card you can during each pass.</p>
-
-          
-          
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">Frequently Asked Questions</h3>
-          <h3 class="text-base font-semibold mt-4 mb-2">Why is Draw 3 harder to win?</h3>
-          <p>When you turn over three cards at a time, only the top one is playable, and the two under it are reachable only after that card is used. Each time you play one, the groups of three in the rest of the stock shift, so on each pass fewer cards come within reach. In Draw 1 you see every stock card on every pass, but in Draw 3 you do not, and the win rate drops noticeably.</p>
-
-          <h3 class="text-base font-semibold mt-4 mb-2">Can every deal be solved?</h3>
-          <p>No. Cards are shuffled at random, so some deals cannot be won from the start. This game does not filter for solvable deals. If you feel stuck, press New Game and start over.</p>
-
-          <h3 class="text-base font-semibold mt-4 mb-2">Do I still get a record if I use Undo?</h3>
-          <p>Yes. Undo restores your score and move count, but the timer keeps running, and the record stores the time and move count at the moment you win.</p>
-
-          <h3 class="text-base font-semibold mt-4 mb-2">When does the Auto Complete button show up?</h3>
-          <p>It appears when every card in the seven columns is face up. From that point the rest is just moving cards to the foundations, so the game is won either way. Cards still left in the stock and waste are cycled through automatically.</p>
-
-          <h3 class="text-base font-semibold mt-4 mb-2">Cards do not move well on my touch screen.</h3>
-          <p>Press a card and move your finger to start a drag, or lift your finger without moving to trigger the automatic move. A small allowance keeps a slight finger wobble from counting as a drag, so try one longer, steady drag.</p>
-        </div>
-      </section>
-      
-        <nav class="tn-more" aria-label="Related tools"><h2>Related tools</h2><a href="/en/tools/game/minesweeper">Minesweeper</a><a href="/en/tools/game/memory-game">Memory Game</a><a href="/en/tools/game/2048">2048</a></nav>
+<h2 id="what-scores-and-what-costs">What scores and what costs</h2>
+<p>A drawn card moved to a column earns 5, a card to a foundation 10, a flipped hidden card 5. Taking a card back down from a foundation costs 15, and recycling the pile costs 100 in Draw 1 or 20 in Draw 3. Score never drops below zero.</p>
+<p>A plain tap sends a card to the first place it can go: a foundation, then a column with cards, then an empty column. Once all seven columns are face up, "Auto Complete" appears. Some deals cannot be won.</p>
+<p>A won game saves its time and move count separately for Draw 1 and Draw 3, keeping the lowest of each. A game in progress is not saved.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More games"><h2>More games</h2><a href="/en/tools/game/gomoku">Gomoku</a><a href="/en/tools/game/block-puzzle">Block Puzzle</a><a href="/en/tools/game/2048">2048</a><a href="/en/tools/game/minesweeper">Minesweeper</a><a href="/en/tools/game/snake">Snake</a><a href="/en/tools/game/memory-game">Memory Game</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

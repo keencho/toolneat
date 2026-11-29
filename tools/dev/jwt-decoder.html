@@ -29,7 +29,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
 
   <!-- JS -->
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
@@ -321,24 +321,21 @@
         </div>
       </div>
         </div></div>
-      <nav class="tn-tocline" aria-label="이 페이지에서"><span>이 페이지에서</span><a href="#입력-칸의-예시-토큰을-풀어-보면">입력 칸의 예시 토큰을 풀어 보면</a><a href="#맨-위-상태-줄이-정해지는-순서">맨 위 상태 줄이 정해지는 순서</a><a href="#디코딩이나-서명-검증이-실패할-때">디코딩이나 서명 검증이 실패할 때</a><a href="#자주-묻는-질문">자주 묻는 질문</a></nav>
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">toolneat에서 만들고 직접 확인했어요. 마지막 확인 2026년 11월 29일</p>
-        <p>JWT는 점 두 개로 나뉜 세 조각짜리 토큰이고, 앞의 두 조각은 암호화가 아니라 Base64URL로 적은 JSON이에요. 이 도구는 붙여 넣는 순간 두 조각을 풀어 보여 주고, 비밀키를 넣으면 HMAC 서명이 맞는지도 이 브라우저 안에서 계산해 봐요.</p>
+        <p>JWT는 점 두 개로 나뉜 세 조각짜리 토큰이고, 앞의 두 조각은 암호화가 아니라 Base64URL로 적은 JSON이에요. 붙여 넣는 순간 두 조각을 풀어 보여 주고, 비밀키를 넣으면 HMAC 서명이 맞는지도 이 브라우저 안에서 계산해요. 토큰은 어디로도 보내지 않아요.</p>
 
-<h2 id="입력-칸의-예시-토큰을-풀어-보면">입력 칸의 예시 토큰을 풀어 보면</h2>
-<p>입력 칸에 흐리게 보이는 예시 토큰을 그대로 넣고 디코딩해 볼게요. 점을 기준으로 세 조각이 색으로 나뉘어 보여요.</p>
+<h2 id="예시-토큰을-풀어-보면">예시 토큰을 풀어 보면</h2>
 <table>
 <tbody><tr><th>조각</th><th>원래 글자 (앞부분)</th><th>풀린 내용</th></tr>
 <tr><td>Header</td><td><code>eyJhbGciOiJIUzI1NiIs...</code></td><td><code>{"alg": "HS256", "typ": "JWT"}</code></td></tr>
 <tr><td>Payload</td><td><code>eyJzdWIiOiIxMjM0NTY3...</code></td><td><code>{"sub": "1234567890", "name": "John Doe", "iat": 1516239022}</code></td></tr>
 <tr><td>Signature</td><td><code>SflKxwRJSMeKKF2QT4fw...</code></td><td>풀지 않고 그대로 보여 줘요</td></tr>
 </tbody></table>
-<p>클레임 상세에서 <code>iat</code> 옆에는 <code>2018년 1월 18일 오전 10:30:22</code>처럼 사람이 읽는 시각이 붙어요. 지금 쓰는 기기의 시간대로 바꾼 값이라 한국 시간 기준이에요. 이 토큰에는 <code>exp</code>가 없어서 맨 위 상태는 ‘만료 시간 없음’으로 나와요. 비밀키 칸에 <code>your-256-bit-secret</code>을 넣고 검증을 누르면 서명이 맞다고 나오고, 한 글자만 바꿔도 일치하지 않는다고 나와요.</p>
+<p><code>iat</code> 옆에는 <code>2018년 1월 18일 오전 10:30:22</code>처럼 기기 시간대로 바꾼 시각이 붙어요. 이 토큰에는 <code>exp</code>가 없어서 상태는 ‘만료 시간 없음’이에요. Secret Key에 <code>your-256-bit-secret</code>을 넣고 Verify를 누르면 서명이 맞다고 나오고, 한 글자만 바꿔도 일치하지 않는다고 나와요.</p>
 
-<h2 id="맨-위-상태-줄이-정해지는-순서">맨 위 상태 줄이 정해지는 순서</h2>
-<p>상태 줄은 페이로드의 <code>exp</code>와 <code>nbf</code>를 지금 시각과 비교해서 정해요. 아래 순서대로 먼저 맞는 것 하나만 보여 줘요.</p>
+<h2 id="상태-줄이-정해지는-순서">상태 줄이 정해지는 순서</h2>
+<p><code>exp</code>와 <code>nbf</code>를 지금 시각과 비교해서 아래 순서로 먼저 맞는 하나만 보여 줘요.</p>
 <table>
 <tbody><tr><th>조건</th><th>상태 줄</th></tr>
 <tr><td><code>exp</code>가 지금보다 이전</td><td>만료됨 (2일 3시간 전)</td></tr>
@@ -346,26 +343,11 @@
 <tr><td><code>exp</code>가 지금보다 이후</td><td>유효함 (45분 남음)</td></tr>
 <tr><td><code>exp</code>가 없음</td><td>만료 시간 없음</td></tr>
 </tbody></table>
-<p>남은 시간이 하루를 넘으면 일과 시간으로, 한 시간을 넘으면 시간과 분으로 줄여 보여 줘요. 여기서 ‘유효함’은 시간만 따진 결과예요. 서명이 맞는지는 아래 검증 버튼을 따로 눌러야 알 수 있어요. 상태는 디코딩한 순간을 기준으로 계산하니, 페이지를 오래 열어 두었다면 디코딩을 다시 눌러 새로 계산하세요.</p>
+<p>‘유효함’은 시간만 따진 결과예요. 서명은 Verify를 따로 눌러야 알 수 있어요. 상태는 디코딩한 순간 기준이라 오래 열어 뒀다면 Decode를 다시 누르세요. <code>exp</code>가 이상하게 먼 미래면 밀리초로 넣은 토큰이에요. JWT 시각은 초 단위예요.</p>
 
-<h2 id="디코딩이나-서명-검증이-실패할-때">디코딩이나 서명 검증이 실패할 때</h2>
-<table>
-<tbody><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td>JWT 형식이 아니라는 오류가 나요</td><td>점이 정확히 두 개여야 해요. 복사하다 끝 조각이 잘렸거나, 점이 네 개인 암호화 토큰(JWE)인지 보세요.</td></tr>
-<tr><td>디코딩 실패와 함께 <code>Invalid Base64 encoding</code>이 떠요</td><td>앞에 <code>Bearer </code>가 붙어 있거나 따옴표째 복사된 경우가 많아요. 헤더 조각이 엉뚱하게 풀려 JSON 오류로 나오기도 해요. 토큰 글자만 남기고 다시 넣어요.</td></tr>
-<tr><td>디코딩 실패와 JSON 오류가 함께 나요</td><td>조각은 풀렸는데 JSON이 아닌 경우예요. 세션 쿠키처럼 JWT가 아닌 값을 넣었는지 확인해요.</td></tr>
-<tr><td>비밀키가 맞는데 서명이 일치하지 않아요</td><td>이 도구는 비밀키를 입력한 글자 그대로 UTF-8로 써요. 서버가 Base64로 인코딩된 키를 풀어서 쓴다면 결과가 달라요.</td></tr>
-<tr><td>RS256 토큰을 검증할 수 없어요</td><td>HS256, HS384, HS512만 검증해요. RS256이나 ES256은 공개키로 확인해야 해서 여기서는 내용만 볼 수 있어요.</td></tr>
-<tr><td>만료 시간이 이상하게 먼 미래로 나와요</td><td><code>exp</code>를 밀리초로 넣은 토큰이에요. JWT 시각은 초 단위라야 해요.</td></tr>
-</tbody></table>
-
-<h2 id="자주-묻는-질문">자주 묻는 질문</h2>
-<div class="tn-qa">
-  <details open=""><summary>운영 서버 토큰을 넣어도 되나요?</summary><p>디코딩과 서명 검증 모두 이 페이지 안에서 끝나고 토큰을 어디로도 보내지 않아요. 그래도 아직 만료되지 않은 토큰은 그 자체로 로그인 권한이니, 화면 공유 중이거나 남과 함께 쓰는 컴퓨터라면 조심하세요.</p></details>
-  <details><summary>페이로드를 누구나 읽을 수 있다면 JWT는 안전한가요?</summary><p>JWT의 서명은 내용을 숨기지 않고 바뀌지 않았다는 것만 보장해요. 비밀번호나 주민등록번호 같은 값은 페이로드에 넣으면 안 돼요.</p></details>
-  <details><summary>붙여 넣기 말고 버튼을 눌러야 하나요?</summary><p>입력 칸에 붙여 넣으면 자동으로 풀려요. 직접 고쳐 쓴 뒤에는 디코딩 버튼이나 <code>Ctrl+Enter</code>를 누르면 돼요.</p></details>
-  <details><summary>테스트용 토큰을 직접 만들 수 있나요?</summary><p><a href="/tools/dev/jwt-generator">JWT 생성기</a>에서 클레임과 비밀키를 정해 만든 뒤 여기서 풀어 보면 돼요.</p></details>
-</div>
+<h2 id="디코딩과-서명-검증이-실패할-때">디코딩과 서명 검증이 실패할 때</h2>
+<p>점이 정확히 두 개여야 해요. 끝 조각이 잘렸거나, 점이 네 개인 암호화 토큰(JWE)일 수 있어요. 앞에 <code>Bearer </code>가 붙었거나 따옴표째 복사되면 <code>Invalid Base64 encoding</code>이 떠요. 세션 쿠키처럼 JWT가 아닌 값은 JSON 오류가 나요.</p>
+<p>서명은 HS256, HS384, HS512만 검증해요. RS256이나 ES256은 공개키가 필요해서 내용만 볼 수 있어요. 비밀키는 입력한 글자 그대로 UTF-8로 쓰기 때문에, 서버가 Base64로 인코딩된 키를 풀어서 쓴다면 결과가 달라요. 아직 만료되지 않은 토큰은 그 자체로 로그인 권한이니 화면 공유 중에는 조심하세요. 서명은 내용을 숨기지 않고 바뀌지 않았다는 것만 보장해서, 비밀번호 같은 값은 페이로드에 넣으면 안 돼요. 테스트 토큰은 <a href="/tools/dev/jwt-generator">JWT 생성기</a>로 만들 수 있어요.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="다른 개발 도구"><h2>다른 개발 도구</h2><a href="/tools/dev/password-generator">비밀번호 생성기</a><a href="/tools/dev/cron-generator">Cron 표현식 생성기</a><a href="/tools/dev/gradient-generator">그라데이션 생성기</a><a href="/tools/dev/json-formatter">JSON 포매터</a><a href="/tools/dev/color-converter">색상 변환기</a><a href="/tools/dev/color-palette">색상 팔레트 추출</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>광고</span><div></div></div></aside>
       </div>

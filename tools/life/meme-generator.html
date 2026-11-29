@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -46,9 +46,9 @@
     .range-slider{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;background:#e1e1dd;outline:none}
     .range-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;background:#ff8a3d;cursor:pointer}
     .dark .range-slider{background:#2e3035}
-    .color-btn{width:32px;height:32px;border-radius:8px;border:2px solid transparent;cursor:pointer;transition:all .2s}
-    .color-btn:hover{transform:scale(1.1)}
-    .color-btn.active{border-color:#ff8a3d;box-shadow:0 0 0 2px rgba(255,138,61,.3)}
+    .color-btn{width:36px;height:36px;border-radius:6px;border:2px solid var(--tn-line);cursor:pointer;transition:all .2s}
+    .color-btn:hover{border-color:var(--tn-primary)}
+    .color-btn.active{border-color:var(--tn-primary);outline:2px solid var(--tn-primary);outline-offset:1px}
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -210,44 +210,12 @@
         </div>
       </div>
         </div></div>
-      <nav class="tn-tocline" aria-label="이 페이지에서"><span>이 페이지에서</span><a href="#큰-사진은-800픽셀-안으로-줄어들어요">큰 사진은 800픽셀 안으로 줄어들어요</a><a href="#글자-모양을-정하는-칸">글자 모양을 정하는 칸</a><a href="#글자가-넘치거나-안-보일-때">글자가 넘치거나 안 보일 때</a><a href="#자주-묻는-질문">자주 묻는 질문</a></nav>
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">toolneat에서 만들고 직접 확인했어요. 마지막 확인 2026년 11월 29일</p>
-        <p>사진을 올리고 상단 텍스트와 하단 텍스트를 적으면 흰 글자에 검은 테두리를 두른 밈 모양으로 바로 그려져요. 그림은 이 페이지 안의 캔버스에서 만들고, 사진은 어디로도 보내지 않아요.</p>
-
-<h2 id="큰-사진은-800픽셀-안으로-줄어들어요">큰 사진은 800픽셀 안으로 줄어들어요</h2>
-<p>미리보기와 저장 파일은 가로와 세로 모두 800픽셀을 넘지 않게 맞춰져요. 원본 비율은 그대로 두고 긴 쪽을 800에 맞춰요. 작은 사진은 늘리지 않아요.</p>
-<table><tbody><tr><th>올린 사진</th><th>저장되는 크기</th><th>기본 글자 48px의 비중</th></tr>
-<tr><td>4032 × 3024 (휴대폰 가로 사진)</td><td>800 × 600</td><td>세로의 8%</td></tr>
-<tr><td>1080 × 1920 (휴대폰 세로 화면)</td><td>450 × 800</td><td>세로의 6%</td></tr>
-<tr><td>3000 × 3000</td><td>800 × 800</td><td>세로의 6%</td></tr>
-<tr><td>640 × 480</td><td>640 × 480</td><td>세로의 10%</td></tr></tbody></table>
-<p>글자 크기가 저장 크기를 기준으로 정해지니, 원본이 얼마나 크든 결과에서 글자가 차지하는 비중은 비슷해요. 대신 원본 해상도가 필요한 인쇄용 이미지를 만들기에는 맞지 않아요. 단톡방이나 게시판에 올리기에는 800픽셀이면 충분해요.</p>
-
-<h2 id="글자-모양을-정하는-칸">글자 모양을 정하는 칸</h2>
-<p>글꼴은 굵은 Impact이고, 기기에 없으면 Arial Black이나 기본 굵은 글꼴로 대신해요. 영어는 소문자로 적어도 모두 대문자로 바뀌어요. 한글은 Impact에 없는 글자라서 기기에 깔린 한글 글꼴로 그려지고, 굵기와 모양은 기기마다 조금 달라요.</p>
-<p>글꼴 크기는 20px부터 100px까지이고 기본은 48px이에요. 텍스트 색은 흰색, 검정, 빨강, 노랑, 초록, 하늘, 자홍 일곱 가지 중에서 골라요. 테두리 색은 검정, 흰색, 빨강, 파랑과 테두리 없음이 있어요. 테두리 두께는 0px부터 10px까지, 기본은 3px이에요.</p>
-<p>밝은 하늘이나 흰 벽 위에서는 흰 글자가 묻혀요. 검은 테두리를 5~6px로 키우면 배경과 상관없이 읽혀요. 어두운 사진이라면 노란 글자에 검은 테두리도 잘 보여요.</p>
-<p>상단 글자는 위에서, 하단 글자는 아래에서 글자 크기의 30%만큼 띄워 가운데 정렬로 놓아요. 위치를 끌어 옮기는 기능은 없어요. 글자를 원하는 자리에 두고 싶다면 <a href="/tools/life/image-watermark">이미지 워터마크</a>에서 끌어 옮길 수 있어요.</p>
-<p>"밈 다운로드"를 누르면 <code>meme.png</code>라는 PNG 파일로 저장돼요. 사진을 올리기 전에는 이 버튼이 잠겨 있어요. 같은 이름으로 여러 번 받으면 브라우저가 이름 뒤에 번호를 붙여요.</p>
-
-<h2 id="글자가-넘치거나-안-보일-때">글자가 넘치거나 안 보일 때</h2>
-<table><tbody><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td>긴 한글 문장이 사진 밖으로 삐져나가요</td><td>줄바꿈은 띄어쓰기 자리에서만 해요. 띄어쓰기 없이 붙여 쓴 긴 문장은 한 줄로 이어져서 넘쳐요. 중간에 띄어쓰기를 넣거나 글꼴 크기를 줄이세요.</td></tr>
-<tr><td>상단 글자와 하단 글자가 가운데서 겹쳐요</td><td>줄이 많아지면 위 글자는 아래로, 아래 글자는 위로 늘어나요. 글자 수를 줄이거나 크기를 낮추세요.</td></tr>
-<tr><td>테두리가 뭉개져 글자 안쪽이 안 보여요</td><td>작은 글자에 두꺼운 테두리를 두르면 안쪽이 덮여요. 글자가 30px 아래라면 테두리를 1~2px로 줄이세요.</td></tr>
-<tr><td>받은 파일이 원본보다 흐릿해요</td><td>저장 크기가 최대 800픽셀이라 큰 사진은 줄어든 상태로 저장돼요. 휴대폰 화면에서 크게 확대하면 흐려 보일 수 있어요. 메신저로 보내는 용도라면 문제없는 크기예요.</td></tr>
-<tr><td>영어를 소문자로 쓰고 싶어요</td><td>이 도구는 늘 대문자로 바꿔요. 소문자가 필요하면 다른 편집 앱을 써야 해요.</td></tr>
-<tr><td>움직이는 GIF가 멈춘 그림이 됐어요</td><td>캔버스는 첫 장면만 그려요. 움직이는 밈은 만들 수 없어요.</td></tr></tbody></table>
-
-<h2 id="자주-묻는-질문">자주 묻는 질문</h2>
-<div class="tn-qa">
-  <details open=""><summary>위아래 중 한 곳에만 글자를 넣어도 되나요?</summary><p>돼요. 비어 있는 칸은 그리지 않아요. 하단 텍스트만 적으면 아래쪽에만 글자가 들어가요.</p></details>
-  <details><summary>사진을 바꾸면 적어 둔 글자도 지워지나요?</summary><p>지워지지 않아요. "이미지 변경"으로 다른 사진을 고르면 같은 글자와 설정이 새 사진에 바로 입혀져요.</p></details>
-  <details><summary>남의 사진이나 연예인 사진으로 만들어도 되나요?</summary><p>개인끼리 웃자고 주고받는 것과 공개 게시물이나 상업용으로 쓰는 건 달라요. 다른 사람이 찍은 사진이나 얼굴이 나온 사진을 공개적으로 올릴 때는 저작권과 초상권 문제가 생길 수 있어요.</p></details>
-  <details><summary>올린 사진은 어디에 저장되나요?</summary><p>어디에도 저장되지 않아요. 브라우저 안에서만 그리고, 창을 닫으면 사라져요.</p></details>
-</div>
+        <p>사진을 올리고 상단 텍스트와 하단 텍스트를 적으면 흰 글자에 검은 테두리를 두른 밈 모양으로 바로 그려져요. 캔버스로 이 페이지 안에서 만들고 사진은 어디로도 보내지 않아요. 저장은 <code>meme.png</code>예요.</p>
+<p>저장 크기는 긴 쪽이 800픽셀을 넘지 않게 줄어요. 4032 × 3024 사진은 800 × 600, 1080 × 1920 화면 캡처는 450 × 800이 되고, 640 × 480처럼 작은 사진은 늘리지 않아요. 글자 크기가 저장 크기를 기준으로 정해져서 원본이 커도 글자 비중은 비슷하지만, 인쇄용으로는 작아요.</p>
+<p>글꼴은 굵은 Impact이고 영어는 항상 대문자로 바뀌어요. 한글은 기기에 있는 글꼴로 그려져요. 크기는 20~100px, 기본 48px이고 테두리는 0~10px, 기본 3px이에요. 밝은 배경에서 흰 글자가 묻히면 검은 테두리를 5~6px로 키워 보세요. 작은 글자에 굵은 테두리를 두르면 안쪽이 덮여요.</p>
+<p>줄바꿈은 띄어쓰기 자리에서만 해서, 띄어쓰기 없이 길게 쓴 문장은 사진 밖으로 넘쳐요. 위아래 중 한 곳만 적어도 돼요. 글자 위치를 끌어 옮기는 기능은 없고, 그럴 땐 <a href="/tools/life/image-watermark">이미지 워터마크</a>를 써요. 다른 사람이 찍은 사진이나 얼굴이 나온 사진을 공개로 올리면 저작권과 초상권 문제가 생길 수 있어요.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="다른 생활 도구"><h2>다른 생활 도구</h2><a href="/tools/life/pomodoro-timer">뽀모도로 타이머</a><a href="/tools/life/image-rotate">이미지 회전/뒤집기</a><a href="/tools/life/exif-remover">EXIF 메타데이터 제거</a><a href="/tools/life/ip-lookup">IP 주소 조회</a><a href="/tools/life/countdown-timer">카운트다운 타이머</a><a href="/tools/life/stopwatch">스톱워치</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>광고</span><div></div></div></aside>
       </div>

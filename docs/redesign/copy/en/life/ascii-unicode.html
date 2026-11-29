@@ -1,0 +1,14 @@
+<!-- lede: Turn text into decimal, hex, \u escape or HTML entity codes, or turn codes back into text. -->
+<p>Every character has a Unicode code point. On the Text to Code tab, the converter shows that number in four notations. On the Code to Text tab, it turns numbers back into characters. Everything happens in this page.</p>
+<p>Typing Hi, a space and the Korean syllable for "ga" (U+AC00) gives:</p>
+<table>
+<tr><th>Box</th><th>Result</th></tr>
+<tr><td>DEC</td><td><code>72 105 32 44032</code></td></tr>
+<tr><td>HEX</td><td><code>0x48 0x69 0x20 0xAC00</code></td></tr>
+<tr><td>&#92;u</td><td><code>&#92;u0048&#92;u0069&#92;u0020&#92;uAC00</code></td></tr>
+<tr><td>&amp;#</td><td><code>&amp;#72;&amp;#105;&amp;#32;&amp;#44032;</code></td></tr>
+</table>
+<p>The space is character 32. Below the converter is an ASCII table for 32 (space) through 126 (~), and each box has a Copy button.</p>
+<h2>Decoding reads one format at a time</h2>
+<p>The Code to Text tab looks for \u first, then &amp;#, then 0x, and reads only the first format it finds. With no marker it reads decimal numbers separated by spaces or commas. Mixed input converts only partly, so paste one format at a time. It does not read hex entities such as <code>&amp;#xD55C;</code>, and it reads only four-digit \u escapes, so emoji above U+FFFF need to be entered in another form.</p>
+<p>If two strings look identical but compare as different, check their codes. A zero-width space (8203, 0x200B) is a common hidden culprit in text copied from web pages and chat apps.</p>

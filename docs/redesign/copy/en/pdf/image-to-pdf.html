@@ -1,0 +1,14 @@
+<!-- lede: Put photos and images into one PDF, one image per page, in the order you choose. -->
+<p>Add your images, drag them into order, and click "Create PDF". Each image becomes one page. The conversion runs in your browser with pdf-lib from a CDN, and no image is uploaded. The result is always called <code>images.pdf</code>.</p>
+<p>Take a 4000 x 3000 px landscape photo from a phone. The page size you pick decides how it lands:</p>
+<table>
+<tr><th>Page Size</th><th>Page</th><th>How the photo sits</th></tr>
+<tr><td>Fit to Image (default)</td><td>4000 x 3000 pt</td><td>Fills the page, no margins</td></tr>
+<tr><td>A4</td><td>595 x 842 pt, portrait</td><td>Scaled to 595 x 446 pt with space above and below</td></tr>
+<tr><td>Letter</td><td>612 x 792 pt, portrait</td><td>Scaled to 612 x 459 pt with space above and below</td></tr>
+</table>
+<p>Fit to Image counts one pixel as one point. That is fine on screen but huge on paper, so pick A4 or Letter if you plan to print.</p>
+
+<h2>File type changes the size</h2>
+<p>JPG files are embedded untouched, so ten 3 MB photos give a PDF of about 30 MB. To meet a size limit, shrink the photos first with <a href="/en/tools/life/image-compressor">Image Compressor</a>. PNG files are decoded and repacked with lossless compression, which keeps screenshots crisp but makes photos saved as PNG much larger.</p>
+<p>WEBP and GIF cannot go into a PDF directly, so the page converts them to PNG, and a photo can grow several times over. Convert them to JPG first. Phone photos that store a rotation flag are turned upright automatically; if one still looks sideways, fix the finished PDF with <a href="/en/tools/pdf/rotate-pdf">Rotate PDF Pages</a>.</p>

@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -204,52 +204,21 @@
         </div>
       </div>
         </div></div>
-      <nav class="tn-tocline" aria-label="이 페이지에서"><span>이 페이지에서</span><a href="#회색-글자-하나-차이로-갈리는-판정">회색 글자 하나 차이로 갈리는 판정</a><a href="#대비율-숫자가-나오는-계산">대비율 숫자가 나오는 계산</a><a href="#일반-텍스트와-큰-텍스트-기준">일반 텍스트와 큰 텍스트 기준</a><a href="#값이-안-바뀌거나-판정이-이상할-때">값이 안 바뀌거나 판정이 이상할 때</a><a href="#자주-묻는-질문">자주 묻는 질문</a></nav>
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">toolneat에서 만들고 직접 확인했어요. 마지막 확인 2026년 11월 29일</p>
-        <p>색상 대비 검사기는 두 색의 밝기 차이를 WCAG 2.1 공식으로 계산해 1:1부터 21:1 사이 숫자로 보여 줘요. 계산은 이 페이지의 스크립트가 하고, 넣은 색은 어디로도 보내지 않아요.</p>
-
-<h2 id="회색-글자-하나-차이로-갈리는-판정">회색 글자 하나 차이로 갈리는 판정</h2>
-<p>흰 배경에 회색 글자를 쓸 때 가장 자주 걸려요. 아래는 배경을 <code>#FFFFFF</code>로 두고 전경색만 바꿔 넣었을 때 이 도구가 보여 주는 값이에요.</p>
+        <p>두 색의 밝기 차이를 WCAG 2.1 공식으로 계산해 1:1부터 21:1 사이 숫자로 보여 줘요. 계산은 이 페이지의 스크립트가 하고 넣은 색은 밖으로 보내지 않아요. 배경을 <code>#FFFFFF</code>로 두고 전경색만 바꿔 넣으면 이렇게 나와요.</p>
 <table>
-<tbody><tr><th>전경색</th><th>대비율</th><th>일반 텍스트 AA (4.5:1)</th><th>일반 텍스트 AAA (7:1)</th><th>큰 텍스트 AA (3:1)</th></tr>
+<tbody><tr><th>전경색</th><th>대비율</th><th>일반 AA (4.5:1)</th><th>일반 AAA (7:1)</th><th>큰 텍스트 AA (3:1)</th></tr>
 <tr><td><code>#000000</code></td><td>21.00:1</td><td>통과</td><td>통과</td><td>통과</td></tr>
 <tr><td><code>#595959</code></td><td>7.00:1</td><td>통과</td><td>통과</td><td>통과</td></tr>
 <tr><td><code>#767676</code></td><td>4.54:1</td><td>통과</td><td>실패</td><td>통과</td></tr>
 <tr><td><code>#777777</code></td><td>4.48:1</td><td>실패</td><td>실패</td><td>통과</td></tr>
 <tr><td><code>#999999</code></td><td>2.85:1</td><td>실패</td><td>실패</td><td>실패</td></tr>
 </tbody></table>
-<p><code>#767676</code>과 <code>#777777</code>은 눈으로는 구별이 안 되지만 판정이 갈려요. 흰 배경 위 본문 회색은 <code>#767676</code>보다 밝게 두지 않는다고 기억해 두면 편해요.</p>
-
-<h2 id="대비율-숫자가-나오는-계산">대비율 숫자가 나오는 계산</h2>
-<p>먼저 두 색의 상대 휘도를 구해요. R, G, B를 0에서 1 사이로 나눈 뒤 감마를 풀고, 빨강 0.2126, 초록 0.7152, 파랑 0.0722를 곱해 더해요. 사람 눈이 초록 밝기에 가장 민감해서 가중치가 커요.</p>
-<p>그다음 (밝은 쪽 휘도 + 0.05) ÷ (어두운 쪽 휘도 + 0.05)를 계산해요. 검정과 흰색이면 1.05 ÷ 0.05로 21이 나와요. 화면에는 소수 둘째 자리까지 보여 주고, 통과 여부는 반올림 전 값으로 정해요.</p>
-<p>그래서 색의 순서는 결과에 영향을 주지 않아요. 가운데 맞바꾸기 버튼으로 전경색과 배경색을 바꾸면 미리보기만 반전되고 대비율은 그대로예요. 다크 모드에서 글자와 배경을 뒤집어 쓸 때도 같은 숫자가 나와요.</p>
-
-<h2 id="일반-텍스트와-큰-텍스트-기준">일반 텍스트와 큰 텍스트 기준</h2>
-<p>결과는 네 칸으로 나와요. 일반 텍스트는 AA 4.5:1, AAA 7:1이 기준이에요. 큰 텍스트는 AA 3:1, AAA 4.5:1로 한 단계씩 느슨해요.</p>
-<p>WCAG에서 큰 텍스트는 18pt 이상, 굵은 글씨라면 14pt 이상을 말해요. CSS로 치면 대략 24px, 굵게 쓴 18.66px쯤이에요. 버튼 안 14px 글자는 굵게 써도 큰 텍스트가 아니라서 4.5:1을 맞춰야 해요.</p>
-<p>미리보기 칸에는 <code>샘플 텍스트 Sample Text 123</code>이 지금 고른 색으로 나와요. 한글, 영문, 숫자가 실제로 어떻게 보이는지 숫자와 함께 확인할 수 있어요.</p>
-<p>색이 정해지지 않았다면 <a href="/tools/dev/color-converter">색상 변환기</a>에서 밝게, 어둡게 버튼으로 후보를 만든 뒤 HEX 값을 여기에 붙여 넣어 보세요.</p>
-
-<h2 id="값이-안-바뀌거나-판정이-이상할-때">값이 안 바뀌거나 판정이 이상할 때</h2>
-<table>
-<tbody><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td>글자 칸에 색을 넣었는데 반응이 없어요</td><td>HEX 3자리나 6자리만 받아요. <code>rgb(0,0,0)</code>이나 <code>black</code>은 안 되고, 틀린 값을 넣으면 마지막으로 맞았던 색이 남아요. <code>#</code>은 빼고 넣어도 돼요.</td></tr>
-<tr><td>반투명 색을 검사하고 싶어요</td><td>알파 값은 받지 않아요. 실제 배경 위에 겹쳐 보이는 색을 스포이트로 뽑아 불투명한 HEX로 넣으세요.</td></tr>
-<tr><td>추천 색상 조합을 본문 글자에 그대로 써도 될지 모르겠어요</td><td>네 조합 모두 4.5:1을 넘어 일반 글자 AA를 통과해요. 칸 아래 숫자는 페이지를 열 때 위쪽 대비율과 같은 식으로 계산해 넣은 값이에요. 7:1이 필요한 AAA는 검정과 흰색, 진회색과 연회색 두 조합만 통과해요.</td></tr>
-<tr><td>그라데이션이나 사진 위 글자</td><td>배경에서 가장 밝은 부분과 가장 어두운 부분을 각각 넣어 보고, 둘 다 통과하는지 확인하세요.</td></tr>
-<tr><td>통과인데도 읽기 어렵다는 말을 들어요</td><td>대비율은 밝기만 봐요. 얇은 글꼴이나 아주 작은 글자는 숫자보다 더 진하게 써야 읽혀요.</td></tr>
-</tbody></table>
-
-<h2 id="자주-묻는-질문">자주 묻는 질문</h2>
-<div class="tn-qa">
-<details open=""><summary>AA와 AAA 중 무엇을 맞춰야 하나요?</summary><p>대부분의 접근성 지침은 AA를 기준으로 삼아요. AAA는 본문 전체에 맞추기 어려워서 긴 글이나 공공 서비스처럼 읽기가 중요한 곳에서 목표로 잡아요.</p></details>
-<details><summary>빨강과 초록 조합은 대비가 충분한가요?</summary><p><code>#FF0000</code>과 <code>#00FF00</code>을 넣으면 2.91:1이 나와서 큰 텍스트 AA도 떨어져요. 색이 달라 보여도 밝기가 비슷하면 대비율은 낮아요.</p></details>
-<details><summary>아이콘이나 입력창 테두리에도 쓰나요?</summary><p>써요. WCAG 2.1은 아이콘이나 입력창 테두리 같은 그래픽 요소에 3:1을 요구해요. 이 도구의 큰 텍스트 AA 칸과 같은 기준이라 그 칸을 보면 돼요.</p></details>
-<details><summary>넣은 색이 저장되나요?</summary><p>저장되지 않아요. 페이지를 새로 열면 검정 글자에 흰 배경으로 돌아가요.</p></details>
-</div>
+<p><code>#767676</code>과 <code>#777777</code>은 눈으로 구별이 안 되지만 판정이 갈려요. 흰 배경 위 본문 회색은 <code>#767676</code>보다 밝게 두지 않는 편이 안전해요.</p>
+<h2 id="큰-텍스트의-기준">큰 텍스트의 기준</h2>
+<p>큰 텍스트는 18pt 이상, 굵은 글씨면 14pt 이상이에요. CSS로는 대략 24px, 굵게 쓴 18.66px쯤이라서 버튼 안 14px 글자는 굵어도 4.5:1을 맞춰야 해요. 큰 텍스트 기준은 AA 3:1, AAA 4.5:1이에요. 아이콘이나 입력창 테두리 같은 그래픽 요소는 3:1이라 같은 칸을 보면 돼요.</p>
+<p>입력은 HEX 3자리나 6자리만 받아요. <code>rgb(0,0,0)</code>이나 <code>black</code>은 안 되고, 반투명 색은 실제 배경 위에서 뽑은 불투명 HEX로 넣어야 해요. 순서를 바꿔도 대비율은 같아서 맞바꾸기 버튼은 미리보기만 뒤집어요. 후보 색은 <a href="/tools/dev/color-converter">색상 변환기</a>에서 만들면 편해요.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="다른 개발 도구"><h2>다른 개발 도구</h2><a href="/tools/dev/json-validator">JSON 유효성 검사기</a><a href="/tools/dev/base64">Base64 인코딩</a><a href="/tools/dev/url-encoder">URL 인코딩</a><a href="/tools/dev/html-entity">HTML 엔티티</a><a href="/tools/dev/uuid-generator">UUID 생성기</a><a href="/tools/dev/hash-generator">해시 생성기</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>광고</span><div></div></div></aside>
       </div>

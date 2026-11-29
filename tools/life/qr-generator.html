@@ -29,7 +29,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
 
   <!-- JS -->
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
@@ -111,6 +111,10 @@
     .dark .option-group {
       background: #1b1c1f;
     }
+  .type-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+    .type-grid .type-btn{min-width:0;padding:0 2px;min-height:40px;font-size:13px;border-radius:6px}
+    .shape-btn{min-height:36px;padding:6px 14px;font-size:13px;border-radius:6px}
+    .color-preview{border-radius:6px}
   </style>
 <script type="application/ld+json">
 {
@@ -203,7 +207,7 @@
             <!-- Type Selection -->
             <div class="mb-4">
               <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" data-i18n="tools.qrGenerator.type">유형</label>
-              <div class="flex flex-wrap gap-2">
+              <div class="type-grid">
                 <button class="type-btn btn btn-primary text-sm py-1.5" data-type="url" data-i18n="tools.qrGenerator.typeUrl">URL</button>
                 <button class="type-btn btn btn-secondary text-sm py-1.5" data-type="text" data-i18n="tools.qrGenerator.typeText">텍스트</button>
                 <button class="type-btn btn btn-secondary text-sm py-1.5" data-type="phone" data-i18n="tools.qrGenerator.typePhone">전화</button>
@@ -369,14 +373,12 @@
         </ul>
       </div>
         </div></div>
-      <nav class="tn-tocline" aria-label="이 페이지에서"><span>이 페이지에서</span><a href="#유형별로-코드-안에-실제로-들어가는-글자">유형별로 코드 안에 실제로 들어가는 글자</a><a href="#모양과-색을-바꿔도-읽히는-범위">모양과 색을 바꿔도 읽히는 범위</a><a href="#인쇄하기-전에-걸리는-문제">인쇄하기 전에 걸리는 문제</a><a href="#자주-묻는-질문">자주 묻는 질문</a></nav>
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">toolneat에서 만들고 직접 확인했어요. 마지막 확인 2026년 11월 29일</p>
-        <p>유형을 고르고 내용을 넣은 뒤 생성을 누르면 오른쪽에 QR 코드가 그려져요. 그림을 그리는 라이브러리 qr-code-styling은 jsDelivr CDN에서 불러오고, 넣은 내용은 브라우저 안에서 코드로 바뀌어 어디로도 보내지 않아요.</p>
+        <p>유형을 고르고 내용을 넣은 뒤 생성을 누르면 오른쪽에 QR 코드가 그려져요. 그림을 그리는 라이브러리 qr-code-styling은 jsDelivr CDN에서 불러오고, 넣은 내용은 브라우저 안에서 코드로 바뀌어 어디로도 보내지 않아요. 입력 칸에서 Enter를 눌러도 생성이 돼요.</p>
 
-<h2 id="유형별로-코드-안에-실제로-들어가는-글자">유형별로 코드 안에 실제로 들어가는 글자</h2>
-<p>미리보기 아래 인코딩된 데이터 칸에 QR 코드에 담긴 글자가 그대로 보여요. 카메라 앱은 이 글자의 앞부분을 보고 전화를 걸지, 메일을 쓸지, Wi-Fi에 붙을지 정해요.</p>
+<h2 id="유형별로-코드에-실제로-들어가는-글자">유형별로 코드에 실제로 들어가는 글자</h2>
+<p>미리보기 아래 인코딩된 데이터 칸에 코드에 담긴 글자가 그대로 보여요. 카메라 앱은 이 글자의 앞부분을 보고 전화를 걸지, 메일을 쓸지, Wi-Fi에 붙을지 정해요.</p>
 <table><tbody><tr><th>유형</th><th>넣은 값</th><th>인코딩된 데이터</th></tr>
 <tr><td>URL</td><td>https://toolneat.com</td><td><code>https://toolneat.com</code></td></tr>
 <tr><td>전화</td><td>010-1234-5678</td><td><code>tel:01012345678</code></td></tr>
@@ -384,35 +386,17 @@
 <tr><td>Wi-Fi</td><td>MyWiFi, password123, WPA/WPA2</td><td><code>WIFI:T:WPA;S:MyWiFi;P:password123;;</code></td></tr>
 <tr><td>Wi-Fi 암호 없음</td><td>MyWiFi, 암호 없음</td><td><code>WIFI:T:nopass;S:MyWiFi;;</code></td></tr>
 <tr><td>Wi-Fi 특수 문자</td><td>Cafe;2F, pass:word</td><td><code>WIFI:T:WPA;S:Cafe\;2F;P:pass\:word;;</code></td></tr></tbody></table>
-<p>전화번호는 숫자와 <code>+</code>만 남기고 하이픈과 공백을 지워요. 이메일 제목과 내용은 한글이 깨지지 않도록 퍼센트 기호로 바꿔 넣어요. 텍스트 유형은 적은 글을 손대지 않고 그대로 담아요. Wi-Fi 이름과 비밀번호에 든 <code>;</code>, <code>,</code>, <code>:</code>, <code>\</code>, <code>"</code>는 앞에 <code>\</code>를 붙여 넣어요. 그래야 휴대폰이 비밀번호를 중간에서 끊어 읽지 않아요.</p>
-<p>페이지를 처음 열면 https://toolneat.com이 담긴 코드가 미리 그려져 있어요. 입력 칸에서 Enter를 눌러도 생성 버튼과 같아요.</p>
+<p>전화번호는 숫자와 <code>+</code>만 남기고 하이픈과 공백을 지워요. 이메일 제목과 내용은 한글이 깨지지 않게 퍼센트 기호로 바꿔 넣어요. Wi-Fi 이름과 비밀번호에 든 <code>;</code>, <code>,</code>, <code>:</code>, <code>\</code>, <code>"</code> 앞에는 <code>\</code>를 붙여요. 그래야 휴대폰이 비밀번호를 중간에서 끊어 읽지 않아요.</p>
 
 <h2 id="모양과-색을-바꿔도-읽히는-범위">모양과 색을 바꿔도 읽히는 범위</h2>
-<p>스타일 옵션은 생성을 다시 눌러야 미리보기에 반영돼요. 모양을 바꿔도 담긴 데이터는 같아요.</p>
-<table><tbody><tr><th>옵션</th><th>고를 수 있는 값</th><th>처음 값</th></tr>
-<tr><td>모듈 모양</td><td>사각형, 둥근, 점, 클래시</td><td>사각형</td></tr>
-<tr><td>코너 스타일</td><td>사각, 둥근</td><td>사각</td></tr>
-<tr><td>크기</td><td>150, 200, 256, 400, 512 픽셀</td><td>256 x 256</td></tr>
-<tr><td>여백</td><td>없음, 작게, 보통, 크게</td><td>보통</td></tr>
-<tr><td>오류 수정</td><td>L 7%, M 15%, Q 25%, H 30%</td><td>M</td></tr>
-<tr><td>색</td><td>전경색과 배경색, 색 고르기나 HEX 입력</td><td>검정 위 흰 바탕</td></tr></tbody></table>
-<p>오류 수정 퍼센트는 코드가 그만큼 가려지거나 더러워져도 복원할 수 있다는 뜻이에요. 대신 레벨을 올리면 점이 촘촘해져 같은 크기에서 읽기가 조금 어려워져요. 화면에 띄울 거면 M, 식탁이나 바깥에 붙일 거면 Q나 H가 무난해요.</p>
-<p>스캐너는 밝은 바탕 위의 어두운 점을 찾아요. 배경을 어둡게 하고 점을 밝게 뒤집으면 못 읽는 앱이 많아요. 여백을 없음으로 두면 주변 무늬와 섞여 인식이 늦어질 수 있어요.</p>
-
-<h2 id="인쇄하기-전에-걸리는-문제">인쇄하기 전에 걸리는 문제</h2>
-<table><tbody><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td>Wi-Fi 코드를 찍어도 연결이 안 돼요</td><td>비밀번호의 대소문자와 암호화 방식이 공유기 설정과 같은지 보세요. 비밀번호 앞뒤 공백도 그대로 들어가니 지우고 다시 만드세요.</td></tr>
-<tr><td>"데이터를 입력하세요" 알림이 떠요</td><td>고른 유형의 칸이 비어 있어요. 유형을 바꾸면 그 유형 칸만 읽어요.</td></tr>
-<tr><td>HEX 칸에 색을 적었는데 안 바뀌어요</td><td><code>#</code>와 여섯 자리를 모두 적어야 반영돼요. <code>#fff</code>처럼 세 자리는 받지 않아요.</td></tr>
-<tr><td>크게 인쇄했더니 가장자리가 흐려요</td><td>PNG는 고른 크기만큼의 픽셀 그림이라 늘리면 흐려져요. 현수막이나 포스터는 SVG로 받으세요.</td></tr>
-<tr><td>스캔이 한참 걸려요</td><td>담은 글이 길면 점이 촘촘해져요. 긴 주소는 줄이거나 크기를 키워서 다시 만들어 보세요.</td></tr></tbody></table>
-<p>받은 파일 이름은 <code>qrcode.png</code>나 <code>qrcode.svg</code>예요. 인쇄 전에 미리보기를 휴대폰 카메라로 한 번 찍어 보면 실수를 줄일 수 있어요. 컴퓨터에서 확인하고 싶으면 받은 그림을 <a href="/tools/life/qr-scanner">QR 코드 스캐너</a>에 넣어 보세요.</p>
+<p>스타일 옵션은 생성을 다시 눌러야 미리보기에 반영되고, 담긴 데이터는 그대로예요. 모듈 모양은 사각형, 둥근, 점, 클래시이고 크기는 150에서 512픽셀까지, 처음 값은 256 x 256이에요. 색은 HEX 여섯 자리로 적어야 하고 <code>#fff</code> 같은 세 자리는 받지 않아요.</p>
+<p>오류 수정 L 7%, M 15%, Q 25%, H 30%는 코드가 그만큼 가려지거나 더러워져도 복원된다는 뜻이에요. 올릴수록 점이 촘촘해져 같은 크기에서 읽기가 조금 어려워요. 화면에 띄울 거면 M, 바깥에 붙일 거면 Q나 H가 무난해요. 스캐너는 밝은 바탕의 어두운 점을 찾으니 색을 뒤집으면 못 읽는 앱이 많고, 여백을 없음으로 두면 주변 무늬와 섞여 인식이 늦어져요.</p>
+<p>PNG는 고른 크기의 픽셀 그림이라 크게 인쇄하면 가장자리가 흐려져요. 현수막이나 포스터는 SVG로 받으세요. 인쇄 전에 미리보기를 휴대폰으로 한 번 찍어 보거나 받은 그림을 <a href="/tools/life/qr-scanner">QR 코드 스캐너</a>에 넣어 확인하세요.</p>
 
 <h2 id="자주-묻는-질문">자주 묻는 질문</h2>
 <div class="tn-qa">
-  <details open=""><summary>만든 QR 코드에 유효기간이 있나요?</summary><p>없어요. 내용이 코드 안에 바로 들어 있어서 이 사이트가 없어져도 읽혀요. URL 유형은 연결된 웹페이지가 사라지면 그 주소로만 이동해요.</p></details>
-  <details><summary>Wi-Fi 비밀번호를 넣어도 되나요?</summary><p>코드를 만드는 과정에서 입력값을 서버로 보내지 않아요. 다만 완성된 코드를 찍는 사람은 누구나 비밀번호를 볼 수 있으니 손님용 네트워크를 따로 쓰는 편이 나아요.</p></details>
-  <details><summary>가운데에 로고를 넣을 수 있나요?</summary><p>이 도구에는 로고 넣기 기능이 없어요. 다른 프로그램으로 로고를 얹을 거라면 오류 수정을 H로 만들고, 로고는 작게 두세요.</p></details>
+  <details open=""><summary>QR 코드에 유효기간이 있나요?</summary><p>없어요. 내용이 코드 안에 바로 들어 있어서 이 사이트가 없어져도 읽혀요. URL 유형은 연결된 웹페이지가 사라지면 그 주소로만 이동해요.</p></details>
+  <details><summary>Wi-Fi 비밀번호를 넣어도 되나요?</summary><p>입력값을 서버로 보내지는 않아요. 다만 완성된 코드를 찍는 사람은 누구나 비밀번호를 볼 수 있으니 손님용 네트워크를 따로 쓰는 편이 나아요.</p></details>
   <details><summary>찍은 횟수를 셀 수 있나요?</summary><p>셀 수 없어요. 주소가 바로 담기는 정적 코드라 중간에 거치는 서버가 없어요.</p></details>
 </div>
       </div>

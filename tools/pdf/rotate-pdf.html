@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -186,57 +186,22 @@
         </div>
       </div>
         </div></div>
-      <nav class="tn-tocline" aria-label="이 페이지에서"><span>이 페이지에서</span><a href="#버튼을-누른-횟수와-칸에-뜨는-각도">버튼을 누른 횟수와 칸에 뜨는 각도</a><a href="#스캔본-10쪽-중-몇-쪽만-거꾸로일-때">스캔본 10쪽 중 몇 쪽만 거꾸로일 때</a><a href="#돌려도-글자와-용량이-그대로인-이유">돌려도 글자와 용량이 그대로인 이유</a><a href="#돌렸는데-그대로-보이거나-오류가-날-때">돌렸는데 그대로 보이거나 오류가 날 때</a><a href="#자주-묻는-질문">자주 묻는 질문</a></nav>
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">toolneat에서 만들고 직접 확인했어요. 마지막 확인 2026년 11월 29일</p>
         <p>PDF를 올리면 쪽마다 번호 칸과 회전 버튼이 나오고, 전체나 원하는 쪽만 90도씩 돌려 내려받아요. 회전은 CDN에서 받은 pdf-lib가 브라우저 안에서 하고, 파일은 바깥으로 보내지 않아요.</p>
-
-<h2 id="버튼을-누른-횟수와-칸에-뜨는-각도">버튼을 누른 횟수와 칸에 뜨는 각도</h2>
-<p>쪽 칸 아래의 왼쪽 화살표는 시계 반대 방향으로 90도, 오른쪽 화살표는 시계 방향으로 90도 돌려요. 돌린 쪽에는 칸 모서리에 각도가 표시돼요. 표시는 늘 시계 방향 기준 0~270으로 나와요.</p>
+<p>쪽 칸 아래 왼쪽 화살표는 시계 반대 방향, 오른쪽 화살표는 시계 방향으로 90도 돌려요. 돌린 쪽에는 시계 방향 기준 각도가 표시돼요.</p>
 <table>
-<tbody><tr><th>누른 버튼</th><th>칸에 뜨는 각도</th><th>실제로 돌아간 방향</th></tr>
+<tbody><tr><th>누른 버튼</th><th>칸에 뜨는 각도</th><th>결과</th></tr>
 <tr><td>오른쪽 1번</td><td>90°</td><td>시계 방향으로 한 번</td></tr>
-<tr><td>왼쪽 1번</td><td>270°</td><td>시계 반대 방향으로 한 번</td></tr>
+<tr><td>왼쪽 1번</td><td>270°</td><td>시계 방향 세 번과 같은 상태</td></tr>
 <tr><td>오른쪽 2번</td><td>180°</td><td>위아래가 뒤집혀요</td></tr>
-<tr><td>오른쪽 1번 + 왼쪽 1번</td><td>표시 없음 (0°)</td><td>처음 상태로 돌아와요</td></tr>
-<tr><td>오른쪽 4번</td><td>표시 없음 (0°)</td><td>한 바퀴 돌아 처음과 같아요</td></tr>
+<tr><td>오른쪽 1번 + 왼쪽 1번</td><td>표시 없음</td><td>처음 상태로 돌아와요</td></tr>
 </tbody></table>
-<p>왼쪽으로 한 번 돌렸는데 270°라고 나와 놀랄 수 있어요. 시계 방향으로 세 번 돌린 것과 같은 상태라서 그렇게 적혀요.</p>
-
-<h2 id="스캔본-10쪽-중-몇-쪽만-거꾸로일-때">스캔본 10쪽 중 몇 쪽만 거꾸로일 때</h2>
-<p>스캐너에 종이를 섞어 넣으면 일부 쪽만 거꾸로 들어오는 일이 잦아요. 10쪽 중 3쪽과 7쪽이 거꾸로이고 9쪽이 옆으로 누웠다면 이렇게 하면 돼요.</p>
-<table>
-<tbody><tr><th>쪽</th><th>상태</th><th>누를 버튼</th></tr>
-<tr><td>3쪽, 7쪽</td><td>위아래가 뒤집힘</td><td>각 칸의 오른쪽 화살표 2번</td></tr>
-<tr><td>9쪽</td><td>글자 윗부분이 왼쪽을 향함</td><td>9쪽 칸의 오른쪽 화살표 1번</td></tr>
-<tr><td>나머지</td><td>바로 서 있음</td><td>누르지 않아요</td></tr>
-</tbody></table>
-<p>반대로 전부 누워 있고 한두 쪽만 바르다면 위쪽 "전체 페이지"의 "오른쪽 90°"를 먼저 누르고, 바르던 쪽만 왼쪽으로 한 번 되돌리세요. 전체 버튼은 각 쪽에 이미 정한 각도에 더해져요. "초기화"는 모든 쪽을 처음 상태로 돌려요.</p>
+<p>스캐너에 종이를 섞어 넣어 10쪽 중 3쪽과 7쪽이 거꾸로이고 9쪽이 옆으로 누웠다면, 3쪽과 7쪽은 오른쪽 화살표를 2번, 9쪽은 1번 누르면 돼요. 거의 다 누워 있다면 위쪽 "전체 페이지"에서 먼저 한 번에 돌린 뒤 바른 쪽만 되돌리세요. 전체 버튼은 각 쪽에 정해 둔 각도에 더해지고, "초기화"는 모두 0°로 돌려요.</p>
 
 <h2 id="돌려도-글자와-용량이-그대로인-이유">돌려도 글자와 용량이 그대로인 이유</h2>
-<p>PDF의 각 쪽에는 "이 쪽을 몇 도 돌려 보여라"라는 값이 들어 있어요. 이 도구는 쪽 내용을 다시 그리지 않고 그 값만 바꿔요. 그래서 글자 검색과 복사, 링크가 돌리기 전과 똑같이 되고 용량도 거의 변하지 않아요.</p>
-<p>원본에 이미 회전 값이 있으면 거기에 더해요. 원래 90도로 저장된 쪽을 오른쪽으로 한 번 더 돌리면 180도가 돼요. 결과 파일 이름은 원래 이름 뒤에 <code>_rotated</code>가 붙어요.</p>
-
-<h2 id="돌렸는데-그대로-보이거나-오류가-날-때">돌렸는데 그대로 보이거나 오류가 날 때</h2>
-<table>
-<tbody><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td>칸에 쪽 내용이 안 보이고 숫자만 나와요</td><td>이 도구는 미리보기를 그리지 않고 쪽 번호 칸만 돌려 보여 줘요. 어느 쪽이 누웠는지는 PDF 뷰어로 먼저 확인하세요.</td></tr>
-<tr><td>"PDF 파일을 읽을 수 없습니다"가 떠요</td><td>열람 암호나 편집 제한 암호가 걸린 PDF는 pdf-lib가 열지 않아요. 암호를 푼 사본으로 다시 올리세요.</td></tr>
-<tr><td>내려받은 파일이 원본과 같아 보여요</td><td>뷰어가 예전 파일을 열고 있지 않은지 보세요. 새 파일은 이름에 <code>_rotated</code>가 붙어 있어요.</td></tr>
-<tr><td>전체 버튼을 눌렀더니 바르던 쪽까지 돌아갔어요</td><td>전체 버튼은 모든 쪽에 같은 각도를 더해요. 바르던 쪽만 칸 아래 화살표로 반대 방향으로 한 번 되돌리세요.</td></tr>
-<tr><td>45도처럼 비스듬히 돌리고 싶어요</td><td>PDF 쪽 회전은 90도 단위만 돼요. 비스듬한 스캔을 바로잡으려면 스캔 프로그램의 기울기 보정을 써야 해요.</td></tr>
-<tr><td>사진으로 만든 PDF가 누워 있어요</td><td>휴대폰 사진의 방향 표시가 빠져서 생긴 일이 많아요. 누운 쪽만 오른쪽이나 왼쪽으로 한 번 돌리면 돼요.</td></tr>
-</tbody></table>
-
-<h2 id="자주-묻는-질문">자주 묻는 질문</h2>
-<div class="tn-qa">
-  <details open=""><summary>돌린 뒤 인쇄하면 용지 방향도 바뀌나요?</summary><p>쪽이 가로로 보이게 돌렸다면 인쇄 대화상자에서 자동 방향을 고를 때 가로로 맞춰져요. 프린터 설정이 세로로 고정돼 있으면 줄여서 찍힐 수 있어요.</p></details>
-  <details><summary>돌린 쪽만 따로 저장할 수 있나요?</summary><p>모든 쪽이 담긴 파일 하나로 내려받아요. 일부 쪽만 필요하면 내려받은 파일을 <a href="/tools/pdf/split-pdf">PDF 분할</a>에서 뽑으세요.</p></details>
-  <details><summary>세로 쪽을 가로로 돌리면 내용이 잘리나요?</summary><p>잘리지 않아요. 쪽 전체가 종이째 돌아가서 가로세로 길이가 서로 바뀔 뿐 내용은 그대로 다 보여요.</p></details>
-  <details><summary>다른 파일로 바꾸면 정해 둔 각도는 어떻게 되나요?</summary><p>"파일 변경"을 누르면 정해 둔 각도가 사라지고 새 파일은 모든 쪽이 0°에서 시작해요. 바꾸기 전에 내려받기부터 해 두세요.</p></details>
-  <details><summary>파일 크기 한도가 있나요?</summary><p>정해 둔 한도는 없어요. 파일 전체를 브라우저 메모리에 올려서 다루므로 아주 큰 파일은 휴대폰에서 느릴 수 있어요.</p></details>
-</div>
+<p>PDF의 각 쪽에는 "몇 도 돌려 보여라"라는 값이 있어요. 이 도구는 쪽을 다시 그리지 않고 그 값만 바꿔서 글자 검색과 복사, 링크가 그대로이고 용량도 거의 변하지 않아요. 원래 90도로 저장된 쪽을 오른쪽으로 한 번 더 돌리면 180도가 돼요. 결과 파일 이름은 원래 이름 뒤에 <code>_rotated</code>가 붙어요.</p>
+<p>칸에는 쪽 내용이 보이지 않고 번호만 나와요. 어느 쪽이 누웠는지는 PDF 뷰어로 먼저 확인하세요. 45도처럼 비스듬히는 못 돌려요. 쪽 회전은 90도 단위만 되니 기울어진 스캔은 스캔 프로그램의 기울기 보정을 쓰세요. 일부 쪽만 필요하면 <a href="/tools/pdf/split-pdf">PDF 분할</a>로 뽑으세요.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="다른 PDF 도구"><h2>다른 PDF 도구</h2><a href="/tools/pdf/watermark-pdf">PDF 워터마크</a><a href="/tools/pdf/delete-pdf">PDF 페이지 삭제</a><a href="/tools/pdf/reorder-pdf">PDF 페이지 재정렬</a><a href="/tools/pdf/merge-pdf">PDF 병합</a><a href="/tools/pdf/split-pdf">PDF 분할</a><a href="/tools/pdf/compress-pdf">PDF 압축</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>광고</span><div></div></div></aside>
       </div>

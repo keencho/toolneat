@@ -1,0 +1,15 @@
+<!-- lede: Enter one color and get it as HEX, RGB, HSL and three alpha formats at once. -->
+<p>The input color is read as RGB numbers and written back as HEX, RGB, HSL, RGBA, HSLA and HEX8. The math runs in the page and no color value leaves it. Starting from the default <code>#3b82f6</code>, the opacity slider changes the output like this.</p>
+<table>
+<tr><th>Format</th><th>Opacity 100%</th><th>Opacity 50%</th></tr>
+<tr><td>HEX</td><td><code>#3b82f6</code></td><td><code>#3b82f6</code></td></tr>
+<tr><td>RGB</td><td><code>rgb(59, 130, 246)</code></td><td><code>rgb(59, 130, 246)</code></td></tr>
+<tr><td>HSL</td><td><code>hsl(217, 91%, 60%)</code></td><td><code>hsl(217, 91%, 60%)</code></td></tr>
+<tr><td>RGBA</td><td><code>rgba(59, 130, 246, 1)</code></td><td><code>rgba(59, 130, 246, 0.5)</code></td></tr>
+<tr><td>HSLA</td><td><code>hsla(217, 91%, 60%, 1)</code></td><td><code>hsla(217, 91%, 60%, 0.5)</code></td></tr>
+<tr><td>HEX8</td><td><code>#3b82f6ff</code></td><td><code>#3b82f680</code></td></tr>
+</table>
+<p>The last two digits of HEX8 are the opacity times 255, written in hexadecimal. 50% is 127.5, rounded to 128, which is <code>80</code>.</p>
+<h2>What the input box reads</h2>
+<p><code>#f00</code> or <code>f00</code> becomes <code>#ff0000</code>. <code>#3b82f680</code> is read as a color plus an alpha, and <code>rgb(255, 107, 53)</code> is clamped at 255. <code>hsl(16, 100%, 60%)</code> is read as whole numbers and gives <code>#ff6933</code>. Color names such as <code>red</code> and the comma-free <code>rgb(59 130 246)</code> are not understood. HSL is shown rounded to integers, so feeding it back can shift a value by 1.</p>
+<p>The related swatches below shift HSL: complementary adds 180 to hue, lighter and darker add or subtract 15 lightness, and the saturated swatch adds 20 saturation. In Chrome and Edge an eyedropper button samples any color on screen. To check whether a color reads on white, use the <a href="/en/tools/dev/color-contrast">contrast checker</a>.</p>

@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UUID Generator - Toolneat</title>
   <meta name="description" content="Generate UUIDs (Universally Unique Identifiers) online for free. Supports UUID v4 (random), v1 (timestamp + MAC), and v7 (time-sortable) versions. Bulk generate up to 100 UUIDs at once with formatting options. Perfect for database primary keys, API tokens, and session IDs.">
@@ -30,7 +30,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
 
   <!-- JS -->
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
@@ -120,7 +120,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/dev">Dev tools</a></nav>
         <h1>UUID Generator</h1>
-        <p class="tn-lede">UUID (Universally Unique Identifier) is a globally unique identifier. Widely used for database keys, API tokens, and session IDs. Supports v7 (time-sortable), v4 (random), and v1 (timestamp) versions.</p>
+        <p class="tn-lede">Generate v7, v4 or v1 UUIDs, pick the format, and create up to 100 at once.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -203,68 +203,20 @@
         </div>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="what-is-a-uuid-generator">What is a UUID Generator?</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <p>A UUID (Universally Unique Identifier) is a 128-bit identifier that is globally unique across all systems and time. UUIDs allow distributed systems to generate unique IDs without any central coordination server, making them essential for modern software development. The standard format is a 32-character hexadecimal string in an 8-4-4-4-12 pattern (e.g., 550e8400-e29b-41d4-a716-446655440000). This tool supports three UUID versions -- v7, v4, and v1 -- along with formatting and bulk generation options.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">How It Works</h3>
-          <p>UUID (Universally Unique Identifier) is a 128-bit value that generates globally unique identifiers without a central server. A v4 UUID uses crypto.getRandomValues() to produce 122 bits of randomness, with 4 bits fixed as the version (0100) and 2 bits as the variant (10). The format is 8-4-4-4-12 hexadecimal characters (e.g., 550e8400-e29b-41d4-a716-446655440000). Collision probability is astronomically low, practically guaranteeing uniqueness.</p>
-
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-        <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">Using the Generator</h3>
-          <ol class="list-decimal ml-5 space-y-2">
-            <li>A fresh UUID appears in the display card the moment the page loads. Click the refresh button (the circular arrows) whenever you need another one, and the copy button to send the current value to your clipboard.</li>
-            <li>Choose a version from the Version dropdown: <code>v7</code> for time-sortable IDs, <code>v4</code> for pure randomness, or <code>v1</code> for the classic timestamp-based layout. The display regenerates instantly when you switch.</li>
-            <li>Adjust the Format option to output lowercase or uppercase hex digits, and use the Separator option to include or strip the hyphens -- some systems store UUIDs as bare 32-character strings.</li>
-            <li>Need many at once? Enter a count between 1 and 100 next to Bulk Generate, press the Generate Bulk button, and copy the whole newline-separated list from the output box straight into a seed script, spreadsheet, or test fixture.</li>
-          </ol>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">Common Places UUIDs Appear</h3>
-          <p>The classic use is the database primary key. Auto-incrementing integers require one authority to hand out numbers, which becomes a bottleneck the moment your data is written by multiple services, regions, or offline clients. UUIDs remove that coordination entirely -- every writer mints its own keys and merges never collide. The trade-off is index behavior: fully random v4 values scatter inserts across a B-tree, which hurts write locality on large tables. That is precisely the problem v7 was designed to fix, since its leading timestamp bits keep newly created rows clustered together while the random tail preserves uniqueness.</p>
-          <p>Beyond databases, UUIDs show up wherever an identifier must be unguessable or globally unique: uploaded file names that must not overwrite each other, correlation IDs that follow a request across microservices and logs, idempotency keys for payment APIs, and device or installation IDs in mobile apps. Bulk generation earns its keep here when preparing test data -- a hundred ready-made IDs pasted into fixtures saves a tedious loop.</p>
-          <p>On collisions: a v4 UUID carries 122 random bits, giving about 5.3 undecillion (5.3 x 10^36) possible values. Thanks to the birthday paradox you would need to generate on the order of a quintillion UUIDs before the odds of a single duplicate become even remotely measurable. In practical engineering terms, treating them as unique is a safe assumption.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">Questions People Ask</h3>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">What actually differs between v1 and v4?</h4>
-          <p>A v1 UUID is built from the current timestamp plus a node identifier, so its value reveals roughly when and where it was created, and values from one machine sort chronologically. A v4 UUID is 122 bits of cryptographic randomness with no embedded meaning at all. Pick v1 only when you specifically want that time ordering and do not mind leaking creation metadata; otherwise v4 (or v7) is the modern default.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Why is v7 the default here?</h4>
-          <p>v7 combines the best of both older versions: a 48-bit Unix millisecond timestamp up front makes values sortable by creation time, while the remaining random bits keep them unpredictable. For database keys this means better index locality than v4 without v1's habit of exposing hardware details.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Could two generated UUIDs ever be identical?</h4>
-          <p>It is not mathematically impossible, just so improbable that no real system plans for it. With 2^122 possible v4 values, duplicates remain vanishingly unlikely even at planetary generation rates sustained for years. Frameworks, databases, and cloud providers all rely on this assumption.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Are the generated values sent to or stored on a server?</h4>
-          <p>No. Every UUID is produced locally in your browser using the Web Crypto API's <code>crypto.getRandomValues()</code>, and nothing is transmitted anywhere. Close the tab and no record of what you generated exists.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Is it safe to use a UUID as a secret token?</h4>
-          <p>A v4 UUID is random enough that guessing one is infeasible, but UUIDs are identifiers by design, not credentials. For session tokens, password-reset links, or API keys, prefer a purpose-built random token with more entropy, and never use v1 for anything security-sensitive since it embeds time and node information.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Do the hyphens matter?</h4>
-          <p>They are purely presentational, marking the 8-4-4-4-12 grouping. Removing them loses no information, and plenty of systems persist the bare 32-character form to save space. Just keep the hyphenated format when interacting with validators or libraries that expect the canonical RFC layout.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Uppercase or lowercase -- does it change the value?</h4>
-          <p>No, hex digits mean the same thing in either case. RFC 4122 says generators should emit lowercase while parsers should accept both. Use lowercase unless you are matching the style of a legacy system that stores uppercase.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">Quick Tip</h3>
-          <p>Before seeding a database with generated IDs, confirm the column type matches your hyphen setting: a hyphenated UUID is 36 characters and will not fit in CHAR(32), while the bare form needs exactly 32. And decide on lowercase versus uppercase once, project-wide -- string comparisons in some databases are case-sensitive, and a mixed-case dataset is painful to clean up later.</p>
-          </div>
-      </section>
-        
-      
-        <nav class="tn-more" aria-label="Related tools"><h2>Related tools</h2><a href="/en/tools/dev/lorem-ipsum">Lorem Ipsum Generator</a></nav>
+        <p>A UUID is a 128-bit identifier written as 32 hex digits grouped 8-4-4-4-12. The tool fills it with <code>crypto.getRandomValues()</code> and the values never leave the page.</p>
+<p>The default, v7, stores the creation time in milliseconds in the first 12 digits. If made at 00:00 UTC on 29 November 2026, it looks like this:</p>
+<table>
+<tbody><tr><th>Position</th><th>Example</th><th>Meaning</th></tr>
+<tr><td>1st to 12th</td><td><code>01a22499-f800</code></td><td>time: 1795910400000 in decimal, 2026-11-29T00:00:00Z</td></tr>
+<tr><td>13th</td><td><code>7</code></td><td>version</td></tr>
+<tr><td>17th</td><td><code>9</code></td><td>variant, always 8, 9, a or b</td></tr>
+<tr><td>rest</td><td><code>c3e-a51-3f0b8d2e6c47</code></td><td>random</td></tr>
+</tbody></table>
+<p>Joined, that is <code>01a22499-f800-7c3e-9a51-3f0b8d2e6c47</code>. Because time comes first, later values sort later as text, which suits database primary keys. v4 is 122 random bits, a better fit for session IDs and invite codes that should not reveal when they were made. Use v1 only for older systems that require it.</p>
+<p>The v1 here leaves out the MAC address and fills the node part randomly. v1 writes the low bits of time first, so text order does not match time order. Even v7 values made in the same millisecond can come out in mixed order.</p>
+<p>Format offers lowercase or uppercase, and Separator offers with hyphens (36 characters) or without (32). Bulk Generate takes 1 to 100, one per line. A GUID is the same format, often shown in uppercase by Windows tools. Mixed case breaks string comparison, so pick one before storing.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More dev tools"><h2>More dev tools</h2><a href="/en/tools/dev/hash-generator">Hash Generator</a><a href="/en/tools/dev/lorem-ipsum">Lorem Ipsum Generator</a><a href="/en/tools/dev/jwt-generator">JWT Generator</a><a href="/en/tools/dev/jwt-decoder">JWT Decoder</a><a href="/en/tools/dev/password-generator">Password Generator</a><a href="/en/tools/dev/cron-generator">Cron Expression Generator</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

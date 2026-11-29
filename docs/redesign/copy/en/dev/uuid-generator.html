@@ -1,0 +1,13 @@
+<!-- lede: Generate v7, v4 or v1 UUIDs, pick the format, and create up to 100 at once. -->
+<p>A UUID is a 128-bit identifier written as 32 hex digits grouped 8-4-4-4-12. The tool fills it with <code>crypto.getRandomValues()</code> and the values never leave the page.</p>
+<p>The default, v7, stores the creation time in milliseconds in the first 12 digits. If made at 00:00 UTC on 29 November 2026, it looks like this:</p>
+<table>
+<tr><th>Position</th><th>Example</th><th>Meaning</th></tr>
+<tr><td>1st to 12th</td><td><code>01a22499-f800</code></td><td>time: 1795910400000 in decimal, 2026-11-29T00:00:00Z</td></tr>
+<tr><td>13th</td><td><code>7</code></td><td>version</td></tr>
+<tr><td>17th</td><td><code>9</code></td><td>variant, always 8, 9, a or b</td></tr>
+<tr><td>rest</td><td><code>c3e-a51-3f0b8d2e6c47</code></td><td>random</td></tr>
+</table>
+<p>Joined, that is <code>01a22499-f800-7c3e-9a51-3f0b8d2e6c47</code>. Because time comes first, later values sort later as text, which suits database primary keys. v4 is 122 random bits, a better fit for session IDs and invite codes that should not reveal when they were made. Use v1 only for older systems that require it.</p>
+<p>The v1 here leaves out the MAC address and fills the node part randomly. v1 writes the low bits of time first, so text order does not match time order. Even v7 values made in the same millisecond can come out in mixed order.</p>
+<p>Format offers lowercase or uppercase, and Separator offers with hyphens (36 characters) or without (32). Bulk Generate takes 1 to 100, one per line. A GUID is the same format, often shown in uppercase by Windows tools. Mixed case breaks string comparison, so pick one before storing.</p>

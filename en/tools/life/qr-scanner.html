@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>QR Code Scanner - Toolneat</title>
   <meta name="description" content="Free online QR code scanner. Scan QR codes using camera or image upload. Instantly read URLs, text, contacts. No app installation required.">
@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -99,7 +99,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/life">Life tools</a></nav>
         <h1>QR Code Scanner</h1>
-        <p class="tn-lede">Scan QR codes using camera or image upload.</p>
+        <p class="tn-lede">Read a QR code with your camera or from an uploaded image, and see the text before anything opens.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -140,45 +140,19 @@
         <a href="/en/tools/life/qr-generator" class="text-blue-500 hover:underline">Generate QR Code →</a>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="what-is-a-qr-code-scanner">What is a QR Code Scanner?</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <p class="text-gray-600 dark:text-gray-400 mb-4">A QR code scanner is an online tool that reads and decodes data from QR codes. You can scan QR codes in real time using your webcam or smartphone camera, or upload an image containing a QR code to extract its data. It supports a wide range of QR code formats including URLs, plain text, contacts (vCard), WiFi credentials, and email addresses. No app installation is needed -- it works directly in your browser.</p>
-
-          
-
-          
-
-          
-          
-
-          
-          
-
-          
-          
-          
-        
-          </div>
-      </section>
-        <section class="tn-sec">
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <h3 class="text-lg font-semibold mt-6 mb-3">How It Works</h3>
-          <p>The QR code scanner detects and decodes QR codes in real-time from camera streams. It accesses the camera via getUserMedia(), draws each frame to a Canvas to extract image data. Decoding libraries like jsQR detect finder patterns, apply perspective transformation, and read the encoded data.</p>
-
-          
-          
-
-          
-          
-        </div>
-      </section>
-      
-        <nav class="tn-more" aria-label="Related reading"><h2>Related reading</h2><a href="/en/blog/qr-code-guide">Free QR Code Generator: Complete Guide 2025</a></nav>
+        <p>The Camera tab reads a QR code through your device camera, and the Upload Image tab finds a code in a saved photo or screenshot. Decoding is done in your browser by the html5-qrcode library, loaded from the unpkg CDN. Video and images are not uploaded.</p>
+<p>After a scan the decoded text appears with a Copy button. Open shows up only when the result starts with <code>http</code>.</p>
+<table><tbody><tr><th>Text inside the QR</th><th>Open button</th></tr>
+<tr><td><code>https://toolneat.com</code></td><td>Shown. Opens in a new tab.</td></tr>
+<tr><td><code>WIFI:T:WPA;S:MyWiFi;P:password123;;</code></td><td>Not shown. The network is MyWiFi and the password is whatever sits between <code>P:</code> and the next <code>;</code>, here password123.</td></tr></tbody></table>
+<p>A Wi-Fi code is only displayed, never joined.</p>
+<h2 id="qr-codes-on-a-screen">QR codes on a screen</h2>
+<p>Pointing the camera at a monitor or another phone often fails because of moire stripes and glare. Screenshot it and use the Upload Image tab. The camera looks for a code inside a 250 x 250 square in the middle of the view and stops after the first read. Click Scan again to read another.</p>
+<p>A scratched or partly covered code is still restored, but if one of the three large corner squares is hidden it cannot be read.</p>
+<h2 id="check-the-domain-before-opening">Check the domain before opening</h2>
+<p>Fake QR stickers on parking signs or menus can lead to fake payment pages, so read the domain in the result first. Be careful with an odd domain claiming to be a bank, a short link that hides the destination, or <code>http://</code> asking for personal details. To make your own, use the <a href="/en/tools/life/qr-generator">QR Code Generator</a>.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More life tools"><h2>More life tools</h2><a href="/en/tools/life/barcode-generator">Barcode Generator</a><a href="/en/tools/life/favicon-generator">Favicon Generator</a><a href="/en/tools/life/image-compressor">Image Compressor</a><a href="/en/tools/life/image-resizer">Image Resizer</a><a href="/en/tools/life/image-converter">Image Converter</a><a href="/en/tools/life/image-watermark">Image Watermark</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

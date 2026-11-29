@@ -1,0 +1,12 @@
+<!-- lede: Percent-encode or decode a URL or value with the URI, Component or Full method. -->
+<p>URLs can only carry letters, digits and a few symbols, so other characters become UTF-8 bytes written as <code>%</code> plus two hex digits. The tool uses the browser's <code>encodeURIComponent</code> and <code>encodeURI</code>, and your text is not sent anywhere.</p>
+<p>The input <code>https://ex.com/search?q=black cat&amp;page=2</code> under each method:</p>
+<table>
+<tr><th>Method</th><th>Result</th></tr>
+<tr><td>URI</td><td><code>https://ex.com/search?q=black%20cat&amp;page=2</code></td></tr>
+<tr><td>Component</td><td><code>https%3A%2F%2Fex.com%2Fsearch%3Fq%3Dblack%20cat%26page%3D2</code></td></tr>
+<tr><td>Full</td><td><code>https%3A%2F%2Fex%2Ecom%2Fsearch%3Fq%3Dblack%20cat%26page%3D2</code></td></tr>
+</table>
+<p>URI keeps the structure characters <code>: / ? &amp; =</code> and encodes only the rest, which suits a finished URL. Component encodes the structure too, so use it for a single value. <code>Tom &amp; Jerry</code> becomes <code>Tom%20%26%20Jerry</code> under Component, but under URI the <code>&amp;</code> stays and a server would cut the search at Tom. Full also encodes dots and hyphens as <code>%2E</code> and <code>%2D</code>. Non-English letters become UTF-8 bytes under every method, so the Korean syllable U+AC00 is written as <code>%EA%B0%80</code>.</p>
+<p>Decode tries <code>decodeURIComponent</code> first and falls back to <code>decodeURI</code>. Only <code>%20</code> counts as a space, so change a form-style <code>+</code> to a space before decoding. If you still see <code>%25EA</code>, the value was encoded twice, so decode once more. A stray <code>%</code> like in <code>100%</code> causes an error, and EUC-KR encoded values come out garbled because decoding assumes UTF-8.</p>
+<p>To attach tracking values to a whole URL, the <a href="/en/tools/dev/utm-generator">UTM Link Generator</a> encodes each value for you.</p>

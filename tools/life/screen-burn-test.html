@@ -25,7 +25,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
 
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
@@ -41,6 +41,14 @@
     .pattern-checker { background: repeating-conic-gradient(#000 0% 25%, #fff 0% 50%) 50% / 40px 40px; }
     .pattern-sliding { background: #808080; }
     #sliding-bar { position: absolute; top: 0; width: 100px; height: 100%; background: #fff; }
+  .bt-btn{display:flex;flex-direction:column;border:1px solid var(--tn-line);border-radius:6px;overflow:hidden;background:var(--tn-surface);cursor:pointer;min-height:36px;padding:0}
+    .bt-btn:hover{border-color:var(--tn-primary)}
+    .bt-pat{display:block;height:44px}
+    .bt-gray50{background:#808080}
+    .bt-gray{background:linear-gradient(to right,#000,#fff)}
+    .bt-checker{background:repeating-conic-gradient(#000 0% 25%,#fff 0% 50%) 50% / 20px 20px}
+    .bt-sliding{background:#808080 }
+    .bt-label{display:block;padding:8px 6px;text-align:center;font-weight:600;font-size:14px;color:var(--tn-ink);background:var(--tn-surface)}
   </style>
 <script type="application/ld+json">
 {
@@ -127,10 +135,10 @@
       <div class="tn-panel"><div class="tn-panel-body">
         <div class="card">
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-          <button onclick="startTest('gray50')" class="p-4 rounded-xl bg-gray-500 hover:ring-4 ring-gray-400 transition-all text-white font-medium shadow-lg">50% 회색</button>
-          <button onclick="startTest('gray')" class="p-4 rounded-xl bg-gradient-to-r from-black to-white hover:ring-4 ring-gray-400 transition-all text-gray-700 font-medium shadow-lg">그라데이션</button>
-          <button onclick="startTest('checker')" class="p-4 rounded-xl hover:ring-4 ring-gray-400 transition-all font-medium shadow-lg" style="background: repeating-conic-gradient(#000 0% 25%, #fff 0% 50%) 50% / 20px 20px;">체커보드</button>
-          <button onclick="startTest('sliding')" class="p-4 rounded-xl bg-gray-600 hover:ring-4 ring-gray-400 transition-all text-white font-medium shadow-lg">슬라이딩 바</button>
+          <button onclick="startTest('gray50')" class="bt-btn"><span class="bt-pat bt-gray50"></span><span class="bt-label">50% 회색</span></button>
+          <button onclick="startTest('gray')" class="bt-btn"><span class="bt-pat bt-gray"></span><span class="bt-label">그라데이션</span></button>
+          <button onclick="startTest('checker')" class="bt-btn"><span class="bt-pat bt-checker"></span><span class="bt-label">체커보드</span></button>
+          <button onclick="startTest('sliding')" class="bt-btn"><span class="bt-pat bt-sliding"></span><span class="bt-label">슬라이딩 바</span></button>
         </div>
         <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-4">
           <h3 class="font-semibold text-gray-900 dark:text-white mb-2">사용 방법</h3>
@@ -149,55 +157,13 @@
         </div>
       </div>
         </div></div>
-      <nav class="tn-tocline" aria-label="이 페이지에서"><span>이 페이지에서</span><a href="#네-가지-패턴에서-보이는-자국">네 가지 패턴에서 보이는 자국</a><a href="#회색-화면에서-자국을-찾는-순서">회색 화면에서 자국을 찾는 순서</a><a href="#번인인지-일시적-잔상인지-가르기">번인인지 일시적 잔상인지 가르기</a><a href="#패턴이-제대로-안-뜰-때">패턴이 제대로 안 뜰 때</a><a href="#자주-묻는-질문">자주 묻는 질문</a></nav>
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">toolneat에서 만들고 직접 확인했어요. 마지막 확인 2026년 11월 29일</p>
-        <p>패턴 버튼을 누르면 화면 전체가 고른 무늬로 바뀌어요. 늘 같은 자리에 떠 있던 작업 표시줄, 상태 표시줄, 방송 로고 자국은 이렇게 고른 바탕 위에서 가장 잘 드러나고, 패턴은 브라우저가 그리기만 해서 아무것도 내려받거나 보내지 않아요.</p>
-
-<h2 id="네-가지-패턴에서-보이는-자국">네 가지 패턴에서 보이는 자국</h2>
-<p>패턴은 아래 순서로 돌아가요. 화면을 누르거나 오른쪽 방향키, 스페이스를 누르면 다음으로, 왼쪽 방향키를 누르면 이전으로 가요.</p>
-<table><tbody><tr><th>패턴</th><th>화면</th><th>잘 보이는 것</th></tr>
-<tr><td>50% 회색</td><td>화면 전체가 중간 회색 <code>#808080</code></td><td>상태 표시줄, 작업 표시줄 자리의 얼룩. 번인 확인은 여기서 시작해요.</td></tr>
-<tr><td>그라데이션</td><td>왼쪽 검정에서 오른쪽 흰색으로 이어지는 띠</td><td>밝기가 다른 곳에서 자국이 어떻게 달라 보이는지</td></tr>
-<tr><td>체커보드</td><td>검정과 흰색이 번갈아 놓인 바둑판</td><td>칸 경계가 번지거나 칸 모양이 흐릿하게 남는지</td></tr>
-<tr><td>슬라이딩 바</td><td>회색 바탕 위로 흰 세로 막대가 왼쪽에서 오른쪽으로 지나감</td><td>막대가 지나간 뒤 흔적이 남는 일시적 잔상</td></tr></tbody></table>
-<p>체커보드 다음에 슬라이딩 바, 그다음은 다시 50% 회색으로 돌아와요. ESC를 누르면 전체화면이 끝나요.</p>
-
-<h2 id="회색-화면에서-자국을-찾는-순서">회색 화면에서 자국을 찾는 순서</h2>
-<table><tbody><tr><th>순서</th><th>할 일</th></tr>
-<tr><td>1</td><td>방을 어둡게 하고 화면 밝기를 평소 쓰는 정도로 맞춰요. 너무 밝으면 옅은 자국이 묻혀요.</td></tr>
-<tr><td>2</td><td>50% 회색을 눌러 전체화면으로 띄워요.</td></tr>
-<tr><td>3</td><td>정면에서 한 번, 비스듬히 한 번 봐요. 각도가 바뀌면 옅은 얼룩이 드러날 때가 있어요.</td></tr>
-<tr><td>4</td><td>화면 아래쪽과 위쪽 가장자리를 특히 봐요. 작업 표시줄과 상태 표시줄 자리예요.</td></tr>
-<tr><td>5</td><td>그라데이션으로 넘어가 어두운 쪽과 밝은 쪽에서 자국이 같이 보이는지 확인해요.</td></tr></tbody></table>
-<p>자국이 보이면 휴대폰으로 사진을 찍어 두세요. 며칠 뒤 같은 조건에서 다시 찍어 비교하면 옅어지는지 알 수 있어요.</p>
-
-<h2 id="번인인지-일시적-잔상인지-가르기">번인인지 일시적 잔상인지 가르기</h2>
-<p>두 가지는 처음 보면 똑같아요. 차이는 시간이 지나면 사라지느냐예요.</p>
-<table><tbody><tr><th></th><th>일시적 잔상</th><th>번인</th></tr>
-<tr><td>생기는 이유</td><td>같은 화면을 오래 띄운 직후 소자가 잠깐 그 상태를 기억함</td><td>그 자리 소자만 오래 써서 먼저 어두워짐</td></tr>
-<tr><td>며칠 평소대로 쓰면</td><td>옅어지거나 사라져요</td><td>그대로 남아요</td></tr>
-<tr><td>주로 생기는 화면</td><td>LCD와 OLED 모두</td><td>OLED처럼 화소가 스스로 빛나는 화면</td></tr></tbody></table>
-<p>OLED는 화소마다 스스로 빛을 내고, 오래 빛난 소자일수록 밝기가 떨어져요. 화면 일부만 계속 같은 걸 띄우면 그 부분만 먼저 늙어서 주변보다 어둡게 보여요. LCD는 뒤에서 백라이트가 비추는 구조라 번인은 드물고, 잔상은 대부분 저절로 사라져요.</p>
-<p>번인을 줄이려면 밝기를 낮추고, 화면 자동 꺼짐 시간을 짧게 두고, 작업 표시줄 자동 숨김을 켜는 게 도움이 돼요.</p>
-
-<h2 id="패턴이-제대로-안-뜰-때">패턴이 제대로 안 뜰 때</h2>
-<table><tbody><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td>전체화면이 되지 않아요</td><td>브라우저가 막았을 수 있어요. 패턴은 창 안에 그대로 덮이니 F11로 브라우저를 전체화면으로 바꿔 보세요.</td></tr>
-<tr><td>화면을 눌렀더니 패턴이 넘어가 버려요</td><td>누르면 다음 패턴으로 가요. 돌아가려면 왼쪽 방향키를 누르세요.</td></tr>
-<tr><td>휴대폰에서 끝내는 방법을 모르겠어요</td><td>뒤로 가기 동작이나 전체화면 해제로 나오면 패턴도 함께 꺼져요.</td></tr>
-<tr><td>슬라이딩 바가 뚝뚝 끊겨 움직여요</td><td>막대는 화면을 한 번 그릴 때마다 2픽셀씩 움직여요. 60Hz 화면이면 1초에 약 120픽셀이에요. 다른 프로그램이 무거우면 그리기가 밀려 끊겨 보이니 잠시 닫아 두세요.</td></tr>
-<tr><td>회색 화면에 작은 점이 하나 보여요</td><td>번인보다는 불량 화소일 가능성이 커요. 점은 단색 화면에서 더 또렷하게 보여요.</td></tr>
-<tr><td>빨강이나 파랑 단색으로 보고 싶어요</td><td>이 도구에는 단색이 없어요. <a href="/tools/life/screen-color-test">화면 색상 테스트</a>에서 빨강, 초록, 파랑을 띄워 특정 색 소자만 약해졌는지 보세요.</td></tr></tbody></table>
-
-<h2 id="자주-묻는-질문">자주 묻는 질문</h2>
-<div class="tn-qa">
-  <details open=""><summary>번인을 고칠 수 있나요?</summary><p>소자가 닳은 거라 되돌릴 수 없어요. 일부 기기의 화소 새로고침 기능은 주변 소자를 함께 닳게 해서 차이를 덜 보이게 하는 방식이에요.</p></details>
-  <details><summary>중고 휴대폰을 살 때 써도 되나요?</summary><p>돼요. 판매자 기기에서 이 페이지를 열고 50% 회색을 띄워 상태 표시줄과 아래쪽 버튼 자리를 보세요.</p></details>
-  <details><summary>LCD 모니터도 검사할 필요가 있나요?</summary><p>번인은 드물지만 잔상이나 얼룩은 생길 수 있어요. 50% 회색에서 밝기가 고르지 않은 부분이 있는지 함께 보면 돼요.</p></details>
-  <details><summary>보증으로 교환되나요?</summary><p>제조사와 제품마다 기준이 달라요. 구입처나 제조사 서비스 센터에 확인하세요.</p></details>
-</div>
+        <p>패턴 버튼을 누르면 화면 전체가 고른 무늬로 바뀌어요. 늘 같은 자리에 떠 있던 작업 표시줄, 상태 표시줄, 방송 로고 자국은 이렇게 고른 바탕 위에서 가장 잘 드러나요. 브라우저가 그리기만 하고 아무것도 보내지 않아요.</p>
+<p>패턴은 50% 회색, 그라데이션, 체커보드, 슬라이딩 바 순서로 돌아요. 화면을 누르거나 오른쪽 방향키, 스페이스로 다음, 왼쪽 방향키로 이전으로 가고 ESC로 끝내요. 번인 확인은 중간 회색 <code>#808080</code>인 50% 회색에서 시작해요. 방을 어둡게 하고 정면과 비스듬한 각도에서 한 번씩 보면서 화면 위아래 가장자리를 특히 살펴요. 자국이 보이면 사진을 찍어 두고 며칠 뒤 같은 조건에서 다시 비교하세요.</p>
+<h2 id="번인과-일시적-잔상은-며칠-뒤에-갈려요">번인과 일시적 잔상은 며칠 뒤에 갈려요</h2>
+<p>같은 화면을 오래 띄운 직후 보이는 잔상은 며칠 평소대로 쓰면 옅어지거나 사라지고, 번인은 그대로 남아요. 번인은 화소가 스스로 빛나는 OLED에서 주로 생겨요. 한 자리 소자만 오래 써서 먼저 어두워진 것이라 되돌릴 수 없어요. LCD는 백라이트 구조라 번인이 드물어요.</p>
+<p>줄이려면 밝기를 낮추고 자동 꺼짐 시간을 짧게 두고 작업 표시줄 자동 숨김을 켜세요. 회색 화면에 작은 점이 보이면 번인보다 불량 화소일 가능성이 커요. 특정 색이 약해졌는지는 <a href="/tools/life/screen-color-test">화면 색상 테스트</a>로 보세요. 전체화면이 막히면 F11로 브라우저를 전체화면으로 바꿔요. 슬라이딩 바는 프레임마다 2픽셀씩 움직여서, 다른 프로그램이 무거우면 끊겨 보여요.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="다른 생활 도구"><h2>다른 생활 도구</h2><a href="/tools/life/screen-color-test">화면 색상 테스트</a><a href="/tools/life/lottery-generator">로또 번호 생성기</a><a href="/tools/life/roulette">룰렛</a><a href="/tools/life/dice-roller">주사위</a><a href="/tools/life/coin-flip">동전 던지기</a><a href="/tools/life/typing-test">타자 연습</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>광고</span><div></div></div></aside>
       </div>

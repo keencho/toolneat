@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -55,12 +55,12 @@
     .tg-toolbar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 12px; font-size: 14px; }
     .tg-group { display: inline-flex; align-items: center; gap: 6px; }
     .tg-group-label { color: var(--tg-dim); font-size: 13px; }
-    .tg-seg { display: inline-flex; border: 1px solid var(--tg-line); border-radius: 8px; overflow: hidden; }
-    .tg-seg button { padding: 5px 10px; background: transparent; color: var(--tg-dim); font-size: 13px; border: 0; cursor: pointer; }
+    .tg-seg { display: inline-flex; border: 1px solid var(--tg-line); border-radius: 6px; overflow: hidden; }
+    .tg-seg button { padding: 5px 12px; min-height: 36px; background: transparent; color: var(--tg-dim); font-size: 13px; border: 0; cursor: pointer; }
     .tg-seg button + button { border-left: 1px solid var(--tg-line); }
     .tg-seg button.active { background: var(--tg-accent); color: #fff; }
     .tg-seg button:disabled { cursor: default; opacity: .55; }
-    .tg-pause { margin-left: auto; padding: 5px 12px; border: 1px solid var(--tg-line); border-radius: 8px; background: transparent; color: var(--tg-ink); font-size: 13px; cursor: pointer; }
+    .tg-pause { margin-left: auto; padding: 5px 14px; min-height: 36px; border: 1px solid var(--tg-line); border-radius: 6px; background: transparent; color: var(--tg-ink); font-size: 13px; cursor: pointer; }
     .tg-pause:disabled { opacity: .4; cursor: default; }
 
     .tg-hud { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
@@ -108,7 +108,7 @@
       .tg-word { font-size: 15px; padding: 2px 8px; }
       .tg-hud { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .tg-hud .tg-hud-opt { display: none; }
-      .tg-pause { margin-left: 0; }
+      .tg-pause { margin-left: 0; flex: 1 1 100%; }
     }
   </style>
 </head>
@@ -219,73 +219,33 @@
       <section class="tn-embed" id="embed-share">
         <h2>내 블로그에 타자 게임 넣기</h2>
         <p class="tn-hint">코드를 복사해 글쓰기 화면의 HTML 모드에 붙여 넣으면 글 안에서 바로 할 수 있습니다. 티스토리, 워드프레스, 개인 홈페이지에서 됩니다. 네이버 블로그는 외부 게임을 막아서 링크만 남습니다.</p>
-        <textarea id="embed-code" class="tn-area" readonly="" rows="4" aria-label="퍼가기 코드">&lt;iframe src="https://toolneat.com/embed/typing-game" data-toolneat="typing-game" width="100%" height="680" style="max-width:800px;border:0;border-radius:12px;display:block" loading="lazy" title="타자 게임 게임"&gt;&lt;/iframe&gt;
-&lt;p style="font-size:13px;margin-top:6px"&gt;&lt;a href="https://toolneat.com/tools/game/typing-game"&gt;무료 온라인 타자 게임&lt;/a&gt; · Toolneat&lt;/p&gt;
-&lt;script&gt;addEventListener("message",function(e){var d=e.data;if(e.origin!=="https://toolneat.com"||!d||!d.toolneatEmbed)return;document.querySelectorAll('iframe[data-toolneat="'+d.toolneatEmbed+'"]').forEach(function(f){if(f.contentWindow===e.source)f.style.height=d.height+"px"})});&lt;/script&gt;</textarea>
-        <button type="button" class="tn-btn" data-copy="#embed-code"><svg class="tn-check" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 7.5 2.5 2.5L11 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="tn-label">코드 복사</span></button>
+        <textarea id="embed-code" class="tn-area" readonly rows="4" aria-label="퍼가기 코드">&lt;iframe src=&quot;https://toolneat.com/embed/typing-game&quot; data-toolneat=&quot;typing-game&quot; width=&quot;100%&quot; height=&quot;680&quot; style=&quot;max-width:800px;border:0;border-radius:12px;display:block&quot; loading=&quot;lazy&quot; title=&quot;타자 게임 게임&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin-top:6px&quot;&gt;&lt;a href=&quot;https://toolneat.com/tools/game/typing-game&quot;&gt;무료 온라인 타자 게임&lt;/a&gt; · Toolneat&lt;/p&gt;
+&lt;script&gt;addEventListener(&quot;message&quot;,function(e){var d=e.data;if(e.origin!==&quot;https://toolneat.com&quot;||!d||!d.toolneatEmbed)return;document.querySelectorAll('iframe[data-toolneat=&quot;'+d.toolneatEmbed+'&quot;]').forEach(function(f){if(f.contentWindow===e.source)f.style.height=d.height+&quot;px&quot;})});&lt;/script&gt;</textarea>
+        <button type="button" class="tn-btn" data-copy="#embed-code"><svg class="tn-check" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 7.5 2.5 2.5L11 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tn-label">코드 복사</span></button>
       </section>
       <!-- embed-share:end -->
 
       </div>
-      <nav class="tn-tocline" aria-label="이 페이지에서"><span>이 페이지에서</span><a href="#낱말-하나에-붙는-점수-계산">낱말 하나에 붙는 점수 계산</a><a href="#레벨이-오르면-달라지는-속도와-낱말-길이">레벨이 오르면 달라지는 속도와 낱말 길이</a><a href="#파란-낱말과-일시정지">파란 낱말과 일시정지</a><a href="#분당-타수와-정확도-읽는-법">분당 타수와 정확도 읽는 법</a><a href="#자주-묻는-질문">자주 묻는 질문</a></nav>
+      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">toolneat에서 만들고 직접 확인했어요. 마지막 확인 2026년 11월 29일</p>
-        <p>위에서 낱말이 하나씩 떨어져요. 입력칸에 같은 낱말을 치고 Enter나 스페이스를 누르면 사라지고 점수가 올라요.</p>
-<p>낱말이 바닥에 닿으면 생명이 하나 줄어요. 생명 다섯 개를 모두 잃으면 게임이 끝나고 점수, 맞힌 낱말 수, 분당 타수, 정확도를 보여 줘요.</p>
+        <p>위에서 낱말이 하나씩 떨어져요. 입력칸에 같은 낱말을 치고 Enter나 스페이스를 누르면 사라지고 점수가 올라요. 낱말이 바닥에 닿으면 생명이 하나 줄고, 다섯 개를 모두 잃으면 점수, 맞힌 낱말 수, 분당 타수, 정확도를 보여 줘요. 같은 낱말이 둘 떠 있으면 바닥에 가까운 쪽이 먼저 지워져요.</p>
 
-<h2 id="낱말-하나에-붙는-점수-계산">낱말 하나에 붙는 점수 계산</h2>
-<p>점수는 "글자 수 × 10 × 레벨"에 연속 보너스를 곱해요. 틀리지 않고 이어서 맞힐 때마다 보너스가 10%씩 늘고, 11연속부터는 두 배에서 더 늘지 않아요.</p>
+<h2 id="낱말-하나의-점수">낱말 하나의 점수</h2>
+<p>점수는 글자 수 × 10 × 레벨에 연속 보너스를 곱해요. 틀리지 않고 이어 맞힐 때마다 보너스가 10%씩 늘고 11연속부터는 두 배에서 멈춰요.</p>
 <table>
 <tbody><tr><th>상황</th><th>계산</th><th>점수</th></tr>
 <tr><td>레벨 1, "사과", 첫 낱말</td><td>2 × 10 × 1 × 1.0</td><td>20</td></tr>
-<tr><td>레벨 1, "사과", 3연속째</td><td>2 × 10 × 1 × 1.2</td><td>24</td></tr>
 <tr><td>레벨 3, "고구마", 5연속째</td><td>3 × 10 × 3 × 1.4</td><td>126</td></tr>
 <tr><td>레벨 5, "apple", 11연속 이상</td><td>5 × 10 × 5 × 2.0</td><td>500</td></tr>
 </tbody></table>
-<p>화면에 없는 낱말을 치고 Enter를 누르면 입력칸이 흔들리고 연속이 0으로 돌아가요. 낱말이 바닥에 닿아도 연속이 끊겨요. 같은 낱말이 둘 떠 있으면 바닥에 더 가까운 쪽이 먼저 지워져요.</p>
+<p>없는 낱말로 Enter를 누르거나 낱말이 바닥에 닿으면 연속이 0으로 돌아가요. 낱말 10개를 맞힐 때마다 레벨이 오르고, 시작 레벨은 1, 3, 5 중에서 게임 시작 전에 골라요. 레벨 1은 새 낱말이 2.3초 간격으로 나오고 레벨 10은 0.86초 간격이에요. 한글은 레벨이 오를수록 긴 낱말이 나오고 영어는 레벨에 4를 더한 글자 수 이하인 낱말 위주예요.</p>
 
-<h2 id="레벨이-오르면-달라지는-속도와-낱말-길이">레벨이 오르면 달라지는 속도와 낱말 길이</h2>
-<p>낱말 10개를 맞힐 때마다 레벨이 하나 올라요. 시작 레벨은 1, 3, 5 중에서 고르고, 게임 중에는 바꿀 수 없어요.</p>
-<table>
-<tbody><tr><th>레벨</th><th>새 낱말이 나오는 간격</th><th>위에서 바닥까지 걸리는 시간 (평균)</th><th>주로 나오는 한글 낱말</th></tr>
-<tr><td>1</td><td>2.3초</td><td>약 16초</td><td>2글자 이하</td></tr>
-<tr><td>3</td><td>1.98초</td><td>약 11.5초</td><td>3글자 이하</td></tr>
-<tr><td>5</td><td>1.66초</td><td>약 9초</td><td>4글자 이하</td></tr>
-<tr><td>10</td><td>0.86초</td><td>약 5.6초</td><td>7글자 이하</td></tr>
-</tbody></table>
-<p>낱말 간격은 레벨마다 0.16초씩 줄다가 0.65초에서 멈춰요. 떨어지는 속도는 낱말마다 평균보다 15%쯤 빠르거나 느려서, 늦게 나온 낱말이 먼저 바닥에 닿기도 해요. 화면이 비면 간격과 상관없이 바로 다음 낱말이 나와요.</p>
-<p>영어는 레벨에 4를 더한 글자 수 이하인 낱말 위주로 골라요. 길이 제한은 짧은 낱말을 먼저 고르려는 것이라, 맞는 낱말을 몇 번 안에 못 찾으면 더 긴 낱말이 섞여 나오기도 해요. 이미 화면에 떠 있는 낱말은 되도록 다시 고르지 않아요.</p>
-
-<h2 id="파란-낱말과-일시정지">파란 낱말과 일시정지</h2>
-<p>레벨 2부터 낱말 100개 중 8개꼴로 파란 낱말이 섞여 나와요. 파란 낱말을 맞히면 4초 동안 모든 낱말이 원래 속도의 35%로 느려지고, 새 낱말도 그만큼 늦게 나와요. 화면에 낱말이 쌓였을 때 파란 낱말부터 치면 숨 돌릴 틈이 생겨요.</p>
-<p>Esc나 일시정지 버튼으로 멈출 수 있어요. 다른 탭으로 가거나 창을 내리면 저절로 멈춰요. 멈춘 시간은 분당 타수 계산에 들어가지 않아요.</p>
-<p>입력하는 동안 지금까지 친 글자로 시작하는 낱말이 화면에서 강조돼요. 어느 낱말을 치고 있는지 헷갈릴 때 확인하면 돼요.</p>
-
-<h2 id="분당-타수와-정확도-읽는-법">분당 타수와 정확도 읽는 법</h2>
-<p>분당 타수는 맞힌 낱말의 타수를 실제로 플레이한 분으로 나눈 값이에요. 한글은 자음, 모음 하나를 한 타로 세고, ㅘ나 ㅢ 같은 겹모음과 ㄺ, ㅄ 같은 겹받침은 두 타로 세요. 영어는 글자 하나가 한 타예요.</p>
-<table>
-<tbody><tr><th>낱말</th><th>나눠 센 것</th><th>타수</th></tr>
-<tr><td>사과</td><td>ㅅ ㅏ / ㄱ ㅘ(2)</td><td>5</td></tr>
-<tr><td>횡단보도</td><td>ㅎ ㅚ(2) ㅇ / ㄷ ㅏ ㄴ / ㅂ ㅗ / ㄷ ㅗ</td><td>11</td></tr>
-<tr><td>keyboard</td><td>글자 8개</td><td>8</td></tr>
-</tbody></table>
-<p>정확도는 Enter를 누른 횟수 중 맞힌 비율이에요. 바닥에 닿아 놓친 낱말은 정확도에 들어가지 않고 생명만 줄여요.</p>
-<table>
-<tbody><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td>쳐도 글자가 안 들어가요</td><td>판을 한 번 누르면 입력칸으로 커서가 돌아와요.</td></tr>
-<tr><td>한글 마지막 글자가 빠진 채 제출돼요</td><td>조합 중인 글자는 조합이 끝난 뒤 판정해요. 그래도 빠지면 Enter 대신 스페이스로 제출해 보세요.</td></tr>
-<tr><td>낱말 종류나 시작 레벨이 안 바뀌어요</td><td>게임 중에는 잠겨 있어요. 게임이 끝난 뒤에 고르세요.</td></tr>
-<tr><td>게임이 끝나자마자 Enter를 눌렀는데 다시 안 시작돼요</td><td>치던 Enter로 바로 새 판이 열리지 않게 끝난 뒤 0.9초는 막아 둬요. 잠깐 뒤에 누르세요.</td></tr>
-</tbody></table>
-
-<h2 id="자주-묻는-질문">자주 묻는 질문</h2>
-<div class="tn-qa">
-  <details open=""><summary>최고 점수는 어디에 남나요?</summary><p>낱말 종류별로 따로 브라우저 localStorage에 남아요. 한글은 <code>tn-typing-game-best-ko</code>, 영어는 <code>tn-typing-game-best-en</code>이에요. 낱말 종류와 시작 레벨 선택은 저장하지 않아요.</p></details>
-  <details><summary>휴대폰에서도 할 수 있나요?</summary><p>화면 키보드로도 돼요. 스페이스를 치면 바로 제출돼요. 다만 화면 키보드가 판을 가려서 키보드가 있는 기기가 더 편해요.</p></details>
-  <details><summary>띄어쓰기가 들어간 낱말도 나오나요?</summary><p>나오지 않아요. 스페이스가 제출 키라서 낱말은 모두 한 덩어리예요.</p></details>
-  <details><summary>키보드 없이 하는 게임도 있나요?</summary><p>클릭만으로 하는 <a href="/tools/game/memory-game">기억력 테스트</a>가 있어요.</p></details>
-</div>
+<h2 id="파란-낱말과-타수-세기">파란 낱말과 타수 세기</h2>
+<p>레벨 2부터 100개 중 8개꼴로 파란 낱말이 섞여요. 맞히면 4초 동안 모든 낱말이 원래 속도의 35%로 느려져요. 낱말이 쌓였을 때 파란 낱말부터 치면 숨 돌릴 틈이 생겨요. Esc로 멈출 수 있고, 다른 탭으로 가면 저절로 멈추며 멈춘 시간은 타수 계산에서 빠져요.</p>
+<p>분당 타수는 한글에서 자음, 모음 하나를 한 타로 세고 ㅘ, ㅢ 같은 겹모음과 ㄺ 같은 겹받침은 두 타로 세요. "사과"는 5타, "횡단보도"는 11타, 영어 keyboard는 8타예요. 정확도는 Enter를 누른 횟수 중 맞힌 비율이고, 놓친 낱말은 생명만 줄여요.</p>
+<p>휴대폰 화면 키보드로도 되지만 판을 가려서 키보드가 있는 기기가 편해요. 최고 점수는 한글 <code>tn-typing-game-best-ko</code>, 영어 <code>tn-typing-game-best-en</code>으로 따로 남아요. 낱말 종류와 시작 레벨은 저장하지 않아요.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="다른 게임"><h2>다른 게임</h2><a href="/tools/game/sudoku">스도쿠</a><a href="/tools/game/solitaire">솔리테어</a><a href="/tools/game/gomoku">오목</a><a href="/tools/game/block-puzzle">블록 퍼즐</a><a href="/tools/game/2048">2048</a><a href="/tools/game/minesweeper">지뢰찾기</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>광고</span><div></div></div></aside>
       </div>

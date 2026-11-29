@@ -6,8 +6,8 @@
   <title>Minesweeper - Toolneat</title>
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://toolneat.com/en/tools/game/minesweeper">
-  <link rel="icon" href="/favicon.ico?v=efd170bd" sizes="any">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XFC6R4YHXS"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XFC6R4YHXS',{page_path:'/en/embed/minesweeper',page_referrer:document.referrer});</script>
   <style>
@@ -94,6 +94,7 @@
     }
     .difficulty-btns button {
       padding: 6px 16px;
+      min-height: 36px;
       border-radius: 6px;
       font-size: 14px;
       border: none;
@@ -110,6 +111,22 @@
     .dark .difficulty-btns button { background: #5d6067; color: #e1e1dd; }
     .dark .difficulty-btns button:hover { background: #74777d; }
     .dark .difficulty-btns button.active { background: #d9480f; color: white; }
+    .dark .board { background: #1b1c1f; border-color: #5d6067 #141517 #141517 #5d6067; }
+    .dark .cell { background: #4a4d53; border-color: #74777d #2a2c30 #2a2c30 #74777d; }
+    .dark .cell:active:not(.revealed):not(.flagged) { border-color: #2a2c30; background: #43464b; }
+    .dark .cell.revealed { background: #2e3035; border: 1px solid #1b1c1f; }
+    .dark .cell.mine { background: #b91c1c; }
+    .dark .cell[data-count="1"] { color: #6ea8ff; }
+    .dark .cell[data-count="2"] { color: #5fc46a; }
+    .dark .cell[data-count="3"] { color: #ff6b6b; }
+    .dark .cell[data-count="4"] { color: #9d9dff; }
+    .dark .cell[data-count="5"] { color: #e08a8a; }
+    .dark .cell[data-count="6"] { color: #4cc9c9; }
+    .dark .cell[data-count="7"] { color: #e1e1dd; }
+    .dark .cell[data-count="8"] { color: #a1a4ab; }
+    .dark .status-bar { background: #2e3035; border-color: #141517 #5d6067 #5d6067 #141517; }
+    .dark .face-btn { background: #4a4d53; border-color: #74777d #2a2c30 #2a2c30 #74777d; }
+    .dark .face-btn:active { border-color: #2a2c30 #74777d #74777d #2a2c30; }
     @media (max-width: 400px) {
       .cell { width: 24px; height: 24px; font-size: 12px; }
     }

@@ -1,0 +1,23 @@
+<!-- lede: Check whether JSON is valid and see the line and column of the first error. -->
+<p>The tool only checks whether the text follows JSON syntax. Validate JSON runs the browser's <code>JSON.parse</code>; on success it shows structure stats, on failure the error message and a position. Data stays in the page. It does not check structure or schemas, so JSON missing a required key still counts as valid.</p>
+<table>
+<tr><th>Input</th><th>Keys</th><th>Max depth</th><th>Arrays</th><th>Objects</th></tr>
+<tr><td>Sample JSON</td><td>8</td><td>2</td><td>1</td><td>2</td></tr>
+<tr><td><code>{"a":1}</code></td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td><code>{"user":{"id":1,"tags":["a"]}}</code></td><td>3</td><td>3</td><td>1</td><td>2</td></tr>
+<tr><td><code>[[1,[2]]]</code></td><td>0</td><td>3</td><td>3</td><td>0</td></tr>
+<tr><td><code>42</code></td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+</table>
+<p>Keys are counted in nested objects too. Depth counts the deepest level that holds a value, with the outermost level as 0; an empty <code>{}</code> is 0. A lone <code>42</code> is valid JSON.</p>
+<h2>Six mistakes that come up most</h2>
+<table>
+<tr><th>Invalid</th><th>Fixed</th></tr>
+<tr><td><code>[1, 2, 3,]</code></td><td><code>[1, 2, 3]</code></td></tr>
+<tr><td><code>{a: 1}</code></td><td><code>{"a": 1}</code></td></tr>
+<tr><td><code>{"msg": "He said "hi""}</code></td><td><code>{"msg": "He said \"hi\""}</code></td></tr>
+<tr><td><code>{"path": "C:\data"}</code></td><td><code>{"path": "C:\\data"}</code></td></tr>
+<tr><td><code>{"ok": True}</code></td><td><code>{"ok": true}</code></td></tr>
+<tr><td><code>{"n": NaN}</code></td><td><code>{"n": null}</code></td></tr>
+</table>
+<p>Below the error message you get a line such as <code>Position: Line 3, Col 8</code>. A missing closing bracket is reported at the very end even though the fix is somewhere earlier. If the named line looks fine, check the commas and brackets before it, and expand the text with the <a href="/en/tools/dev/json-formatter">JSON formatter</a> to see how brackets pair up. The position line may be missing in Firefox and Safari.</p>
+<p>A key repeated twice passes without error and only the last value is kept. If a log file fails on its second line, it is JSON Lines and each line must be checked separately.</p>

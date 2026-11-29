@@ -1,0 +1,15 @@
+<!-- lede: Paste an original and a modified text side by side to see added, removed and changed lines. -->
+<p>The tool splits both texts into lines and finds changes with an LCS match on the lines both sides share. The comparison runs in the page, and pasted text is not uploaded or stored.</p>
+<p>Two YAML versions compared:</p>
+<table>
+<tr><th>Original</th><th>Modified</th><th>Shown as</th></tr>
+<tr><td><code>server:</code></td><td><code>server:</code></td><td>Unmarked, line 1</td></tr>
+<tr><td><code>  port: 8080</code></td><td><code>  port: 9090</code></td><td>Changed; 8080 and 9090 are highlighted</td></tr>
+<tr><td><code>debug: false</code></td><td><code>debug: true</code></td><td>Changed; only false and true highlighted</td></tr>
+<tr><td>(none)</td><td><code>log: info</code></td><td>Added, line <code>+5</code></td></tr>
+</table>
+<p>The stats read <code>+1</code> added, <code>-0</code> removed and <code>~2</code> changed.</p>
+<h2>When two lines count as one change</h2>
+<p>When a line disappears and a new one appears right after, the tool counts how many characters of the shorter line occur in the longer. Above 30% of the longer line's length, it is a change. So <code>port: 8080</code> against <code>port: 9090</code> is a change, while <code>B</code> against <code>D</code> is a removal plus an addition. Inside a changed line, words are matched by position, so adding <code>a</code> before <code>the quick brown fox</code> makes the whole line look different.</p>
+<p>Ignore Whitespace treats runs of spaces and tabs as one space and trims line ends. Ignore Case lowercases before comparing. A moved paragraph shows up as a removal and an addition. A paragraph on one line is flagged for a single changed letter, so put one sentence per line.</p>
+<p>Thousands of lines get slow, because the work grows with the product of both line counts. For big files use <code>git diff --no-index a.txt b.txt</code>. For two JSON documents, align them first with the <a href="/en/tools/dev/json-formatter">JSON formatter</a>.</p>

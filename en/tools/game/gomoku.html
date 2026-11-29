@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>Gomoku - Toolneat</title>
   <meta name="description" content="Free online Gomoku (five in a row) in your browser. 15x15 board, play the computer at three levels or take turns with a friend, with an optional Renju forbidden-move rule.">
@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -54,32 +54,32 @@
     .gm-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .gm-label { font-size: 13px; color: #5d6067; }
     .dark .gm-label { color: #9a9ca1; }
-    .gm-seg { display: inline-flex; border-radius: 8px; overflow: hidden; border: 1px solid #c9cac5; }
+    .gm-seg { display: inline-flex; border-radius: 6px; overflow: hidden; border: 1px solid #c9cac5; }
     .dark .gm-seg { border-color: #5d6067; }
-    .gm-seg button { padding: 6px 12px; font-size: 14px; border: none; cursor: pointer; background: #eeeeeb; color: #333; }
+    .gm-seg button { padding: 6px 12px; min-height: 36px; font-size: 14px; border: none; cursor: pointer; background: #eeeeeb; color: #333; }
     .gm-seg button + button { border-left: 1px solid #c9cac5; }
     .dark .gm-seg button { background: #2e3035; color: #e1e1dd; }
     .dark .gm-seg button + button { border-left-color: #5d6067; }
     .gm-seg button:hover { background: #e1e1dd; }
     .dark .gm-seg button:hover { background: #5d6067; }
     .gm-seg button.active, .dark .gm-seg button.active { background: #d9480f; color: #fff; }
-    .gm-check { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #2e3035; cursor: pointer; }
+    .gm-check { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; font-size: 14px; color: #2e3035; cursor: pointer; }
     .dark .gm-check { color: #c9cac5; }
-    .gm-status { font-size: 15px; font-weight: 600; margin: 4px 0 8px; color: #111214; min-height: 22px; }
+    .gm-status { font-size: 15px; font-weight: 600; margin: 4px 0 8px; color: #111214; height: 22px; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .dark .gm-status { color: #eeeeeb; }
     .gm-boardwrap { position: relative; width: 100%; max-width: 600px; margin: 0 auto; }
-    .gm-boardwrap canvas { display: block; width: 100%; border-radius: 6px; touch-action: manipulation; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
+    .gm-boardwrap canvas { display: block; width: 100%; border-radius: 6px; touch-action: manipulation; cursor: pointer; }
     .gm-toast { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); background: rgba(17,18,20,0.92); color: #fff; font-size: 14px; padding: 6px 14px; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity 0.2s; white-space: nowrap; }
     .gm-toast.show { opacity: 1; }
     .gm-overlay { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,0.38); border-radius: 6px; }
-    .gm-overlay-box { background: #fff; color: #111214; border-radius: 12px; padding: 20px 24px; text-align: center; min-width: 220px; box-shadow: 0 6px 24px rgba(0,0,0,0.35); }
+    .gm-overlay-box { background: #fff; color: #111214; border-radius: 6px; padding: 20px 24px; text-align: center; min-width: 220px; }
     .dark .gm-overlay-box { background: #1b1c1f; color: #eeeeeb; }
     .gm-overlay-title { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
     .gm-overlay-sub { font-size: 14px; color: #74777d; margin-bottom: 14px; }
     .dark .gm-overlay-sub { color: #9a9ca1; }
     .gm-overlay-btns, .gm-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
     .gm-actions { margin-top: 12px; }
-    .gm-btn { padding: 8px 16px; border-radius: 8px; font-size: 14px; border: 1px solid #c9cac5; cursor: pointer; background: #eeeeeb; color: #333; }
+    .gm-btn { padding: 8px 16px; min-height: 36px; border-radius: 6px; font-size: 14px; border: 1px solid #c9cac5; cursor: pointer; background: #eeeeeb; color: #333; }
     .gm-btn:hover { background: #e1e1dd; }
     .gm-btn:disabled { opacity: 0.45; cursor: default; }
     .gm-btn.primary { background: #d9480f; border-color: #d9480f; color: #fff; }
@@ -91,7 +91,7 @@
     .dark .gm-stats { color: #9a9ca1; }
     .gm-stats-title { font-weight: 700; }
     @media (max-width: 400px) {
-      .gm-seg button { padding: 6px 9px; font-size: 13px; }
+      .gm-seg button { padding: 6px 9px; min-height: 36px; font-size: 13px; }
     }
   </style>
 </head>
@@ -148,7 +148,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/game">Games</a></nav>
         <h1 data-i18n="tools.gomoku.title">Gomoku</h1>
-        <p class="tn-lede" data-i18n="tools.gomoku.description">Make exactly five in a row on a 15x15 board</p>
+        <p class="tn-lede">Be first to line up five stones on a 15 x 15 board, against the computer or a friend.</p>
       </div>
     </div>
     <div class="container-main">
@@ -225,69 +225,22 @@
       <!-- embed-share:end -->
 
       </div>
-      <nav class="tn-tocline" aria-label="On this page"><span>On this page</span><a href="#what-is-gomoku">What Is Gomoku?</a><a href="#basic-gomoku-strategy">Basic Gomoku Strategy</a><a href="#faq">FAQ</a></nav>
+      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="what-is-gomoku">What Is Gomoku?</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <p>Gomoku is a two-player game in which Black and White take turns placing one stone on a board, and the first player to line up five stones of their color horizontally, vertically, or diagonally wins. This page uses a 15x15 board and Black moves first. You can play against the computer, or take turns with another person on the same device.</p>
+        <p>Black and white take turns, and the first to make five in a row horizontally, vertically or diagonally wins. The board is 15 x 15 and Black moves first. Choose "vs Computer" or "Two Players". Against the computer you pick a level and a color.</p>
 
-          <h3 class="text-lg font-semibold mt-6 mb-3">Rules on This Page</h3>
-          <ul class="list-disc list-inside space-y-2">
-            <li><strong>Winning:</strong> exactly five stones of the same color in a row wins. The winning line is drawn in red.</li>
-            <li><strong>Overlines (six or more):</strong> a row of six or more does not win. This differs from freestyle rules, where six or more also wins. After an overline the game simply continues, and the rule applies to both Black and White.</li>
-            <li><strong>Forbidden-move option:</strong> off by default. When on, Black may not play a double-three (two open threes created by one move) or a double-four (two fours created by one move). Those points are marked with a red X. White has no restrictions, and a move that completes exactly five is never forbidden.</li>
-            <li><strong>Draw:</strong> if the board fills up, the game is a draw.</li>
-          </ul>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">Controls</h3>
-          <ul class="list-disc list-inside space-y-2">
-            <li><strong>Modes:</strong> in vs Computer you pick a level (Easy, Normal, Hard) and your color. If you pick White, the computer plays first. Two Players alternates turns on one screen.</li>
-            <li><strong>Mouse:</strong> hover over an intersection to see a faint stone, and click to place it.</li>
-            <li><strong>Touch:</strong> tap an intersection once to show a preview stone, then tap the same spot again to place it. Tapping a different spot moves the preview. This avoids misplaced stones hidden under your finger.</li>
-            <li><strong>Undo:</strong> against the computer, undo removes your last move and the computer's reply together. In Two Players it removes one move. It cannot be used after the game has ended.</li>
-            <li><strong>Display:</strong> the last move has a red dot, and the move numbers option prints a number on every stone.</li>
-            <li><strong>Record:</strong> wins and losses against the computer, per level, are saved in this browser (localStorage).</li>
-          </ul>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">How Does the Computer Play?</h3>
-          <p>At every level the computer takes a winning move when one exists. Easy defends loosely, sometimes plays an unrelated move, and now and then misses your four. Normal always blocks a four but sometimes lets an open three through to push its own attack. Hard keeps about a dozen of the best candidates and looks several moves ahead, and no move takes longer than half a second.</p>
-        </div>
-      </section>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="basic-gomoku-strategy">Basic Gomoku Strategy</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <h3 class="text-lg font-semibold mt-6 mb-3">Open Threes and Fours</h3>
-          <p>Three stones in a row with both ends empty is an open three. If you leave it, the next move turns it into an open four, and an open four cannot be stopped with one move because it has two ends to block, so it becomes five. That is why you must block your opponent's open three at one of its ends. A four with one end already blocked has only one completion point, so you block that point right away. A shape with a one-point gap (stone, stone, empty, stone) carries the same threat.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">How Double-Threes and Four-Threes Win</h3>
-          <p>If one move creates two open threes (a double-three), your opponent cannot block both with a single move. A four plus an open three, or two fours at once, works the same way. Because a four forces the opponent to answer at one exact point, the basic attack is to keep making fours so that their replies are fixed, then find a point where two lines cross and build both at once. When defending, it is safer to take the crossing points near your opponent's stones before they use them.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">Why Black Is Favored and Why Forbidden Moves Exist</h3>
-          <p>Black moves first, so with equal attack speed Black reaches fours and fives first. Computer analysis has shown that Black wins under unrestricted rules. To reduce that imbalance, Renju rules forbid Black, and only Black, from making double-threes, double-fours, and overlines. White has no restrictions. On this page the option covers double-threes and double-fours, and an overline never counts as a win whether the option is on or off.</p>
-
-          
-          
-
-          <h2 class="text-xl font-bold mt-8 mb-3" id="faq">FAQ</h2>
-          <h3 class="text-lg font-semibold mt-6 mb-3">Does six in a row win?</h3>
-          <p>No. Only exactly five wins. If a stone you meant to make five with stretches the row to six, it is not a win and the game goes on.</p>
-          <h3 class="text-lg font-semibold mt-6 mb-3">Do forbidden moves apply to White?</h3>
-          <p>No, only to Black. You can switch the option on or off during a game. While it is on, clicking a forbidden point places nothing and a message tells you which kind it is.</p>
-          <h3 class="text-lg font-semibold mt-6 mb-3">I tapped on my phone but no stone appeared.</h3>
-          <p>On touch screens the first tap only shows a preview. Tap the same spot once more to place the stone.</p>
-          <h3 class="text-lg font-semibold mt-6 mb-3">My record disappeared.</h3>
-          <p>The record is stored in the browser, so clearing site data or opening the page in another browser or device will not show it. Two Players results are not recorded.</p>
-          <h3 class="text-lg font-semibold mt-6 mb-3">How do I beat the Hard level?</h3>
-          <p>Hard looks several moves ahead, so pushing a single line does not work. Play Black, gather stones early so that two lines can cross, and then aim for a four-three or a double-three.</p>
-          <h3 class="text-lg font-semibold mt-6 mb-3">Does undo affect my record?</h3>
-          <p>Undo only works during a game in progress, and the record counts only finished games.</p>
-        </div>
-      </section>
-      
-        <nav class="tn-more" aria-label="Related tools"><h2>Related tools</h2><a href="/en/tools/game/minesweeper">Minesweeper</a><a href="/en/tools/game/2048">2048</a><a href="/en/tools/game/memory-game">Memory Game</a></nav>
+<h2 id="exactly-five-and-the-optional-ban">Exactly five, and the optional ban</h2>
+<p>Five in a row ends the game and a red line marks it. Six or more does not count, for either color, and play simply continues. A full board is a draw.</p>
+<p>The "Forbidden moves (Black: no 3-3, 4-4)" box is off by default. Turned on, Black cannot make two open threes (3-3) or two fours (4-4) with one stone, and a warning appears if it tries. When a person plays Black, banned points show a red X. A move that completes five is never banned, and White has no restrictions.</p>
+<table>
+<tbody><tr><th>Level</th><th>Blocks an opponent four</th><th>How it picks</th></tr>
+<tr><td>Easy</td><td>About 85% of the time</td><td>Random among top candidates</td></tr>
+<tr><td>Normal</td><td>Always</td><td>Random among similar top candidates</td></tr>
+<tr><td>Hard</td><td>Always</td><td>Picks twelve candidates and looks a few moves ahead</td></tr>
+</tbody></table>
+<p>All three levels play a winning move whenever they have one.</p>
+<p>With a mouse, click an intersection. On touch screens, tap once for a blue preview and tap the same spot again to place. Undo takes back your move and the computer's reply together, or one move in Two Players. Only win and loss counts per level against the computer are saved in the browser; games in progress are not.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More games"><h2>More games</h2><a href="/en/tools/game/block-puzzle">Block Puzzle</a><a href="/en/tools/game/2048">2048</a><a href="/en/tools/game/minesweeper">Minesweeper</a><a href="/en/tools/game/snake">Snake</a><a href="/en/tools/game/memory-game">Memory Game</a><a href="/en/tools/game/tetris">Tetris</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>
@@ -728,7 +681,7 @@
       return T.turnOf(colorName(S.turn));
     }
     function updateUI() {
-      gid('gmStatus').textContent = statusText() + ' · ' + T.moves(S.hist.length) + (S.hint ? ' · ' + S.hint : '');
+      gid('gmStatus').textContent = statusText() + ' · ' + T.moves(S.hist.length);
       var canUndo = !S.over && !S.thinking && (S.mode === 'pvp' ? S.hist.length > 0 : S.hist.some(function (m) { return m.p === S.human; }));
       gid('gmUndo').disabled = !canUndo;
       gid('gmCpuRow').style.display = S.mode === 'cpu' ? '' : 'none';
@@ -935,7 +888,7 @@
       if (S.turn === BLACK && S.forbid && S.fb[p.r * N + p.c]) {
         toast(S.fb[p.r * N + p.c] === '33' ? T.fb33 : T.fb44); return;
       }
-      S.preview = p; S.hint = T.tapAgain; render();
+      S.preview = p; S.hint = T.tapAgain; toast(T.tapAgain); render();
     });
 
     function setSeg(id, attr, val) {

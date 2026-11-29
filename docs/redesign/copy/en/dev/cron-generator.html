@@ -1,0 +1,20 @@
+<!-- lede: Build a cron expression from dropdowns, or paste one to see when it runs. -->
+<p>A cron expression is five fields, minute, hour, day, month and weekday, separated by spaces. Use the Visual Builder to pick values, or Parse Expression to check an existing one and read it as a plain description. Checking and describing happen in the page, and nothing you enter is saved.</p>
+
+<h2>Five expressions and what they do</h2>
+<table>
+<tr><th>Expression</th><th>Plain meaning</th><th>Actual schedule</th></tr>
+<tr><td><code>30 2 * * *</code></td><td>2:30 every day</td><td>Daily at 02:30</td></tr>
+<tr><td><code>0 */2 * * *</code></td><td>Every 2 hours at minute 0</td><td>On the hour, every two hours from 00:00 to 22:00</td></tr>
+<tr><td><code>*/15 9-18 * * 1-5</code></td><td>Every 15 minutes between 9 and 18, Monday to Friday</td><td>Weekdays from 9:00 to 18:45 every 15 minutes</td></tr>
+<tr><td><code>0 9 * * MON-FRI</code></td><td>Weekdays at 9 AM</td><td>Weekdays at 09:00</td></tr>
+<tr><td><code>0 0 1 * 1</code></td><td>Day 1 and Monday at 0:00</td><td>Midnight on the 1st of each month and every Monday</td></tr>
+</table>
+<p>The hour range <code>9-18</code> includes the whole 18:00 hour, so the last run is 18:45. To stop at exactly 18:00, write <code>9-17</code> and add a separate line for 18:00.</p>
+
+<h2>Filling both day and weekday</h2>
+<p>The last row reads like "the 1st, when it is a Monday", but Linux cron runs when either field matches once both are something other than <code>*</code>. That means five or six runs a month. Notation such as <code>L</code>, <code>15W</code>, <code>1#1</code> and <code>?</code> belongs to Quartz-style schedulers and does not work in a Linux crontab, even though this tool accepts and describes it.</p>
+
+<h2>Time zones and six-field expressions</h2>
+<p>Cron follows the server's time zone. On a UTC server, <code>0 9 * * *</code> runs at 18:00 in Korea. Spring and Quartz expressions have a leading seconds field, six in all; this tool takes five, so drop the first. Weekdays run 0 to 6, with Sunday as <code>0</code> or <code>SUN</code>. An impossible date like <code>0 0 31 2 *</code> is not caught. To convert log times, use the <a href="/en/tools/dev/timestamp-converter">timestamp converter</a>.</p>
+<p>The smallest step in five-field cron is one minute. Missed runs are not replayed, and cron does not check whether the previous run finished, so jobs can overlap. Wrapping the command in <code>flock -n lockfile command</code> prevents that.</p>

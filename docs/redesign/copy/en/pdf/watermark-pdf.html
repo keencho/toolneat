@@ -1,0 +1,29 @@
+<!-- lede: Stamp text such as CONFIDENTIAL across every page of a PDF. -->
+<p>Upload a PDF, set the Watermark Text, Position, size, rotation, opacity and Color, check the Preview, and click "Download". Every page gets the same stamp. pdf-lib, loaded from a CDN, does it in your browser and the file is not uploaded. The result is named after the original with <code>_watermarked</code> added.</p>
+
+<h2>Where the defaults land on A4</h2>
+<p>The starting setup is <code>CONFIDENTIAL</code>, 48 pt, -45°, 30% opacity, grey, centered. The text turns around the middle of its own box, so it does not drift to one side.</p>
+<table>
+<tr><th>Step</th><th>On A4 (595 x 842 pt)</th></tr>
+<tr><td>Text box</td><td>Helvetica Bold 48 pt, about 357 pt wide and 35 pt tall</td></tr>
+<tr><td>Space used after the -45° turn</td><td>about 277 pt each way</td></tr>
+<tr><td>Center of the text</td><td>The page center, about 298 pt across and 421 pt up</td></tr>
+</table>
+<p>-45° runs from lower left to upper right and +45° runs the other way. Size goes from 12 to 120, rotation from -90° to 90°, and opacity from 5% to 100%.</p>
+
+<h2>The nine positions and the edges</h2>
+<p>Position is a 3 x 3 grid. The top row puts the center of the text 20% down from the top, the bottom row 20% up from the bottom, and the left and right columns 20% in from each side. With default settings in the left column, the rotated text is 277 pt wide, so its first letters touch the page edge. In edge cells lower the size to about 36 pt or use a shorter word. At 120 pt, <code>CONFIDENTIAL</code> is about 893 pt wide, wider than the 595 pt A4 page, so both ends are cut off.</p>
+
+<h2>Korean and other non-Latin text</h2>
+<p>Latin letters and digits are drawn with the PDF standard font Helvetica Bold and stay real text. Korean, Chinese, Japanese and emoji are missing from that font, so the page draws them as a PNG image in the same style and places it at the same spot and angle. Such a watermark cannot be searched or copied, and its look depends on the fonts installed on your device. For photos, use <a href="/en/tools/life/image-watermark">Image Watermark</a>.</p>
+<ul>
+<li>If the stamp is barely visible, raise opacity to 50 to 60% or switch to black.</li>
+<li>If it hides body text, lower opacity to about 20% and pick a light color.</li>
+<li>It lands in the same spot on every page. To stamp only some pages, extract them with Split PDF, stamp them, and merge again.</li>
+</ul>
+
+<h2>Removing and recoloring</h2>
+<div class="tn-qa">
+  <details open><summary>Can someone remove the watermark?</summary><p>Yes. It sits on top of the page as one line of text, or one picture for non-Latin text, so a PDF editor can select and delete it. It works for showing origin or marking a draft, not for preventing copying.</p></details>
+  <details><summary>Can I pick any color?</summary><p>Yes. Use the color picker next to the grey, red, blue and black buttons. Non-Latin watermarks are drawn in the same color.</p></details>
+</div>

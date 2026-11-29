@@ -1,0 +1,16 @@
+<!-- lede: Convert a JSON array to a CSV table, or CSV back to a JSON array, with a delimiter you choose. -->
+<p>The keys of the first JSON object become the CSV header, and each object becomes one row. Going the other way, each CSV row becomes an object in a JSON array indented by 2 spaces. Conversion happens in the page. The direction switches by file extension.</p>
+<pre><code>[{"id":1,"name":"Kim","tags":["a","b"],"addr":{"city":"Seoul"},"memo":"15\" monitor","ok":false,"x":null},
+ {"id":2,"name":"Lee","phone":"010"}]</code></pre>
+<table>
+<tr><th>Column</th><th>First-row value</th><th>Why</th></tr>
+<tr><td><code>id</code>, <code>name</code></td><td><code>1</code>, <code>Kim</code></td><td>Copied as is</td></tr>
+<tr><td><code>tags</code></td><td><code>"a,b"</code></td><td>Arrays are joined with commas, then quoted because of the comma</td></tr>
+<tr><td><code>addr</code></td><td><code>[object Object]</code></td><td>Objects are not flattened</td></tr>
+<tr><td><code>memo</code></td><td><code>"15"" monitor"</code></td><td>Double quotes inside a value are doubled</td></tr>
+<tr><td><code>ok</code>, <code>x</code></td><td><code>false</code>, empty</td><td><code>null</code> becomes empty</td></tr>
+</table>
+<p>The header comes from the first object only. The second object's <code>phone</code> gets no column, and <code>010</code> is dropped without a warning, so put the object with the most keys first. Flatten nested objects yourself, for example <code>"addr_city":"Seoul"</code>.</p>
+<h2>CSV to JSON</h2>
+<p>Cells that look like numbers become numbers; everything else stays a string. <code>007</code> turns into <code>7</code> and loses its leading zero, <code>1e3</code> becomes <code>1000</code>, <code>true</code> stays the string <code>"true"</code>, and an empty cell becomes <code>""</code>. Excel may strip leading zeros from exported IDs, so import that column as text.</p>
+<p>CSV is cut into lines first, so a line break inside quotes is not understood. Turning First Row as Header off names columns <code>col1</code>, <code>col2</code>. If Korean text looks garbled in Excel, import with UTF-8; if everything lands in one column, set Delimiter to <code>;</code>. Downloads are <code>converted.csv</code> or <code>converted.json</code>. For YAML, feed the JSON to the <a href="/en/tools/dev/yaml-json">YAML JSON converter</a>.</p>

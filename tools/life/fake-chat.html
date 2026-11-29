@@ -22,7 +22,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -36,6 +36,12 @@
     .chat-time { font-size: 10px; color: #666; margin-top: 2px; }
     .chat-time.sent { text-align: right; }
     .chat-name { font-size: 12px; color: #555; margin-bottom: 2px; }
+  .chat-preview{border-radius:6px}
+    .dark .chat-preview,.dark .chat-header{background:#3a4651}
+    .dark .chat-header{color:#e6e7e4}
+    .dark .chat-bubble.received{background:#d9dad6}
+    .dark .chat-time{color:#aeb6bd}
+    .dark .chat-name{color:#c9d0d6}
   </style>
 <script type="application/ld+json">
 {
@@ -146,57 +152,21 @@
         </div>
       </div>
         </div></div>
-      <nav class="tn-tocline" aria-label="이 페이지에서"><span>이 페이지에서</span><a href="#말풍선-네-개짜리-대화-만들어-보기">말풍선 네 개짜리 대화 만들어 보기</a><a href="#저장되는-그림의-크기와-모양">저장되는 그림의 크기와 모양</a><a href="#쓰기-전에-알아-둘-선">쓰기 전에 알아 둘 선</a><a href="#미리보기와-저장-그림이-다를-때">미리보기와 저장 그림이 다를 때</a><a href="#자주-묻는-질문">자주 묻는 질문</a></nav>
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">toolneat에서 만들고 직접 확인했어요. 마지막 확인 2026년 11월 29일</p>
-        <p>상대 이름과 말풍선 내용을 넣으면 메신저 대화 화면 모양의 그림을 만들어 줘요. 앱 화면 시안, 수업 자료, 웹툰이나 영상 속 대화 장면처럼 실제 대화를 캡처하기 곤란한 자리에 쓰는 목업 도구예요.</p>
-<p>입력한 대화와 그림 만들기는 모두 이 페이지 안에서 처리해요. 서버로 보내지 않고, 새로고침하면 입력한 내용이 사라져요.</p>
-
-<h2 id="말풍선-네-개짜리-대화-만들어-보기">말풍선 네 개짜리 대화 만들어 보기</h2>
-<p>상대방 이름 칸에는 처음에 친구가 들어 있어요. 이름을 바꾸면 미리보기 맨 위 제목과 상대 말풍선 위 이름이 함께 바뀌어요. 아래는 수업 자료용 예시 대화를 순서대로 넣은 경우예요.</p>
+        <p>상대 이름과 말풍선을 넣으면 메신저 대화 모양의 PNG를 만들어 줘요. 앱 시안, 수업 자료, 웹툰이나 영상 속 대화 장면에 쓰는 목업 도구예요. 입력과 그림 만들기는 이 페이지 안에서 하고 서버로 보내지 않아요. 새로고침하면 입력한 내용이 사라져요.</p>
+<p>상대 이름 칸에는 처음에 "친구"가 들어 있어요. 보내는 사람을 고르고 메시지를 쓴 뒤 Enter나 메시지 추가를 누르면 쌓여요.</p>
 <table>
-<tbody><tr><th>순서</th><th>보내는 사람 선택</th><th>메시지</th><th>미리보기 모양</th></tr>
-<tr><td>1</td><td>상대</td><td>내일 발표 자료 다 됐어?</td><td>왼쪽 흰 말풍선, 안쪽 위에 상대 이름</td></tr>
-<tr><td>2</td><td>나</td><td>거의 다 했어. 표 하나만 남았어</td><td>오른쪽 노란 말풍선</td></tr>
-<tr><td>3</td><td>상대</td><td>그럼 8시에 같이 맞춰 보자</td><td>왼쪽 흰 말풍선</td></tr>
-<tr><td>4</td><td>나</td><td>좋아</td><td>오른쪽 노란 말풍선</td></tr>
+<tbody><tr><th>순서</th><th>보내는 사람</th><th>메시지</th></tr>
+<tr><td>1</td><td>상대</td><td>내일 발표 자료 다 됐어?</td></tr>
+<tr><td>2</td><td>나</td><td>거의 다 했어. 표 하나만 남았어</td></tr>
+<tr><td>3</td><td>상대</td><td>그럼 8시에 같이 맞춰 보자</td></tr>
+<tr><td>4</td><td>나</td><td>좋아</td></tr>
 </tbody></table>
-<p>메시지를 쓰고 메시지 추가 버튼을 누르거나 Enter를 치면 한 줄씩 쌓여요. 말풍선마다 추가한 순간의 시각이 <code>오후 02:05</code>처럼 붙어요. 메시지 목록에서 삭제를 누르면 그 말풍선만 빠져요.</p>
-<p>다 됐으면 이미지로 저장을 눌러요. 위 네 줄짜리 대화는 가로 720픽셀, 세로 800픽셀 PNG로 저장되고 파일 이름은 <code>fake-chat.png</code>예요.</p>
-
-<h2 id="저장되는-그림의-크기와-모양">저장되는 그림의 크기와 모양</h2>
-<p>저장 그림은 폭 360픽셀 화면을 두 배로 키워 그려요. 그래서 가로는 늘 720픽셀이고, 세로는 말풍선 수와 줄 수에 따라 늘어나요.</p>
-<table>
-<tbody><tr><th>대화 분량</th><th>저장되는 크기</th></tr>
-<tr><td>한 줄짜리 말풍선 4개</td><td>720 x 800 (가장 작은 크기)</td></tr>
-<tr><td>한 줄짜리 말풍선 10개, 상대 5개</td><td>720 x 1716</td></tr>
-<tr><td>세 줄로 접힌 긴 말풍선 1개와 짧은 답 1개</td><td>720 x 800</td></tr>
-</tbody></table>
-<p>말풍선 하나는 화면 폭의 70%까지 넓어지고, 그보다 길면 글자 단위로 다음 줄로 넘어가요. 한글이면 한 줄에 16자쯤 들어가요. 배경은 옅은 푸른 회색, 내 말풍선은 노란색, 상대 말풍선은 흰색으로 정해져 있어요.</p>
-<p>프로필 사진, 읽음 표시, 날짜 구분선, 입력창은 그리지 않아요. 대화 내용만 담긴 단순한 그림이라 슬라이드나 문서에 넣기 좋아요. 그림에 글자나 표시를 더 얹고 싶다면 <a href="/tools/life/meme-generator">밈 생성기</a>처럼 이미지 위에 글을 넣는 도구를 이어서 쓸 수 있어요.</p>
-
-<h2 id="쓰기-전에-알아-둘-선">쓰기 전에 알아 둘 선</h2>
-<p>이 도구로 만든 그림은 실제로 오간 대화가 아니에요. 다른 사람을 속이는 데 쓰지 마세요. 실제 사람이 한 말처럼 퍼뜨리거나, 분쟁에서 증거처럼 내거나, 거래 상대에게 확인 화면처럼 보여 주면 명예훼손이나 사기 같은 문제로 이어질 수 있어요.</p>
-<p>공개할 그림이면 실존 인물의 이름 대신 지어낸 이름을 쓰고, 만든 화면이라는 설명을 함께 붙이는 편이 오해를 막아요. 실제 메신저의 대화 기록은 그 회사 서버에도 남기 때문에 이런 그림은 진짜 대화를 대신할 수 없어요.</p>
-
-<h2 id="미리보기와-저장-그림이-다를-때">미리보기와 저장 그림이 다를 때</h2>
-<table>
-<tbody><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td>메시지 안에서 줄을 바꾸고 싶어요</td><td>Enter를 누르면 그 자리에서 메시지가 추가돼요. 줄을 나누고 싶은 곳마다 말풍선을 따로 추가하세요.</td></tr>
-<tr><td>시각을 바꾸고 싶어요</td><td>시각은 추가한 순간으로 자동으로 정해지고 고칠 수 없어요. 시각이 중요하면 그 시각에 맞춰 추가해야 해요.</td></tr>
-<tr><td>중간에 말풍선을 끼워 넣고 싶어요</td><td>순서를 바꾸는 기능은 없어요. 끼울 자리 뒤의 메시지를 지운 뒤 순서대로 다시 추가해요.</td></tr>
-<tr><td>상대 이름 위치가 미리보기와 달라요</td><td>미리보기에서는 이름이 말풍선 안에 들어가고, 저장 그림에서는 말풍선 바로 위에 따로 적혀요. 저장 그림 쪽이 실제 메신저 화면에 더 가까워요.</td></tr>
-<tr><td>저장 그림의 글꼴이 미리보기와 달라요</td><td>저장 그림은 기기의 기본 시스템 글꼴로 그려요. 운영체제마다 글꼴이 달라 모양이 조금씩 바뀌어요.</td></tr>
-<tr><td>휴대폰에서 저장 버튼을 눌러도 앨범에 없어요</td><td>그림은 다운로드 폴더에 저장돼요. 파일 앱에서 <code>fake-chat.png</code>를 찾아 앨범으로 옮겨요.</td></tr>
-</tbody></table>
-
-<h2 id="자주-묻는-질문">자주 묻는 질문</h2>
-<div class="tn-qa">
-  <details open=""><summary>상대를 여러 명 넣어 단체 대화처럼 만들 수 있나요?</summary><p>상대 이름은 하나만 정할 수 있어요. 상대 말풍선은 모두 같은 이름으로 표시돼요.</p></details>
-  <details><summary>만든 대화를 저장해 두고 나중에 고칠 수 있나요?</summary><p>입력 내용은 저장하지 않아요. 새로고침하거나 창을 닫으면 사라지니, 다 만든 뒤 바로 이미지로 저장하세요.</p></details>
-  <details><summary>그림에 이 사이트 표시가 들어가나요?</summary><p>들어가지 않아요. 대화 이름과 말풍선, 시각만 그려져요.</p></details>
-</div>
+<p>이미지로 저장을 누르면 이 네 줄은 720 × 800 PNG(<code>fake-chat.png</code>)가 돼요. 가로는 늘 720이고 세로는 말풍선이 늘면 길어져요. 내 말풍선은 노란색, 상대는 흰색이에요. 시각은 추가한 순간 <code>오후 02:05</code>처럼 자동으로 붙고 고칠 수 없어요.</p>
+<h2 id="그려지지-않는-것과-지켜야-할-선">그려지지 않는 것과 지켜야 할 선</h2>
+<p>프로필 사진, 읽음 표시, 날짜 구분선, 입력창은 그리지 않아요. 순서를 바꾸는 기능이 없고, 상대 이름은 하나뿐이라 단체 대화는 못 만들어요. Enter는 줄바꿈이 아니라 메시지 추가라서 줄을 나누려면 말풍선을 따로 추가하세요. 휴대폰에서는 파일 앱의 다운로드 폴더에서 찾아야 해요.</p>
+<p>만든 그림은 실제 대화가 아니에요. 실존 인물이 한 말처럼 퍼뜨리거나 분쟁에서 증거처럼 내거나 거래 상대에게 확인 화면처럼 보여 주면 명예훼손이나 사기 문제가 될 수 있어요. 공개할 그림은 지어낸 이름을 쓰고 만든 화면이라고 밝히세요.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="다른 생활 도구"><h2>다른 생활 도구</h2><a href="/tools/life/fancy-text">예쁜 글씨 생성기</a><a href="/tools/life/webcam-test">웹캠 테스트</a><a href="/tools/life/mic-test">마이크 테스트</a><a href="/tools/life/image-blur">이미지 모자이크</a><a href="/tools/life/korean-name-generator">한국 이름 생성기</a><a href="/tools/life/salary-calculator">연봉 계산기</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>광고</span><div></div></div></aside>
       </div>

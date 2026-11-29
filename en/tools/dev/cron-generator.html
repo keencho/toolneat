@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cron Expression Generator - Toolneat</title>
   <meta name="description" content="Create and interpret Cron expressions easily with our online tool. Set minute, hour, day, month, and weekday fields intuitively through GUI and preview upcoming execution times. Works with Linux crontab, AWS CloudWatch Events, Kubernetes CronJob, and more.">
@@ -30,7 +30,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
 
   <!-- JS -->
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
@@ -62,14 +62,12 @@
       font-family: ui-monospace, SFMono-Regular, monospace;
       font-size: 1.5rem;
       letter-spacing: 0.1em;
-      background: linear-gradient(135deg, #ff8a3d 0%, #d9480f 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: var(--tn-primary);
     }
     .preset-btn {
       padding: 0.5rem 0.75rem;
-      border-radius: 0.5rem;
+      min-height: 36px;
+      border-radius: 6px;
       font-size: 0.75rem;
       font-weight: 500;
       background-color: #eeeeeb;
@@ -213,7 +211,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/dev">Dev tools</a></nav>
         <h1>Cron Expression Generator</h1>
-        <p class="tn-lede">Generate cron expressions for scheduled tasks. Build expressions visually or input existing expressions to see their description.</p>
+        <p class="tn-lede">Build a cron expression from dropdowns, or paste one to see when it runs.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -441,7 +439,7 @@
 
           <!-- Field Reference -->
           <div class="text-xs text-gray-500 dark:text-gray-400 text-center">
-            <code class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded">minute(0-59) hour(0-23) day(1-31) month(1-12) weekday(0-6, 0=Sunday)</code>
+            <code style="display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere" class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded">minute(0-59) hour(0-23) day(1-31) month(1-12) weekday(0-6, 0=Sunday)</code>
           </div>
         </div>
 
@@ -460,82 +458,27 @@
         </div>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
+        <p>A cron expression is five fields, minute, hour, day, month and weekday, separated by spaces. Use the Visual Builder to pick values, or Parse Expression to check an existing one and read it as a plain description. Checking and describing happen in the page, and nothing you enter is saved.</p>
 
-          <h3 class="text-base font-bold text-gray-800 dark:text-gray-200 mt-6 mb-2">Understanding a Cron Expression</h3>
-          <p>A cron expression is a compact string format used in Unix and Linux environments to schedule recurring tasks. It consists of five fields -- minute, hour, day of month, month, and day of week -- and each field accepts numbers, ranges, or special characters to define exactly when a job should run. System administrators rely on cron expressions for everything from log rotation and database backups to cache clearing and health-check scripts. This tool lets you build cron expressions visually without memorizing the syntax, and it also works in reverse: paste an existing expression and get a plain-English explanation of what it does.</p>
+<h2 id="five-expressions-and-what-they-do">Five expressions and what they do</h2>
+<table>
+<tbody><tr><th>Expression</th><th>Plain meaning</th><th>Actual schedule</th></tr>
+<tr><td><code>30 2 * * *</code></td><td>2:30 every day</td><td>Daily at 02:30</td></tr>
+<tr><td><code>0 */2 * * *</code></td><td>Every 2 hours at minute 0</td><td>On the hour, every two hours from 00:00 to 22:00</td></tr>
+<tr><td><code>*/15 9-18 * * 1-5</code></td><td>Every 15 minutes between 9 and 18, Monday to Friday</td><td>Weekdays from 9:00 to 18:45 every 15 minutes</td></tr>
+<tr><td><code>0 9 * * MON-FRI</code></td><td>Weekdays at 9 AM</td><td>Weekdays at 09:00</td></tr>
+<tr><td><code>0 0 1 * 1</code></td><td>Day 1 and Monday at 0:00</td><td>Midnight on the 1st of each month and every Monday</td></tr>
+</tbody></table>
+<p>The hour range <code>9-18</code> includes the whole 18:00 hour, so the last run is 18:45. To stop at exactly 18:00, write <code>9-17</code> and add a separate line for 18:00.</p>
 
-          
-          
+<h2 id="filling-both-day-and-weekday">Filling both day and weekday</h2>
+<p>The last row reads like "the 1st, when it is a Monday", but Linux cron runs when either field matches once both are something other than <code>*</code>. That means five or six runs a month. Notation such as <code>L</code>, <code>15W</code>, <code>1#1</code> and <code>?</code> belongs to Quartz-style schedulers and does not work in a Linux crontab, even though this tool accepts and describes it.</p>
 
-          
-          
-
-          <h3 class="text-base font-bold text-gray-800 dark:text-gray-200 mt-6 mb-2">Cron Field Reference</h3>
-          <div class="overflow-x-auto">
-            <table class="min-w-full text-sm">
-              <thead>
-                <tr class="border-b dark:border-gray-700">
-                  <th class="text-left py-2 pr-4">Field</th>
-                  <th class="text-left py-2 pr-4">Allowed Values</th>
-                  <th class="text-left py-2">Special Characters</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="border-b dark:border-gray-700">
-                  <td class="py-2 pr-4">Minute</td>
-                  <td class="py-2 pr-4">0-59</td>
-                  <td class="py-2">* , - /</td>
-                </tr>
-                <tr class="border-b dark:border-gray-700">
-                  <td class="py-2 pr-4">Hour</td>
-                  <td class="py-2 pr-4">0-23</td>
-                  <td class="py-2">* , - /</td>
-                </tr>
-                <tr class="border-b dark:border-gray-700">
-                  <td class="py-2 pr-4">Day</td>
-                  <td class="py-2 pr-4">1-31</td>
-                  <td class="py-2">* , - / L W</td>
-                </tr>
-                <tr class="border-b dark:border-gray-700">
-                  <td class="py-2 pr-4">Month</td>
-                  <td class="py-2 pr-4">1-12 or JAN-DEC</td>
-                  <td class="py-2">* , - /</td>
-                </tr>
-                <tr>
-                  <td class="py-2 pr-4">Weekday</td>
-                  <td class="py-2 pr-4">0-6 or SUN-SAT</td>
-                  <td class="py-2">* , - / L #</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          
-          
-
-          
-          
-
-          
-          
-        
-          
-          
-
-          
-          
-        </div>
-      </section>
-      
-        <nav class="tn-more" aria-label="Related tools"><h2>Related tools</h2><a href="/en/tools/dev/password-generator">Password Generator</a><a href="/en/tools/dev/meta-tag-generator">Meta Tag Generator</a></nav>
-        <nav class="tn-more" aria-label="Related reading"><h2>Related reading</h2><a href="/en/blog/cron-expression-guide">Complete Guide to Cron Expressions: Mastering Task Scheduling</a></nav>
+<h2 id="time-zones-and-six-field-expressions">Time zones and six-field expressions</h2>
+<p>Cron follows the server's time zone. On a UTC server, <code>0 9 * * *</code> runs at 18:00 in Korea. Spring and Quartz expressions have a leading seconds field, six in all; this tool takes five, so drop the first. Weekdays run 0 to 6, with Sunday as <code>0</code> or <code>SUN</code>. An impossible date like <code>0 0 31 2 *</code> is not caught. To convert log times, use the <a href="/en/tools/dev/timestamp-converter">timestamp converter</a>.</p>
+<p>The smallest step in five-field cron is one minute. Missed runs are not replayed, and cron does not check whether the previous run finished, so jobs can overlap. Wrapping the command in <code>flock -n lockfile command</code> prevents that.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More dev tools"><h2>More dev tools</h2><a href="/en/tools/dev/gradient-generator">Gradient Generator</a><a href="/en/tools/dev/json-formatter">JSON Formatter</a><a href="/en/tools/dev/color-converter">Color Converter</a><a href="/en/tools/dev/color-palette">Color Palette Extractor</a><a href="/en/tools/dev/timestamp-converter">Timestamp Converter</a><a href="/en/tools/dev/yaml-json">YAML to JSON Converter</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

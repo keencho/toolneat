@@ -1,0 +1,19 @@
+<!-- lede: Convert XML to JSON and back, with attributes as @ keys and text as #text. -->
+<p>Use the direction buttons to choose XML to JSON or the reverse, paste your input, and the result appears after about half a second. The xml-js 1.6.11 library does the work; only its file is downloaded from a CDN on first load, and your data stays in the page.</p>
+<table>
+<tr><th>XML</th><th>JSON</th></tr>
+<tr><td><pre>&lt;book category="fiction"&gt;
+  &lt;title lang="en"&gt;Harry Potter&lt;/title&gt;
+  &lt;year&gt;2005&lt;/year&gt;
+&lt;/book&gt;</pre></td><td><pre>{
+  "@category": "fiction",
+  "title": {
+    "@lang": "en",
+    "#text": "Harry Potter"
+  },
+  "year": 2005
+}</pre></td></tr>
+</table>
+<p>Attributes get an <code>@</code> prefix, and text that sits next to attributes goes to <code>#text</code>. An element that repeats becomes an array, but a single one stays an object, so receiving code may need to wrap it. Text that reads as a number, true or false takes that type, so <code>2005</code> is a number and a zip code <code>01234</code> becomes <code>1234</code>; fix such values to strings in the JSON. The <code>&lt;?xml ?&gt;</code> declaration is always dropped.</p>
+<p>The reverse direction accepts the same notation. <code>{"user": {"@id": "7", "#text": "kim"}}</code> gives <code>&lt;user id="7"&gt;kim&lt;/user&gt;</code>, and the original xml-js names <code>_attributes</code> and <code>_text</code> work too. Several top-level keys produce XML with several roots, so wrap them in one key.</p>
+<p>Compact, Ignore Comments (on by default) and Trim take effect only after you press Convert. A conversion error is usually a missing closing tag or an <code>&amp;</code> not written as <code>&amp;amp;</code>; the message gives the line and column.</p>

@@ -1,47 +1,13 @@
-<!-- lede: 막을 경로와 봇을 고르면 robots.txt 내용을 만들어 줘요. 복사하거나 파일로 받을 수 있어요. -->
-<p>robots.txt는 사이트 맨 위 주소에 두는 글 파일이에요. 검색 봇이 어느 경로를 읽어도 되는지 적어 두면, 규칙을 지키는 봇은 그대로 따라요. 이 도구는 고른 값을 이 페이지 안에서 글로 조립하고, 다운로드 버튼은 그 글을 <code>robots.txt</code> 파일로 저장해요.</p>
-
-<h2>표준 설정 프리셋에 사이트맵을 더하면</h2>
-<p>프리셋에서 표준 설정을 고르고 Sitemap URL에 <code>https://example.com/sitemap.xml</code>을 넣으면 미리보기가 아래처럼 바뀌어요.</p>
+<!-- lede: 봇 이름과 경로 규칙을 골라 robots.txt를 조립하고 파일로 내려받아요. -->
+<p>robots.txt는 도메인 맨 위(<code>https://example.com/robots.txt</code>)에 두는 글 파일이에요. 규칙을 지키는 검색 봇은 여기 적힌 경로를 읽지 않아요. 글은 이 페이지 안에서 만들고, 입력한 도메인은 어디로도 보내지 않아요.</p>
+<p>프리셋에서 표준을 고르고 Sitemap URL에 <code>https://example.com/sitemap.xml</code>을 넣으면 이렇게 나와요.</p>
 <pre>User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /private/
 Disallow: /*.json$
 Disallow: /api/
-
 Sitemap: https://example.com/sitemap.xml</pre>
-<p>줄마다 뜻은 이래요.</p>
-<table><tr><th>줄</th><th>뜻</th></tr>
-<tr><td><code>User-agent: *</code></td><td>이름이 따로 적히지 않은 모든 봇에게 하는 말이에요</td></tr>
-<tr><td><code>Disallow: /admin/</code></td><td><code>/admin/</code> 아래 주소는 읽지 말라는 뜻이에요</td></tr>
-<tr><td><code>Disallow: /*.json$</code></td><td><code>*</code>는 아무 글자, <code>$</code>는 주소 끝이에요. <code>.json</code>으로 끝나는 주소를 막아요</td></tr>
-<tr><td><code>Sitemap:</code></td><td>사이트맵 위치예요. 전체 주소로 적어요</td></tr></table>
-<p>프리셋을 바꾸면 그전에 추가한 규칙은 지워지고 프리셋 규칙으로 바뀌어요. 직접 만든 규칙이 있다면 프리셋을 먼저 고르고 그 위에 더하세요.</p>
-
-<h2>봇 이름 버튼과 규칙 추가 칸 쓰는 순서</h2>
-<p>규칙은 추가 버튼을 누르는 순간 User-agent 칸에 있던 봇 이름에 묶여요. 그래서 봇을 먼저 고르고 경로를 넣어야 해요.</p>
-<table><tr><th>순서</th><th>하는 일</th><th>결과</th></tr>
-<tr><td>1</td><td>Googlebot 버튼을 누르고 Disallow, <code>/search</code>를 추가</td><td><code>User-agent: Googlebot</code> 블록이 생겨요</td></tr>
-<tr><td>2</td><td>모든 봇 버튼을 누르고 Disallow, <code>/tmp/</code>를 추가</td><td><code>User-agent: *</code> 블록이 따로 생겨요</td></tr>
-<tr><td>3</td><td>Crawl-delay에 <code>5</code> 입력</td><td>두 블록 모두에 <code>Crawl-delay: 5</code>가 붙어요</td></tr></table>
-<p>경로 칸에서 Enter를 눌러도 추가돼요. 잘못 넣은 규칙은 목록의 삭제 버튼으로 빼면 돼요. 규칙을 하나도 넣지 않으면 <code>User-agent: *</code>와 <code>Allow: /</code> 두 줄이 기본으로 나와요.</p>
-<p>AI 크롤러 차단 프리셋은 GPTBot, ChatGPT-User, Claude-Web, Bytespider, CCBot, anthropic-ai, Google-Extended 일곱 봇에 각각 <code>Disallow: /</code>를 줘요. <code>*</code> 블록이 없어서 Googlebot 같은 검색 봇은 그대로 사이트를 읽어요.</p>
-
-<h2>올렸는데 봇이 엉뚱하게 움직일 때</h2>
-<table><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td>Googlebot이 <code>*</code> 블록 규칙을 무시해요</td><td>이름이 적힌 블록이 있으면 그 봇은 <code>*</code> 블록을 보지 않아요. Googlebot 블록에도 같은 경로를 다시 넣으세요.</td></tr>
-<tr><td><code>/private</code>를 막았더니 <code>/private-notes.html</code>도 막혔어요</td><td>규칙은 앞부분이 같으면 다 걸려요. 폴더만 막으려면 끝에 <code>/</code>를 붙여 <code>/private/</code>로 쓰세요.</td></tr>
-<tr><td>막은 페이지가 검색 결과에 주소만 떠요</td><td>Disallow는 읽기만 막고 색인은 못 막아요. 검색에서 빼려면 robots.txt에서는 열어 두고 그 페이지에 <code>noindex</code> 메타 태그를 넣으세요.</td></tr>
-<tr><td>Crawl-delay를 넣었는데 구글은 그대로예요</td><td>구글은 이 줄을 읽지 않아요. 빙 같은 일부 봇만 따라요.</td></tr>
-<tr><td>Host 줄이 효과가 없어요</td><td>Host는 얀덱스가 쓰던 표기라 구글과 빙은 무시해요. 대표 주소는 301 리디렉션과 canonical 태그로 정하세요.</td></tr>
-<tr><td><code>/Admin/</code>은 막혔는데 <code>/admin/</code>이 열려 있어요</td><td>경로는 대소문자를 가려요. 실제 주소와 똑같이 적으세요.</td></tr></table>
-<p><code>noindex</code> 태그를 만들 때는 <a href="/tools/dev/meta-tag-generator">메타 태그 생성기</a>를 쓰면 편해요.</p>
-
-<h2>자주 묻는 질문</h2>
-<div class="tn-qa">
-  <details open><summary>파일은 어디에 올려야 하나요?</summary><p>도메인 맨 위인 <code>https://example.com/robots.txt</code>에 있어야 해요. 하위 폴더에 두면 봇이 찾지 않아요. <code>blog.example.com</code> 같은 하위 도메인은 따로 올려야 해요.</p></details>
-  <details><summary>숨기고 싶은 관리자 주소를 여기에 적어도 되나요?</summary><p>적지 않는 게 좋아요. robots.txt는 누구나 열어 볼 수 있어서 오히려 주소를 알려 주는 셈이에요. 규칙을 지키지 않는 봇도 있어요. 막아야 하는 곳은 로그인이나 서버 접근 제한으로 지키세요.</p></details>
-  <details><summary>고친 내용은 언제 반영되나요?</summary><p>봇이 파일을 다시 읽어야 바뀌어요. 구글은 보통 하루 안쪽으로 다시 가져가고, Search Console의 robots.txt 보고서에서 다시 읽어 달라고 요청할 수 있어요.</p></details>
-  <details><summary>입력한 도메인이 어딘가로 전송되나요?</summary><p>전송되지 않아요. 미리보기와 다운로드 파일 모두 브라우저 안에서 만들어요.</p></details>
-</div>
+<p><code>*</code>는 아무 글자, <code>$</code>는 주소의 끝이라 <code>/*.json$</code>은 .json으로 끝나는 주소를 막아요. 프리셋을 바꾸면 그전에 더한 규칙이 지워지니 프리셋을 먼저 고르고 규칙을 더하세요. 규칙은 추가를 누를 때 User-agent 칸에 있던 봇에 묶여서, 봇을 먼저 고르고 경로를 넣어야 해요.</p>
+<p>AI 크롤러 차단은 GPTBot, ChatGPT-User, Claude-Web, Bytespider, CCBot, anthropic-ai, Google-Extended 일곱 봇에 <code>Disallow: /</code>를 줘요. <code>*</code> 블록이 없어서 Googlebot 같은 검색 봇은 그대로 읽어요.</p>
+<p>이름이 적힌 블록이 있으면 그 봇은 <code>*</code> 블록을 보지 않으니 같은 경로를 다시 넣으세요. 경로는 앞부분이 같으면 다 걸려서 <code>/private</code>는 <code>/private-notes.html</code>도 막아요. Disallow는 읽기만 막고 색인은 못 막아요. 검색에서 빼려면 noindex 메타 태그를 쓰세요. robots.txt는 누구나 열어 볼 수 있으니 숨길 관리자 주소는 적지 마세요.</p>

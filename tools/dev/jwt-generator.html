@@ -29,7 +29,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
 
   <!-- JS -->
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
@@ -272,56 +272,13 @@
         </ul>
       </div>
         </div></div>
-      <nav class="tn-tocline" aria-label="이 페이지에서"><span>이 페이지에서</span><a href="#폼에-값을-채우면-페이로드가-이렇게-만들어져요">폼에 값을 채우면 페이로드가 이렇게 만들어져요</a><a href="#폼-모드와-json-모드의-차이">폼 모드와 JSON 모드의 차이</a><a href="#비밀키-칸에-넣는-값과-랜덤-생성">비밀키 칸에 넣는 값과 랜덤 생성</a><a href="#토큰이-안-만들어지거나-서버가-거절할-때">토큰이 안 만들어지거나 서버가 거절할 때</a><a href="#자주-묻는-질문">자주 묻는 질문</a></nav>
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">toolneat에서 만들고 직접 확인했어요. 마지막 확인 2026년 11월 29일</p>
-        <p>JWT는 헤더와 페이로드를 Base64URL로 적고, 그 둘을 비밀키로 서명한 값을 뒤에 붙인 토큰이에요. 이 도구는 브라우저의 Web Crypto로 HMAC 서명을 계산해서, 비밀키와 클레임이 이 페이지 밖으로 나가지 않은 채 토큰을 만들어요.</p>
-
-<h2 id="폼에-값을-채우면-페이로드가-이렇게-만들어져요">폼에 값을 채우면 페이로드가 이렇게 만들어져요</h2>
-<p>폼 모드에서 sub에 <code>42</code>를 넣고, 만료 시간을 30분으로 바꾸고, 클레임 추가로 두 줄을 넣었다고 해 볼게요.</p>
-<table>
-<tbody><tr><th>입력한 곳</th><th>입력값</th><th>페이로드에 들어가는 값</th></tr>
-<tr><td>sub</td><td><code>42</code></td><td><code>"sub": "42"</code> (폼 칸은 늘 문자열)</td></tr>
-<tr><td>iss, aud</td><td>비워 둠</td><td>넣지 않아요</td></tr>
-<tr><td>iat</td><td>자동</td><td><code>"iat": 1795000000</code>처럼 누른 순간의 초</td></tr>
-<tr><td>exp</td><td><code>30</code>, 분</td><td><code>"exp": 1795001800</code> (iat에 1,800초를 더한 값)</td></tr>
-<tr><td>추가 클레임</td><td><code>role</code> / <code>admin</code></td><td><code>"role": "admin"</code></td></tr>
-<tr><td>추가 클레임</td><td><code>level</code> / <code>3</code></td><td><code>"level": 3</code> (숫자로 들어가요)</td></tr>
-</tbody></table>
-<p>추가 클레임의 값은 JSON으로 읽어 보고, 읽히면 그 형태로 넣어요. <code>3</code>은 숫자, <code>true</code>는 참거짓, <code>["a","b"]</code>는 배열이 되고, <code>admin</code>처럼 JSON이 아닌 글자는 문자열로 들어가요. 키나 값 중 하나라도 비어 있는 줄은 건너뛰어요. 값에 한글이 있어도 UTF-8 바이트로 바꾼 뒤 적어요. <code>{"sub":"홍길동"}</code>은 19바이트이고 <code>eyJzdWIiOiLtmY3quLjrj5kifQ</code>가 돼요. 만료 시간 기본값은 1시간이고 분, 시간, 일 단위로 고를 수 있어요.</p>
-
-<h2 id="폼-모드와-json-모드의-차이">폼 모드와 JSON 모드의 차이</h2>
-<table>
-<tbody><tr><th>항목</th><th>폼 모드</th><th>JSON 모드</th></tr>
-<tr><td>iat, exp</td><td>자동으로 넣어요</td><td>직접 적은 것만 들어가요</td></tr>
-<tr><td>sub, iss, aud 값</td><td>문자열</td><td>적은 그대로 (숫자, 배열 가능)</td></tr>
-<tr><td><code>aud</code>를 배열로</td><td>안 돼요</td><td><code>"aud": ["web", "app"]</code>처럼 돼요</td></tr>
-<tr><td>잘못된 입력</td><td>빈 칸은 빠져요</td><td>문법이 틀리거나 객체가 아니면 아래에 오류를 보여 줘요</td></tr>
-</tbody></table>
-<p>이미 만료된 토큰을 만들어 오류 처리를 시험하고 싶다면 JSON 모드에서 <code>exp</code>를 지난 시각으로 적으면 돼요. 폼 모드는 늘 미래 시각만 넣어요. 헤더는 <code>{"alg": 고른 알고리즘, "typ": "JWT"}</code>로 고정이라 <code>kid</code> 같은 값은 넣을 수 없어요.</p>
-
-<h2 id="비밀키-칸에-넣는-값과-랜덤-생성">비밀키 칸에 넣는 값과 랜덤 생성</h2>
-<p>랜덤 생성은 브라우저의 암호용 난수로 32바이트를 뽑아 16진수 64글자로 적어 줘요. 서명할 때는 비밀키 칸의 글자를 그대로 UTF-8 바이트로 써요. 그래서 서버에도 이 64글자를 같은 문자열로 설정해야 같은 서명이 나와요. 서버가 키를 16진수나 Base64로 풀어서 바이트로 쓴다면 서명이 맞지 않아요. 앞뒤 공백은 지우고 서명해요.</p>
-
-<h2 id="토큰이-안-만들어지거나-서버가-거절할-때">토큰이 안 만들어지거나 서버가 거절할 때</h2>
-<table>
-<tbody><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td>JWT 생성에 실패했다는 알림이 떠요</td><td>서명에 쓰는 Web Crypto는 https 주소에서만 열려요. <code>http://</code>로 저장해 둔 사본이나 아주 오래된 브라우저라면 https 주소로 다시 열어요.</td></tr>
-<tr><td>비밀키를 입력하라는 알림이 떠요</td><td>비밀키 칸이 비었거나 공백만 있어요. 직접 적거나 랜덤 생성을 눌러요.</td></tr>
-<tr><td>서버에서 서명 오류가 나요</td><td>알고리즘과 비밀키가 서버 설정과 같은지, 서버가 키를 문자열 그대로 쓰는지 확인해요.</td></tr>
-<tr><td>서버가 audience가 다르다고 거절해요</td><td>aud 값의 대소문자와 끝 빗금까지 서버가 기대하는 값과 같아야 해요.</td></tr>
-<tr><td>방금 만들었는데 만료됐다고 나와요</td><td>서버 시계가 이 컴퓨터 시계와 어긋난 경우예요. 만료 시간을 넉넉히 잡거나 두 시계를 맞춰요.</td></tr>
-</tbody></table>
-<p>만든 토큰은 <a href="/tools/dev/jwt-decoder">JWT 디코더</a>에 넣고 같은 비밀키로 검증해 보면 페이로드와 서명을 한 번에 확인할 수 있어요.</p>
-
-<h2 id="자주-묻는-질문">자주 묻는 질문</h2>
-<div class="tn-qa">
-  <details open=""><summary>비밀키나 토큰이 서버로 전송되나요?</summary><p>전송되지 않아요. 인코딩과 서명 모두 이 페이지 안에서 계산해요. 그래도 운영 서버의 실제 비밀키는 테스트 도구에 넣지 않는 편이 좋아요.</p></details>
-  <details><summary>RS256 토큰도 만들 수 있나요?</summary><p>HS256, HS384, HS512만 돼요. 개인키로 서명하는 RS256이나 ES256은 지원하지 않아요.</p></details>
-  <details><summary>iat 칸의 숫자가 계속 바뀌어요</summary><p>현재 시각을 1초마다 다시 보여 주는 칸이에요. 토큰에는 생성 버튼을 누른 순간의 값이 들어가요.</p></details>
-  <details><summary>비밀키는 얼마나 길어야 하나요?</summary><p>JWT 알고리즘 규격인 RFC 7518은 해시 출력 길이 이상의 키를 쓰라고 정해 두었어요. HS256이면 32바이트, HS512면 64바이트예요. 랜덤 생성으로 만든 64글자 문자열은 이 길이를 넘어요.</p></details>
-</div>
+        <p>헤더와 페이로드를 Base64URL로 적고, 비밀키로 HMAC 서명을 계산해 붙여요. 서명은 브라우저의 Web Crypto가 하기 때문에 비밀키와 클레임이 이 페이지 밖으로 나가지 않아요.</p>
+<p>폼 모드에서 sub에 <code>42</code>, 만료 시간에 <code>30</code>분을 넣고 추가 클레임으로 <code>level</code> / <code>3</code>을 적으면 페이로드는 <code>{"sub":"42","iat":1795000000,"exp":1795001800,"level":3}</code> 모양이 돼요. iat는 누른 순간의 초이고 exp는 거기에 1,800초를 더한 값이에요. 폼의 sub, iss, aud는 늘 문자열이고, 추가 클레임 값은 JSON으로 읽히면 그 형태로 들어가서 <code>3</code>은 숫자, <code>true</code>는 참거짓이 돼요.</p>
+<h2 id="만료된-토큰이나-aud-배열이-필요하면">만료된 토큰이나 aud 배열이 필요하면</h2>
+<p>폼 모드는 exp를 늘 미래로만 넣어요. 이미 만료된 토큰이나 <code>"aud": ["web","app"]</code> 같은 배열은 JSON 모드에서 직접 적어야 해요. 헤더는 알고리즘과 <code>typ: JWT</code>로 고정이라 kid는 넣을 수 없어요.</p>
+<p>랜덤 생성은 32바이트를 뽑아 16진수 64글자로 적어 줘요. 서명할 때는 이 글자를 그대로 UTF-8 바이트로 쓰기 때문에, 서버가 키를 16진수로 풀어서 쓰면 서명이 달라져요. 서명 실패 알림이 뜨면 https 주소에서 열었는지 확인하세요. HS 계열만 지원하고 RS256은 안 돼요.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="다른 개발 도구"><h2>다른 개발 도구</h2><a href="/tools/dev/jwt-decoder">JWT 디코더</a><a href="/tools/dev/password-generator">비밀번호 생성기</a><a href="/tools/dev/cron-generator">Cron 표현식 생성기</a><a href="/tools/dev/gradient-generator">그라데이션 생성기</a><a href="/tools/dev/json-formatter">JSON 포매터</a><a href="/tools/dev/color-converter">색상 변환기</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>광고</span><div></div></div></aside>
       </div>

@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JSON Formatter - Toolneat</title>
   <meta name="description" content="Format and validate JSON data online with our free tool. Features auto-indentation, key sorting, collapse/expand functionality, and syntax highlighting for easy structure visualization. Minify JSON to reduce file size. Supports large JSON files.">
@@ -30,7 +30,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
 
   <!-- JS -->
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
@@ -228,7 +228,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/dev">Dev tools</a></nav>
         <h1>JSON Formatter</h1>
-        <p class="tn-lede">Automatically format and validate JSON. Syntax highlighting makes it easy to understand the data structure.</p>
+        <p class="tn-lede">Expand one-line JSON with indentation and fold blocks to follow the structure.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -297,58 +297,36 @@
         </div>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">All About JSON Formatter</h3>
-          <p>A JSON Formatter (also called JSON Beautifier or Pretty Printer) transforms raw or compressed JSON data into a well-structured, readable format with proper indentation and line breaks. JSON (JavaScript Object Notation) is the most widely used data interchange format in web APIs, configuration files, and data storage. During development, you frequently need to inspect and analyze JSON data. This tool provides syntax highlighting, collapsible sections, key sorting, and validation to help you quickly navigate complex JSON structures and spot errors. It is especially valuable when debugging REST API responses or reviewing CI/CD pipeline configuration files. Since it runs entirely in your browser, you can format JSON instantly from anywhere without installing any software. Even deeply nested structures spanning thousands of lines become manageable with the collapse/expand feature, allowing you to focus on exactly the section you need.</p>
+        <p>Paste JSON that arrives without line breaks, such as an API response, and the formatter indents it so it is readable. It parses with the browser's <code>JSON.parse</code> and writes the result back, so invalid syntax produces an error location instead of a formatted result. Pasted JSON never leaves the page.</p>
 
-          <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">How to Use This Formatter</h3>
-          <ol class="list-decimal ml-5 space-y-2">
-            <li>Paste your JSON into the <strong>Input</strong> panel on the left. With the <strong>Live</strong> checkbox enabled (it is on by default), the formatted result appears in the <strong>Output</strong> panel as you type.</li>
-            <li>Pick an indentation width from the <strong>Indent</strong> dropdown: Tab, 2 spaces, or 4 spaces. Match whatever your project's linter expects so you can paste the output straight back into your codebase.</li>
-            <li>Toggle <strong>Sort Keys</strong> to alphabetize every object's keys recursively, and <strong>Line Numbers</strong> to make it easier to locate a specific line when an error is reported.</li>
-            <li>Click <strong>Format</strong> to pretty-print, or <strong>Minify</strong> to strip all whitespace and produce a single-line version suitable for transmission or embedding.</li>
-            <li>In the output, click the small <code>-</code> toggle next to any brace or bracket to fold that block. <strong>Expand All</strong> and <strong>Collapse All</strong> apply the same action to the entire document at once.</li>
-            <li>Use <strong>Copy</strong> to grab the result, and <strong>Clear</strong> to reset both panels for the next job.</li>
-          </ol>
+<h2 id="turning-sort-keys-on-and-off">Turning Sort Keys on and off</h2>
+<p>Paste the line below. Live is on, so the result appears immediately. Indentation starts as Tab and can be 2 or 4 spaces.</p>
+<pre><code>{"b":1,"a":[true,null],"C":"x","10":0,"2":0}</code></pre>
+<table>
+<tbody><tr><th>Setting</th><th>Key order</th><th>Stats</th></tr>
+<tr><td>Sort Keys off</td><td><code>2</code>, <code>10</code>, <code>b</code>, <code>a</code>, <code>C</code></td><td><code>5 keys, 1 arrays</code></td></tr>
+<tr><td>Sort Keys on</td><td><code>2</code>, <code>10</code>, <code>C</code>, <code>a</code>, <code>b</code></td><td><code>5 keys, 1 arrays</code></td></tr>
+<tr><td>Minify</td><td>One line, no spaces, no sorting</td><td>Result size <code>44 B</code></td></tr>
+</tbody></table>
+<p>Sorting follows character codes, so capital <code>C</code> comes before lowercase <code>a</code>. Number-like keys such as <code>2</code> and <code>10</code> go first in numeric order even with sorting off, because that is how JavaScript objects store keys. Array order is never changed. When comparing a dev and a production response, sort both and paste them into the <a href="/en/tools/dev/diff-checker">diff checker</a>, and only the lines with different values remain.</p>
 
-          <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">Where It Saves You Time</h3>
-          <p><strong>Untangling a minified API response.</strong> Production APIs almost always return compact JSON like <code>{"status":"ok","result":{"users":[{"id":1,"roles":["admin"]}]}}</code>. Reading that by eye is error-prone. Paste it here, and the nesting becomes obvious immediately. If the response is huge, use <strong>Collapse All</strong> first, then expand only the branch you care about — a 5,000-line payload turns into a handful of foldable top-level keys.</p>
-          <p><strong>Diffing two payloads that "should" be identical.</strong> Many JSON serializers emit object keys in arbitrary order, so a plain text diff between a staging and production response can light up with hundreds of meaningless changes. Run both payloads through the formatter with <strong>Sort Keys</strong> enabled, then diff the normalized outputs. Only genuine value differences remain visible.</p>
-          <p><strong>Validating hand-edited config before deploying.</strong> A single trailing comma in a strict-JSON config file can break a build. Pasting the file here catches syntax mistakes instantly, since the formatter runs a full parse and reports the failure before you commit the change.</p>
+<h2 id="finding-the-line-and-column-of-an-error">Finding the line and column of an error</h2>
+<p>For invalid JSON, the browser's English message is shown followed by a line and column the tool calculates. These are common Chrome messages.</p>
+<table>
+<tbody><tr><th>Input</th><th>Message begins</th><th>Cause</th></tr>
+<tr><td><code>{"a":1,}</code></td><td><code>Expected double-quoted property name</code></td><td>Trailing comma</td></tr>
+<tr><td><code>{'a':1}</code></td><td><code>Expected property name or '}'</code></td><td>Single quotes</td></tr>
+<tr><td><code>[1,2</code></td><td><code>Expected ',' or ']' after array element</code></td><td>Missing bracket, common when a response is cut off</td></tr>
+<tr><td>Two objects on separate lines</td><td><code>Unexpected non-whitespace character after JSON</code></td><td>JSON Lines; paste one line at a time</td></tr>
+<tr><td><code>{"a": 01}</code></td><td><code>Unexpected number</code></td><td>Leading zero</td></tr>
+</tbody></table>
+<p>Line and column refer to the input box. The <code>position</code> in the message counts from 0, so it is one less than the column. To check syntax only, there is the <a href="/en/tools/dev/json-validator">JSON validator</a>.</p>
 
-          <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">Frequently Asked Questions</h3>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Is my JSON uploaded anywhere?</h4>
-          <p>No. Parsing and formatting happen entirely in your browser using JavaScript's built-in <code>JSON.parse()</code> and <code>JSON.stringify()</code>. Nothing you paste ever leaves your device, which makes the tool safe for responses containing tokens, credentials, or customer data.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">What is the difference between Format and Minify?</h4>
-          <p>Both operations parse your input first, so both validate it. Format re-serializes with your chosen indentation for readability; Minify re-serializes with zero whitespace, producing the smallest valid representation. Minified JSON is byte-for-byte equivalent in meaning — only the whitespace differs.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Is there a size limit?</h4>
-          <p>Inputs larger than 500KB are formatted as plain text without syntax highlighting or fold controls, because rendering thousands of interactive DOM nodes would freeze the tab. Formatting itself keeps working well into the multi-megabyte range, limited mainly by your browser's memory.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Why does it reject JSON with comments?</h4>
-          <p>Standard JSON (RFC 8259) has no comment syntax, and single quotes and trailing commas are also invalid. Editor config files often use the looser JSONC or JSON5 dialects, which a strict parser cannot read. Remove the comments or convert quotes to double quotes and the input will parse.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Will sorting keys change what my data means?</h4>
-          <p>No. The JSON specification treats objects as unordered collections, so consumers must not rely on key order. Array order, which does carry meaning, is always preserved. The one caveat: if a downstream system computes a hash or signature over the raw JSON text, reordering keys will change that hash.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Why did a long numeric ID come out slightly different?</h4>
-          <p>JavaScript stores numbers as 64-bit floats, so integers beyond 2<sup>53</sup> (about 9 quadrillion) lose precision during parsing — <code>12345678901234567890</code> will not round-trip exactly. APIs avoid this by sending large IDs as strings, and you should treat any 17-digit-or-longer integer in JSON with suspicion.</p>
-          <h4 class="font-semibold text-gray-900 dark:text-white mt-4 mb-1">Can it handle JSON Lines (NDJSON)?</h4>
-          <p>Not directly. JSON Lines files contain one independent JSON document per line, so the file as a whole is not valid JSON and the parser will stop at the second line. Format one record at a time, or wrap the lines in an array with commas between them.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">A Useful Workflow</h3>
-          <p>JSON Formatter is rarely used in isolation. Combine it with other converters or validators, then feed the result into your actual code — small chained workflows like this speed up day-to-day work.</p>
-          
-          
-
-          
-          
-        </div>
-      </section>
-      
-        <nav class="tn-more" aria-label="Related reading"><h2>Related reading</h2><a href="/en/blog/json-yaml-xml">JSON vs YAML vs XML: When to Use What?</a></nav>
+<h2 id="large-inputs-and-big-numbers">Large inputs and big numbers</h2>
+<p>Above 500,000 bytes, folding is turned off and only the first 20,000 characters are displayed; Copy still copies the full result. An integer beyond 2 to the 53rd power, such as <code>9007199254740993</code>, becomes <code>9007199254740992</code> the moment it is parsed, so send such values as strings. JSON stored inside a string (<code>{"payload":"{\"id\":42}"}</code>) is shown as a plain value. Changing the input or options redraws the result and unfolds your folded blocks, so press Collapse All again.</p>
+<p>Standard JSON allows no comments, single quotes or trailing commas. Remove the comments from files like <code>tsconfig.json</code> before pasting.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More dev tools"><h2>More dev tools</h2><a href="/en/tools/dev/color-converter">Color Converter</a><a href="/en/tools/dev/color-palette">Color Palette Extractor</a><a href="/en/tools/dev/timestamp-converter">Timestamp Converter</a><a href="/en/tools/dev/yaml-json">YAML to JSON Converter</a><a href="/en/tools/dev/markdown-preview">Markdown Preview</a><a href="/en/tools/dev/case-converter">Case Converter</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

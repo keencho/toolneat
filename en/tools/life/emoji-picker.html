@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Emoji Picker - Toolneat</title>
   <meta name="description" content="Search and copy emojis with one click online. Browse by categories like 😀 smileys, ❤️ hearts, 🐶 animals, 🍕 food, ✈️ travel, 🎮 gaming, or search by keyword. Recently used emojis are saved for quick access to your favorites.">
@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -58,6 +58,8 @@
     .dark .category-tab:hover, .dark .category-tab.active {
       background: #2e3035;
     }
+  #categories{flex-wrap:wrap;overflow-x:visible}
+    .category-btn{border-radius:6px;min-height:36px;padding:6px 12px}
   </style>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Toolneat">
@@ -145,7 +147,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/life">Life tools</a></nav>
         <h1>Emoji Picker</h1>
-        <p class="tn-lede">Search for emojis and click to copy automatically.</p>
+        <p class="tn-lede">Search emojis by name or keyword and click to copy. You can copy the Unicode code too.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -191,45 +193,26 @@
         </div>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="what-is-emoji-picker">What is Emoji Picker?</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <p>Emoji Picker is a tool for browsing, searching, and copying thousands of emojis with a single click. Find the exact emoji you need for messages, social media posts, documents, emails, and more.</p>
-          <p class="mt-3">The tool supports keyword search in multiple languages and saves your recently used emojis for quick access to your favorites.</p>
-
-          
-
-          
-
-          
-          
-
-          
-          
-
-          
-          
-        
-          </div>
-      </section>
-        <section class="tn-sec">
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <h3 class="text-lg font-semibold mt-6 mb-3">How It Works</h3>
-          <p>The emoji picker supports category and keyword search based on the Unicode emoji database. Each emoji's Unicode code point, name, category, and related keywords are indexed for fast search. Clicking copies to clipboard via navigator.clipboard.writeText(), and recently used emojis are stored in localStorage.</p>
-
-          
-          
-        
-          
-          
-</div>
-      </section>
-      
-        <span class="tn-more" hidden=""></span>
+        <p>The picker holds 874 emojis in 9 groups such as faces, animals, food and symbols. Click one and it is copied to the clipboard, with its English name and Unicode code shown below. Search and copying happen in this page, and the list of your 20 most recent picks stays only in this browser.</p>
+<p>Search checks English names and keywords, and it ignores case. Some emojis also carry Korean keywords, but only two or three each, so an English word is the more reliable search.</p>
+<table>
+<tbody><tr><th>Search</th><th>Results</th></tr>
+<tr><td><code>heart</code></td><td>24</td></tr>
+<tr><td><code>umbrella</code></td><td>1</td></tr>
+<tr><td><code>rain</code></td><td>2, brain and rainbow, because it matches inside names</td></tr>
+</tbody></table>
+<h2 id="the-u-code-behind-copy-code">The U+ code behind Copy Code</h2>
+<p>Clicking an emoji shows a number like <code>U+1F602</code>. Copy Code copies the value as shown, with spaces between parts. An emoji built from several characters shows every part.</p>
+<table>
+<tbody><tr><th>Emoji</th><th>Code</th></tr>
+<tr><td>Face with tears of joy</td><td><code>U+1F602</code></td></tr>
+<tr><td>Red heart</td><td><code>U+2764 U+FE0F</code></td></tr>
+<tr><td>Black cat</td><td><code>U+1F408 U+200D U+2B1B</code></td></tr>
+</tbody></table>
+<p>The <code>U+FE0F</code> after the heart tells the system to draw the colorful picture, and the black cat joins a cat and a black square with <code>U+200D</code>. Drop any part and the shape changes, so copy the whole code. The <a href="/en/tools/life/ascii-unicode">ASCII/Unicode Converter</a> shows each character's number.</p>
+<p>A box or question mark after pasting means the destination font lacks that picture. Each platform draws its own version, so an emoji looks different on a phone and a PC. There is no skin tone picker, no flag group, and no way to copy several emojis at once.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More life tools"><h2>More life tools</h2><a href="/en/tools/life/dead-pixel-test">Dead Pixel Test</a><a href="/en/tools/life/pixel-fixer">Pixel Fixer</a><a href="/en/tools/life/screen-burn-test">Screen Burn-in Test</a><a href="/en/tools/life/screen-color-test">Screen Color Test</a><a href="/en/tools/life/lottery-generator">Lottery Number Generator</a><a href="/en/tools/life/roulette">Roulette</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

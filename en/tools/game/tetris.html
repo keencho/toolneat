@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>Tetris - Toolneat</title>
   <meta name="description" content="Free online Tetris game. Stack blocks and complete lines!">
@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -357,7 +357,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/game">Games</a></nav>
         <h1 data-i18n="tools.tetris.title">Tetris</h1>
-        <p class="tn-lede" data-i18n="tools.tetris.description">Stack blocks and complete lines</p>
+        <p class="tn-lede">Rotate and place falling blocks to clear lines. Every 10 lines raise the level and speed.</p>
       </div>
     </div>
     <div class="container-main">
@@ -480,54 +480,20 @@
       
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="about-tetris">About Tetris</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <p>Tetris is one of the most iconic puzzle games in gaming history. Originally created by Soviet software engineer Alexey Pajitnov in 1985, it was first developed on an Elektronika 60 computer. The game's name combines the Greek prefix "tetra" (meaning four) and "tennis," Pajitnov's favorite sport. When the Game Boy launched in 1989 bundled with Tetris, it became a worldwide cultural phenomenon. To this day, Tetris remains one of the best-selling games of all time, enjoyed by hundreds of millions of players around the globe.</p>
+        <p>Seven kinds of block fall one at a time onto a 10 x 20 board. A full row clears, and the game ends when blocks stack to the top. Alexey Pajitnov made the first one in 1984. This page keeps the basic rules and adds Hold and a ghost piece.</p>
 
-          <h3 class="text-lg font-semibold mt-6 mb-3">How It Operates</h3>
-          <p>Tetris is a puzzle game where 7 tetromino shapes (I, O, T, S, Z, J, L) fall from above. Move and rotate blocks to fill horizontal lines completely; completed lines clear and score points. SRS (Super Rotation System) enables rotation near walls, and drop speed increases with each level. The game ends when blocks stack to the top.</p>
+<h2 id="scoring-by-lines-and-level">Scoring by lines and level</h2>
+<table>
+<tbody><tr><th>Action</th><th>Level 1</th><th>Level 5</th></tr>
+<tr><td>1 line</td><td>100</td><td>500</td></tr>
+<tr><td>4 lines</td><td>800</td><td>4,000</td></tr>
+</tbody></table>
+<p>Line points are multiplied by the level. Four lines at once pays double four single clears (400), so leaving one column open and finishing with a straight piece scores best.</p>
+<p>Every 10 cleared lines raise the level. A block falls one row per second at level 1, each level cuts that to three quarters, so level 5 takes 0.316 seconds. The start level can be 1, 2, 3, 5 or 10.</p>
 
-          <h3 class="text-lg font-semibold mt-6 mb-3">Controls</h3>
-          <p>On desktop, use the following keyboard controls:</p>
-          <ul class="list-disc list-inside space-y-2">
-            <li><strong>Left/Right Arrow</strong> - Move piece left or right</li>
-            <li><strong>Up Arrow / Z key</strong> - Rotate piece</li>
-            <li><strong>Down Arrow</strong> - Soft drop (faster descent)</li>
-            <li><strong>Spacebar</strong> - Hard drop (instant placement)</li>
-            <li><strong>P key / ESC</strong> - Pause the game</li>
-          </ul>
-          <p class="mt-2">On mobile devices, use the on-screen touch buttons or swipe gestures. Swipe left/right to move, swipe up to rotate, and swipe down to hard drop.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">Strategy Tips</h3>
-          <ol class="list-decimal list-inside space-y-2">
-            <li><strong>Keep the board flat</strong> - Try to maintain an even surface across all columns. A flat board gives you more options for placing incoming pieces and prevents awkward gaps.</li>
-            <li><strong>Save space for Tetrises</strong> - Reserve one column (ideally the far left or right) for the I-piece to clear four lines at once. A Tetris scores 800 points, far more than clearing lines individually.</li>
-            <li><strong>Use the preview</strong> - Always check the next piece display. Planning ahead lets you position the current piece in the best spot for what is coming next.</li>
-            <li><strong>Avoid stacking too high</strong> - Keep your stack low, especially in the center columns. High stacks reduce your reaction time and increase the risk of topping out.</li>
-            <li><strong>Learn T-spins and combos</strong> - Advanced players use T-spin techniques and back-to-back combos for massive bonus points. Mastering these moves can dramatically boost your score.</li>
-          </ol>
-
-          
-          
-        </div>
-      </section>
-        <section class="tn-sec">
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          
-          <h3 class="text-lg font-semibold mt-6 mb-3">Advanced Tetris Strategy</h3>
-          <p>The core Tetris strategy is maintaining a well (empty column) on one side for the I-piece (long bar). Keep one edge column empty while stacking the rest flat. When the I-piece arrives, clearing 4 lines at once scores a Tetris — the maximum points.</p><p>Keep the surface as flat as possible when stacking. Large height differences create gaps (holes) that are hard to recover from. Learning T-spins lets you rotate T-pieces into tight spaces for higher scoring efficiency. Always check the next piece preview and position the current piece to benefit the upcoming one. As speed increases, use hard drop (spacebar) aggressively for faster placement.</p>
-
-          
-          
-        
-          
-          
-</div>
-      </section>
-      
-        <nav class="tn-more" aria-label="Related tools"><h2>Related tools</h2><a href="/en/tools/game/memory-game">Memory Game</a><a href="/en/tools/game/snake">Snake</a><a href="/en/tools/game/minesweeper">Minesweeper</a><a href="/en/tools/game/2048">2048</a></nav>
+<h2 id="rotation-hold-and-the-ghost">Rotation, Hold and the ghost</h2>
+<p>On a keyboard use the arrows or A and D to move, Up to rotate clockwise, Space to hard drop, Shift or C for Hold, and P or Esc to pause. On a phone use the on-screen buttons or swipe: sideways to move, up or a short tap to rotate, down to hard drop.</p>
+<p>Rotation is clockwise only, so press three times to turn the other way. Hold stores the current block and swaps it back later, once per block. The ghost outline shows the landing spot. The best score is not saved.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More games"><h2>More games</h2><a href="/en/tools/game/typing-game">Typing Game</a><a href="/en/tools/game/sudoku">Sudoku</a><a href="/en/tools/game/solitaire">Solitaire</a><a href="/en/tools/game/gomoku">Gomoku</a><a href="/en/tools/game/block-puzzle">Block Puzzle</a><a href="/en/tools/game/2048">2048</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

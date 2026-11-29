@@ -25,7 +25,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
 
   <style>
     #json-input {
@@ -178,26 +178,19 @@
         </div>
       </div>
         </div></div>
-      <nav class="tn-tocline" aria-label="이 페이지에서"><span>이 페이지에서</span><a href="#샘플-json으로-통계-숫자-맞춰-보기">샘플 JSON으로 통계 숫자 맞춰 보기</a><a href="#틀린-json에서-고칠-곳-좁히기">틀린 JSON에서 고칠 곳 좁히기</a><a href="#검사-결과가-헷갈릴-때">검사 결과가 헷갈릴 때</a><a href="#자주-묻는-질문">자주 묻는 질문</a></nav>
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">toolneat에서 만들고 직접 확인했어요. 마지막 확인 2026년 11월 29일</p>
-        <p>JSON 유효성 검사는 글자가 JSON 문법을 지켰는지만 확인하는 일이에요. 이 도구는 JSON 검사 버튼을 누르면 브라우저의 <code>JSON.parse</code>로 읽어 보고, 성공하면 키와 깊이 같은 구조 통계를, 실패하면 오류 메시지와 위치를 보여 줘요.</p>
-
-<h2 id="샘플-json으로-통계-숫자-맞춰-보기">샘플 JSON으로 통계 숫자 맞춰 보기</h2>
-<p>샘플 JSON 버튼을 누르고 검사하면 유효하다는 안내와 함께 네 가지 숫자가 나와요. 각 숫자가 무엇을 센 것인지 작은 예로 확인해 볼게요.</p>
+        <p>글자가 JSON 문법을 지켰는지만 확인해요. JSON 검사 버튼을 누르면 브라우저의 <code>JSON.parse</code>로 읽어 보고, 성공하면 키와 깊이 같은 통계를, 실패하면 오류 메시지와 위치를 보여 줘요. 자동으로 검사하지 않고, 데이터는 밖으로 나가지 않아요. 구조나 스키마는 검사하지 않아서 필요한 키가 빠져도 유효하다고 나와요.</p>
 <table>
-<tbody><tr><th>입력</th><th>키 개수</th><th>최대 깊이</th><th>배열 개수</th><th>객체 개수</th></tr>
+<tbody><tr><th>입력</th><th>키 개수</th><th>최대 깊이</th><th>배열</th><th>객체</th></tr>
 <tr><td>샘플 JSON</td><td>8</td><td>2</td><td>1</td><td>2</td></tr>
 <tr><td><code>{"a":1}</code></td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
 <tr><td><code>{"user":{"id":1,"tags":["a"]}}</code></td><td>3</td><td>3</td><td>1</td><td>2</td></tr>
 <tr><td><code>[[1,[2]]]</code></td><td>0</td><td>3</td><td>3</td><td>0</td></tr>
 <tr><td><code>42</code></td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
 </tbody></table>
-<p>키 개수는 안쪽 객체까지 모든 키를 더한 값이에요. 샘플은 바깥 키 6개와 <code>config</code> 안 키 2개라서 8이에요. 최대 깊이는 맨 바깥을 0으로 두고 값이 들어간 가장 깊은 층을 세요. <code>{"a":1}</code>은 값 <code>1</code>이 한 층 안에 있어 1이고, 빈 객체 <code>{}</code>는 0이에요. 숫자 <code>42</code> 하나만 넣어도 JSON 문법으로는 맞아서 유효하다고 나와요.</p>
-
-<h2 id="틀린-json에서-고칠-곳-좁히기">틀린 JSON에서 고칠 곳 좁히기</h2>
-<p>오류가 나면 브라우저가 낸 영어 메시지 아래에 ‘위치: 줄 3, 열 8’처럼 이 도구가 계산한 위치가 붙어요. 입력 칸 아래에는 지금 커서가 있는 줄과 열이 표시되니, 커서를 옮겨 가며 같은 자리를 찾으면 돼요.</p>
+<p>키 개수는 안쪽 객체의 키까지 더한 값이에요. 최대 깊이는 맨 바깥을 0으로 두고 값이 든 가장 깊은 층을 세요. 빈 객체 <code>{}</code>는 0이에요. 숫자 <code>42</code> 하나도 JSON 문법으로는 맞아요.</p>
+<h2 id="자주-틀리는-여섯-가지">자주 틀리는 여섯 가지</h2>
 <table>
 <tbody><tr><th>틀린 입력</th><th>고친 입력</th></tr>
 <tr><td><code>[1, 2, 3,]</code></td><td><code>[1, 2, 3]</code></td></tr>
@@ -207,27 +200,8 @@
 <tr><td><code>{"ok": True}</code></td><td><code>{"ok": true}</code></td></tr>
 <tr><td><code>{"n": NaN}</code></td><td><code>{"n": null}</code></td></tr>
 </tbody></table>
-<p>위치는 파서가 문제를 알아챈 곳이에요. 닫는 괄호가 빠졌다면 맨 끝에서 오류가 나지만 고칠 곳은 중간에 있어요. 지목된 줄이 멀쩡해 보이면 바로 앞줄의 쉼표와 괄호부터 거슬러 보세요. 들여쓰기를 넣어 펼쳐 보면 괄호 짝이 잘 보여요. 펼치는 일은 <a href="/tools/dev/json-formatter">JSON 포매터</a>가 맡아요.</p>
-
-<h2 id="검사-결과가-헷갈릴-때">검사 결과가 헷갈릴 때</h2>
-<table>
-<tbody><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td>표시된 위치와 실제 틀린 곳이 몇 칸 어긋나요</td><td>입력 맨 앞에 빈 줄이나 공백이 있으면 그만큼 위치가 앞쪽으로 계산돼요. 앞 공백을 지우고 다시 검사하세요. 영어 메시지 끝의 <code>line</code>, <code>column</code>은 앞 공백을 뺀 기준이에요.</td></tr>
-<tr><td>위치 줄이 아예 안 나와요</td><td>이 도구는 메시지 속 <code>position</code> 숫자로 위치를 계산해요. 파이어폭스나 사파리처럼 메시지 형식이 다른 브라우저에서는 위치 줄이 빠질 수 있어요. 크롬이나 엣지에서 다시 검사해 보세요.</td></tr>
-<tr><td>입력했는데 아무 반응이 없어요</td><td>이 도구는 자동으로 검사하지 않아요. JSON 검사 버튼을 눌러야 해요.</td></tr>
-<tr><td>로그 파일을 넣었더니 두 번째 줄에서 오류가 나요</td><td>한 줄에 객체 하나씩 쓴 JSON Lines 형식이에요. 줄마다 따로 검사하거나 전체를 <code>[ ]</code>로 감싸고 줄 끝에 쉼표를 넣어요.</td></tr>
-<tr><td>유효하다는데 프로그램이 못 읽어요</td><td>문법은 맞지만 필요한 키가 없거나 값의 형식이 다른 경우예요. 이 도구는 구조나 스키마를 검사하지 않아요.</td></tr>
-<tr><td>글자 수가 생각보다 많게 나와요</td><td>이모지처럼 일부 글자는 2자로 세요. 줄바꿈과 공백도 1자씩 들어가요.</td></tr>
-</tbody></table>
-
-<h2 id="자주-묻는-질문">자주 묻는 질문</h2>
-<div class="tn-qa">
-  <details open=""><summary>검사하려고 넣은 데이터가 전송되나요?</summary><p>전송되지 않아요. 검사와 통계 계산이 이 페이지 안에서 끝나요.</p></details>
-  <details><summary>JSON에 주석을 넣을 수는 없나요?</summary><p>표준 JSON에는 주석 문법이 없어요. <code>"_comment"</code> 같은 키를 두고 읽는 쪽에서 무시하게 하거나, 주석이 되는 YAML로 관리하는 방법이 있어요.</p></details>
-  <details><summary>한글이 <code>\uD55C</code>처럼 들어 있어도 괜찮나요?</summary><p>유효한 표기예요. 읽으면 원래 글자로 돌아와요. 사람이 보기 불편할 뿐 문법 오류는 아니에요.</p></details>
-  <details><summary>같은 키가 두 번 나와도 유효한가요?</summary><p>오류 없이 통과해요. <code>{"a":1,"a":2}</code>를 읽으면 뒤의 값 <code>2</code>만 남고, 키 개수도 1로 세요. 의도하지 않은 중복인지 원본에서 확인해 보세요.</p></details>
-  <details><summary>아주 큰 숫자도 통과하나요?</summary><p>통과해요. 다만 2의 53제곱을 넘는 정수는 JavaScript로 읽을 때 끝자리가 바뀌니 긴 ID는 문자열로 주고받는 편이 안전해요.</p></details>
-</div>
+<p>오류 메시지 아래에 <code>위치: 줄 3, 열 8</code> 같은 줄이 붙어요. 닫는 괄호가 빠지면 맨 끝에서 오류가 나지만 고칠 곳은 중간에 있어요. 지목된 줄이 멀쩡하면 앞줄의 쉼표와 괄호부터 거슬러 보고, 괄호 짝은 <a href="/tools/dev/json-formatter">JSON 포매터</a>로 펼쳐서 확인하세요. 위치는 파이어폭스나 사파리처럼 메시지 형식이 다른 브라우저에서는 빠질 수 있어요.</p>
+<p>같은 키가 두 번 나오면 오류 없이 통과하고 뒤의 값만 남아요. 로그 파일의 두 번째 줄에서 오류가 나면 JSON Lines라서 줄마다 따로 검사해야 해요.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="다른 개발 도구"><h2>다른 개발 도구</h2><a href="/tools/dev/base64">Base64 인코딩</a><a href="/tools/dev/url-encoder">URL 인코딩</a><a href="/tools/dev/html-entity">HTML 엔티티</a><a href="/tools/dev/uuid-generator">UUID 생성기</a><a href="/tools/dev/hash-generator">해시 생성기</a><a href="/tools/dev/lorem-ipsum">Lorem Ipsum</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>광고</span><div></div></div></aside>
       </div>

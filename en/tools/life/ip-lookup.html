@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>What Is My IP Address - Toolneat</title>
   <meta name="description" content="Find your public IP address instantly. Check your IP, location, ISP, timezone and more. Free online IP address lookup tool - What is my IP?">
@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -36,11 +36,13 @@
   {"@context":"https://schema.org","@type":"WebApplication","name":"What Is My IP Address","description":"Find your public IP address instantly.","url":"https://toolneat.com/en/tools/life/ip-lookup","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Toolneat"}}
   </script>
   <style>
-    .ip-display{font-size:2.5rem;font-weight:bold;font-family:'Courier New',monospace;color:#ff8a3d;text-align:center;padding:24px;background:linear-gradient(135deg,#fff4ec,#ffe4cc);border-radius:16px}
-    .dark .ip-display{background:linear-gradient(135deg,#4a2a10,#a3360b)}
-    .info-card{display:flex;align-items:center;gap:12px;padding:16px;background:#f6f6f4;border-radius:12px}
+    .ip-display{font-size:2.5rem;font-weight:bold;color:var(--tn-primary);text-align:center;padding:24px 12px;background:var(--tn-sunk);border:1px solid var(--tn-line);border-radius:6px}
+    #my-ip{font-family:ui-monospace,'Cascadia Code',Consolas,monospace;font-size:clamp(1.15rem,6.2vw,2.5rem);overflow-wrap:anywhere;word-break:break-all;color:var(--tn-primary)}
+    .info-icon{background:var(--tn-surface);border:1px solid var(--tn-line)}
+    .info-icon svg{color:var(--tn-primary)}
+    .info-card{display:flex;align-items:center;gap:12px;padding:16px;background:#f6f6f4;border-radius:6px}
     .dark .info-card{background:#2e3035}
-    .info-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .info-icon{width:40px;height:40px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
     .info-label{font-size:0.75rem;color:#74777d;margin-bottom:2px}
     .info-value{font-size:0.95rem;font-weight:600;color:#1b1c1f}
     .dark .info-value{color:#eeeeeb}
@@ -99,7 +101,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/life">Life tools</a></nav>
         <h1>What Is My IP Address</h1>
-        <p class="tn-lede">Check your current public IP address and location information.</p>
+        <p class="tn-lede">Open the page to see the public IP address, rough location and provider the internet sees for you.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -108,8 +110,8 @@
         <!-- IP Display -->
         <div class="ip-display mb-6">
           <div class="text-sm text-gray-500 dark:text-gray-400 mb-2">Your IP Address</div>
-          <div id="my-ip" class="text-blue-600 dark:text-blue-400">Loading...</div>
-          <button id="copy-ip-btn" class="mt-3 text-sm text-blue-500 hover:underline">Copy IP</button>
+          <div id="my-ip">Loading...</div>
+          <button id="copy-ip-btn" class="mt-3 text-sm hover:underline" style="color:var(--tn-primary);min-height:36px;padding:0 8px">Copy IP</button>
         </div>
 
         <!-- Loading -->
@@ -121,8 +123,8 @@
         <!-- Info Grid -->
         <div id="info-grid" class="grid md:grid-cols-2 gap-5 hidden">
           <div class="info-card">
-            <div class="info-icon bg-green-100 dark:bg-green-900">
-              <svg class="w-5 h-5 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+            <div class="info-icon">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
             </div>
             <div>
               <div class="info-label">Location</div>
@@ -130,8 +132,8 @@
             </div>
           </div>
           <div class="info-card">
-            <div class="info-icon bg-blue-100 dark:bg-blue-900">
-              <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <div class="info-icon">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
             </div>
             <div>
               <div class="info-label">Country</div>
@@ -139,8 +141,8 @@
             </div>
           </div>
           <div class="info-card">
-            <div class="info-icon bg-purple-100 dark:bg-purple-900">
-              <svg class="w-5 h-5 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+            <div class="info-icon">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
             </div>
             <div>
               <div class="info-label">ISP</div>
@@ -148,8 +150,8 @@
             </div>
           </div>
           <div class="info-card">
-            <div class="info-icon bg-yellow-100 dark:bg-yellow-900">
-              <svg class="w-5 h-5 text-yellow-600 dark:text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <div class="info-icon">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
             </div>
             <div>
               <div class="info-label">Timezone</div>
@@ -157,8 +159,8 @@
             </div>
           </div>
           <div class="info-card">
-            <div class="info-icon bg-red-100 dark:bg-red-900">
-              <svg class="w-5 h-5 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path></svg>
+            <div class="info-icon">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path></svg>
             </div>
             <div>
               <div class="info-label">Coordinates</div>
@@ -166,8 +168,8 @@
             </div>
           </div>
           <div class="info-card">
-            <div class="info-icon bg-indigo-100 dark:bg-indigo-900">
-              <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+            <div class="info-icon">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
             </div>
             <div>
               <div class="info-label">AS Number</div>
@@ -183,44 +185,12 @@
         <button id="refresh-btn" class="btn btn-primary w-full mt-6">Refresh</button>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="what-is-an-ip-address">What is an IP Address?</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <p class="text-gray-600 dark:text-gray-400 mb-4">An IP (Internet Protocol) address is a unique identification number assigned to every device connected to the internet. Much like a postal address, it ensures data reaches the right destination. This IP lookup tool automatically detects your current public IP address and displays approximate location, ISP information, timezone, and more at a glance.</p>
-
-          
-
-          
-
-          
-          
-
-          
-          
-
-          
-          
-        
-          </div>
-      </section>
-        <section class="tn-sec">
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <h3 class="text-lg font-semibold mt-6 mb-3">How It Works</h3>
-          <p>The IP lookup tool checks your public IP address via external APIs and searches the GeoIP database for geographic location (country, city, ISP). It supports both IPv4 (32-bit, ~4.3 billion addresses) and IPv6 (128-bit). Local IP can also be detected through WebRTC ICE candidates.</p>
-
-          
-          
-
-          
-          
-        </div>
-      </section>
-      
-        <span class="tn-more" hidden=""></span>
+        <p>Your public IP is the address your home or office router uses on the internet. This page asks an outside lookup service what address it sees and what location goes with it. It is not a browser-only tool.</p>
+<p>When the page opens, or when you press Refresh, it requests <code>ipapi.co</code> first. If that fails or returns an error, it falls back to <code>ipinfo.io</code>. Nothing extra is typed into the request, but any request carries the sender's IP and the usual browser details, so those services do see your IP. toolneat does not store the result.</p>
+<p>The location comes from where your provider's equipment sits, so a different city than your home is common, and the coordinates point near a city center. On a company network or VPN you get the exit point and its operator. Addresses starting with <code>192.168.</code> or <code>10.</code> are private ones used inside your home network, so they will not match what you see here. Devices on the same router share one public IP.</p>
+<p>Use Copy IP when you add yourself to a server allow list. The address can change after you switch Wi-Fi or restart the router. If the lookup fails, check whether an ad blocker is blocking the two services.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More life tools"><h2>More life tools</h2><a href="/en/tools/life/countdown-timer">Countdown Timer</a><a href="/en/tools/life/stopwatch">Stopwatch</a><a href="/en/tools/life/aspect-ratio">Aspect Ratio Calculator</a><a href="/en/tools/life/ai-detector">AI Text Detector</a><a href="/en/tools/life/youtube-thumbnail">YouTube Thumbnail Downloader</a><a href="/en/tools/life/morse-code">Morse Code Converter</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

@@ -56,7 +56,7 @@ node scripts/qa/serve.mjs 4599      # 또는 가벼운 정적 서버 (Cloudflare
 |---|---|
 | `build-embeds.js` | 게임 페이지에서 퍼가기용 `embed/*.html` 생성 |
 | `inject-components.js` | 헤더·바닥글 주입, 번역 적용 |
-| `generate-sitemap.js` | `sitemap.xml` 생성 (영어 페이지는 지금 색인 제외) |
+| `generate-sitemap.js` | `sitemap.xml` 생성 (한·영 주소와 hreflang) |
 | Tailwind | `assets/css/style.css` 압축 빌드 |
 | `stamp-assets.js` | CSS·JS·파비콘 주소에 내용 해시 `?v=` 를 붙여 캐시 갱신 |
 
@@ -65,7 +65,7 @@ node scripts/qa/serve.mjs 4599      # 또는 가벼운 정적 서버 (Cloudflare
 ```bash
 node scripts/qa/seo-audit.js                 # h1, noindex, canonical, 광고 스크립트, 깨진 내부 링크
 node scripts/qa/shoot.mjs --lang all --themes light,dark --sizes desktop,mobile   # 전체 캡처, 가로 넘침, 콘솔 오류
-node scripts/qa/check-copy.js                # 설명 글 규칙 검사 (분량, 금지 표현, 제목 반복)
+node scripts/qa/check-copy.js                # 설명 글 규칙 검사 (분량 상한, 금지 표현, 제목 반복, 한·영)
 ```
 
 ## 기여 규칙

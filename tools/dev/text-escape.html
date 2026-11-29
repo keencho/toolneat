@@ -28,7 +28,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
 
   <!-- JS -->
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
@@ -118,7 +118,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="위치"><a href="/">홈</a><span aria-hidden="true">/</span><a href="/tools/dev">개발 도구</a></nav>
         <h1>텍스트 이스케이프/언이스케이프</h1>
-        <p class="tn-lede">따옴표와 줄바꿈이 섞인 글을 JSON, JavaScript, HTML, URL 문자열로 바꾸거나 되돌려요.</p>
+        <p class="tn-lede">따옴표와 줄바꿈이 든 글을 JSON, JavaScript, HTML, URL 규칙으로 이스케이프하고 되돌려요.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -174,47 +174,19 @@
         </div>
       </div>
         </div></div>
-      <nav class="tn-tocline" aria-label="이 페이지에서"><span>이 페이지에서</span><a href="#같은-한-줄이-형식마다-달라지는-모습">같은 한 줄이 형식마다 달라지는 모습</a><a href="#어느-형식을-고를지는-붙여-넣을-자리가-정해요">어느 형식을 고를지는 붙여 넣을 자리가 정해요</a><a href="#되돌렸는데-원래-글이-안-나올-때">되돌렸는데 원래 글이 안 나올 때</a><a href="#자주-묻는-질문">자주 묻는 질문</a></nav>
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">toolneat에서 만들고 직접 확인했어요. 마지막 확인 2026년 11월 29일</p>
-        <p>코드 안 문자열에 따옴표나 줄바꿈을 그대로 넣으면 문자열이 중간에 끊겨요. 이 도구는 고른 형식의 규칙대로 그런 글자를 <code>\"</code>, <code>&amp;lt;</code>, <code>%20</code> 같은 표기로 바꾸고, 실시간이 켜져 있으면 입력하는 대로 결과를 보여 줘요. 변환은 이 페이지 안에서만 일어나요.</p>
-
-<h2 id="같은-한-줄이-형식마다-달라지는-모습">같은 한 줄이 형식마다 달라지는 모습</h2>
-<p>입력 칸에 <code>It's "ok"</code>를 적고 끝에서 Enter를 한 번 친 상태로 형식만 바꿔 봤어요.</p>
-<table><tbody><tr><th>형식</th><th>이스케이프 결과</th><th>바꾸는 글자</th></tr>
-<tr><td>JSON</td><td><code>It's \"ok\"\n</code></td><td>큰따옴표, 역슬래시, 줄바꿈과 탭 같은 제어 문자</td></tr>
-<tr><td>JavaScript</td><td><code>It\'s \"ok\"\n</code></td><td>JSON 대상에 작은따옴표를 더해요</td></tr>
-<tr><td>HTML</td><td><code>It&amp;#039;s &amp;quot;ok&amp;quot;</code></td><td><code>&amp; &lt; &gt; " '</code> 다섯 글자. 줄바꿈은 그대로 둬요</td></tr>
-<tr><td>URL</td><td><code>It's%20%22ok%22%0A</code></td><td>영문, 숫자, <code>- _ . ! ~ * ' ( )</code>를 뺀 나머지 전부</td></tr></tbody></table>
-<p>JSON은 문자열을 큰따옴표로만 감싸서 작은따옴표를 건드리지 않아요. JavaScript는 작은따옴표로 감쌀 수도 있으니 둘 다 바꿔요. 한글은 JSON, JavaScript, HTML에서는 그대로 남고 URL에서만 <code>%EA%B0%80</code> 같은 UTF-8 바이트로 바뀌어요.</p>
-
-<h2 id="어느-형식을-고를지는-붙여-넣을-자리가-정해요">어느 형식을 고를지는 붙여 넣을 자리가 정해요</h2>
-<table><tbody><tr><th>붙여 넣을 곳</th><th>고를 형식</th></tr>
-<tr><td>JSON 파일이나 API 요청 본문의 <code>"..."</code> 값</td><td>JSON</td></tr>
-<tr><td>자바스크립트 코드의 <code>'...'</code> 또는 <code>"..."</code></td><td>JavaScript</td></tr>
-<tr><td>HTML 본문이나 <code>title="..."</code> 같은 속성 값</td><td>HTML</td></tr>
-<tr><td>주소의 <code>?q=</code> 뒤에 붙는 검색어</td><td>URL</td></tr></tbody></table>
-<p>문맥이 겹치면 안쪽부터 바깥쪽 순서로 한 번씩 바꿔요. 예를 들어 JSON 값을 URL 파라미터에 실어야 하면 JSON으로 먼저 바꾸고, 그 결과를 다시 URL로 바꿔요. 맞바꾸기 버튼은 결과를 입력 칸으로 올리면서 모드를 반대로 바꿔 줘서, 되돌렸을 때 원래 글이 나오는지 확인하기 좋아요.</p>
-<p>HTML 표기 하나하나의 뜻이 궁금하면 <a href="/tools/dev/html-entity">HTML 엔티티</a>에서 글자표를 볼 수 있어요.</p>
-
-<h2 id="되돌렸는데-원래-글이-안-나올-때">되돌렸는데 원래 글이 안 나올 때</h2>
-<table><tbody><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td>JavaScript로 되돌렸더니 <code>C:\new</code>가 줄바꿈으로 갈라졌어요</td><td>역슬래시가 하나뿐인 경로는 이스케이프된 글이 아니라 원본이에요. 그래서 <code>\n</code>을 줄바꿈으로 읽어요. 이스케이프된 <code>C:\\new</code>는 앞에서부터 차례로 풀어서 <code>C:\new</code>로 돌아와요.</td></tr>
-<tr><td>JSON으로 되돌렸는데 입력이 그대로 나와요</td><td>JSON 규칙에 맞지 않으면 오류 대신 입력을 그대로 보여 줘요. 이스케이프되지 않은 <code>"</code>가 섞여 있는지 보세요.</td></tr>
-<tr><td><code>\u{1F600}</code>이 JSON에서 안 풀려요</td><td>중괄호 표기와 <code>\x41</code> 같은 두 자리 표기는 JavaScript 문법이라 JSON 규칙에 없어요. JavaScript 형식으로 되돌리세요. <code>\u00e9</code>처럼 네 자리 표기는 두 형식 모두 <code>é</code>로 풀어요.</td></tr>
-<tr><td>HTML로 되돌렸더니 태그가 사라졌어요</td><td>HTML 언이스케이프는 글을 문서로 읽은 뒤 글자만 꺼내요. <code>&lt;b&gt;</code> 같은 진짜 태그는 빠지고, <code>&amp;lt;b&amp;gt;</code>로 적힌 것만 <code>&lt;b&gt;</code>로 살아나요.</td></tr>
-<tr><td>URL로 되돌렸는데 <code>+</code>가 공백이 안 돼요</td><td>이 도구는 <code>%20</code>만 공백으로 읽어요. 폼에서 온 값이면 <code>+</code>를 공백으로 먼저 바꾸세요.</td></tr>
-<tr><td>결과에 <code>\\\"</code>처럼 역슬래시가 겹쳐 나와요</td><td>이미 이스케이프된 글을 한 번 더 이스케이프한 거예요. 입력이 원본인지 먼저 확인하고, 아니면 언이스케이프 모드로 한 번 되돌린 뒤 쓰세요.</td></tr>
-<tr><td>URL 되돌리기 결과가 입력과 같아요</td><td><code>100%</code>처럼 뒤에 16진수 두 자리가 없는 <code>%</code>가 있으면 풀지 못하고 입력을 그대로 둬요.</td></tr></tbody></table>
-
-<h2 id="자주-묻는-질문">자주 묻는 질문</h2>
-<div class="tn-qa">
-  <details open=""><summary>HTML 이스케이프만 하면 XSS가 막히나요?</summary><p>HTML 본문과 속성 값에 넣을 때는 막혀요. 같은 값을 <code>&lt;script&gt;</code> 안이나 <code>onclick</code> 속성 안에 넣으면 자바스크립트 규칙이 적용돼서 HTML 이스케이프로는 부족해요. 출력되는 자리에 맞는 형식을 고르세요.</p></details>
-  <details><summary>SQL 문자열도 여기서 이스케이프할 수 있나요?</summary><p>SQL 형식은 없어요. SQL은 따옴표를 손으로 바꾸기보다 DB 라이브러리의 파라미터 바인딩으로 값을 넘기는 게 안전해요.</p></details>
-  <details><summary>실시간을 끄면 무엇이 달라지나요?</summary><p>입력해도 결과가 바로 바뀌지 않고, 변환 버튼을 눌러야 바뀌어요. 긴 글을 붙여 넣고 고칠 때 편해요.</p></details>
-  <details><summary>넣은 글이 저장되나요?</summary><p>저장되지 않아요. 페이지를 새로 고치면 입력과 결과가 모두 비워져요.</p></details>
-</div>
+        <p>코드 안 문자열에 따옴표나 줄바꿈이 그대로 있으면 문자열이 끊겨요. 고른 형식의 규칙대로 그런 글자를 바꿔 주고, 실시간이 켜져 있으면 입력하는 대로 결과가 나와요. 변환은 이 페이지 안에서만 해요.</p>
+<p><code>It's "ok"</code> 뒤에 Enter를 한 번 친 글이에요.</p>
+<table>
+<tbody><tr><th>형식</th><th>결과</th></tr>
+<tr><td>JSON</td><td><code>It's \"ok\"\n</code></td></tr>
+<tr><td>JavaScript</td><td><code>It\'s \"ok\"\n</code></td></tr>
+<tr><td>HTML</td><td><code>It&amp;#039;s &amp;quot;ok&amp;quot;</code> (줄바꿈은 그대로)</td></tr>
+<tr><td>URL</td><td><code>It's%20%22ok%22%0A</code></td></tr>
+</tbody></table>
+<p>JSON은 큰따옴표로만 감싸서 작은따옴표를 건드리지 않아요. 한글은 URL에서만 <code>%EA%B0%80</code> 같은 UTF-8 바이트로 바뀌어요. 붙여 넣을 자리가 형식을 정해요. JSON 값이면 JSON, 주소의 <code>?q=</code> 뒤라면 URL이에요. JSON 값을 주소에 실을 때처럼 겹치면 안쪽 규칙부터 한 번씩 바꿔요.</p>
+<p>JavaScript로 되돌릴 때 역슬래시가 하나뿐인 <code>C:\new</code>는 이스케이프된 글이 아니라 원본이라 <code>\n</code>이 줄바꿈으로 읽혀요. <code>\u{1F600}</code>과 <code>\x41</code>은 JavaScript 문법이라 JSON으로는 풀리지 않아요. URL로 되돌릴 때는 <code>%20</code>만 공백이고 <code>+</code>는 그대로예요. HTML 이스케이프는 본문과 속성 값에는 안전하지만 <code>&lt;script&gt;</code> 안에서는 부족해요. SQL 형식은 없으니 파라미터 바인딩을 쓰세요.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="다른 개발 도구"><h2>다른 개발 도구</h2><a href="/tools/dev/color-contrast">색상 대비 검사기</a><a href="/tools/dev/json-validator">JSON 유효성 검사기</a><a href="/tools/dev/base64">Base64 인코딩</a><a href="/tools/dev/url-encoder">URL 인코딩</a><a href="/tools/dev/html-entity">HTML 엔티티</a><a href="/tools/dev/uuid-generator">UUID 생성기</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>광고</span><div></div></div></aside>
       </div>

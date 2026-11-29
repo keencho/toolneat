@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EXIF Metadata Remover - Toolneat</title>
   <meta name="description" content="Free online tool to remove EXIF metadata (GPS location, camera info, etc.) from images. Protect your privacy before sharing photos.">
@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script>localStorage.setItem('toolneat-lang', 'en');</script>
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
@@ -105,7 +105,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/life">Life tools</a></nav>
         <h1>EXIF Metadata Remover</h1>
-        <p class="tn-lede">Remove EXIF metadata (GPS location, camera info, etc.) from images to protect your privacy.</p>
+        <p class="tn-lede">See the location and camera details hidden in a JPG, then download a copy with them removed.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -170,38 +170,21 @@
         </div>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="what-is-exif-metadata">What is EXIF Metadata?</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <p>EXIF (Exchangeable Image File Format) is metadata embedded in digital photos. When you take a picture with a camera or smartphone, information like GPS location, date, and camera settings is automatically saved inside the image file.</p>
-          <p class="mt-3">This tool lets you view and safely remove EXIF data from JPG/JPEG images. All processing happens in your browser, so your photos are never uploaded to any external server.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">How It Works</h3>
-          <p>The EXIF remover strips metadata segments from JPEG files. JPEG files contain metadata segments like APP1 (EXIF) and APP2 (ICC profile) after the SOI marker. This tool draws the image on a Canvas and re-encodes via toBlob(), stripping EXIF data including GPS location, camera info, and capture timestamps.</p>
-
-          
-
-          
-
-          
-          
-
-          
-          
-
-          
-          
-        
-          </div>
-      </section>
-        
-      
-        <nav class="tn-more" aria-label="Related tools"><h2>Related tools</h2><a href="/en/tools/life/ip-lookup">IP Address Lookup</a></nav>
-        <nav class="tn-more" aria-label="Related reading"><h2>Related reading</h2><a href="/en/blog/exif-metadata-privacy">Hidden Data in Your Photos: EXIF Metadata</a></nav>
+        <p>Photo files carry EXIF data: the coordinates where it was taken, the time and the phone model. Open a JPG and the tool lists that data in a table, then lets you download a copy without it, named <code>originalname_no_exif.jpg</code>. Reading and stripping both happen in this page. Only the piexifjs library is fetched from jsDelivr, and the photo is never uploaded.</p>
+<p>A phone photo taken with location on commonly shows items like these. The values are examples.</p>
+<table>
+<tbody><tr><th>Row in the table</th><th>Example value</th></tr>
+<tr><td>GPS location</td><td><code>37.566535, 126.977969</code> (paste into a map app to see the spot)</td></tr>
+<tr><td>GPS altitude</td><td><code>38.2m</code></td></tr>
+<tr><td>Date taken</td><td><code>2026:11:29 14:05:31</code></td></tr>
+<tr><td>Shutter speed, aperture</td><td><code>1/120s</code>, <code>f/1.8</code></td></tr>
+</tbody></table>
+<p>If no EXIF data is found, there is nothing to remove. Screenshots and messenger photos usually have none.</p>
+<h2 id="what-changes-after-removal">What changes after removal</h2>
+<p>Only the EXIF segment is cut out of the JPG. The image data is not recompressed, so quality stays identical, and the original file is untouched because you get a new copy. The rotation flag of a portrait photo is also EXIF, so it goes too and the copy can show up sideways. Fix that by saving it rotated with the <a href="/en/tools/life/image-rotate">Image Rotate</a> tool.</p>
+<p>Only EXIF is removed, so XMP or IPTC data added by editing software can remain. You cannot pick items, and one photo is handled at a time. Only JPG and JPEG files are accepted, so convert an iPhone HEIC photo first. Many social sites strip EXIF from photos others download, but an email attachment or an original-file send carries it along.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More life tools"><h2>More life tools</h2><a href="/en/tools/life/ip-lookup">IP Address Lookup</a><a href="/en/tools/life/countdown-timer">Countdown Timer</a><a href="/en/tools/life/stopwatch">Stopwatch</a><a href="/en/tools/life/aspect-ratio">Aspect Ratio Calculator</a><a href="/en/tools/life/ai-detector">AI Text Detector</a><a href="/en/tools/life/youtube-thumbnail">YouTube Thumbnail Downloader</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

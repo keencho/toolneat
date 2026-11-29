@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -131,6 +131,7 @@
     }
     .difficulty-btns button {
       padding: 6px 16px;
+      min-height: 36px;
       border-radius: 6px;
       font-size: 14px;
       border: none;
@@ -147,6 +148,22 @@
     .dark .difficulty-btns button { background: #5d6067; color: #e1e1dd; }
     .dark .difficulty-btns button:hover { background: #74777d; }
     .dark .difficulty-btns button.active { background: #d9480f; color: white; }
+    .dark .board { background: #1b1c1f; border-color: #5d6067 #141517 #141517 #5d6067; }
+    .dark .cell { background: #4a4d53; border-color: #74777d #2a2c30 #2a2c30 #74777d; }
+    .dark .cell:active:not(.revealed):not(.flagged) { border-color: #2a2c30; background: #43464b; }
+    .dark .cell.revealed { background: #2e3035; border: 1px solid #1b1c1f; }
+    .dark .cell.mine { background: #b91c1c; }
+    .dark .cell[data-count="1"] { color: #6ea8ff; }
+    .dark .cell[data-count="2"] { color: #5fc46a; }
+    .dark .cell[data-count="3"] { color: #ff6b6b; }
+    .dark .cell[data-count="4"] { color: #9d9dff; }
+    .dark .cell[data-count="5"] { color: #e08a8a; }
+    .dark .cell[data-count="6"] { color: #4cc9c9; }
+    .dark .cell[data-count="7"] { color: #e1e1dd; }
+    .dark .cell[data-count="8"] { color: #a1a4ab; }
+    .dark .status-bar { background: #2e3035; border-color: #141517 #5d6067 #5d6067 #141517; }
+    .dark .face-btn { background: #4a4d53; border-color: #74777d #2a2c30 #2a2c30 #74777d; }
+    .dark .face-btn:active { border-color: #2a2c30 #74777d #74777d #2a2c30; }
     @media (max-width: 400px) {
       .cell { width: 24px; height: 24px; font-size: 12px; }
     }
@@ -244,72 +261,35 @@
       <section class="tn-embed" id="embed-share">
         <h2>내 블로그에 지뢰찾기 넣기</h2>
         <p class="tn-hint">코드를 복사해 글쓰기 화면의 HTML 모드에 붙여 넣으면 글 안에서 바로 할 수 있습니다. 티스토리, 워드프레스, 개인 홈페이지에서 됩니다. 네이버 블로그는 외부 게임을 막아서 링크만 남습니다.</p>
-        <textarea id="embed-code" class="tn-area" readonly="" rows="4" aria-label="퍼가기 코드">&lt;iframe src="https://toolneat.com/embed/minesweeper" data-toolneat="minesweeper" width="100%" height="520" style="max-width:800px;border:0;border-radius:12px;display:block" loading="lazy" title="지뢰찾기 게임"&gt;&lt;/iframe&gt;
-&lt;p style="font-size:13px;margin-top:6px"&gt;&lt;a href="https://toolneat.com/tools/game/minesweeper"&gt;무료 온라인 지뢰찾기&lt;/a&gt; · Toolneat&lt;/p&gt;
-&lt;script&gt;addEventListener("message",function(e){var d=e.data;if(e.origin!=="https://toolneat.com"||!d||!d.toolneatEmbed)return;document.querySelectorAll('iframe[data-toolneat="'+d.toolneatEmbed+'"]').forEach(function(f){if(f.contentWindow===e.source)f.style.height=d.height+"px"})});&lt;/script&gt;</textarea>
-        <button type="button" class="tn-btn" data-copy="#embed-code"><svg class="tn-check" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 7.5 2.5 2.5L11 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="tn-label">코드 복사</span></button>
+        <textarea id="embed-code" class="tn-area" readonly rows="4" aria-label="퍼가기 코드">&lt;iframe src=&quot;https://toolneat.com/embed/minesweeper&quot; data-toolneat=&quot;minesweeper&quot; width=&quot;100%&quot; height=&quot;520&quot; style=&quot;max-width:800px;border:0;border-radius:12px;display:block&quot; loading=&quot;lazy&quot; title=&quot;지뢰찾기 게임&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin-top:6px&quot;&gt;&lt;a href=&quot;https://toolneat.com/tools/game/minesweeper&quot;&gt;무료 온라인 지뢰찾기&lt;/a&gt; · Toolneat&lt;/p&gt;
+&lt;script&gt;addEventListener(&quot;message&quot;,function(e){var d=e.data;if(e.origin!==&quot;https://toolneat.com&quot;||!d||!d.toolneatEmbed)return;document.querySelectorAll('iframe[data-toolneat=&quot;'+d.toolneatEmbed+'&quot;]').forEach(function(f){if(f.contentWindow===e.source)f.style.height=d.height+&quot;px&quot;})});&lt;/script&gt;</textarea>
+        <button type="button" class="tn-btn" data-copy="#embed-code"><svg class="tn-check" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 7.5 2.5 2.5L11 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tn-label">코드 복사</span></button>
       </section>
       <!-- embed-share:end -->
 
       </div>
-      <nav class="tn-tocline" aria-label="이 페이지에서"><span>이 페이지에서</span><a href="#세-가지-판의-크기와-지뢰-밀도">세 가지 판의 크기와 지뢰 밀도</a><a href="#첫-칸은-지뢰가-아니에요">첫 칸은 지뢰가 아니에요</a><a href="#숫자로-지뢰-자리를-짚는-예">숫자로 지뢰 자리를 짚는 예</a><a href="#깃발-남은-지뢰-얼굴-버튼">깃발, 남은 지뢰, 얼굴 버튼</a><a href="#자주-묻는-질문">자주 묻는 질문</a></nav>
+      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">toolneat에서 만들고 직접 확인했어요. 마지막 확인 2026년 11월 29일</p>
-        <p>칸에 적힌 숫자는 둘레 8칸에 묻힌 지뢰 수예요. 이 숫자를 맞춰 보며 지뢰 없는 칸을 모두 열면 이겨요.</p>
-<p>판 크기와 지뢰 수는 오래전부터 쓰이던 초급, 중급, 고급 기준을 그대로 따랐어요. 지뢰 배치는 첫 칸을 연 순간 정해져요.</p>
-
-<h2 id="세-가지-판의-크기와-지뢰-밀도">세 가지 판의 크기와 지뢰 밀도</h2>
+        <p>칸에 적힌 숫자는 둘레 8칸에 묻힌 지뢰 수예요. 이 숫자를 맞춰 보며 지뢰 없는 칸을 모두 열면 이겨요. 판 크기와 지뢰 수는 오래전부터 쓰이던 초급, 중급, 고급 기준을 따랐어요.</p>
 <table>
-<tbody><tr><th>버튼</th><th>판</th><th>지뢰</th><th>지뢰 아닌 칸</th><th>지뢰 비율</th></tr>
-<tr><td>쉬움 (9x9)</td><td>81칸</td><td>10개</td><td>71칸</td><td>약 12%</td></tr>
-<tr><td>보통 (16x16)</td><td>256칸</td><td>40개</td><td>216칸</td><td>약 16%</td></tr>
-<tr><td>어려움 (30x16)</td><td>480칸</td><td>99개</td><td>381칸</td><td>약 21%</td></tr>
+<tbody><tr><th>버튼</th><th>판</th><th>지뢰</th><th>지뢰 비율</th></tr>
+<tr><td>쉬움 (9x9)</td><td>81칸</td><td>10개</td><td>약 12%</td></tr>
+<tr><td>보통 (16x16)</td><td>256칸</td><td>40개</td><td>약 16%</td></tr>
+<tr><td>어려움 (30x16)</td><td>480칸</td><td>99개</td><td>약 21%</td></tr>
 </tbody></table>
-<p>처음 열면 쉬움 판이에요. 버튼을 누르면 바로 새 판으로 바뀌고 시계도 000으로 돌아가요. 어려움은 가로로 30칸이라 휴대폰 세로 화면에서는 칸이 매우 작아져요.</p>
+<p>지뢰는 첫 칸을 누른 뒤에 깔려요. 누른 칸과 둘레 8칸에는 지뢰를 두지 않아서 첫 칸은 늘 0이 되고, 둘레가 한꺼번에 열려요. 0인 칸을 열면 둘레가 계속 번져 열리지만 깃발을 꽂은 칸은 열리지 않아요.</p>
 
-<h2 id="첫-칸은-지뢰가-아니에요">첫 칸은 지뢰가 아니에요</h2>
-<p>지뢰는 첫 칸을 누른 다음에 깔려요. 이때 누른 칸과 그 둘레 8칸에는 지뢰를 두지 않아요. 그래서 첫 칸은 늘 0이 되고, 둘레가 한꺼번에 열리면서 시작할 실마리가 생겨요.</p>
-<p>0인 칸을 열면 둘레 칸이 자동으로 열리고, 그중 0이 또 있으면 계속 번져 나가요. 깃발을 꽂아 둔 칸은 이렇게 번질 때도 열리지 않아요. 잘못 꽂은 깃발이 있으면 그 칸만 닫힌 채 남아요.</p>
-
-<h2 id="숫자로-지뢰-자리를-짚는-예">숫자로 지뢰 자리를 짚는 예</h2>
-<p>숫자와 닫힌 칸 수를 비교하면 대부분 풀려요. 아래는 자주 나오는 경우예요.</p>
-<table>
-<tbody><tr><th>본 것</th><th>알 수 있는 것</th></tr>
-<tr><td>1 둘레에 닫힌 칸이 하나뿐</td><td>그 칸이 지뢰예요. 깃발을 꽂아요.</td></tr>
-<tr><td>2 둘레에 닫힌 칸이 둘, 깃발 없음</td><td>둘 다 지뢰예요.</td></tr>
-<tr><td>3 둘레에 깃발이 이미 셋</td><td>나머지 닫힌 칸은 모두 안전해요. 하나씩 눌러 열어요.</td></tr>
-<tr><td>판 끝에서부터 1, 1이 나란히 있음</td><td>끝쪽 1이 닿는 두 칸 중 하나가 지뢰라서, 둘째 1이 더 닿는 셋째 칸은 안전해요.</td></tr>
-<tr><td>벽을 따라 1, 2, 1이 나란히 있음</td><td>두 1 바로 앞 칸이 지뢰이고, 2 앞 칸은 안전해요.</td></tr>
-</tbody></table>
-<p>숫자 칸을 눌러 둘레를 한꺼번에 여는 기능은 없어요. 안전한 칸은 하나씩 눌러 열어야 해요. 아무리 따져도 반반인 자리가 남을 때가 있는데, 그때는 찍을 수밖에 없어요.</p>
-<p>막혔을 때는 처음 열린 구역의 가장자리를 한 바퀴 돌며 숫자와 닫힌 칸 수를 하나씩 맞춰 보세요. 한 곳에서 지뢰 하나가 확정되면 그 옆 숫자의 남은 개수가 줄어들어 연달아 풀리는 경우가 많아요. 판 전체에서 남은 지뢰 수와 남은 닫힌 칸 수를 비교하는 방법은 끝판에 쓸모가 있어요. 닫힌 칸이 셋인데 남은 지뢰가 셋이면 모두 지뢰예요.</p>
-
-<h2 id="깃발-남은-지뢰-얼굴-버튼">깃발, 남은 지뢰, 얼굴 버튼</h2>
+<h2 id="숫자로-지뢰를-짚는-예">숫자로 지뢰를 짚는 예</h2>
+<p>1 둘레에 닫힌 칸이 하나뿐이면 그 칸이 지뢰예요. 3 둘레에 깃발이 이미 셋이면 나머지 닫힌 칸은 모두 안전해요. 막히면 열린 구역의 가장자리를 돌며 숫자와 닫힌 칸 수를 맞춰 보고, 끝판에는 남은 지뢰 수와 닫힌 칸 수를 비교하세요. 닫힌 칸이 셋이고 남은 지뢰가 셋이면 모두 지뢰예요. 숫자 칸을 눌러 둘레를 한꺼번에 여는 기능은 없고, 어쩔 수 없이 반반인 자리는 찍어야 해요.</p>
 <table>
 <tbody><tr><th>조작</th><th>PC</th><th>휴대폰</th></tr>
 <tr><td>칸 열기</td><td>왼쪽 클릭</td><td>탭</td></tr>
 <tr><td>깃발 꽂기, 빼기</td><td>오른쪽 클릭</td><td>0.5초 길게 누르기</td></tr>
 <tr><td>새 게임</td><td>가운데 얼굴 버튼</td><td>얼굴 버튼 탭</td></tr>
 </tbody></table>
-<p>왼쪽 숫자는 전체 지뢰 수에서 꽂은 깃발 수를 뺀 값이에요. 깃발이 맞는지는 따지지 않아요. 지뢰보다 깃발을 많이 꽂아도 000 아래로는 내려가지 않아요. 오른쪽 시계는 첫 칸을 연 순간 움직이고 999초에서 멈춰 보여요.</p>
-<p>지뢰를 하나라도 열면 얼굴이 놀란 표정으로 바뀌고 모든 지뢰가 드러나요. 지뢰 아닌 칸을 다 열면 선글라스 표정으로 바뀌고 시계가 멈춰요. 이길 때 깃발을 다 꽂아 둘 필요는 없어요.</p>
-<table>
-<tbody><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td>칸을 눌러도 안 열려요</td><td>깃발이 꽂힌 칸이에요. 오른쪽 클릭이나 길게 눌러 깃발을 뺀 뒤 여세요.</td></tr>
-<tr><td>휴대폰에서 깃발이 안 꽂혀요</td><td>손가락을 움직이지 말고 0.5초 넘게 누르고 있어 보세요. 손가락이 미끄러지면 취소돼요.</td></tr>
-<tr><td>남은 지뢰가 000인데 판이 안 끝나요</td><td>엉뚱한 곳에 깃발이 있다는 뜻이에요. 숫자와 맞지 않는 깃발을 찾아보세요.</td></tr>
-<tr><td>어려움 칸이 너무 작아요</td><td>화면을 가로로 돌리거나 PC에서 해 보세요.</td></tr>
-</tbody></table>
-
-<h2 id="자주-묻는-질문">자주 묻는 질문</h2>
-<div class="tn-qa">
-  <details open=""><summary>기록이 저장되나요?</summary><p>저장하지 않아요. 이 페이지는 localStorage를 쓰지 않아서 끝난 판의 시간은 화면에만 남아요.</p></details>
-  <details><summary>물음표 표시는 없나요?</summary><p>없어요. 오른쪽 클릭은 깃발을 꽂거나 빼는 두 가지만 오가요.</p></details>
-  <details><summary>첫 칸을 눌렀는데 조금밖에 안 열려요</summary><p>첫 칸은 늘 0이지만, 그 둘레 바로 바깥에 지뢰가 많으면 9칸 정도만 열리고 멈출 수 있어요. 열린 칸의 숫자부터 풀면 돼요. 정 막막하면 얼굴 버튼으로 새 판을 깔아도 돼요.</p></details>
-  <details><summary>판을 내가 정한 크기로 만들 수 있나요?</summary><p>세 가지 크기만 있어요. 직접 크기나 지뢰 수를 정하는 메뉴는 없어요.</p></details>
-  <details><summary>시간 압박 없는 숫자 퍼즐도 있나요?</summary><p>한 칸씩 논리로 채워 가는 <a href="/tools/game/sudoku">스도쿠</a>를 해 보세요.</p></details>
-</div>
+<p>왼쪽 숫자는 전체 지뢰 수에서 꽂은 깃발 수를 뺀 값이고, 깃발이 맞는지는 따지지 않아요. 이길 때 깃발을 다 꽂아 둘 필요는 없어요. 물음표 표시는 없고, 어려움은 가로 30칸이라 휴대폰 세로 화면에서는 칸이 아주 작아요. 기록은 저장하지 않아요.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="다른 게임"><h2>다른 게임</h2><a href="/tools/game/snake">스네이크</a><a href="/tools/game/memory-game">기억력 테스트</a><a href="/tools/game/tetris">테트리스</a><a href="/tools/game/typing-game">타자 게임</a><a href="/tools/game/sudoku">스도쿠</a><a href="/tools/game/solitaire">솔리테어</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>광고</span><div></div></div></aside>
       </div>

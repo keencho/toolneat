@@ -3,7 +3,7 @@
  * 페이지를 실제 Chrome(화면 없음)으로 열어 스크린샷을 찍고, JS 에러를 모은다.
  *
  * 사용법:
- *   node scripts/qa/shoot.mjs --base http://localhost:4599 --out <폴더> [--lang ko|en|all] [--only game] [--themes light,dark] [--sizes desktop,mobile]
+ *   node scripts/qa/shoot.mjs --base http://localhost:4599 --out <폴더> [--lang ko|en|all] [--only game] [--themes light,dark] [--sizes desktop,mobile] [--maxh 1600] [--scale 0.5]
  *
  * - 대상 주소는 sitemap.xml 과 영어 주소(/en/...)에서 만든다.
  * - 결과: <out>/<size>-<theme>/<경로>.png, <out>/report.json
@@ -29,7 +29,7 @@ const IGNORE = /googlesyndication|adsbygoogle|doubleclick|clarity|googletagmanag
 async function pages() {
   const xml = await (await fetch(BASE + '/sitemap.xml')).text();
   let ko = [...xml.matchAll(/<loc>https:\/\/toolneat\.com([^<]*)<\/loc>/g)].map((m) => m[1] || '/');
-  ko = [...new Set(ko)];
+  ko = [...new Set(ko)].filter((p) => p !== '/en' && !p.startsWith('/en/')); // 사이트맵에 영어 주소도 있으니 한국어만 남기고 영어는 아래에서 만든다
   const en = ko.map((p) => (p === '/' ? '/en' : '/en' + p));
   let list = LANG === 'ko' ? ko : LANG === 'en' ? en : ko.concat(en);
   if (ONLY) list = list.filter((p) => p.includes(ONLY));
@@ -118,7 +118,7 @@ try {
         await new Promise((r) => setTimeout(r, 700));
         const m = await cdp.send('Runtime.evaluate', { expression: 'JSON.stringify({sw:document.documentElement.scrollWidth,h:document.documentElement.scrollHeight,title:document.title})', returnByValue: true });
         const info = JSON.parse(m.result.value);
-        const shot = await cdp.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: z.width, height: Math.min(info.h, 4000), scale: 1 } });
+        const shot = await cdp.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: z.width, height: Math.min(info.h, Number(args.maxh || 4000)), scale: Number(args.scale || 1) } });
         fs.writeFileSync(file, Buffer.from(shot.data, 'base64'));
         const real = errs.filter((e) => !IGNORE.test(e));
         report.push({ path: p, size, theme, overflow: info.sw > z.width + 1 ? info.sw : 0, errors: real });

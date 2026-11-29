@@ -1,0 +1,17 @@
+<!-- lede: Strip comments and line breaks from HTML to shrink it, with four options to switch on and off. -->
+<p>The minifier removes comments, indentation and line breaks that a browser never draws, then reports the size before and after in UTF-8 bytes. The code stays in the page. Korean characters take 3 bytes each, so deleting a Korean comment saves a lot.</p>
+<p>This snippet is 81 bytes. Turning options on one by one gives:</p>
+<pre><code>&lt;p title="note"&gt;
+  &lt;!-- hint --&gt;
+  &lt;input type="checkbox" checked="checked"&gt;
+&lt;/p&gt;</code></pre>
+<table>
+<tr><th>Options on</th><th>Result</th><th>Size</th></tr>
+<tr><td>Remove Comments, Remove Whitespace (default)</td><td><code>&lt;p title="note"&gt;&lt;input type="checkbox" checked="checked"&gt;&lt;/p&gt;</code></td><td>61 bytes</td></tr>
+<tr><td>plus Remove Unnecessary Quotes</td><td><code>&lt;p title=note&gt;&lt;input type=checkbox checked=checked&gt;&lt;/p&gt;</code></td><td>55 bytes</td></tr>
+<tr><td>plus Optimize Boolean Attrs</td><td><code>&lt;p title=note&gt;&lt;input type=checkbox checked&gt;&lt;/p&gt;</code></td><td>47 bytes (42% smaller)</td></tr>
+</table>
+<p>Quotes are dropped only when the value is letters, digits, <code>-</code> or <code>_</code>; <code>title="About us"</code> and <code>href="/about"</code> keep them. Boolean optimization strips <code>="checked"</code>, <code>="true"</code> and <code>=""</code> from 13 attributes such as <code>disabled</code>, <code>checked</code> and <code>hidden</code>.</p>
+<h2>What it leaves alone</h2>
+<p>The insides of <code>&lt;pre&gt;</code>, <code>&lt;code&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;script&gt;</code> and <code>&lt;style&gt;</code> are untouched, which means scripts and styles are not shortened either. Minify them with the <a href="/en/tools/dev/js-minifier">JavaScript minifier</a> or the CSS one first, then paste. Elsewhere, line breaks and runs of spaces collapse to one space, and spaces around block tags like <code>&lt;div&gt;</code>, <code>&lt;li&gt;</code> and <code>&lt;br&gt;</code> are removed. Only conditional comments starting <code>&lt;!--[if</code> survive.</p>
+<p>So a gap between <code>&lt;li&gt;</code> items set to <code>display: inline-block</code> disappears; use <code>margin</code> or <code>gap</code> instead. If your server sends gzip or brotli, the real transfer saving is much smaller than the percentage shown. Download saves <code>index.min.html</code>.</p>

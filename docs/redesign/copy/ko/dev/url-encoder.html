@@ -1,35 +1,12 @@
-<!-- lede: 주소에 넣을 한글과 기호를 %EA%B0%80 같은 표기로 바꾸거나 원래 글자로 되돌려요. -->
-<p>주소에는 영문, 숫자, 몇몇 기호만 그대로 쓸 수 있어서 한글이나 공백은 UTF-8 바이트를 <code>%</code>와 16진수 두 자리로 적어요. 이 도구는 브라우저에 들어 있는 <code>encodeURIComponent</code>와 <code>encodeURI</code>로 바꾸고, 넣은 글은 이 페이지 밖으로 보내지 않아요.</p>
-
-<h2>검색 주소 하나를 세 방식으로 바꿔 보면</h2>
-<p>입력 칸에 <code>https://ex.com/검색?q=고양이 사진&amp;page=2</code>를 넣고 방식만 바꿔 봤어요.</p>
-<table><tr><th>방식</th><th>결과</th></tr>
+<!-- lede: 한글과 공백이 든 주소나 값을 퍼센트 인코딩하고 되돌려요. URI, Component, 전체 세 방식이에요. -->
+<p>주소에는 영문, 숫자, 몇몇 기호만 그대로 쓸 수 있어서 한글과 공백은 UTF-8 바이트를 <code>%</code>와 16진수 두 자리로 적어요. 브라우저의 <code>encodeURIComponent</code>와 <code>encodeURI</code>로 바꾸고, 넣은 글은 어디로도 보내지 않아요.</p>
+<p>입력 <code>https://ex.com/검색?q=고양이 사진&amp;page=2</code>를 방식만 바꿔 보면 이래요.</p>
+<table>
+<tr><th>방식</th><th>결과</th></tr>
 <tr><td>URI</td><td><code>https://ex.com/%EA%B2%80%EC%83%89?q=%EA%B3%A0%EC%96%91%EC%9D%B4%20%EC%82%AC%EC%A7%84&amp;page=2</code></td></tr>
 <tr><td>Component</td><td><code>https%3A%2F%2Fex.com%2F%EA%B2%80%EC%83%89%3Fq%3D...%26page%3D2</code></td></tr>
-<tr><td>전체</td><td><code>https%3A%2F%2Fex%2Ecom%2F%EA%B2%80%EC%83%89%3Fq%3D...</code></td></tr></table>
-<p>URI 방식은 <code>: / ? &amp; =</code>처럼 주소의 뼈대가 되는 글자를 남기고 한글과 공백만 바꿔요. 이미 완성된 주소를 정리할 때 맞아요. Component 방식은 뼈대 글자까지 모두 바꿔서, 주소 전체를 넣으면 더는 주소로 열리지 않아요.</p>
-<p>전체 방식은 영문과 숫자를 뺀 모든 글자를 바꿔요. 점과 하이픈도 <code>%2E</code>, <code>%2D</code>가 돼요. 한글은 다른 방식과 같이 UTF-8 바이트로 바뀌어서 '검'은 <code>%EA%B2%80</code>이 돼요. 결과는 어느 디코더로도 원래 글자로 돌아와요. 받는 쪽이 하이픈이나 점을 그대로 읽는다면 굳이 전체 방식을 쓸 필요는 없어요.</p>
-
-<h2>값 하나를 넣을 때는 Component</h2>
-<p>쿼리 파라미터 값, 경로 한 조각, 파일 이름처럼 주소 안에 들어갈 값 하나를 바꿀 때는 Component를 골라요. 기본값도 Component예요.</p>
-<table><tr><th>넣을 값</th><th>Component 결과</th><th>URI로 바꾸면 생기는 일</th></tr>
-<tr><td><code>a b&amp;c=가</code></td><td><code>a%20b%26c%3D%EA%B0%80</code></td><td><code>a%20b&amp;c=%EA%B0%80</code>가 돼서 서버가 <code>c</code>라는 새 파라미터로 읽어요</td></tr>
-<tr><td><code>Tom &amp; Jerry</code></td><td><code>Tom%20%26%20Jerry</code></td><td>검색어가 <code>Tom </code>에서 끊겨요</td></tr>
-<tr><td><code>file-name_v1.txt</code></td><td><code>file-name_v1.txt</code></td><td>차이 없어요</td></tr></table>
-<p>주소 전체에 UTM 값을 붙이는 일이라면 <a href="/tools/dev/utm-generator">UTM 링크 생성기</a>가 값마다 알아서 바꿔 줘요.</p>
-
-<h2>디코딩 결과가 이상할 때</h2>
-<p>디코딩 탭에서는 방식을 고르지 않아요. 먼저 <code>decodeURIComponent</code>로 풀고, 실패하면 <code>decodeURI</code>로 한 번 더 시도해요.</p>
-<table><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td>"변환 오류"가 나와요</td><td><code>100%</code>처럼 뒤에 16진수 두 자리가 없는 <code>%</code>가 있거나, <code>%</code> 뒤 바이트가 UTF-8 규칙에 맞지 않는 값이에요. 낱개 <code>%</code>는 <code>%25</code>로 고치고, 잘린 값이라면 원본을 다시 인코딩하세요.</td></tr>
-<tr><td>단어 사이에 <code>+</code>가 남아요</td><td>HTML 폼은 공백을 <code>+</code>로 보내요. 이 도구는 <code>%20</code>만 공백으로 바꾸니 <code>+</code>를 공백으로 먼저 고친 뒤 디코딩하세요. 진짜 더하기 기호는 <code>%2B</code>로 와요.</td></tr>
-<tr><td>한 번 풀었는데 아직 <code>%25EA</code> 같은 글자가 보여요</td><td>두 번 인코딩된 값이에요. 결과를 다시 넣고 한 번 더 디코딩하세요. 맞바꾸기 버튼을 누르면 모드도 같이 바뀌니 디코딩 탭을 다시 눌러 주세요.</td></tr>
-<tr><td>한글이 <code>%B0%A1</code>처럼 짧은 값인데 깨져요</td><td>EUC-KR로 인코딩된 값이에요. 이 도구는 UTF-8로만 읽어요. 보낸 쪽에서 UTF-8로 다시 만들어야 해요.</td></tr>
-<tr><td>실시간을 켰는데 결과가 비어 있어요</td><td>공백만 넣으면 변환하지 않아요. 글자를 넣거나 변환 버튼을 누르세요.</td></tr></table>
-
-<h2>자주 묻는 질문</h2>
-<div class="tn-qa">
-  <details open><summary>공백이 <code>%20</code>인 곳과 <code>+</code>인 곳은 왜 다른가요?</summary><p>주소의 퍼센트 인코딩 규칙에서 공백은 <code>%20</code>이에요. HTML 폼이 쓰는 <code>application/x-www-form-urlencoded</code> 형식은 공백을 <code>+</code>로 적어요. 이 도구는 앞의 규칙을 따라요.</p></details>
-  <details><summary>Base64 인코딩과 무엇이 다른가요?</summary><p>URL 인코딩은 안전하지 않은 글자만 바꾸고 나머지는 그대로 둬요. <a href="/tools/dev/base64">Base64</a>는 모든 바이트를 영문, 숫자, <code>+</code>, <code>/</code>로 다시 적어서 사람이 읽을 수 없게 돼요.</p></details>
-  <details><summary>넣은 주소가 어딘가에 남나요?</summary><p>남지 않아요. 변환은 브라우저 안에서 끝나요.</p></details>
-</div>
+<tr><td>전체</td><td><code>https%3A%2F%2Fex%2Ecom%2F%EA%B2%80%EC%83%89%3Fq%3D...</code></td></tr>
+</table>
+<p>URI는 <code>: / ? &amp; =</code> 같은 주소의 뼈대를 남기고 한글과 공백만 바꿔서, 완성된 주소를 정리할 때 맞아요. Component는 뼈대까지 바꾸니 값 하나를 넣을 때 써요. <code>Tom &amp; Jerry</code>를 Component로 바꾸면 <code>Tom%20%26%20Jerry</code>인데, URI로 바꾸면 <code>&amp;</code>가 남아 검색어가 Tom에서 끊겨요. 전체는 점과 하이픈까지 <code>%2E</code>, <code>%2D</code>로 바꿔요.</p>
+<p>디코딩은 방식을 고르지 않고 <code>decodeURIComponent</code>를 먼저, 실패하면 <code>decodeURI</code>를 써요. 이 도구는 <code>%20</code>만 공백으로 읽어서 폼에서 온 <code>+</code>는 공백으로 먼저 고쳐야 해요. 결과에 <code>%25EA</code>가 보이면 두 번 인코딩된 값이니 한 번 더 디코딩하세요. <code>100%</code>처럼 뒤에 16진수가 없는 %가 있으면 변환 오류가 나고, EUC-KR로 인코딩된 값은 UTF-8로만 읽어서 깨져요.</p>
+<p>주소 전체에 UTM 값을 붙일 거라면 <a href="/tools/dev/utm-generator">UTM 링크 생성기</a>가 값마다 알아서 바꿔 줘요.</p>

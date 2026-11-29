@@ -29,7 +29,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
 
   <!-- JS -->
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
@@ -266,6 +266,16 @@
         padding: 16px;
       }
     }
+  .lottery-ball{box-shadow:none;text-shadow:none}
+    .lottery-ball::before{display:none}
+    .lottery-ball.ball-yellow{background:#f59e0b}
+    .lottery-ball.ball-blue{background:#2563eb}
+    .lottery-ball.ball-red{background:#dc2626}
+    .lottery-ball.ball-gray{background:#74777d}
+    .lottery-ball.ball-green{background:#16a34a}
+    .lottery-ball.bonus{box-shadow:none;border:3px solid #fbbf24}
+  .balls-container{background:var(--tn-sunk)!important;border:1px solid var(--tn-line);border-radius:6px!important}
+    .btn-generate:hover:not(:disabled){transform:none;box-shadow:none;filter:brightness(1.08)}
   </style>
 <script type="application/ld+json">
 {
@@ -398,69 +408,42 @@
         <h3 class="font-medium text-blue-800 dark:text-blue-300 mb-2">번호 색상 안내</h3>
         <div class="flex flex-wrap gap-4 text-sm text-blue-700 dark:text-blue-400">
           <span class="flex items-center gap-2">
-            <span class="w-4 h-4 rounded-full bg-gray-100 dark:bg-gray-800"></span>
+            <span class="w-4 h-4 rounded-full" style="background:#f59e0b;flex-shrink:0"></span>
             1-10
           </span>
           <span class="flex items-center gap-2">
-            <span class="w-4 h-4 rounded-full bg-gray-100 dark:bg-gray-800"></span>
+            <span class="w-4 h-4 rounded-full" style="background:#2563eb;flex-shrink:0"></span>
             11-20
           </span>
           <span class="flex items-center gap-2">
-            <span class="w-4 h-4 rounded-full bg-gray-100 dark:bg-gray-800"></span>
+            <span class="w-4 h-4 rounded-full" style="background:#dc2626;flex-shrink:0"></span>
             21-30
           </span>
           <span class="flex items-center gap-2">
-            <span class="w-4 h-4 rounded-full bg-gray-100 dark:bg-gray-800"></span>
+            <span class="w-4 h-4 rounded-full" style="background:#74777d;flex-shrink:0"></span>
             31-40
           </span>
           <span class="flex items-center gap-2">
-            <span class="w-4 h-4 rounded-full bg-gray-100 dark:bg-gray-800"></span>
+            <span class="w-4 h-4 rounded-full" style="background:#16a34a;flex-shrink:0"></span>
             41-45
           </span>
         </div>
       </div>
         </div></div>
-      <nav class="tn-tocline" aria-label="이 페이지에서"><span>이 페이지에서</span><a href="#여기서-뽑은-번호도-당첨-확률은-똑같아요">여기서 뽑은 번호도 당첨 확률은 똑같아요</a><a href="#뽑기-방식과-화면-읽는-법">뽑기 방식과 화면 읽는 법</a><a href="#기록이나-소리가-이상할-때">기록이나 소리가 이상할 때</a><a href="#자주-묻는-질문">자주 묻는 질문</a></nav>
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">toolneat에서 만들고 직접 확인했어요. 마지막 확인 2026년 11월 29일</p>
-        <p>"번호 생성하기"를 누르면 공이 하나씩 굴러 나오듯 번호 6개가 작은 수부터 차례로 나오고, 마지막에 보너스 번호가 붙어요. 뽑기는 이 페이지 안에서 브라우저의 난수 함수로 하고, 결과를 어디로도 보내지 않아요.</p>
+        <p>"번호 생성하기"를 누르면 번호 6개가 작은 수부터 차례로 나오고 마지막에 보너스가 붙어요. 브라우저의 난수 함수로 이 페이지 안에서 뽑고, 결과는 어디로도 보내지 않아요.</p>
+<p>이미 나온 번호가 다시 나오면 버리고 새로 뽑아서 7개를 채워요. 앞의 6개는 정렬해 당첨 번호로, 7번째는 <code>+</code> 뒤 보너스로 보여 줘요. 공이 다 나오는 데 3초쯤 걸리고 그동안 버튼이 잠겨요. "효과음"은 처음에 꺼져 있어요.</p>
 
-<h2 id="여기서-뽑은-번호도-당첨-확률은-똑같아요">여기서 뽑은 번호도 당첨 확률은 똑같아요</h2>
-<p>이 도구의 번호는 그냥 무작위예요. 지난 회차 당첨 번호를 분석하거나 잘 나오는 번호를 고르는 기능은 없고, 그런 방법이 있다고 해도 확률은 바뀌지 않아요. 추첨기는 매번 45개 공에서 새로 뽑아서, 어떤 6개 조합이든 1등이 될 확률이 같아요.</p>
-<p>45개 중 6개를 순서 없이 고르는 경우의 수는 8,145,060가지예요. 한 게임으로 맞힐 확률을 계산하면 아래와 같아요.</p>
-<table><tbody><tr><th>등수</th><th>맞혀야 하는 것</th><th>해당 조합 수</th><th>한 게임 확률</th></tr>
-<tr><td>1등</td><td>6개 모두</td><td>1</td><td>8,145,060분의 1</td></tr>
-<tr><td>2등</td><td>5개와 보너스</td><td>6</td><td>1,357,510분의 1</td></tr>
-<tr><td>3등</td><td>5개</td><td>228</td><td>약 35,724분의 1</td></tr>
-<tr><td>4등</td><td>4개</td><td>11,115</td><td>약 733분의 1</td></tr>
-<tr><td>5등</td><td>3개</td><td>182,780</td><td>약 45분의 1</td></tr></tbody></table>
-<p>1, 2, 3, 4, 5, 6 같은 번호도 8,145,060분의 1이에요. 여기서 뽑은 번호가 그보다 유리하지도 불리하지도 않아요. 여러 게임을 사면 그 수만큼 확률이 늘 뿐이고, 10게임을 사도 1등 확률은 약 81만 분의 1이에요.</p>
-
-<p>번호를 어떻게 고르든 확률은 그대로예요. 달라질 수 있는 건 당첨금을 나누는 사람 수예요. 1등 당첨금은 같은 회차 1등끼리 나눠 받아서, 다른 사람과 겹치기 쉬운 번호라면 받는 돈이 줄어요. 생일에서 고른 번호는 1~31에 몰리고, 용지에 줄이나 대각선으로 찍은 번호도 겹치기 쉬워요. 무작위로 뽑은 번호는 이런 쏠림이 없어요.</p>
-
-<h2 id="뽑기-방식과-화면-읽는-법">뽑기 방식과 화면 읽는 법</h2>
-<p>번호는 1부터 45 사이의 정수를 하나씩 뽑고, 이미 나온 번호면 버리고 다시 뽑아요. 이렇게 겹치지 않는 7개가 모이면 앞의 6개를 작은 수부터 정렬해 당첨 번호로, 7번째를 보너스 번호로 보여 줘요. 보너스는 <code>+</code> 뒤에 따로 표시돼요.</p>
-<p>공 색은 실제 로또 공처럼 번호 구간을 나눈 거예요. 1~10은 노랑, 11~20은 파랑, 21~30은 빨강, 31~40은 회색, 41~45는 초록이에요. 색이 한쪽에 몰려도 의미는 없어요.</p>
-<p>공이 다 나오기까지 3초 남짓 걸리고, 그동안은 버튼이 잠겨요. "효과음"을 켜면 공이 나올 때마다 짧은 소리가 나요. 처음에는 꺼져 있어요.</p>
-<p>번호가 다 나오면 "이전 생성 기록"에 쌓여요. 가장 최근 것이 #1이고, 5개까지만 남고 오래된 것부터 지워져요. 판매점 용지에 옮겨 적을 때 이 목록을 보면 돼요. 정해진 이름이나 숫자 중에서 뽑고 싶다면 <a href="/tools/life/roulette">룰렛</a>이 맞아요.</p>
-
-<h2 id="기록이나-소리가-이상할-때">기록이나 소리가 이상할 때</h2>
-<table><tbody><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td>창을 닫았다 열었더니 기록이 그대로예요</td><td>기록은 이 브라우저의 저장 공간에 남아요. 지우려면 "기록 삭제"를 누르세요.</td></tr>
-<tr><td>휴대폰에서 뽑은 기록이 컴퓨터에 없어요</td><td>기록은 기기마다, 브라우저마다 따로 남아요. 다른 기기로 옮겨지지 않아요.</td></tr>
-<tr><td>시크릿 창에서 기록이 사라졌어요</td><td>시크릿 창은 닫을 때 저장 공간을 비워요. 남겨 둘 번호는 따로 적어 두세요.</td></tr>
-<tr><td>효과음을 켰는데 소리가 안 나요</td><td>휴대폰 무음 모드나 볼륨을 확인하세요. 일부 휴대폰 브라우저는 무음 스위치가 켜져 있으면 웹 소리를 내지 않아요.</td></tr>
-<tr><td>버튼을 눌러도 반응이 없어요</td><td>공이 나오는 중에는 버튼이 잠겨요. 보너스 번호까지 나온 뒤 다시 누르세요.</td></tr></tbody></table>
-
-<h2 id="자주-묻는-질문">자주 묻는 질문</h2>
-<div class="tn-qa">
-  <details open=""><summary>이 번호로 사면 당첨 가능성이 올라가나요?</summary><p>올라가지 않아요. 직접 고른 번호, 자동으로 받은 번호, 여기서 뽑은 번호 모두 1등 확률이 8,145,060분의 1로 같아요.</p></details>
-  <details><summary>같은 번호 조합이 또 나올 수 있나요?</summary><p>나올 수 있어요. 매번 새로 뽑아서 이전 결과를 피하지 않아요. 다만 8백만 가지가 넘어서 같은 6개가 다시 나올 일은 거의 없어요.</p></details>
-  <details><summary>몇 게임치를 한꺼번에 뽑을 수 있나요?</summary><p>한 번에 한 게임씩 뽑아요. 다섯 번 누르면 기록에 다섯 게임이 모여요.</p></details>
-  <details><summary>판매점 자동 번호와 무엇이 다른가요?</summary><p>둘 다 무작위라 확률은 같아요. 여기서는 뽑은 번호를 미리 보고 마음에 드는 것만 골라 수동으로 적을 수 있다는 점만 달라요.</p></details>
-  <details><summary>뽑은 번호가 서버에 남나요?</summary><p>남지 않아요. 최근 5회 기록은 이 브라우저 안에만 저장돼요.</p></details>
-</div>
+<h2 id="45개-중-6개를-맞힐-확률">45개 중 6개를 맞힐 확률</h2>
+<p>경우의 수는 8,145,060가지이고, 어떤 6개든 1등이 될 확률이 같아요. 1, 2, 3, 4, 5, 6도 마찬가지고, 여기서 뽑은 번호가 더 유리하지도 않아요. 지난 회차를 분석하는 기능도 없어요.</p>
+<table><tbody><tr><th>등수</th><th>조건</th><th>한 게임 확률</th></tr>
+<tr><td>1등</td><td>6개 모두</td><td>8,145,060분의 1</td></tr>
+<tr><td>2등</td><td>5개와 보너스</td><td>1,357,510분의 1</td></tr>
+<tr><td>3등</td><td>5개</td><td>약 35,724분의 1</td></tr>
+<tr><td>4등</td><td>4개</td><td>약 733분의 1</td></tr>
+<tr><td>5등</td><td>3개</td><td>약 45분의 1</td></tr></tbody></table>
+<p>다만 1등 당첨금은 같은 회차 1등끼리 나눠요. 생일에서 고른 번호는 1~31에 몰려 겹치기 쉬운데, 무작위 번호는 그런 쏠림이 없어요. 뽑은 번호는 "이전 생성 기록"에 최근 5개까지 쌓이고, 이 브라우저에만 남아서 다른 기기에는 없어요. 지우려면 "기록 삭제"를 눌러요. 이름이나 숫자 중에서 뽑으려면 <a href="/tools/life/roulette">룰렛</a>이 맞아요.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="다른 생활 도구"><h2>다른 생활 도구</h2><a href="/tools/life/roulette">룰렛</a><a href="/tools/life/dice-roller">주사위</a><a href="/tools/life/coin-flip">동전 던지기</a><a href="/tools/life/typing-test">타자 연습</a><a href="/tools/life/reaction-test">반응 속도 테스트</a><a href="/tools/life/speech-to-text">음성을 텍스트로</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>광고</span><div></div></div></aside>
       </div>

@@ -1,0 +1,12 @@
+<!-- lede: Escape or unescape text for JSON, JavaScript, HTML and URL rules. -->
+<p>A raw quote or line break inside a string in code ends the string early. This tool replaces such characters following the rules of the format you choose, and with Live on it updates as you type. Everything runs in the page.</p>
+<p>The input is <code>It's "ok"</code> followed by one Enter.</p>
+<table>
+<tr><th>Format</th><th>Result</th></tr>
+<tr><td>JSON</td><td><code>It's \"ok\"\n</code></td></tr>
+<tr><td>JavaScript</td><td><code>It\'s \"ok\"\n</code></td></tr>
+<tr><td>HTML</td><td><code>It&amp;#039;s &amp;quot;ok&amp;quot;</code> (line break kept)</td></tr>
+<tr><td>URL</td><td><code>It's%20%22ok%22%0A</code></td></tr>
+</table>
+<p>JSON strings only use double quotes, so the apostrophe is left alone. Korean characters change only in URL mode, to UTF-8 bytes such as <code>%EA%B0%80</code>. Pick the format by where the text will land: a JSON value needs JSON, a search term after <code>?q=</code> needs URL. If contexts nest, such as JSON inside a URL parameter, escape the inner one first.</p>
+<p>When unescaping as JavaScript, <code>C:\new</code> with single backslashes is treated as original text, so <code>\n</code> becomes a line break. <code>\u{1F600}</code> and <code>\x41</code> are JavaScript syntax and will not decode as JSON. In URL mode only <code>%20</code> is a space, not <code>+</code>. HTML escaping is safe for body text and attribute values, but not inside a <code>&lt;script&gt;</code> block. There is no SQL mode; use parameter binding.</p>

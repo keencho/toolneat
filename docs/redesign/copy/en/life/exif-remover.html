@@ -1,0 +1,14 @@
+<!-- lede: See the location and camera details hidden in a JPG, then download a copy with them removed. -->
+<p>Photo files carry EXIF data: the coordinates where it was taken, the time and the phone model. Open a JPG and the tool lists that data in a table, then lets you download a copy without it, named <code>originalname_no_exif.jpg</code>. Reading and stripping both happen in this page. Only the piexifjs library is fetched from jsDelivr, and the photo is never uploaded.</p>
+<p>A phone photo taken with location on commonly shows items like these. The values are examples.</p>
+<table>
+<tr><th>Row in the table</th><th>Example value</th></tr>
+<tr><td>GPS location</td><td><code>37.566535, 126.977969</code> (paste into a map app to see the spot)</td></tr>
+<tr><td>GPS altitude</td><td><code>38.2m</code></td></tr>
+<tr><td>Date taken</td><td><code>2026:11:29 14:05:31</code></td></tr>
+<tr><td>Shutter speed, aperture</td><td><code>1/120s</code>, <code>f/1.8</code></td></tr>
+</table>
+<p>If no EXIF data is found, there is nothing to remove. Screenshots and messenger photos usually have none.</p>
+<h2>What changes after removal</h2>
+<p>Only the EXIF segment is cut out of the JPG. The image data is not recompressed, so quality stays identical, and the original file is untouched because you get a new copy. The rotation flag of a portrait photo is also EXIF, so it goes too and the copy can show up sideways. Fix that by saving it rotated with the <a href="/en/tools/life/image-rotate">Image Rotate</a> tool.</p>
+<p>Only EXIF is removed, so XMP or IPTC data added by editing software can remain. You cannot pick items, and one photo is handled at a time. Only JPG and JPEG files are accepted, so convert an iPhone HEIC photo first. Many social sites strip EXIF from photos others download, but an email attachment or an original-file send carries it along.</p>

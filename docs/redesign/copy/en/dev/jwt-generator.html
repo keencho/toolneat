@@ -1,0 +1,6 @@
+<!-- lede: Sign a test JWT with HS256, HS384 or HS512 from your own claims and secret. -->
+<p>The tool writes the header and payload as Base64URL and signs them with HMAC through the browser's Web Crypto API, so your secret and claims never leave the page.</p>
+<p>In Form mode, enter <code>42</code> as sub, set the expiry to 30 minutes, and use + Add Claim for <code>level</code> / <code>3</code>. The payload comes out as <code>{"sub":"42","iat":1795000000,"exp":1795001800,"level":3}</code>. The iat is the second you pressed Generate JWT, and exp is that plus 1,800 seconds. The sub, iss and aud boxes always produce strings, while an added claim value is parsed as JSON when it can be, so <code>3</code> becomes a number and <code>true</code> a boolean.</p>
+<h2>Expired tokens and array audiences</h2>
+<p>Form mode only sets an exp in the future. For an already expired token, or <code>"aud": ["web","app"]</code>, switch to JSON mode and write the claims yourself. The header is fixed to your algorithm and <code>typ: JWT</code>, so there is no kid.</p>
+<p>Generate Random draws 32 bytes and shows them as 64 hex characters. The signature uses that string as UTF-8 text, so a server that decodes the key from hex will compute a different signature. If signing fails, check that the page is open over https. Only HS256, HS384 and HS512 are supported, not RS256.</p>

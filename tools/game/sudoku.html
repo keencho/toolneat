@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -109,7 +109,7 @@
       color: var(--sd-muted);
     }
     .sd-info b { color: var(--sd-btn-text); font-variant-numeric: tabular-nums; }
-    .sd-msg { min-height: 18px; font-size: 13px; color: var(--sd-muted); margin-bottom: 4px; }
+    .sd-msg { height: 18px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; color: var(--sd-muted); margin-bottom: 4px; }
     .sd-boardwrap { position: relative; }
     .sd-board {
       container-type: inline-size;
@@ -315,71 +315,37 @@
       <section class="tn-embed" id="embed-share">
         <h2>내 블로그에 스도쿠 넣기</h2>
         <p class="tn-hint">코드를 복사해 글쓰기 화면의 HTML 모드에 붙여 넣으면 글 안에서 바로 할 수 있습니다. 티스토리, 워드프레스, 개인 홈페이지에서 됩니다. 네이버 블로그는 외부 게임을 막아서 링크만 남습니다.</p>
-        <textarea id="embed-code" class="tn-area" readonly="" rows="4" aria-label="퍼가기 코드">&lt;iframe src="https://toolneat.com/embed/sudoku" data-toolneat="sudoku" width="100%" height="1030" style="max-width:800px;border:0;border-radius:12px;display:block" loading="lazy" title="스도쿠 게임"&gt;&lt;/iframe&gt;
-&lt;p style="font-size:13px;margin-top:6px"&gt;&lt;a href="https://toolneat.com/tools/game/sudoku"&gt;무료 온라인 스도쿠&lt;/a&gt; · Toolneat&lt;/p&gt;
-&lt;script&gt;addEventListener("message",function(e){var d=e.data;if(e.origin!=="https://toolneat.com"||!d||!d.toolneatEmbed)return;document.querySelectorAll('iframe[data-toolneat="'+d.toolneatEmbed+'"]').forEach(function(f){if(f.contentWindow===e.source)f.style.height=d.height+"px"})});&lt;/script&gt;</textarea>
-        <button type="button" class="tn-btn" data-copy="#embed-code"><svg class="tn-check" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 7.5 2.5 2.5L11 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="tn-label">코드 복사</span></button>
+        <textarea id="embed-code" class="tn-area" readonly rows="4" aria-label="퍼가기 코드">&lt;iframe src=&quot;https://toolneat.com/embed/sudoku&quot; data-toolneat=&quot;sudoku&quot; width=&quot;100%&quot; height=&quot;1030&quot; style=&quot;max-width:800px;border:0;border-radius:12px;display:block&quot; loading=&quot;lazy&quot; title=&quot;스도쿠 게임&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin-top:6px&quot;&gt;&lt;a href=&quot;https://toolneat.com/tools/game/sudoku&quot;&gt;무료 온라인 스도쿠&lt;/a&gt; · Toolneat&lt;/p&gt;
+&lt;script&gt;addEventListener(&quot;message&quot;,function(e){var d=e.data;if(e.origin!==&quot;https://toolneat.com&quot;||!d||!d.toolneatEmbed)return;document.querySelectorAll('iframe[data-toolneat=&quot;'+d.toolneatEmbed+'&quot;]').forEach(function(f){if(f.contentWindow===e.source)f.style.height=d.height+&quot;px&quot;})});&lt;/script&gt;</textarea>
+        <button type="button" class="tn-btn" data-copy="#embed-code"><svg class="tn-check" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 7.5 2.5 2.5L11 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tn-label">코드 복사</span></button>
       </section>
       <!-- embed-share:end -->
 
       </div>
-      <nav class="tn-tocline" aria-label="이 페이지에서"><span>이 페이지에서</span><a href="#난이도마다-비우는-칸-수">난이도마다 비우는 칸 수</a><a href="#한-칸씩-좁혀-가는-풀이-예">한 칸씩 좁혀 가는 풀이 예</a><a href="#메모-힌트-되돌리기-쓰는-법">메모, 힌트, 되돌리기 쓰는 법</a><a href="#빨간-숫자와-실수-칸">빨간 숫자와 실수 칸</a><a href="#자주-묻는-질문">자주 묻는 질문</a></nav>
+      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">toolneat에서 만들고 직접 확인했어요. 마지막 확인 2026년 11월 29일</p>
-        <p>9×9 판의 빈칸에 숫자를 넣는 퍼즐이에요. 어느 가로줄, 세로줄, 굵은 선 안 3×3 박스를 보더라도 1부터 9가 한 번씩만 들어가야 해요.</p>
-<p>퍼즐은 새 게임을 누를 때마다 이 페이지 안에서 새로 만들어요. 칸을 하나 비울 때마다 답이 하나뿐인지 확인하기 때문에, 찍지 않고 논리만으로 풀 수 있는 판이 나와요.</p>
+        <p>9×9 판의 빈칸에 숫자를 넣는 퍼즐이에요. 어느 가로줄, 세로줄, 굵은 선 안 3×3 박스를 보더라도 1부터 9가 한 번씩만 들어가야 해요. 새 게임을 누를 때마다 이 페이지 안에서 퍼즐을 새로 만들고, 칸을 비울 때마다 답이 하나뿐인지 확인하기 때문에 찍지 않고 논리만으로 풀 수 있어요.</p>
 
-<h2 id="난이도마다-비우는-칸-수">난이도마다 비우는 칸 수</h2>
+<h2 id="난이도와-풀이-한-칸">난이도와 풀이 한 칸</h2>
 <table>
 <tbody><tr><th>난이도</th><th>비우려는 칸</th><th>처음 주어지는 숫자</th></tr>
 <tr><td>쉬움</td><td>36칸</td><td>45개 안팎</td></tr>
 <tr><td>보통</td><td>46칸</td><td>35개 안팎</td></tr>
 <tr><td>어려움</td><td>54칸</td><td>27개 안팎</td></tr>
 </tbody></table>
-<p>판을 만들 때 약 0.9초 안에 목표만큼 비우지 못하면, 그때까지 가장 많이 비운 판을 내놓아요. 그래서 어려움은 주어진 숫자가 표보다 몇 개 많을 때가 있어요. 만드는 동안에는 판 위에 퍼즐을 만드는 중이라는 문구가 잠깐 떠요.</p>
-<p>처음 열면 쉬움으로 시작해요. 진행 중에 다른 난이도나 새 게임을 누르면 판이 사라진다는 안내가 뜨고, 3.5초 안에 한 번 더 눌러야 바뀌어요.</p>
+<p>만들 때 약 0.9초 안에 목표만큼 못 비우면 그때까지 가장 많이 비운 판을 내놓아서, 어려움은 주어진 숫자가 표보다 몇 개 많을 수 있어요. 진행 중에 난이도나 새 게임을 누르면 판이 사라진다는 안내가 뜨고 3.5초 안에 한 번 더 눌러야 바뀌어요.</p>
+<p>한 빈칸의 가로줄에 1, 3, 5, 8이 있고 세로줄에 2, 6, 9가 있고 박스에 4가 있다면, 가로줄에서 2, 4, 6, 7, 9가 남고 세로줄에서 4, 7이 남고 박스에서 7이 남아요. 후보가 7 하나라서 그 칸은 7이에요. 반대로 박스 하나에서 "5가 들어갈 칸이 어디인가"를 따져 남은 칸이 하나면 거기가 5예요. 쉬움은 이 두 방법으로 거의 풀려요.</p>
 
-<h2 id="한-칸씩-좁혀-가는-풀이-예">한 칸씩 좁혀 가는 풀이 예</h2>
-<p>어떤 빈칸에 들어갈 수 있는 숫자를 줄, 열, 박스에서 지워 가면 답이 하나만 남는 칸이 생겨요. 예를 들어 볼게요.</p>
-<table>
-<tbody><tr><th>살펴본 곳</th><th>이미 있는 숫자</th><th>남은 후보</th></tr>
-<tr><td>같은 가로줄</td><td>1, 3, 5, 8</td><td>2, 4, 6, 7, 9</td></tr>
-<tr><td>같은 세로줄</td><td>2, 6, 9</td><td>4, 7</td></tr>
-<tr><td>같은 3×3 박스</td><td>4</td><td>7</td></tr>
-</tbody></table>
-<p>후보가 7 하나만 남았으니 그 칸은 7이에요. 반대로 박스 하나를 정해 놓고 "이 박스에서 5가 들어갈 수 있는 칸이 어디인가"를 따지는 방법도 있어요. 남은 칸이 하나면 거기가 5예요. 쉬움은 이 두 가지로 거의 다 풀려요.</p>
+<h2 id="메모-힌트-되돌리기">메모, 힌트, 되돌리기</h2>
+<p>1~9 키나 숫자판으로 넣고, Backspace, Delete, 0이나 지우기로 비워요. 메모 모드(N 키)에서는 숫자가 칸 안에 작게 적히고 같은 숫자를 다시 누르면 빠져요. 진짜 숫자를 넣으면 같은 줄, 열, 박스의 메모에서 그 숫자가 저절로 지워져요. 되돌리기는 Ctrl+Z로도 되고 최근 300단계까지 기억해요. 숫자판 버튼 아래 작은 수는 그 숫자가 몇 개 더 들어가야 하는지이고, 아홉 개를 다 놓으면 버튼이 꺼져요.</p>
+<p>힌트는 선택한 칸이 비었거나 틀렸으면 그 칸에, 아니면 아직 맞지 않은 칸 중 아무 데나 정답을 넣고 그 숫자는 고정돼요. 직접 넣은 숫자는 파란색이고 같은 줄, 열, 박스에 같은 숫자가 있으면 빨간색이 돼요. 빨간색은 겹친다는 뜻일 뿐이라 겹치지 않아도 정답과 다르면 파란색 그대로예요. 다 채웠는데 완성이 안 뜨면 그런 칸이 있다는 뜻이에요. 실수는 정답과 다른 숫자를 넣을 때마다 1씩 오르고 게임이 끝나지는 않아요.</p>
 
-<h2 id="메모-힌트-되돌리기-쓰는-법">메모, 힌트, 되돌리기 쓰는 법</h2>
-<table>
-<tbody><tr><th>기능</th><th>버튼</th><th>키보드</th></tr>
-<tr><td>숫자 넣기</td><td>아래 숫자판 1~9</td><td>1~9</td></tr>
-<tr><td>칸 비우기</td><td>지우기</td><td>Backspace, Delete, 0</td></tr>
-<tr><td>메모 모드 켜고 끄기</td><td>메모</td><td>N</td></tr>
-<tr><td>한 단계 되돌리기</td><td>되돌리기</td><td>Ctrl+Z</td></tr>
-<tr><td>선택 칸 옮기기</td><td>칸 누르기</td><td>방향키</td></tr>
-</tbody></table>
-<p>메모 모드에서는 숫자가 칸 안에 작게 적히고, 같은 숫자를 다시 누르면 빠져요. 칸에 진짜 숫자를 넣으면 같은 줄, 열, 박스의 메모에서 그 숫자가 저절로 지워져요. 이미 넣은 숫자를 한 번 더 누르면 그 칸이 비워져요.</p>
-<p>힌트는 선택한 칸이 비었거나 틀렸으면 그 칸에, 아니면 아직 맞지 않은 칸 중 아무 데나 정답을 넣어요. 힌트로 넣은 숫자는 처음부터 주어진 숫자처럼 고정돼요. 숫자판 버튼 아래 작은 수는 그 숫자가 판에 몇 개 더 들어가야 하는지예요. 아홉 개를 다 놓으면 버튼이 꺼져요.</p>
-<p>칸을 고르면 그 칸이 속한 줄, 열, 박스가 옅게 칠해지고, 판에 있는 같은 숫자도 함께 눈에 띄게 표시돼요. 어느 숫자가 어디까지 채워졌는지 한눈에 볼 때 써요. 되돌리기는 최근 300단계까지 기억해요.</p>
-
-<h2 id="빨간-숫자와-실수-칸">빨간 숫자와 실수 칸</h2>
-<p>직접 넣은 숫자는 파란색이에요. 같은 줄, 열, 박스에 같은 숫자가 이미 있으면 빨간색으로 바뀌어요. 빨간색은 겹친다는 뜻일 뿐이라, 겹치지 않아도 정답과 다른 숫자는 파란색 그대로예요.</p>
-<p>실수 칸은 정답과 다른 숫자를 넣을 때마다 1씩 올라요. 실수가 몇 번이든 게임이 끝나지는 않아요. 되돌리기로 숫자를 빼도 실수 수는 줄지 않아요.</p>
-<table>
-<tbody><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td>숫자가 안 들어가요</td><td>처음 주어진 숫자와 힌트로 넣은 숫자는 바꿀 수 없어요. 먼저 빈칸을 눌러 고르세요.</td></tr>
-<tr><td>메모만 적히고 숫자가 안 들어가요</td><td>메모 모드가 켜져 있어요. 메모 버튼이나 N으로 끄세요.</td></tr>
-<tr><td>다 채웠는데 완성이 안 떠요</td><td>빨간색은 없어도 정답과 다른 칸이 있어요. 힌트를 쓰면 틀린 칸 하나에 정답이 들어가요.</td></tr>
-<tr><td>숫자판 버튼이 눌리지 않아요</td><td>그 숫자는 판에 이미 아홉 개 있어요. 어딘가 하나가 틀렸을 수 있어요.</td></tr>
-</tbody></table>
-
-<h2 id="자주-묻는-질문">자주 묻는 질문</h2>
+<h2 id="저장과-기록">저장과 기록</h2>
 <div class="tn-qa">
-  <details open=""><summary>하던 판이 저장되나요?</summary><p>저장돼요. 숫자를 넣을 때마다, 그리고 10초마다 판, 메모, 시간, 실수, 힌트 수가 localStorage의 <code>toolneat-sudoku-save</code>에 남아요. 창을 닫았다 열어도 이어서 풀 수 있어요.</p></details>
-  <details><summary>최고 기록은 어떻게 정해지나요?</summary><p>난이도별로 가장 짧은 완성 시간만 <code>toolneat-sudoku-best</code>에 남아요. 실수나 힌트 수는 기록에 반영되지 않아요.</p></details>
-  <details><summary>다른 탭을 보는 동안에도 시간이 가나요?</summary><p>가지 않아요. 페이지가 화면에서 가려지면 시계가 멈췄다가 돌아오면 다시 흘러요.</p></details>
-  <details><summary>숫자를 쓰는 다른 퍼즐도 있나요?</summary><p>숫자 단서로 지뢰 자리를 찾는 <a href="/tools/game/minesweeper">지뢰찾기</a>가 있어요.</p></details>
+  <details open=""><summary>하던 판이 저장되나요?</summary><p>저장돼요. 숫자를 넣을 때마다, 그리고 10초마다 판, 메모, 시간, 실수, 힌트 수가 localStorage의 <code>toolneat-sudoku-save</code>에 남아서 창을 닫았다 열어도 이어서 풀 수 있어요.</p></details>
+  <details><summary>최고 기록은 어떻게 정해지나요?</summary><p>난이도별로 가장 짧은 완성 시간만 <code>toolneat-sudoku-best</code>에 남아요. 실수나 힌트 수는 반영되지 않아요. 다른 탭을 보는 동안에는 시계가 멈춰요.</p></details>
 </div>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="다른 게임"><h2>다른 게임</h2><a href="/tools/game/solitaire">솔리테어</a><a href="/tools/game/gomoku">오목</a><a href="/tools/game/block-puzzle">블록 퍼즐</a><a href="/tools/game/2048">2048</a><a href="/tools/game/minesweeper">지뢰찾기</a><a href="/tools/game/snake">스네이크</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>광고</span><div></div></div></aside>
@@ -446,7 +412,7 @@
   <script>
     (function () {
         'use strict';
-        var T = {"generating":"퍼즐을 만드는 중입니다...","again":"진행 중인 판이 사라집니다. 한 번 더 누르면 새 게임을 시작합니다.","mistakes":"실수","hints":"힌트","best":"최고 기록","newBest":"최고 기록을 세웠습니다","diffName":{"easy":"쉬움","medium":"보통","hard":"어려움"}};
+        var T = {"generating":"퍼즐을 만드는 중이에요","again":"한 번 더 누르면 새 판 (지금 판은 사라져요)","mistakes":"실수","hints":"힌트","best":"최고 기록","newBest":"최고 기록을 세웠습니다","diffName":{"easy":"쉬움","medium":"보통","hard":"어려움"}};
     
         /* logic:start */
         var ROW = [], COL = [], BOX = [], PEERS = [];

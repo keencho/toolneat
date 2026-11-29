@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Image to PDF - Toolneat</title>
   <meta name="description" content="Free online tool to convert images to PDF. Supports PNG, JPG, WEBP. Reorder images easily. All processing in browser for privacy.">
@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -106,7 +106,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/pdf">PDF tools</a></nav>
         <h1>Image to PDF</h1>
-        <p class="tn-lede">Convert multiple images into a single PDF file.</p>
+        <p class="tn-lede">Put photos and images into one PDF, one image per page, in the order you choose.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -152,49 +152,21 @@
         </div>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="what-is-image-to-pdf">What is Image to PDF?</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <p class="text-gray-600 dark:text-gray-400 mb-4">Image to PDF lets you combine multiple photos or scanned images into a single, well-organized PDF document. Upload your images, drag them into the order you want, choose a page size, and generate the PDF with one click. No software installation required -- everything runs directly in your browser, and your files are never sent to an external server.</p>
+        <p>Add your images, drag them into order, and click "Create PDF". Each image becomes one page. The conversion runs in your browser with pdf-lib from a CDN, and no image is uploaded. The result is always called <code>images.pdf</code>.</p>
+<p>Take a 4000 x 3000 px landscape photo from a phone. The page size you pick decides how it lands:</p>
+<table>
+<tbody><tr><th>Page Size</th><th>Page</th><th>How the photo sits</th></tr>
+<tr><td>Fit to Image (default)</td><td>4000 x 3000 pt</td><td>Fills the page, no margins</td></tr>
+<tr><td>A4</td><td>595 x 842 pt, portrait</td><td>Scaled to 595 x 446 pt with space above and below</td></tr>
+<tr><td>Letter</td><td>612 x 792 pt, portrait</td><td>Scaled to 612 x 459 pt with space above and below</td></tr>
+</tbody></table>
+<p>Fit to Image counts one pixel as one point. That is fine on screen but huge on paper, so pick A4 or Letter if you plan to print.</p>
 
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-        <h3 class="text-lg font-semibold mt-6 mb-3">Privacy Note</h3>
-          <p>Image to PDF processes everything inside the browser, so the original PDF never reaches a remote server. This makes it a safer choice when handling sensitive documents.</p>
-          </div>
-      </section>
-        <section class="tn-sec">
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          
-          <h3 class="text-lg font-semibold mt-6 mb-3">Image to PDF Conversion Use Cases</h3>
-          <p>Image-to-PDF conversion serves many practical purposes. Combining scanned receipts or documents into one PDF simplifies management. Bundling portfolio images into a PDF creates a single-file package for interviews or presentations.</p><p>Multiple uploaded images are placed on separate pages, following upload order. High-resolution images remain sharp in PDF and maintain print quality. If the resulting file is too large, use the PDF compression tool to optimize. Photo albums, design mockups, and educational materials organized as PDFs ensure consistent viewing across all devices and platforms.</p>
-
-          
-          
-
-          
-          
-        </div>
-      </section>
-      
-        <nav class="tn-more" aria-label="Related tools"><h2>Related tools</h2><a href="/en/tools/pdf/delete-pdf">Delete PDF Pages</a><a href="/en/tools/pdf/watermark-pdf">PDF Watermark</a><a href="/en/tools/pdf/rotate-pdf">Rotate PDF Pages</a></nav>
-        <nav class="tn-more" aria-label="Related reading"><h2>Related reading</h2><a href="/en/blog/image-compress-guide">How to Compress Images: Reduce File Size Without Quality Loss</a></nav>
+<h2 id="file-type-changes-the-size">File type changes the size</h2>
+<p>JPG files are embedded untouched, so ten 3 MB photos give a PDF of about 30 MB. To meet a size limit, shrink the photos first with <a href="/en/tools/life/image-compressor">Image Compressor</a>. PNG files are decoded and repacked with lossless compression, which keeps screenshots crisp but makes photos saved as PNG much larger.</p>
+<p>WEBP and GIF cannot go into a PDF directly, so the page converts them to PNG, and a photo can grow several times over. Convert them to JPG first. Phone photos that store a rotation flag are turned upright automatically; if one still looks sideways, fix the finished PDF with <a href="/en/tools/pdf/rotate-pdf">Rotate PDF Pages</a>.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More pdf tools"><h2>More pdf tools</h2><a href="/en/tools/pdf/rotate-pdf">Rotate PDF Pages</a><a href="/en/tools/pdf/watermark-pdf">PDF Watermark</a><a href="/en/tools/pdf/delete-pdf">Delete PDF Pages</a><a href="/en/tools/pdf/reorder-pdf">Reorder PDF Pages</a><a href="/en/tools/pdf/merge-pdf">Merge PDF</a><a href="/en/tools/pdf/split-pdf">Split PDF</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

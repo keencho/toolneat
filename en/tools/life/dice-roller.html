@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dice Roller - Toolneat</title>
   <meta name="description" content="Roll virtual dice online. Supports D4, D6, D8, D10, D12, D20, and D100 (percentile) dice. Roll multiple dice simultaneously and calculate totals. Perfect for TRPG games like Dungeons &amp; Dragons, Call of Cthulhu, and board games.">
@@ -30,7 +30,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
 
   <!-- JS -->
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
@@ -474,6 +474,29 @@
         padding: 20px 15px;
       }
     }
+  /* 단색·무그림자 덮어쓰기 */
+    .dice-scene{background:var(--tn-sunk);border:1px solid var(--tn-line);border-radius:6px}
+    .dark .dice-scene{background:var(--tn-sunk)}
+    .dice-scene::before{display:none}
+    .dice-d6{background:#fff;border:1px solid #b8b8b2;border-radius:10px;box-shadow:none}
+    .dice-d6 .dot{background:#1b1c1f;box-shadow:none}
+    .dice-poly .dice-bg{box-shadow:none}
+    .dice-poly .dice-shape{text-shadow:none}
+    .dice-poly .dice-bg::after{display:none}
+    .dice-d4 .dice-bg{background:#dc2626}
+    .dice-d8 .dice-bg{background:#16a34a}
+    .dice-d10 .dice-bg{background:#d9480f}
+    .dice-d12 .dice-bg{background:#9333ea}
+    .dice-d20 .dice-bg{background:#f59e0b}
+    .result-display{background:#d9480f;color:#fff;border-radius:6px;box-shadow:none;padding:20px 24px}
+    .selector-btn{border-width:1px;border-radius:6px;min-height:40px;padding:8px 18px}
+    .selector-btn:hover{background:var(--tn-sunk)}
+    .dark .selector-btn:hover{background:var(--tn-sunk)}
+    .selector-btn.active,.dark .selector-btn.active{background:#d9480f;border-color:#d9480f;color:#fff}
+    .btn-roll{background:#d9480f;border-radius:6px;min-height:48px}
+    .btn-roll:hover:not(:disabled){transform:none;box-shadow:none;filter:brightness(1.08)}
+    .history-item{border-radius:6px}
+    .history-sum{border-radius:6px}
   </style>
 <script type="application/ld+json">
 {
@@ -554,7 +577,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/life">Life tools</a></nav>
         <h1>Dice Roller</h1>
-        <p class="tn-lede">Roll virtual dice for games and decisions. Various dice types available.</p>
+        <p class="tn-lede">Choose how many dice and which type, roll them, and see each face and the total.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -645,42 +668,20 @@
         </div>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="what-is-a-dice-roller">What is a Dice Roller?</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <p>A dice roller is an online tool that lets you roll various types of virtual dice. Whether you are playing board games, TRPG (tabletop role-playing games), or just need a fair random result for everyday decisions, you can get instant results without physical dice.</p>
-          <p class="mt-3">The tool features 3D rolling animations for a realistic experience and supports dice types from D4 to D20, with the ability to roll up to 6 dice simultaneously.</p>
-
-          
-
-          
-
-          
-          
-
-          
-          
-
-          
-          
-        
-          <h3 class="text-lg font-semibold mt-6 mb-3">Under the Hood</h3>
-          <p>Dice rolling uses crypto.getRandomValues() for cryptographic randomness, producing uniform distribution from 1-6 (or custom sides). It rejects values outside the acceptable range to prevent modulo bias. CSS 3D transforms animate dice rotation, and multiple dice can be rolled simultaneously with totals displayed.</p>
-
-          
-          
-          
-        
-          
-          
-</div>
-      </section>
-      
-        <span class="tn-more" hidden=""></span>
+        <p>Roll the dice you would use in board games or tabletop RPGs on screen. The types are D4, D6, D8, D10, D12 and D20, and you can roll up to 6 at once. Values come from the browser's <code>Math.random()</code> inside this page.</p>
+<p>Roll three D6 and this is what you see:</p>
+<table>
+<tbody><tr><th>On screen</th><th>Example</th><th>Meaning</th></tr>
+<tr><td>Dice faces</td><td>4 dots, 2 dots, 5 dots</td><td>Each die</td></tr>
+<tr><td>Big number and brackets</td><td><code>11</code> <code>(4 + 2 + 5)</code></td><td>Total and how it adds up</td></tr>
+<tr><td>Roll History line</td><td><code>3D6  4, 2, 5  = 11</code></td><td>Count and type, faces, total</td></tr>
+</tbody></table>
+<p>3D6 is tabletop notation for three six-sided dice. Roll History keeps the latest 10 rolls, newest first, and Clear History empties it. It is stored per browser.</p>
+<h2 id="why-the-middle-totals-come-up-more">Why the middle totals come up more</h2>
+<p>A single die gives every face the same chance. Totals of several dice do not. On 2D6 a 7 can be made 6 ways out of 36 (about 16.7%), while 2 and 12 are 1 in 36 each (about 2.8%). On 3D6, 10 and 11 are the most common at 27 in 216 each (12.5%), and 3 and 18 are 1 in 216. For a swingy result, one D20 is the better choice.</p>
+<p>A repeated face is not a fault, because each die is drawn independently. Only one dice type rolls at a time, so roll twice and add the totals to mix types. The random numbers are for play, not for a draw that needs proof. For a choice between two, the <a href="/en/tools/life/coin-flip">Coin Flip</a> is quicker.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More life tools"><h2>More life tools</h2><a href="/en/tools/life/coin-flip">Coin Flip</a><a href="/en/tools/life/typing-test">Typing Test</a><a href="/en/tools/life/reaction-test">Reaction Test</a><a href="/en/tools/life/speech-to-text">Speech to Text</a><a href="/en/tools/life/text-to-speech">Text to Speech</a><a href="/en/tools/life/image-crop">Image Crop</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

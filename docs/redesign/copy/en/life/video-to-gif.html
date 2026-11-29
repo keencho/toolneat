@@ -1,0 +1,11 @@
+<!-- lede: Pick a stretch of up to 30 seconds from a video and turn it into a looping GIF. -->
+<p>Upload a video, choose a start and an end, and the tool captures that stretch frame by frame and packs the frames into one GIF. The video is not uploaded and is processed on this page. Only the gif.js library is fetched from the jsDelivr CDN.</p>
+<p>Say you convert 12.0 to 15.0 seconds of a 1280x720 phone video with the defaults, 480px width and 10 FPS. The width is 480 and the height follows the original ratio, 270. The frame count is the length times FPS, 3 seconds x 10 = 30 frames, each shown for 100ms. When it finishes you get a preview, the file size in MB, and Download GIF saves <code>video.gif</code>.</p>
+<h2>FPS and width drive the file size</h2>
+<p>A GIF stores a whole picture per frame, so it is much larger than a video of the same length.</p>
+<table><tr><th>Length</th><th>FPS</th><th>Width (16:9 source)</th><th>Frames</th><th>Pixels per frame</th></tr>
+<tr><td>3 s</td><td>5</td><td>320 x 180</td><td>15</td><td>57,600</td></tr>
+<tr><td>3 s</td><td>10</td><td>480 x 270</td><td>30</td><td>129,600</td></tr>
+<tr><td>5 s</td><td>24</td><td>Original 1920 x 1080</td><td>120</td><td>2,073,600</td></tr></table>
+<p>The last row has 8 times the frames of the first. For chat, try 480px at 10 FPS first, then lower the settings if the result is big.</p>
+<p>Videos can be up to 100MB and the GIF up to 30 seconds. A GIF holds only 256 colors per frame and has no sound. "Library loading failed" means a work network or ad blocker is blocking jsdelivr.net. If an iPhone HEVC video will not open, convert it to MP4 (H.264) first.</p>

@@ -1,0 +1,18 @@
+<!-- lede: Enter a pattern and text to see each match, its index and capture groups, and try replacements. -->
+<p>Type a regex without slashes, put the text to test below it, and every match is listed in order. It runs on your browser's JavaScript regex engine and the text is never sent anywhere. Matches are not highlighted in the text; they appear in a list with position and group values.</p>
+<h2>The email example on first load</h2>
+<p>The page opens with the pattern <code>([a-z]+)@([a-z]+)\.([a-z]{2,})</code>, two lines of English text, and only the g flag on.</p>
+<table>
+<tr><th>#</th><th>Match</th><th>index</th><th>$1, $2, $3</th></tr>
+<tr><td>1</td><td>info@example.com</td><td>14</td><td>info, example, com</td></tr>
+<tr><td>2</td><td>support@toolneat.org</td><td>34</td><td>support, toolneat, org</td></tr>
+<tr><td>3</td><td>sales@company.co</td><td>84</td><td>sales, company, co</td></tr>
+</table>
+<p>The index counts from 0 at the start of the text, and a line break counts as one character. The third match lost its .kr: the domain part <code>([a-z]+)</code> cannot hold a dot, so it stops at company. Change it to <code>([a-z.]+)</code> and co.kr is captured. A named group such as <code>(?&lt;user&gt;[a-z]+)</code> shows as <code>user:</code> in the list, and an empty group shows as (empty).</p>
+<h2>Flags and replace mode</h2>
+<p>g keeps searching to the end and i ignores case. m applies <code>^</code> and <code>$</code> per line, and s lets <code>.</code> match line breaks. u treats two-unit characters like emoji as one, so <code>\p{L}</code> works.</p>
+<p>In Replace Mode, with pattern <code>(\d{4})-(\d{2})-(\d{2})</code>, text <code>start 2026-07-02, end 2026-12-31</code> and Replace With <code>$3/$2/$1</code>, the result is <code>start 02/07/2026, end 31/12/2026</code>. Without g only the first date changes. <code>$&amp;</code> is the whole match and <code>$$</code> gives one $. The Common Patterns cards hold 15 ready patterns, including email, Korean mobile numbers, IPv4 and Hangul syllables.</p>
+<h2>When a pattern misbehaves</h2>
+<p>If a dot matches everything, write <code>\.</code> for a literal dot. If <code>&lt;.+&gt;</code> runs to the end of the sentence, use <code>&lt;.+?&gt;</code> to stop at the shortest match. A repeat inside a repeat like <code>(a+)+b</code> explodes on failure and the page stalls. Python's <code>(?P&lt;name&gt;...)</code> must be written <code>(?&lt;name&gt;...)</code> here. Patterns that match zero characters stop after 10,000 matches.</p>
+<div class="tn-qa"><details open><summary>Which language does it follow?</summary><p>Your browser's JavaScript engine. Basic syntax is close to Java, Python and PHP, but lookbehind and named group syntax differ, so test again in the target language.</p></details>
+<details open><summary>How do I match only Hangul?</summary><p>Use the Unicode range for Hangul syllables, U+AC00 to U+D7A3, written as <code>[&#92;uAC00-&#92;uD7A3]+</code>. Adding &#92;u3131-&#92;u318E inside the brackets includes single jamo as well.</p></details></div>

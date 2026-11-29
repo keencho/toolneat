@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CSS Minifier - Toolneat</title>
   <meta name="description" content="Minify or beautify CSS code online for free. Minification removes unnecessary whitespace and line breaks to reduce file size and improve website loading speed. Beautification expands compressed CSS with proper indentation for easy analysis.">
@@ -30,7 +30,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
 
   <!-- JS -->
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
@@ -152,7 +152,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/dev">Dev tools</a></nav>
         <h1>CSS Minifier</h1>
-        <p class="tn-lede">Minify or beautify your CSS code. Reduce file size for production or improve readability for development.</p>
+        <p class="tn-lede">Strip comments and spaces from CSS into one line, or expand packed CSS with indentation.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -210,44 +210,19 @@
         </div>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-
-          <h3 class="text-lg font-semibold mt-6 mb-3 pb-2 border-b border-gray-100 dark:border-gray-700">All About CSS Minification</h3>
-          <p>CSS minification is the process of stripping unnecessary characters from a stylesheet -- whitespace, line breaks, comments, and redundant semicolons -- to shrink the file size without changing how the browser interprets it. Because browsers ignore formatting entirely, a minified file renders exactly the same as its uncompressed source while requiring significantly less bandwidth to transfer. CSS beautification (or prettification) is the reverse operation: it takes a single-line, compressed block and reformats it with proper indentation and line breaks so that humans can read and edit it comfortably. The standard workflow is to develop with beautified CSS and deploy with minified CSS, giving you the best of both worlds. The practice of CSS minification dates back to the mid-2000s, when web performance emerged as a serious concern. Early tools like Yahoo's YUI Compressor and Google's Closure Stylesheets pioneered automated minification, and modern successors such as cssnano, clean-css, and esbuild have since taken over. Today most front-end build systems include CSS minification as a default step, but an online tool like this one remains invaluable when you need to quickly minify CSS without setting up a build environment, or when you want to analyze third-party stylesheets.</p>
-
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-        </div>
-      </section>
-      
-        <nav class="tn-more" aria-label="Related reading"><h2>Related reading</h2><a href="/en/blog/image-compress-guide">How to Compress Images: Reduce File Size Without Quality Loss</a></nav>
+        <p>Minify removes comments and needless whitespace to shrink a stylesheet; Beautify expands one-line CSS so it is readable. Both are regex replacements, so they are fast, and the code never leaves the page.</p>
+<p>Sample CSS loads a stylesheet with 6 comments and 11 rules. These are the stats after each button.</p>
+<table>
+<tbody><tr><th>Button</th><th>Original</th><th>Result</th><th>Saved</th></tr>
+<tr><td>Minify</td><td>1,130 bytes</td><td>742 bytes</td><td>-34%</td></tr>
+<tr><td>Beautify (2 spaces)</td><td>1,130 bytes</td><td>898 bytes</td><td>-21%</td></tr>
+</tbody></table>
+<p>Minify does about four things: removes comments, removes spaces around <code>{ } : ;</code>, removes spaces after commas, and drops the last semicolon in a block. <code>.header { margin: 0; }</code> becomes <code>.header{margin:0}</code>. It does not shorten <code>#ffffff</code> to <code>#fff</code> or merge rules; a build tool such as cssnano or esbuild does that.</p>
+<h2 id="a-selector-that-changes-meaning">A selector that changes meaning</h2>
+<p><code>.card :first-child</code> loses the space before the colon and becomes <code>.card:first-child</code>, which changes the meaning from "first child inside a card" to "a card that is a first child". Rewrite the original as <code>.card *:first-child</code> before minifying. Spaces inside quotes are collapsed too, so <code>content: "a  ;  b"</code> turns into <code>"a;b"</code>, and a <code>/*! ... */</code> license comment is removed. Spaces in <code>calc(100% - 20px)</code> are kept.</p>
+<p>Beautify minifies first and then adds line breaks, so deleted comments do not return. SCSS features such as <code>//</code> comments, variables and nesting are not CSS; compile first. To shrink markup as well, pair it with the <a href="/en/tools/dev/html-minifier">HTML minifier</a>.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More dev tools"><h2>More dev tools</h2><a href="/en/tools/dev/line-ending">Line Ending Converter</a><a href="/en/tools/dev/regex-tester">Regex Tester</a><a href="/en/tools/dev/diff-checker">Diff Checker</a><a href="/en/tools/dev/meta-tag-generator">Meta Tag Generator</a><a href="/en/tools/dev/utm-generator">UTM Link Generator</a><a href="/en/tools/dev/xml-json">XML to JSON Converter</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

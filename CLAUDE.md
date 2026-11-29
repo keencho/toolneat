@@ -1,6 +1,6 @@
 # Toolneat 도구 추가 가이드
 
-> **2026-11 리디자인 진행 중 (브랜치 `redesign`).** 디자인·배치·문구·애드센스 규칙은 [`docs/redesign/README.md`](docs/redesign/README.md) 가 기준이다. 아래 가이드의 본문 틀(작업대 + 옆 칸, 760px 설명 칸)은 시안 E 로 바뀔 예정이니, 새 페이지를 만들 때는 `docs/redesign/design.md` 와 `docs/redesign/writing.md` 를 먼저 본다. `docs/` 는 빌드 때 지워지므로 배포되지 않는다.
+> **2026-11 리디자인(시안 E) 적용 완료.** 디자인·배치·문구·애드센스·다국어 규칙은 [`docs/redesign/README.md`](docs/redesign/README.md) 가 기준이다. 새 페이지를 만들 때는 `docs/redesign/design.md`, `docs/redesign/writing.md`, 언어를 더할 때는 `docs/redesign/i18n.md` 를 먼저 본다. 설명 글은 글자 수를 맞추지 않는다 (writing.md 4번). `docs/` 는 빌드 때 지워지므로 배포되지 않는다.
 
 ## 현재 도구 수
 | 카테고리 | 수량 | 색상 |
@@ -389,7 +389,7 @@ Tailwind CSS v4의 `oklch()` 색상을 파싱 못함 → Canvas API 직접 사�
   </div>
   <div class="container-main">
     <article class="tn-doc tn-article">
-      <p>본문 내용... (~1500자 이상 권장)</p>
+      <p>본문 내용... (글자 수를 맞추지 말고 주제를 다 다룰 만큼. writing.md)</p>
       <h2>섹션 제목</h2>
       <p>섹션 내용...</p>
       <!-- 관련 도구 (⚠️ 화살표 → 사용 금지!) -->
@@ -426,7 +426,7 @@ Tailwind CSS v4의 `oklch()` 색상을 파싱 못함 → Canvas API 직접 사�
     - AdSense, meta, canonical, hreflang, OG tags
     - og:type = "article" (블로그용)
     - JSON-LD BlogPosting 스키마
-[ ] 본문 1500자 이상 작성
+[ ] 본문은 주제를 다 다룰 만큼 (글자 수 맞추기 금지, writing.md 규칙과 금지 표현 확인)
 [ ] 관련 도구 링크 추가 (→ 화살표 사용 금지!)
 [ ] /blog.html 카드 추가 (KO/EN)
 [ ] sitemap.xml 자동 생성 실행

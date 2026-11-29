@@ -29,7 +29,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
 
   <!-- JS -->
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
@@ -472,6 +472,29 @@
         padding: 20px 15px;
       }
     }
+  /* 단색·무그림자 덮어쓰기 */
+    .dice-scene{background:var(--tn-sunk);border:1px solid var(--tn-line);border-radius:6px}
+    .dark .dice-scene{background:var(--tn-sunk)}
+    .dice-scene::before{display:none}
+    .dice-d6{background:#fff;border:1px solid #b8b8b2;border-radius:10px;box-shadow:none}
+    .dice-d6 .dot{background:#1b1c1f;box-shadow:none}
+    .dice-poly .dice-bg{box-shadow:none}
+    .dice-poly .dice-shape{text-shadow:none}
+    .dice-poly .dice-bg::after{display:none}
+    .dice-d4 .dice-bg{background:#dc2626}
+    .dice-d8 .dice-bg{background:#16a34a}
+    .dice-d10 .dice-bg{background:#d9480f}
+    .dice-d12 .dice-bg{background:#9333ea}
+    .dice-d20 .dice-bg{background:#f59e0b}
+    .result-display{background:#d9480f;color:#fff;border-radius:6px;box-shadow:none;padding:20px 24px}
+    .selector-btn{border-width:1px;border-radius:6px;min-height:40px;padding:8px 18px}
+    .selector-btn:hover{background:var(--tn-sunk)}
+    .dark .selector-btn:hover{background:var(--tn-sunk)}
+    .selector-btn.active,.dark .selector-btn.active{background:#d9480f;border-color:#d9480f;color:#fff}
+    .btn-roll{background:#d9480f;border-radius:6px;min-height:48px}
+    .btn-roll:hover:not(:disabled){transform:none;box-shadow:none;filter:brightness(1.08)}
+    .history-item{border-radius:6px}
+    .history-sum{border-radius:6px}
   </style>
 <script type="application/ld+json">
 {
@@ -643,57 +666,20 @@
         </div>
       </div>
         </div></div>
-      <nav class="tn-tocline" aria-label="이 페이지에서"><span>이 페이지에서</span><a href="#3d6-한-번-굴려서-결과-읽어-보기">3D6 한 번 굴려서 결과 읽어 보기</a><a href="#면-수와-개수에-따라-달라지는-합계">면 수와 개수에 따라 달라지는 합계</a><a href="#기록과-소리가-이상할-때">기록과 소리가 이상할 때</a><a href="#자주-묻는-질문">자주 묻는 질문</a></nav>
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">toolneat에서 만들고 직접 확인했어요. 마지막 확인 2026년 11월 29일</p>
-        <p>보드게임이나 TRPG에서 쓰는 주사위를 화면에서 굴려요. 4면부터 20면까지 여섯 종류가 있고, 한 번에 6개까지 함께 굴릴 수 있어요.</p>
-<p>값은 브라우저의 <code>Math.random()</code>으로 이 페이지 안에서 뽑아요. 처음 열면 6면 주사위 2개가 골라져 있어요.</p>
-
-<h2 id="3d6-한-번-굴려서-결과-읽어-보기">3D6 한 번 굴려서 결과 읽어 보기</h2>
-<p>주사위 개수에서 3개, 종류에서 D6를 누르고 주사위 굴리기를 눌러 봐요. 0.6초쯤 물음표가 흔들리다가 눈이 나와요.</p>
+        <p>보드게임이나 TRPG에서 쓰는 주사위를 화면에서 굴려요. 4면부터 20면까지 D4, D6, D8, D10, D12, D20이 있고 한 번에 6개까지 굴려요. 값은 브라우저의 <code>Math.random()</code>으로 이 페이지 안에서 뽑아요. 처음에는 6면 2개가 골라져 있어요.</p>
+<p>개수 3개, D6로 굴리면 이렇게 보여요.</p>
 <table>
-<tbody><tr><th>화면 위치</th><th>보이는 값 (예)</th><th>뜻</th></tr>
-<tr><td>주사위 그림</td><td>점 4개, 점 2개, 점 5개</td><td>각 주사위에서 나온 눈</td></tr>
-<tr><td>큰 숫자</td><td><code>11</code></td><td>세 눈을 더한 합계</td></tr>
-<tr><td>그 아래 괄호</td><td><code>(4 + 2 + 5)</code></td><td>어떻게 더했는지</td></tr>
-<tr><td>굴림 기록 한 줄</td><td><code>3D6  4, 2, 5  = 11</code></td><td>개수와 종류, 눈, 합계</td></tr>
+<tbody><tr><th>화면</th><th>예</th><th>뜻</th></tr>
+<tr><td>주사위 그림</td><td>점 4개, 2개, 5개</td><td>각 눈</td></tr>
+<tr><td>큰 숫자와 괄호</td><td><code>11</code> <code>(4 + 2 + 5)</code></td><td>합계와 풀이</td></tr>
+<tr><td>굴림 기록</td><td><code>3D6  4, 2, 5  = 11</code></td><td>개수와 종류, 눈, 합계</td></tr>
 </tbody></table>
-<p>6면 주사위는 점으로, 나머지는 숫자로 보여 줘요. 주사위가 하나뿐이면 괄호 풀이는 나오지 않아요. 기록에 붙는 <code>3D6</code>은 TRPG에서 쓰는 표기로, 앞 숫자가 개수이고 D 뒤가 면 수예요.</p>
-<p>굴림 기록은 가장 최근 것이 맨 위에 와요. 게임 중에 누가 얼마를 굴렸는지 헷갈리면 위 몇 줄만 보면 돼요. 중간에 종류를 바꿔 굴려도 줄마다 <code>1D20</code>, <code>2D8</code>처럼 표기가 따로 붙어서 섞이지 않아요.</p>
-
-<h2 id="면-수와-개수에-따라-달라지는-합계">면 수와 개수에 따라 달라지는 합계</h2>
-<p>주사위 하나는 모든 눈이 같은 확률로 나와요. 20면 주사위라면 1부터 20까지 각각 20분의 1, 5%예요.</p>
-<p>여러 개를 더하면 이야기가 달라져요. 가운데 합계를 만드는 조합이 훨씬 많아서 그쪽이 자주 나와요.</p>
-<table>
-<tbody><tr><th>굴리는 방식</th><th>합계 범위</th><th>가장 자주 나오는 합</th><th>가장 드문 합</th></tr>
-<tr><td>1D20</td><td>1~20</td><td>모두 5%로 같아요</td><td>모두 5%로 같아요</td></tr>
-<tr><td>2D6</td><td>2~12</td><td>7 (36가지 중 6가지, 약 16.7%)</td><td>2와 12 (각 36분의 1, 약 2.8%)</td></tr>
-<tr><td>3D6</td><td>3~18</td><td>10과 11 (각 216분의 27, 12.5%)</td><td>3과 18 (각 216분의 1)</td></tr>
-<tr><td>6D20</td><td>6~120</td><td>63 근처</td><td>6과 120</td></tr>
-</tbody></table>
-<p>보드게임에서 2D6 합계 7이 자주 나오는 것도 이 때문이에요. 반대로 한 번에 크게 뒤집히는 긴장감을 원하면 20면 하나를 쓰는 게 맞아요.</p>
-<p>이 페이지가 쓰는 <code>Math.random()</code>은 놀이용으로 충분하지만 암호용 난수는 아니에요. 추첨처럼 공정성을 증명해야 하는 일에는 다른 방법을 쓰는 게 좋아요. 번호 여러 개를 뽑는 일이면 <a href="/tools/life/lottery-generator">로또 번호 생성기</a>가, 둘 중 하나를 고르는 일이면 <a href="/tools/life/coin-flip">동전 던지기</a>가 더 빨라요.</p>
-
-<h2 id="기록과-소리가-이상할-때">기록과 소리가 이상할 때</h2>
-<table>
-<tbody><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td>굴려도 소리가 안 나요</td><td>효과음은 처음에 꺼져 있어요. 위쪽 효과음 체크를 켜면 굴릴 때 달그락 소리와 멈출 때 툭 소리가 나요.</td></tr>
-<tr><td>오래된 기록이 안 보여요</td><td>굴림 기록은 최근 10번만 남아요. 열한 번째부터는 가장 오래된 줄이 지워져요.</td></tr>
-<tr><td>새로고침했는데 기록이 그대로예요</td><td>기록은 지금 쓰는 브라우저의 저장 공간에 남아요. 지우려면 기록 삭제 버튼을 눌러요.</td></tr>
-<tr><td>다른 기기에서 기록이 안 보여요</td><td>기록은 기기와 브라우저마다 따로예요. 서버에 올리지 않아서 옮겨지지 않아요.</td></tr>
-<tr><td>개수나 종류를 눌렀는데 화면 주사위가 그대로예요</td><td>고른 값은 다음에 굴릴 때 반영돼요. 굴리기 버튼을 누르면 새 개수와 종류로 바뀌어요.</td></tr>
-<tr><td>버튼을 연달아 눌렀는데 한 번만 굴러요</td><td>굴러가는 동안은 버튼이 잠겨요. 눈이 나온 뒤에 다시 눌러요.</td></tr>
-<tr><td>같은 눈이 몇 번 연속으로 나와요</td><td>고장이 아니에요. 매번 따로 뽑기 때문에 앞에서 나온 눈이 다음 결과에 영향을 주지 않아요. 6면을 여섯 번 굴려 눈이 전부 다를 확률은 2%가 안 돼요.</td></tr>
-</tbody></table>
-
-<h2 id="자주-묻는-질문">자주 묻는 질문</h2>
-<div class="tn-qa">
-  <details open=""><summary>4면 주사위와 6면 주사위를 섞어 굴릴 수 있나요?</summary><p>한 번에는 한 종류만 굴려요. 섞어야 하면 종류를 바꿔 가며 두 번 굴리고 합계를 더하면 돼요. 기록에 두 줄이 남아서 더하기 쉬워요.</p></details>
-  <details><summary>D10으로 백분율 판정을 할 수 있나요?</summary><p>여기 D10은 1부터 10까지 나와요. D10 두 개를 굴려 하나를 십의 자리, 하나를 일의 자리로 읽으면 돼요. 10이 나오면 0으로 읽는 게 흔한 방식이에요.</p></details>
-  <details><summary>결과를 조작할 수 있나요?</summary><p>값은 버튼을 누르는 순간 뽑히고 고르거나 다시 뽑는 기능은 없어요. 여럿이 한 화면을 같이 보며 굴리면 누가 굴려도 결과를 함께 확인할 수 있어요.</p></details>
-  <details><summary>주사위를 7개 이상 굴릴 수 있나요?</summary><p>한 번에 최대 6개예요. 더 필요하면 두 번 나눠 굴리고 합계를 더해요.</p></details>
-</div>
+<p>3D6은 3개의 6면이라는 TRPG 표기예요. 기록은 최근 10번이 위에서부터 남고 기록 삭제로 지워요. 기기와 브라우저마다 따로 저장돼요.</p>
+<h2 id="여러-개를-더하면-가운데가-잘-나와요">여러 개를 더하면 가운데가 잘 나와요</h2>
+<p>주사위 하나는 눈이 모두 같은 확률이에요. 합계는 달라요. 2D6의 7은 36가지 중 6가지(약 16.7%)이고 2와 12는 각각 36분의 1(약 2.8%)이에요. 3D6은 10과 11이 각각 216분의 27(12.5%)로 가장 많고 3과 18은 216분의 1이에요. 크게 뒤집히는 맛을 원하면 D20 하나가 맞아요.</p>
+<p>같은 눈이 연달아 나와도 고장이 아니에요. 매번 따로 뽑아요. 종류는 한 번에 한 가지만 굴려서, 섞으려면 두 번 굴려 더하세요. 효과음은 처음에 꺼져 있어요. 난수는 놀이용이니 추첨에는 쓰지 마세요. 둘 중 하나는 <a href="/tools/life/coin-flip">동전 던지기</a>가 빨라요.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="다른 생활 도구"><h2>다른 생활 도구</h2><a href="/tools/life/coin-flip">동전 던지기</a><a href="/tools/life/typing-test">타자 연습</a><a href="/tools/life/reaction-test">반응 속도 테스트</a><a href="/tools/life/speech-to-text">음성을 텍스트로</a><a href="/tools/life/text-to-speech">텍스트를 음성으로</a><a href="/tools/life/image-crop">이미지 자르기</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>광고</span><div></div></div></aside>
       </div>

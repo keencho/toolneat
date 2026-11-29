@@ -1,0 +1,16 @@
+<!-- lede: Remove comments and whitespace from JavaScript to shrink it, then run the result before you ship it. -->
+<p>The tool reads code as strings, template literals, regular expressions, comments, words and symbols, and removes only whitespace and comments. Names are not shortened. Your code stays in the page, and it re-minifies half a second after you stop typing.</p>
+<pre><code>// sum
+function add(a, b) {
+  return a + b;
+}</code></pre>
+<table>
+<tr><th>Step</th><th>Result</th><th>Size</th></tr>
+<tr><td>Original</td><td>the four lines above</td><td>45 bytes</td></tr>
+<tr><td>Remove Comments, Remove Whitespace (default)</td><td><code>function add(a,b){return a+b;}</code></td><td>30 bytes</td></tr>
+<tr><td>plus Optimize Semicolons</td><td><code>function add(a,b){return a+b}</code></td><td>29 bytes (36% smaller)</td></tr>
+</table>
+<p>A space survives only where removing it would glue two words together: the one in <code>return a</code> stays, the ones in <code>a + b</code> go. <code>return a - -b</code> becomes <code>return a- -b</code> so the two minus signs do not merge. Semicolon optimization removes only a <code>;</code> right before <code>}</code>. Sizes are UTF-8 bytes.</p>
+<h2>What stays untouched</h2>
+<p>Quotes, backticks and regular expressions are copied exactly, so the <code>//</code> in <code>"a // b"</code> is not treated as a comment. Statements separated only by line breaks keep them, so output can span several lines. A <code>/*! MIT */</code> license comment is deleted, so add it back afterwards.</p>
+<p>A regex right after a closing parenthesis, as in <code>if (x) /'/.test(s)</code>, is read as division and produces an <code>Unterminated string</code> error; put the regex in a variable. JSX fails because a closing tag's slash looks like a regex; convert it first. Large bundles are better handled by a build tool with source maps. For scripts inside HTML, minify here, then use the <a href="/en/tools/dev/html-minifier">HTML minifier</a>. Test the result.</p>

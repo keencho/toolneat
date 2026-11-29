@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -118,7 +118,7 @@
         <!-- Language Selection -->
         <div class="mb-6">
           <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">인식 언어</label>
-          <select id="language-select" class="select w-full max-w-xs">
+          <select id="language-select" class="input w-full max-w-xs">
             <option value="ko-KR">한국어</option>
             <option value="en-US">English (US)</option>
             <option value="en-GB">English (UK)</option>
@@ -166,51 +166,13 @@
         </div>
       </div>
         </div></div>
-      <nav class="tn-tocline" aria-label="이 페이지에서"><span>이 페이지에서</span><a href="#말소리가-어디로-가는지-먼저-확인하세요">말소리가 어디로 가는지 먼저 확인하세요</a><a href="#받아쓰기-한-번-해-보기">받아쓰기 한 번 해 보기</a><a href="#받아-적은-글을-손볼-때-알아-둘-점">받아 적은 글을 손볼 때 알아 둘 점</a><a href="#마이크를-켰는데-글자가-안-나올-때">마이크를 켰는데 글자가 안 나올 때</a><a href="#자주-묻는-질문">자주 묻는 질문</a></nav>
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">toolneat에서 만들고 직접 확인했어요. 마지막 확인 2026년 11월 29일</p>
-        <p>마이크 버튼을 누르고 말하면 브라우저에 들어 있는 음성 인식 기능(Web Speech API)이 말을 글자로 바꿔요. 인식은 이 페이지가 아니라 브라우저가 맡고, Chrome에서는 녹음된 소리가 Google 서버로 보내져 처리돼요.</p>
-
-<h2 id="말소리가-어디로-가는지-먼저-확인하세요">말소리가 어디로 가는지 먼저 확인하세요</h2>
-<p>이 도구 코드는 소리를 직접 어디에도 올리지 않아요. 대신 브라우저의 <code>SpeechRecognition</code> 기능을 불러 쓰는데, 이 기능이 소리를 어디서 처리할지는 브라우저가 정해요.</p>
-<table><tbody><tr><th>브라우저</th><th>이 페이지에서</th><th>소리가 처리되는 곳</th></tr>
-<tr><td>Chrome, Chrome 기반 브라우저</td><td>쓸 수 있어요</td><td>Google 서버로 보내져 인식돼요</td></tr>
-<tr><td>Edge</td><td>쓸 수 있어요</td><td>Microsoft 음성 서비스에서 인식돼요</td></tr>
-<tr><td>Safari</td><td>쓸 수 있어요</td><td>Apple이 정한 방식으로 처리돼요</td></tr>
-<tr><td>Firefox</td><td>마이크 버튼이 꺼져요</td><td>음성 인식 기능이 없어 경고가 떠요</td></tr></tbody></table>
-<p>장보기 목록이나 글 초안 정도는 문제 될 일이 적어요. 비공개 회의나 상담 내용처럼 밖으로 나가면 안 되는 대화라면 기기 안에서만 돌아가는 받아쓰기 프로그램을 쓰는 편이 맞아요.</p>
-
-<h2 id="받아쓰기-한-번-해-보기">받아쓰기 한 번 해 보기</h2>
-<table><tbody><tr><th>순서</th><th>할 일</th><th>화면에 보이는 것</th></tr>
-<tr><td>1</td><td>인식 언어에서 한국어를 그대로 둬요</td><td>처음 값이 한국어(ko-KR)예요</td></tr>
-<tr><td>2</td><td>가운데 마이크 버튼을 눌러요</td><td>처음이면 마이크 권한을 묻는 창이 떠요</td></tr>
-<tr><td>3</td><td>“내일 오전 열 시 회의”라고 말해요</td><td>말하는 동안 아직 확정 안 된 글자가 먼저 보여요</td></tr>
-<tr><td>4</td><td>잠깐 말을 멈춰요</td><td>확정된 문장이 ‘변환된 텍스트’ 칸에 붙어요</td></tr>
-<tr><td>5</td><td>마이크 버튼을 다시 눌러 멈춰요</td><td>‘마이크 버튼을 눌러 시작하세요’로 돌아가요</td></tr></tbody></table>
-<p>결과 칸은 바로 고칠 수 있어요. 틀린 낱말을 고친 뒤 다시 마이크를 켜면 고친 글 뒤에 이어서 받아 적어요. ‘복사’는 칸 안의 글을 클립보드에 담고, ‘지우기’는 글을 비우면서 듣기도 멈춰요.</p>
-<p>고를 수 있는 언어는 한국어, 영어(미국, 영국), 일본어, 중국어(간체, 번체), 스페인어, 프랑스어, 독일어예요. 듣는 도중에 언어를 바꾸면 잠깐 멈췄다가 새 언어로 다시 듣기 시작해요.</p>
-
-<h2 id="받아-적은-글을-손볼-때-알아-둘-점">받아 적은 글을 손볼 때 알아 둘 점</h2>
-<p>한국어 인식 결과에는 마침표나 쉼표가 거의 붙지 않아요. 문장 사이에 띄어쓰기 하나만 들어가서 긴 덩어리로 나오는 게 보통이에요. 초안을 뽑고 문장부호는 나중에 넣는다고 생각하면 편해요.</p>
-<p>여러 사람이 번갈아 말해도 누가 한 말인지 나누지 않아요. 사람 이름, 회사 이름, 전문 용어는 비슷한 소리의 흔한 낱말로 바뀌기 쉬워요. 받아 적은 글은 글자 수를 세어 정리하고 싶다면 <a href="/tools/life/character-counter">글자 수 세기</a>에 붙여 넣어 보세요.</p>
-
-<h2 id="마이크를-켰는데-글자가-안-나올-때">마이크를 켰는데 글자가 안 나올 때</h2>
-<table><tbody><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td>‘마이크 권한이 필요합니다’라고 나와요</td><td>주소창 왼쪽 자물쇠 아이콘을 눌러 마이크를 허용으로 바꾸고 새로 고침하세요.</td></tr>
-<tr><td>‘이 브라우저는 음성 인식을 지원하지 않습니다’가 떠요</td><td>Firefox처럼 기능이 없는 브라우저예요. Chrome이나 Edge로 열어 보세요.</td></tr>
-<tr><td>조용히 있다가 말했는데 첫마디가 빠졌어요</td><td>몇 초 동안 말소리가 없으면 브라우저가 듣기를 끝내요. 도구는 버튼이 켜져 있는 동안 바로 다시 듣기를 시작하는데, 다시 켜지는 그 짧은 틈에 한 말은 빠질 수 있어요. 오래 쉬었다면 한 박자 쉬고 말을 시작하세요.</td></tr>
-<tr><td>‘오류가 발생했습니다: network’가 떠요</td><td>Chrome은 인식에 인터넷이 필요해요. 연결을 확인하고 다시 시작하세요.</td></tr>
-<tr><td>엉뚱한 낱말로 적혀요</td><td>배경 음악을 끄고 마이크와의 거리를 일정하게 두세요. 너무 천천히 끊어 말하기보다 평소 속도로 또렷하게 말하는 편이 잘 맞아요.</td></tr>
-<tr><td>다른 마이크가 잡혀요</td><td>자물쇠 아이콘의 사이트 설정이나 운영체제 소리 설정에서 입력 장치를 바꾸세요. 소리가 들어오는지는 <a href="/tools/life/mic-test">마이크 테스트</a>에서 먼저 볼 수 있어요.</td></tr></tbody></table>
-
-<h2 id="자주-묻는-질문">자주 묻는 질문</h2>
-<div class="tn-qa">
-  <details open=""><summary>녹음 파일을 올려서 글자로 바꿀 수 있나요?</summary><p>안 돼요. 마이크로 들어오는 소리만 실시간으로 받아 적어요.</p></details>
-  <details><summary>받아 적은 글이 저장되나요?</summary><p>이 페이지는 글을 저장하지 않아요. 새로 고침하면 사라지니 길게 받아 적을 때는 중간중간 복사해 두세요.</p></details>
-  <details><summary>인터넷이 끊겨도 쓸 수 있나요?</summary><p>Chrome에서는 소리를 서버로 보내 인식하기 때문에 인터넷이 있어야 해요.</p></details>
-  <details><summary>회색으로 보이던 글자가 바뀌는 건 왜인가요?</summary><p>말하는 도중에는 중간 결과를 먼저 보여 주고, 문장이 끝나면 확정된 글자로 바꿔 붙여요.</p></details>
-</div>
+        <p>마이크 버튼을 누르고 말하면 브라우저에 들어 있는 음성 인식 기능(Web Speech API)이 말을 글자로 바꿔요. 인식은 이 페이지가 아니라 브라우저가 맡아요. Chrome에서는 녹음된 소리가 Google 서버로 보내져 처리되고, Edge는 Microsoft 음성 서비스, Safari는 Apple이 정한 방식이에요. Firefox는 기능이 없어 마이크 버튼이 꺼져요.</p>
+<p>한국어는 처음 값이에요. 마이크를 누르고 “내일 오전 열 시 회의”라고 말하면 말하는 동안 확정 전 글자가 먼저 보이고, 잠깐 멈추면 확정된 문장이 변환된 텍스트 칸에 붙어요. 칸은 바로 고칠 수 있고, 고친 뒤 마이크를 다시 켜면 그 글 뒤에 이어 받아 적어요. 복사는 글을 클립보드에 담고, 지우기는 글을 비우면서 듣기도 멈춰요. 고를 수 있는 언어는 한국어, 영어(미국, 영국), 일본어, 중국어(간체, 번체), 스페인어, 프랑스어, 독일어예요.</p>
+<h2 id="받아-적은-글의-한계">받아 적은 글의 한계</h2>
+<p>한국어 결과에는 마침표와 쉼표가 거의 안 붙고, 여러 사람이 말해도 화자를 나누지 않아요. 이름이나 전문 용어는 비슷한 소리의 흔한 낱말로 바뀌기 쉬워요. 비공개 회의나 상담처럼 밖으로 나가면 안 되는 대화는 기기 안에서만 도는 프로그램을 쓰세요. 길게 받아 적었다면 새로고침하면 사라지니 중간에 복사해 두세요.</p>
+<p>몇 초 말이 없으면 브라우저가 듣기를 끝내고 도구가 바로 다시 시작하는데, 그 짧은 틈의 첫마디는 빠질 수 있어요. 오래 쉬었다면 한 박자 쉬고 말하세요. 마이크 권한이 막혔으면 주소창 왼쪽 자물쇠에서 허용으로 바꾸세요. 녹음 파일 올리기는 없고 마이크 입력만 받아요. 소리가 들어오는지는 <a href="/tools/life/mic-test">마이크 테스트</a>에서 먼저 볼 수 있어요.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="다른 생활 도구"><h2>다른 생활 도구</h2><a href="/tools/life/text-to-speech">텍스트를 음성으로</a><a href="/tools/life/image-crop">이미지 자르기</a><a href="/tools/life/meme-generator">밈 생성기</a><a href="/tools/life/pomodoro-timer">뽀모도로 타이머</a><a href="/tools/life/image-rotate">이미지 회전/뒤집기</a><a href="/tools/life/exif-remover">EXIF 메타데이터 제거</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>광고</span><div></div></div></aside>
       </div>

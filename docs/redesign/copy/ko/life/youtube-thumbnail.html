@@ -1,39 +1,18 @@
 <!-- lede: 유튜브 영상 주소를 넣으면 썸네일 이미지를 크기별로 보여 주고 받게 해 줘요 -->
-<p>유튜브는 영상마다 썸네일을 정해진 주소(<code>img.youtube.com/vi/영상ID/이름.jpg</code>)에 크기별로 올려 둬요. 이 도구는 붙여 넣은 링크에서 11자리 영상 ID를 뽑아 그 주소를 만들고, 브라우저가 img.youtube.com에서 직접 이미지를 불러와 보여 줘요.</p>
-
-<h2>링크 모양이 달라도 영상 ID는 하나</h2>
-<p>주소창에서 복사한 링크, 공유 버튼으로 받은 짧은 링크, 쇼츠 링크 모두 같은 방식으로 읽어요. 아래 링크를 넣으면 전부 <code>dQw4w9WgXcQ</code>를 ID로 뽑아요.</p>
-<table><tr><th>넣은 값</th><th>어디서 나오는 모양</th><th>읽히나요</th></tr>
-<tr><td><code>https://www.youtube.com/watch?v=dQw4w9WgXcQ</code></td><td>PC 주소창</td><td>읽혀요</td></tr>
-<tr><td><code>https://youtu.be/dQw4w9WgXcQ?si=abc123</code></td><td>공유 버튼</td><td>읽혀요, <code>?si=</code> 뒤는 버려요</td></tr>
-<tr><td><code>https://www.youtube.com/shorts/dQw4w9WgXcQ</code></td><td>쇼츠</td><td>읽혀요</td></tr>
-<tr><td><code>https://www.youtube.com/embed/dQw4w9WgXcQ</code></td><td>블로그에 넣는 퍼가기 코드</td><td>읽혀요</td></tr>
-<tr><td><code>dQw4w9WgXcQ</code></td><td>ID만 따로</td><td>읽혀요</td></tr>
-<tr><td><code>https://www.youtube.com/watch?feature=share&amp;v=dQw4w9WgXcQ</code></td><td>앞에 다른 값이 붙은 주소</td><td>읽혀요, <code>v=</code> 위치는 상관없어요</td></tr>
-<tr><td><code>https://m.youtube.com/live/dQw4w9WgXcQ</code></td><td>휴대폰 웹, 라이브 다시 보기</td><td>읽혀요</td></tr></table>
-<p>주소 앞의 <code>https://</code>는 빠져도 돼요. 재생목록 주소(<code>playlist?list=</code>)처럼 영상 ID가 없는 주소는 읽지 못해요. 입력 칸에서 Enter를 눌러도 버튼을 누른 것과 같아요.</p>
-
+<p>유튜브는 영상마다 썸네일을 정해진 주소(<code>img.youtube.com/vi/영상ID/이름.jpg</code>)에 크기별로 올려 둬요. 이 도구는 붙여 넣은 링크에서 11자리 영상 ID를 뽑아 그 주소를 만들고, 브라우저가 img.youtube.com에서 직접 이미지를 불러와 보여 줘요. 링크는 toolneat 서버로 가지 않아요.</p>
+<p>링크 모양이 달라도 영상 ID는 하나예요. 아래 값은 모두 <code>dQw4w9WgXcQ</code>를 ID로 뽑아요.</p>
+<table><tr><th>넣은 값</th><th>나오는 곳</th></tr>
+<tr><td><code>https://www.youtube.com/watch?v=dQw4w9WgXcQ</code></td><td>PC 주소창</td></tr>
+<tr><td><code>https://youtu.be/dQw4w9WgXcQ?si=abc123</code></td><td>공유 버튼. <code>?si=</code> 뒤는 버려요.</td></tr>
+<tr><td><code>https://www.youtube.com/shorts/dQw4w9WgXcQ</code></td><td>쇼츠</td></tr>
+<tr><td><code>dQw4w9WgXcQ</code></td><td>ID만 따로</td></tr></table>
+<p><code>embed</code>와 <code>live</code> 주소도 읽혀요. 재생목록 주소처럼 영상 ID가 없는 주소는 읽지 못하고, 입력 칸에서 Enter를 눌러도 버튼과 같아요.</p>
 <h2>다섯 가지 크기 중 무엇을 받을까</h2>
-<p>결과 아래 ‘다운로드 옵션’에 크기별 카드가 다섯 장 나와요. 위쪽 큰 미리보기는 가장 큰 그림을 먼저 불러오고, 없으면 HQ로 바꿔 보여 줘요.</p>
-<table><tr><th>카드 이름</th><th>파일 이름</th><th>크기</th><th>쓰기 좋은 곳</th></tr>
-<tr><td>Max Resolution</td><td><code>maxresdefault.jpg</code></td><td>1280×720</td><td>발표 자료, 블로그 대표 이미지</td></tr>
-<tr><td>SD</td><td><code>sddefault.jpg</code></td><td>640×480</td><td>본문 중간 그림</td></tr>
-<tr><td>HQ</td><td><code>hqdefault.jpg</code></td><td>480×360</td><td>어느 영상에나 거의 있는 크기</td></tr>
-<tr><td>MQ</td><td><code>mqdefault.jpg</code></td><td>320×180</td><td>목록용 작은 그림</td></tr>
-<tr><td>Default</td><td><code>default.jpg</code></td><td>120×90</td><td>아이콘 크기 미리보기</td></tr></table>
-<p>SD와 HQ는 4:3 비율이라 16:9 영상이면 위아래에 검은 띠가 붙어 있어요. 띠 없는 그림이 필요하면 Max Resolution이나 MQ를 고르세요. 받은 그림을 원하는 크기로 줄이려면 <a href="/tools/life/image-resizer">이미지 크기 조절</a>을 쓰면 돼요.</p>
-
-<h2>다운로드 버튼을 눌러도 저장되지 않을 때</h2>
-<p>다운로드를 누르면 브라우저가 img.youtube.com에서 그림을 받아 <code>youtube-thumbnail-영상ID-maxresdefault.jpg</code> 같은 이름으로 바로 저장해요. 받기에 실패하면 대신 새 탭에 그림만 열어요. 그 탭에서 그림을 마우스 오른쪽 버튼으로 눌러 ‘다른 이름으로 이미지 저장’을 고르세요. 휴대폰은 그림을 길게 눌러 저장해요.</p>
-<table><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td>‘올바른 유튜브 URL을 입력해주세요’가 떠요</td><td>주소에서 영상 ID를 찾지 못했어요. 채널 주소나 재생목록 주소가 아닌 영상 하나의 주소인지 보세요.</td></tr>
-<tr><td>Max Resolution 카드가 회색 그림이거나 아예 없어요</td><td>오래된 영상이나 화질이 낮게 올라간 영상은 1280×720 썸네일이 없어요. SD나 HQ를 받으세요.</td></tr>
-<tr><td>카드가 하나도 안 보여요</td><td>비공개나 삭제된 영상이면 그림이 없어 카드가 숨겨져요. 영상이 지금도 열리는지 확인하세요.</td></tr>
-<tr><td>방금 바꾼 썸네일 대신 예전 그림이 나와요</td><td>유튜브 쪽 캐시가 바뀌는 데 시간이 걸릴 수 있어요. 조금 뒤 다시 불러오세요.</td></tr></table>
-
-<h2>자주 묻는 질문</h2>
-<div class="tn-qa">
-  <details open><summary>제가 넣은 링크가 toolneat 서버로 가나요?</summary><p>가지 않아요. ID 추출은 이 페이지 안에서 하고, 그림은 브라우저가 img.youtube.com에 바로 요청해요. 그래서 유튜브 서버에는 일반 이미지 요청처럼 기록이 남아요.</p></details>
-  <details><summary>받은 썸네일을 제 영상이나 글에 써도 되나요?</summary><p>썸네일도 영상을 올린 사람의 창작물이에요. 다른 사람 영상의 썸네일을 쓸 때는 출처를 밝히거나 허락을 받는 게 안전해요.</p></details>
-  <details><summary>쇼츠 썸네일은 세로로 나오나요?</summary><p>파일 크기는 표의 크기 그대로라 세로 영상이면 가로 그림 안에 세로 화면이 들어간 모양이 될 수 있어요.</p></details>
-</div>
+<table><tr><th>카드</th><th>파일 이름</th><th>크기</th></tr>
+<tr><td>Max Resolution</td><td><code>maxresdefault.jpg</code></td><td>1280×720</td></tr>
+<tr><td>SD</td><td><code>sddefault.jpg</code></td><td>640×480</td></tr>
+<tr><td>HQ</td><td><code>hqdefault.jpg</code></td><td>480×360</td></tr>
+<tr><td>MQ</td><td><code>mqdefault.jpg</code></td><td>320×180</td></tr>
+<tr><td>Default</td><td><code>default.jpg</code></td><td>120×90</td></tr></table>
+<p>SD와 HQ는 4:3이라 16:9 영상이면 위아래에 검은 띠가 붙어요. 띠 없는 그림은 Max Resolution이나 MQ를 고르세요. 오래된 영상이나 낮은 화질로 올라간 영상은 1280×720이 없으니 SD나 HQ를 받으세요. 비공개나 삭제된 영상은 카드가 숨겨져요.</p>
+<p>다운로드를 누르면 <code>youtube-thumbnail-영상ID-maxresdefault.jpg</code> 같은 이름으로 저장하고, 실패하면 새 탭에 그림만 열어요. 거기서 오른쪽 버튼으로 이미지 저장을 고르세요. 썸네일도 올린 사람의 창작물이라 남의 것을 쓸 때는 출처를 밝히는 게 안전해요. 크기를 줄이려면 <a href="/tools/life/image-resizer">이미지 크기 조절</a>을 쓰세요.</p>

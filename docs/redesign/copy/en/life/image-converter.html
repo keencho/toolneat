@@ -1,0 +1,28 @@
+<!-- lede: Add up to 20 images and convert them all to PNG, JPG, WebP and other formats at once. -->
+<p>Add several images, pick one output format, press Convert, and each file appears in a list with its new size. PNG, JPG and WebP are produced by the browser canvas, while GIF, BMP and ICO are assembled by code on this page. Nothing is uploaded, and pixel dimensions stay the same except for ICO.</p>
+
+<h2>Converting three files to JPG</h2>
+<p>PNG is selected at first. Here the output is JPG at 90% quality:</p>
+<table><tr><th>You add</th><th>You get</th><th>What changes</th></tr>
+<tr><td><code>logo.png</code> (transparent)</td><td><code>logo.jpg</code></td><td>Transparent areas turn white</td></tr>
+<tr><td><code>photo.webp</code></td><td><code>photo.jpg</code></td><td>Opens in programs that cannot read WebP</td></tr>
+<tr><td><code>meme.gif</code></td><td><code>meme.jpg</code></td><td>An animation keeps only its first frame</td></tr></table>
+<p>Download all (separate files) saves one file every 0.4 seconds. It does not zip them, so if the browser blocks multiple downloads, allow them from the notice in the address bar. Choosing another format means pressing Convert again. Use the X on a row to drop a single file.</p>
+
+<h2>What the six formats actually save</h2>
+<table><tr><th>Format</th><th>What is saved</th></tr>
+<tr><td>PNG</td><td>Lossless, transparency kept</td></tr>
+<tr><td>JPG</td><td>Quality slider value, transparency becomes white</td></tr>
+<tr><td>WEBP</td><td>Quality slider value, transparency kept</td></tr>
+<tr><td>GIF</td><td>A still GIF reduced to 252 colors plus one transparent color, with dithering to soften edges</td></tr>
+<tr><td>BMP</td><td>Uncompressed 24-bit, transparency becomes white</td></tr>
+<tr><td>ICO</td><td>16, 32, 48 and 256 pixel sizes in one file, skipping any larger than the original except 16</td></tr></table>
+<p>The Quality slider shows only for JPG and WEBP, starting at 90% and ranging from 10% to 100%. Photos saved as PNG can grow several times in size, so JPG or WEBP suits photos. The speckled look of a photo turned into GIF comes from the 256 color limit, and animated GIFs cannot be made. For site icons, the <a href="/en/tools/life/favicon-generator">Favicon Generator</a> fits better. Opening, editing and re-saving a JPG wears it down a little each time, so keep PNG while you edit and export JPG once at the end.</p>
+
+<h2>When the browser changes the outcome</h2>
+<div class="tn-qa">
+  <details open><summary>I chose WEBP but got a .png</summary><p>Browsers that cannot save WebP (Safari, for example) produce a PNG and set the extension to match. Chrome and Edge give a real WebP.</p></details>
+  <details><summary>iPhone photos (HEIC) are missing from the results</summary><p>Only Safari can open HEIC, so other browsers skip those files. Open the page in Safari on a Mac or iPhone.</p></details>
+  <details><summary>I added more than 20 files</summary><p>The list holds 20. Convert and download those, press Reset, then add the rest.</p></details>
+  <details><summary>What happens to capture data?</summary><p>Files are redrawn on a canvas, so EXIF data is dropped. Keep the originals if you sort photos by date.</p></details>
+</div>

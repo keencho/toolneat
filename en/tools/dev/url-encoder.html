@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>URL Encoder/Decoder - Toolneat</title>
   <meta name="description" content="Free online URL encoder and decoder tool. Convert special characters, unicode, and spaces to URL-safe percent-encoded format. Supports both encodeURIComponent and encodeURI methods. Essential for API calls, query string generation, and link sharing.">
@@ -30,7 +30,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
 
   <!-- JS -->
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
@@ -120,7 +120,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/dev">Dev tools</a></nav>
         <h1>URL Encoder/Decoder</h1>
-        <p class="tn-lede">Encode or decode URLs and text strings.</p>
+        <p class="tn-lede">Percent-encode or decode a URL or value with the URI, Component or Full method.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
@@ -182,36 +182,19 @@
         </div>
       </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4" id="what-is-url-encoderdecoder">What is URL Encoder/Decoder?</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <p>URL encoding (also known as percent-encoding) is a method for converting special characters in URLs into a safe format using %XX hexadecimal codes. Since URLs can only contain a limited set of ASCII characters, spaces, non-English characters, and symbols with reserved meanings must be encoded before they can be included in a URL. For example, a space becomes %20, an ampersand (&amp;) becomes %26, and the Korean character '가' becomes %EA%B0%80. Whether you are passing data through query parameters, submitting forms, or calling REST APIs, URL encoding is an essential skill in web development.</p>
-
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-        <h3 class="text-lg font-semibold mt-6 mb-3">Common Pitfall</h3>
-          <p>When using URL Encoder, the easiest thing to overlook is encoding and whitespace. Inputs that look identical can produce different outputs if a newline or invisible BOM character sneaks in.</p>
-          </div>
-      </section>
-        
-      
-        <nav class="tn-more" aria-label="Related reading"><h2>Related reading</h2><a href="/en/blog/url-encoding-guide">Complete Guide to URL Encoding: How Percent Encoding Works</a></nav>
+        <p>URLs can only carry letters, digits and a few symbols, so other characters become UTF-8 bytes written as <code>%</code> plus two hex digits. The tool uses the browser's <code>encodeURIComponent</code> and <code>encodeURI</code>, and your text is not sent anywhere.</p>
+<p>The input <code>https://ex.com/search?q=black cat&amp;page=2</code> under each method:</p>
+<table>
+<tbody><tr><th>Method</th><th>Result</th></tr>
+<tr><td>URI</td><td><code>https://ex.com/search?q=black%20cat&amp;page=2</code></td></tr>
+<tr><td>Component</td><td><code>https%3A%2F%2Fex.com%2Fsearch%3Fq%3Dblack%20cat%26page%3D2</code></td></tr>
+<tr><td>Full</td><td><code>https%3A%2F%2Fex%2Ecom%2Fsearch%3Fq%3Dblack%20cat%26page%3D2</code></td></tr>
+</tbody></table>
+<p>URI keeps the structure characters <code>: / ? &amp; =</code> and encodes only the rest, which suits a finished URL. Component encodes the structure too, so use it for a single value. <code>Tom &amp; Jerry</code> becomes <code>Tom%20%26%20Jerry</code> under Component, but under URI the <code>&amp;</code> stays and a server would cut the search at Tom. Full also encodes dots and hyphens as <code>%2E</code> and <code>%2D</code>. Non-English letters become UTF-8 bytes under every method, so the Korean syllable U+AC00 is written as <code>%EA%B0%80</code>.</p>
+<p>Decode tries <code>decodeURIComponent</code> first and falls back to <code>decodeURI</code>. Only <code>%20</code> counts as a space, so change a form-style <code>+</code> to a space before decoding. If you still see <code>%25EA</code>, the value was encoded twice, so decode once more. A stray <code>%</code> like in <code>100%</code> causes an error, and EUC-KR encoded values come out garbled because decoding assumes UTF-8.</p>
+<p>To attach tracking values to a whole URL, the <a href="/en/tools/dev/utm-generator">UTM Link Generator</a> encodes each value for you.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More dev tools"><h2>More dev tools</h2><a href="/en/tools/dev/html-entity">HTML Entity Encoder</a><a href="/en/tools/dev/uuid-generator">UUID Generator</a><a href="/en/tools/dev/hash-generator">Hash Generator</a><a href="/en/tools/dev/lorem-ipsum">Lorem Ipsum Generator</a><a href="/en/tools/dev/jwt-generator">JWT Generator</a><a href="/en/tools/dev/jwt-decoder">JWT Decoder</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

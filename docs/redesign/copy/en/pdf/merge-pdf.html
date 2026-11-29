@@ -1,0 +1,37 @@
+<!-- lede: Join several PDFs into one file, in the order you set. -->
+<p>Upload two or more PDFs, arrange the list, and click "Merge PDFs". pdf-lib, loaded from a CDN, joins them in your browser, and the files are not sent anywhere.</p>
+
+<h2>Ordering three files</h2>
+<p>Say you need to send a quote, a contract and a registration copy as one file. The top file comes first, and the page order inside each file stays the same.</p>
+<table>
+<tr><th>List position</th><th>File</th><th>Pages</th><th>In the merged file</th></tr>
+<tr><td>1</td><td>quote.pdf</td><td>2</td><td>pages 1 to 2</td></tr>
+<tr><td>2</td><td>contract.pdf</td><td>5</td><td>pages 3 to 7</td></tr>
+<tr><td>3</td><td>registration.pdf</td><td>1</td><td>page 8</td></tr>
+</table>
+<p>The result screen shows the total page count and size, such as 8 pages and 1.2 MB. Drag rows to reorder them and use the X beside a name to remove one. Files added with "+ Add More" go to the bottom, and adding the same file twice puts its pages in twice.</p>
+
+<h2>What carries over and what does not</h2>
+<p>The tool builds an empty PDF and copies each file's pages into it, so page content survives while file-level information does not.</p>
+<table>
+<tr><th>In the original</th><th>In the merged file</th></tr>
+<tr><td>Text, images, text search</td><td>Unchanged. Pages are copied, not redrawn.</td></tr>
+<tr><td>Web links</td><td>Mostly still clickable.</td></tr>
+<tr><td>Bookmarks, title, author</td><td>Dropped.</td></tr>
+<tr><td>Fillable forms</td><td>Look the same but may not accept input.</td></tr>
+</table>
+<p>Page size and orientation also stay as they were, so a landscape slide deck after an A4 report keeps its wider pages. Nothing is recompressed, so the size is close to the sum of the inputs. If it is over an email limit, <a href="/en/tools/pdf/compress-pdf">Compress PDF</a> can shrink it, though that turns text into pictures.</p>
+
+<h2>When merging fails</h2>
+<ul>
+<li>If "Merge PDFs" is greyed out, you have only one file. It needs two or more.</li>
+<li>One password-protected or damaged file makes the whole merge fail without saying which. Remove files one at a time to find it.</li>
+<li>Drag and drop accepts only PDFs and silently skips everything else.</li>
+<li>If dragging rows does not work on a touch screen, add the files one by one in the order you want.</li>
+</ul>
+
+<h2>Limits and partial merges</h2>
+<div class="tn-qa">
+  <details open><summary>How many files can I merge?</summary><p>There is no set limit. Everything is held in browser memory, so a combined size near several hundred MB can be slow or freeze the tab.</p></details>
+  <details><summary>Can I merge only some pages of a file?</summary><p>No, whole files are joined. Pull out the pages you need with <a href="/en/tools/pdf/split-pdf">Split PDF</a> first. The download is always named <code>merged.pdf</code>.</p></details>
+</div>

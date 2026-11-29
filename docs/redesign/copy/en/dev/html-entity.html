@@ -1,0 +1,19 @@
+<!-- lede: Turn <, & and quotes into HTML entities, or turn entities back into plain characters. -->
+<p>An HTML entity is a character written as <code>&amp;</code> followed by a name or number and <code>;</code>. The tool encodes or decodes in the format you choose, entirely inside the page. With the option set to "Special chars only", this tag <code>&lt;a title="Tom &amp; Jerry's"&gt;</code> comes out three ways.</p>
+<table>
+<tr><th>Format</th><th>Result</th></tr>
+<tr><td>Named</td><td><code>&amp;lt;a title=&amp;quot;Tom &amp;amp; Jerry&amp;apos;s&amp;quot;&amp;gt;</code></td></tr>
+<tr><td>Numeric</td><td><code>&amp;#60;a title=&amp;#34;Tom &amp;#38; Jerry&amp;#39;s&amp;#34;&amp;#62;</code></td></tr>
+<tr><td>Hex</td><td><code>&amp;#x3C;a title=&amp;#x22;Tom &amp;#x26; Jerry&amp;#x27;s&amp;#x22;&amp;#x3E;</code></td></tr>
+</table>
+<p>"Special chars only" changes five characters: <code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code>, the double quote and the single quote. Everything else stays as it is.</p>
+<h2>All characters and unnamed symbols</h2>
+<p>"All characters" also converts anything above code point 127. Named format uses a name only for the 30 characters it knows and falls back to a decimal number for the rest.</p>
+<table>
+<tr><th>Character</th><th>Named</th><th>Numeric</th><th>Hex</th></tr>
+<tr><td><code>€</code></td><td><code>&amp;euro;</code></td><td><code>&amp;#8364;</code></td><td><code>&amp;#x20AC;</code></td></tr>
+<tr><td><code>©</code></td><td><code>&amp;copy;</code></td><td><code>&amp;#169;</code></td><td><code>&amp;#xA9;</code></td></tr>
+<tr><td><code>é</code></td><td><code>&amp;#233;</code></td><td><code>&amp;#233;</code></td><td><code>&amp;#xE9;</code></td></tr>
+</table>
+<p>In a UTF-8 document with <code>&lt;meta charset="UTF-8"&gt;</code>, non-ASCII text needs no conversion. Keep this option for places where the encoding is unreliable, such as email bodies.</p>
+<p>Decoding handles every decimal and hex number, but names only from those same 30, so <code>&amp;middot;</code> stays unless you write <code>&amp;#183;</code>. Names must be lowercase with the semicolon. Names are decoded before numbers, so <code>&amp;amp;#60;</code> is decoded twice and ends as <code>&lt;</code>. This is not an XSS defense inside <code>&lt;script&gt;</code> or <code>javascript:</code> URLs. For percent-encoding in addresses, use the <a href="/en/tools/dev/url-encoder">URL encoder</a>.</p>

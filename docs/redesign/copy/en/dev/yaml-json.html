@@ -1,0 +1,13 @@
+<!-- lede: Convert YAML to JSON and back with a button or Ctrl+Enter, with error positions shown. -->
+<p>The left box is YAML and the right is JSON. Paste into the side you want to convert and press a direction button to fill the other. js-yaml 4.1.0 parses it; only its file is downloaded from a CDN on first load, and your config stays in the page.</p>
+<table>
+<tr><th>YAML</th><th>JSON</th></tr>
+<tr><td><code># a comment</code></td><td>dropped</td></tr>
+<tr><td><code>age: 30</code></td><td><code>"age": 30</code></td></tr>
+<tr><td><code>zip: "12345"</code></td><td><code>"zip": "12345"</code></td></tr>
+<tr><td><code>roles:</code> then <code>- admin</code></td><td><code>"roles": ["admin", "developer"]</code></td></tr>
+<tr><td><code>description: |</code> and three lines</td><td>one string with <code>\n</code> between lines</td></tr>
+</table>
+<p>Going from JSON back to YAML keeps structure and values but comments do not return. Typing does not convert; press a button or Ctrl+Enter (Cmd+Enter on Mac). With auto-detect on, pasting is enough to detect the format.</p>
+<p>Unquoted values are typed, so <code>version: 1.10</code> becomes 1.1 and <code>2026-11-29</code> becomes a date. Quote them as <code>"1.10"</code> to keep the text. js-yaml 4 follows YAML 1.2, so yes, no, on and off stay strings. Aliases (<code>*</code>) are expanded to their values, and the reverse direction writes no anchors.</p>
+<p>Errors show in a red box with the line and column. An indentation error on a file that looks fine usually means a tab, since YAML indents with spaces only. A file with several documents split by <code>---</code> must be pasted one document at a time, and JSON rejects a comma after the last item.</p>

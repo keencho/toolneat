@@ -1,0 +1,25 @@
+<!-- lede: Turn a link, text, phone number, email or Wi-Fi login into a QR code you can download as PNG or SVG. -->
+<p>Choose a type, fill in the fields and click Generate, and the code is drawn on the right. The drawing library, qr-code-styling, loads from the jsDelivr CDN. What you type is turned into a code in your browser and sent nowhere. Pressing Enter in a field also generates.</p>
+
+<h2>What each type actually puts in the code</h2>
+<p>The encoded data box under the preview shows the exact text inside the code. A camera app reads the start of that text to decide whether to dial, write an email or join Wi-Fi.</p>
+<table><tr><th>Type</th><th>You enter</th><th>Encoded data</th></tr>
+<tr><td>URL</td><td>https://toolneat.com</td><td><code>https://toolneat.com</code></td></tr>
+<tr><td>Phone</td><td>010-1234-5678</td><td><code>tel:01012345678</code></td></tr>
+<tr><td>Email</td><td>a@b.com, subject Hello</td><td><code>mailto:a@b.com?subject=Hello</code></td></tr>
+<tr><td>Wi-Fi</td><td>MyWiFi, password123, WPA/WPA2</td><td><code>WIFI:T:WPA;S:MyWiFi;P:password123;;</code></td></tr>
+<tr><td>Wi-Fi, no password</td><td>MyWiFi, No Password</td><td><code>WIFI:T:nopass;S:MyWiFi;;</code></td></tr>
+<tr><td>Wi-Fi, special characters</td><td>Cafe;2F, pass:word</td><td><code>WIFI:T:WPA;S:Cafe\;2F;P:pass\:word;;</code></td></tr></table>
+<p>Phone numbers keep only digits and <code>+</code>, so hyphens and spaces are dropped. Email subject and body are percent-encoded. In a Wi-Fi name or password, any <code>;</code>, <code>,</code>, <code>:</code>, <code>\</code> or <code>"</code> gets a <code>\</code> in front so a phone does not cut the password short.</p>
+
+<h2>How far styling can go</h2>
+<p>Style options show up in the preview only after you click Generate again. The data stays the same. Module Shape offers Square, Rounded, Dots and Classy. Size runs from 150 x 150 to 512 x 512, starting at 256 x 256. Colors need a full six-digit HEX value, since a short form like <code>#fff</code> is not accepted.</p>
+<p>Error Correction L (7%), M (15%), Q (25%) and H (30%) is how much of the code can be covered or dirty and still read. Higher levels make denser dots, which are slightly harder to read at the same size. M suits a screen, and Q or H suits something stuck up outside. Scanners look for dark dots on a light background, so inverted colors fail in many apps, and a Margin of None can slow detection by mixing the code with its surroundings.</p>
+<p>PNG is a fixed-size bitmap and blurs when printed large, so use Download SVG for banners and posters. Before printing, scan the preview with your phone or drop the downloaded image into the <a href="/en/tools/life/qr-scanner">QR Code Scanner</a>.</p>
+
+<h2>Common questions</h2>
+<div class="tn-qa">
+  <details open><summary>Does a QR code expire?</summary><p>No. The content sits inside the code, so it still reads if this site disappears. A URL code only takes you to that address, and fails if the page is gone.</p></details>
+  <details><summary>Is it safe to put a Wi-Fi password in?</summary><p>The input is not sent to a server. But anyone who scans the finished code can see the password, so a separate guest network is the better choice.</p></details>
+  <details><summary>Can I count scans?</summary><p>No. The code holds the address directly, so there is no server in between to count anything.</p></details>
+</div>

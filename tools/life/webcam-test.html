@@ -22,7 +22,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -145,46 +145,23 @@
         </div>
       </div>
         </div></div>
-      <nav class="tn-tocline" aria-label="이 페이지에서"><span>이 페이지에서</span><a href="#웹캠-시작을-누른-뒤-화면-아래-칸-읽기">웹캠 시작을 누른 뒤 화면 아래 칸 읽기</a><a href="#카메라가-둘-이상일-때-고르는-법">카메라가 둘 이상일 때 고르는 법</a><a href="#화면이-까맣거나-오류가-뜰-때">화면이 까맣거나 오류가 뜰 때</a><a href="#자주-묻는-질문">자주 묻는 질문</a></nav>
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">toolneat에서 만들고 직접 확인했어요. 마지막 확인 2026년 11월 29일</p>
         <p>화상 회의나 온라인 면접 전에 카메라가 켜지는지, 어떤 카메라가 잡히는지 확인하는 페이지예요. 브라우저의 카메라 기능(<code>getUserMedia</code>)으로 영상을 받아 화면에 보여 주기만 하고, 녹화하거나 서버로 보내지 않아요.</p>
-
-<h2 id="웹캠-시작을-누른-뒤-화면-아래-칸-읽기">웹캠 시작을 누른 뒤 화면 아래 칸 읽기</h2>
-<p>처음 누르면 브라우저가 카메라 권한을 물어요. 허용하면 상태가 ‘대기 중’에서 ‘작동 중’으로 바뀌고 아래 세 칸이 채워져요. 노트북 내장 카메라로 켰을 때의 예를 들어 볼게요.</p>
-<table><tbody><tr><th>칸</th><th>예시로 보이는 값</th><th>뜻</th></tr>
-<tr><td>해상도</td><td><code>1280 x 720</code></td><td>브라우저가 지금 카메라에서 받고 있는 영상 크기</td></tr>
+<p>웹캠 시작을 누르면 브라우저가 카메라 권한을 물어요. 허용하면 상태가 대기 중에서 작동 중으로 바뀌고 아래 세 칸이 채워져요. 노트북 내장 카메라라면 이런 값이 나와요.</p>
+<table><tbody><tr><th>칸</th><th>예시</th><th>뜻</th></tr>
+<tr><td>해상도</td><td><code>1280 x 720</code></td><td>브라우저가 지금 카메라에서 받는 영상 크기</td></tr>
 <tr><td>프레임레이트</td><td><code>30 fps</code></td><td>카메라가 1초에 보내는 영상 장 수</td></tr>
 <tr><td>카메라</td><td><code>Integrated Camera (04f2:b6dd)</code></td><td>운영체제가 알려 준 카메라 이름</td></tr></tbody></table>
-<p>이 페이지는 카메라를 켤 때 1280 x 720 을 달라고 요청해요. 카메라가 그 크기를 지원하면 1280 x 720 이 나오고, 못 하면 가장 가까운 크기로 잡혀요. 오래된 웹캠은 640 x 480 으로 나오기도 해요. 1080p 카메라도 여기서는 720p 로 보이는데, 요청한 크기가 720p 라서 그래요.</p>
-<p>프레임레이트 칸은 브라우저가 카메라 설정에서 읽은 값(<code>getSettings().frameRate</code>)이에요. 이 값을 주지 않는 브라우저에서는 1초에 실제로 들어온 영상 장 수를 세서 보여 줘요. 내장 카메라는 보통 30 fps 예요. 방이 어두우면 카메라가 노출을 늘리느라 15 fps 안팎으로 떨어지기도 해요.</p>
-
-<h2 id="카메라가-둘-이상일-때-고르는-법">카메라가 둘 이상일 때 고르는 법</h2>
-<p>오른쪽 ‘카메라 선택...’ 목록에 연결된 카메라가 모두 나와요. 권한을 주기 전에는 이름을 알 수 없어서 ‘카메라 1’, ‘카메라 2’처럼 보이고, 웹캠 시작을 한 번 누른 뒤에는 실제 이름으로 바뀌어요. 목록에서 하나를 고르면 지금 화면을 끄고 그 카메라로 다시 켜요.</p>
-<table><tbody><tr><th>상황</th><th>목록에 보이는 예</th><th>고를 것</th></tr>
-<tr><td>노트북에 USB 웹캠을 꽂았을 때</td><td>내장 카메라, USB 웹캠 이름</td><td>회의에 쓸 USB 웹캠</td></tr>
-<tr><td>휴대폰으로 열었을 때</td><td>전면 카메라, 후면 카메라</td><td>얼굴을 비출 전면 카메라</td></tr>
-<tr><td>방송 프로그램을 깔았을 때</td><td>OBS Virtual Camera 같은 가상 카메라</td><td>실제 카메라 이름</td></tr></tbody></table>
-<p>미리보기 틀은 16:9 비율이라 4:3 영상은 위아래가 조금 잘려 보여요. 좌우 반전은 하지 않아서 오른손을 들면 화면 왼쪽에 보여요. 상대방이 보게 될 방향과 같아요. 소리도 같이 점검하려면 <a href="/tools/life/mic-test">마이크 테스트</a>를 이어서 열어 보세요.</p>
-
-<h2 id="화면이-까맣거나-오류가-뜰-때">화면이 까맣거나 오류가 뜰 때</h2>
-<table><tbody><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
-<tr><td>‘오류: Permission denied’가 떠요</td><td>카메라 권한을 거절한 상태예요. 주소창 왼쪽 자물쇠 아이콘에서 카메라를 허용으로 바꾸고 새로 고침하세요.</td></tr>
-<tr><td>‘오류: Requested device not found’가 떠요</td><td>카메라를 찾지 못했어요. USB 연결을 다시 하거나, 노트북 카메라 끄기 단축키가 눌려 있지 않은지 보세요.</td></tr>
-<tr><td>‘오류: Could not start video source’가 떠요</td><td>Zoom, Teams, Discord 같은 다른 프로그램이 카메라를 쓰고 있을 때 자주 나와요. 그 프로그램을 완전히 끄고 다시 시작하세요.</td></tr>
-<tr><td>작동 중인데 화면이 까매요</td><td>렌즈 가리개가 닫혀 있는지 보세요. Windows는 설정의 개인 정보 및 보안에서 카메라 접근이 꺼져 있으면 영상이 안 들어와요.</td></tr>
-<tr><td>화면이 뿌옇게 보여요</td><td>렌즈에 지문이 묻은 경우가 많아요. 부드러운 천으로 닦아 보세요.</td></tr>
-<tr><td>얼굴이 어둡게 나와요</td><td>창을 등지고 앉으면 역광이 돼요. 창이나 조명을 마주 보는 쪽으로 자리를 옮기세요.</td></tr></tbody></table>
-<p>오류 문구는 브라우저마다 조금씩 다르게 나와요. 위 문구는 Chrome에서 흔히 보이는 것이에요.</p>
-
-<h2 id="자주-묻는-질문">자주 묻는 질문</h2>
-<div class="tn-qa">
-  <details open=""><summary>영상이 녹화되거나 어딘가로 보내지나요?</summary><p>둘 다 아니에요. 카메라 영상은 이 페이지 화면에 보여 주기만 해요.</p></details>
-  <details><summary>테스트가 끝나면 카메라 불은 어떻게 끄나요?</summary><p>‘웹캠 중지’를 누르면 카메라 연결을 끊어서 표시등이 꺼져요. 탭을 닫아도 꺼져요.</p></details>
-  <details><summary>사진을 찍을 수 있나요?</summary><p>촬영 기능은 없어요. 필요하면 화면 캡처로 미리보기를 저장하세요.</p></details>
-  <details><summary>해상도를 1080p로 바꿔서 볼 수 있나요?</summary><p>해상도를 고르는 칸은 없어요. 늘 1280 x 720 을 요청하고, 카메라가 맞춰 준 크기로 보여 줘요.</p></details>
-</div>
+<p>이 페이지는 1280 x 720을 달라고 요청해요. 카메라가 지원하면 그 크기가, 못 하면 가장 가까운 크기가 잡혀요. 1080p 카메라도 여기서는 720p로 보이고, 오래된 웹캠은 640 x 480이 나와요. 해상도를 고르는 칸은 없어요. 어두운 방에서는 노출을 늘리느라 프레임레이트가 15 fps 안팎으로 떨어지기도 해요.</p>
+<h2 id="카메라가-둘-이상일-때">카메라가 둘 이상일 때</h2>
+<p>오른쪽 ‘카메라 선택...’ 목록에 연결된 카메라가 모두 나와요. 권한 전에는 ‘카메라 1’, ‘카메라 2’로 보이다가 웹캠 시작을 한 번 누르면 실제 이름으로 바뀌어요. 하나를 고르면 지금 화면을 끄고 그 카메라로 다시 켜요. OBS Virtual Camera 같은 가상 카메라도 목록에 섞이니 실제 카메라 이름을 고르세요.</p>
+<p>미리보기는 좌우 반전이 없어서 오른손을 들면 화면 왼쪽에 보여요. 상대방이 보는 방향과 같아요. 끝나면 웹캠 중지를 눌러 표시등을 끄세요. 사진 찍기는 없어요. 화면이 까맣거나 오류가 뜰 때는 이렇게 보세요.</p>
+<table><tbody><tr><th>오류</th><th>이렇게 해 보세요</th></tr>
+<tr><td>Permission denied</td><td>주소창 왼쪽 자물쇠에서 카메라를 허용으로 바꾸고 새로고침하세요.</td></tr>
+<tr><td>Requested device not found</td><td>USB 연결을 다시 하거나 노트북의 카메라 끄기 키가 눌려 있지 않은지 보세요.</td></tr>
+<tr><td>Could not start video source</td><td>Zoom, Teams, Discord 같은 프로그램이 카메라를 쓰고 있어요. 완전히 끄고 다시 시작하세요.</td></tr></tbody></table>
+<p>소리도 점검하려면 <a href="/tools/life/mic-test">마이크 테스트</a>를 이어서 여세요.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="다른 생활 도구"><h2>다른 생활 도구</h2><a href="/tools/life/mic-test">마이크 테스트</a><a href="/tools/life/image-blur">이미지 모자이크</a><a href="/tools/life/korean-name-generator">한국 이름 생성기</a><a href="/tools/life/salary-calculator">연봉 계산기</a><a href="/tools/life/dday-calculator">D-Day 계산기</a><a href="/tools/life/bmi-calculator">BMI 계산기</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>광고</span><div></div></div></aside>
       </div>

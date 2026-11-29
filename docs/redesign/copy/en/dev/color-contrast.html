@@ -1,0 +1,14 @@
+<!-- lede: Enter a text color and a background to see the contrast ratio and WCAG AA and AAA results. -->
+<p>The tool compares the brightness of two colors with the WCAG 2.1 formula and shows a ratio between 1:1 and 21:1. The math runs in the page and your colors are never sent anywhere. With the background fixed at <code>#FFFFFF</code>, these are the results for different text colors.</p>
+<table>
+<tr><th>Text color</th><th>Ratio</th><th>Normal AA (4.5:1)</th><th>Normal AAA (7:1)</th><th>Large AA (3:1)</th></tr>
+<tr><td><code>#000000</code></td><td>21.00:1</td><td>Pass</td><td>Pass</td><td>Pass</td></tr>
+<tr><td><code>#595959</code></td><td>7.00:1</td><td>Pass</td><td>Pass</td><td>Pass</td></tr>
+<tr><td><code>#767676</code></td><td>4.54:1</td><td>Pass</td><td>Fail</td><td>Pass</td></tr>
+<tr><td><code>#777777</code></td><td>4.48:1</td><td>Fail</td><td>Fail</td><td>Pass</td></tr>
+<tr><td><code>#999999</code></td><td>2.85:1</td><td>Fail</td><td>Fail</td><td>Fail</td></tr>
+</table>
+<p><code>#767676</code> and <code>#777777</code> look identical, yet one passes and one fails. On white, body gray should not be lighter than <code>#767676</code>.</p>
+<h2>What counts as large text</h2>
+<p>Large text means 18pt or bigger, or 14pt bold. In CSS that is roughly 24px, or 18.66px bold, so a 14px bold button label still needs 4.5:1. Large text needs 3:1 for AA and 4.5:1 for AAA. Graphics such as icons and input borders also need 3:1, so read the Large AA column for them.</p>
+<p>Only HEX with 3 or 6 digits is accepted. <code>rgb(0,0,0)</code> and <code>black</code> are not, and a semi-transparent color has to be entered as the opaque HEX you see over the real background. Order does not change the ratio, so the swap button only flips the preview. To build candidate colors, try the <a href="/en/tools/dev/color-converter">color converter</a>.</p>

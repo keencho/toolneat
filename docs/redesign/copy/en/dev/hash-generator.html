@@ -1,0 +1,16 @@
+<!-- lede: Get the MD5, SHA-1, SHA-256, SHA-384 and SHA-512 hashes of text or a file in one go. -->
+<p>A hash shrinks any data into a fixed-length hex string. SHA hashes use the browser's Web Crypto API and MD5 uses a script in the page, so neither your text nor your file is uploaded. Text is hashed as UTF-8 bytes; the MD5 of <code>é</code> starts with <code>66ddcd97</code>.</p>
+<p>Entering <code>abc</code> on the Text tab gives these values.</p>
+<table>
+<tr><th>Algorithm</th><th>Length</th><th>Hash of <code>abc</code></th></tr>
+<tr><td>MD5</td><td>32 chars</td><td><code>900150983cd24fb0d6963f7d28e17f72</code></td></tr>
+<tr><td>SHA-1</td><td>40 chars</td><td><code>a9993e364706816aba3e25717850c26c9cd0d89d</code></td></tr>
+<tr><td>SHA-256</td><td>64 chars</td><td><code>ba7816bf8f01cfea414140de5dae2223…</code></td></tr>
+<tr><td>SHA-384</td><td>96 chars</td><td>96 hex characters</td></tr>
+<tr><td>SHA-512</td><td>128 chars</td><td>128 hex characters</td></tr>
+</table>
+<p>A tiny change rewrites the whole hash. SHA-256 of <code>Abc</code> starts with <code>06d90109</code>, and <code>abc</code> followed by a newline starts with <code>edeaaff3</code>. That is also why <code>echo abc | sha256sum</code> disagrees with the tool: <code>echo</code> adds a newline. <code>printf 'abc' | sha256sum</code> matches.</p>
+<h2>Checking a downloaded file</h2>
+<p>Drop a file on the File tab and the five values fill in when progress reaches 100%. Compare SHA-256 with the publisher's value. In a terminal, <code>shasum -a 256 file</code> (Mac, Linux) or <code>certutil -hashfile file SHA256</code> (Windows) gives the same result. A multi-gigabyte file may fail because the file is read into memory; use the terminal.</p>
+<h2>Which algorithm to pick</h2>
+<p>SHA-256 is the default choice for new work. Real collisions exist for MD5 and SHA-1, so use them only to spot accidental corruption, never where someone could swap a file on purpose. For storing passwords even SHA-256 is too fast; use bcrypt, scrypt or Argon2. A hash cannot be reversed by calculation, but short inputs can be found in precomputed tables.</p>

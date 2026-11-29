@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex,follow">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Screen Burn-In Test - Toolneat</title>
   <meta name="description" content="Check for burn-in on OLED displays online. Display a solid gray fullscreen - if you see ghost images of previous content, burn-in has occurred. Essential test when buying used smartphones, OLED TVs, and AMOLED monitors.">
@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
+  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
@@ -30,6 +30,14 @@
     .pattern-checker{background:repeating-conic-gradient(#000 0% 25%,#fff 0% 50%) 50%/40px 40px}
     .pattern-sliding{background:#808080}
     #sliding-bar{position:absolute;top:0;width:100px;height:100%;background:#fff}
+  .bt-btn{display:flex;flex-direction:column;border:1px solid var(--tn-line);border-radius:6px;overflow:hidden;background:var(--tn-surface);cursor:pointer;min-height:36px;padding:0}
+    .bt-btn:hover{border-color:var(--tn-primary)}
+    .bt-pat{display:block;height:44px}
+    .bt-gray50{background:#808080}
+    .bt-gray{background:linear-gradient(to right,#000,#fff)}
+    .bt-checker{background:repeating-conic-gradient(#000 0% 25%,#fff 0% 50%) 50% / 20px 20px}
+    .bt-sliding{background:#808080 }
+    .bt-label{display:block;padding:8px 6px;text-align:center;font-weight:600;font-size:14px;color:var(--tn-ink);background:var(--tn-surface)}
   </style>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Toolneat">
@@ -116,17 +124,17 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/tools/life">Life tools</a></nav>
         <h1>Screen Burn-In Test</h1>
-        <p class="tn-lede">Check for burn-in on OLED displays. If you see ghost images on gray screen, your display has burn-in.</p>
+        <p class="tn-lede">Show gray fields and a moving bar fullscreen to look for burn-in on an OLED screen.</p>
       </div>
     </div>
     <div class="container-main tn-lift">
       <div class="tn-panel"><div class="tn-panel-body">
         <div class="card">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-        <button onclick="startTest('gray50')" class="p-4 rounded-xl bg-gray-500 hover:ring-4 ring-gray-400 transition-all text-white font-medium shadow-lg">50% Gray</button>
-        <button onclick="startTest('gray')" class="p-4 rounded-xl bg-gradient-to-r from-black to-white hover:ring-4 ring-gray-400 transition-all text-gray-700 font-medium shadow-lg">Gradient</button>
-        <button onclick="startTest('checker')" class="p-4 rounded-xl hover:ring-4 ring-gray-400 transition-all font-medium shadow-lg" style="background:repeating-conic-gradient(#000 0% 25%,#fff 0% 50%) 50%/20px 20px">Checker</button>
-        <button onclick="startTest('sliding')" class="p-4 rounded-xl bg-gray-600 hover:ring-4 ring-gray-400 transition-all text-white font-medium shadow-lg">Sliding</button>
+        <button onclick="startTest('gray50')" class="bt-btn"><span class="bt-pat bt-gray50"></span><span class="bt-label">50% Gray</span></button>
+        <button onclick="startTest('gray')" class="bt-btn"><span class="bt-pat bt-gray"></span><span class="bt-label">Gradient</span></button>
+        <button onclick="startTest('checker')" class="bt-btn"><span class="bt-pat bt-checker"></span><span class="bt-label">Checker</span></button>
+        <button onclick="startTest('sliding')" class="bt-btn"><span class="bt-pat bt-sliding"></span><span class="bt-label">Sliding</span></button>
       </div>
       <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-4">
         <h3 class="font-semibold text-gray-900 dark:text-white mb-2">How to Use</h3>
@@ -142,38 +150,13 @@
       <p class="text-gray-600 dark:text-gray-400">Burn-in is permanent image retention on OLED displays when the same image is displayed for extended periods.</p>
     </div>
         </div></div>
-      
       <div class="tn-body">
         <div class="tn-doc">
-        <p class="tn-by">Built and checked by toolneat. Last checked November 29, 2026.</p>
-        <section class="tn-sec">
-        
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <h3 class="text-lg font-semibold mt-6 mb-3">How It Works</h3>
-          <p>The burn-in test displays uniform color patterns in fullscreen to check for image retention. OLED/AMOLED displays can develop burn-in when static images are shown for extended periods, causing uneven degradation of organic materials. Traces of previous UI elements visible on a gray screen indicate burn-in.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">What is a Screen Burn-In Test?</h3>
-          <p>A screen burn-in test is a diagnostic tool that helps you detect permanent image retention on OLED, AMOLED, and plasma displays. Burn-in occurs when the organic compounds in self-emitting pixels degrade unevenly after displaying the same static content for prolonged periods. Common culprits include taskbars, news tickers, game HUDs, and status bars. Because burn-in is essentially irreversible, catching it early or verifying its absence before buying a used display is critical. This tool displays uniform gray screens and specialized test patterns in fullscreen so you can spot even faint ghost images across the entire panel.</p>
-
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-
-          
-          
-        </div>
-      </section>
-        
-      
-        <nav class="tn-more" aria-label="Related reading"><h2>Related reading</h2><a href="/en/blog/screen-recorder-guide">How to Record Your Screen: Free Screen Recording Guide</a></nav>
+        <p>Click a pattern and the whole screen switches to it. A taskbar, status bar or channel logo that sat in the same place for months shows up best against a plain field like this. The browser only draws the pattern and sends nothing.</p>
+<p>The patterns cycle through 50% Gray, Gradient, Checker and Sliding. Click, the right arrow or Space moves to the next, the left arrow goes back, and ESC exits. Start with 50% Gray, a flat <code>#808080</code>. Dim the room, look straight on and then from an angle, and pay attention to the top and bottom edges. If you see a mark, take a photo and compare under the same conditions a few days later.</p>
+<h2 id="burn-in-versus-temporary-retention">Burn-in versus temporary retention</h2>
+<p>Retention shown right after a long static image fades within days of normal use, while burn-in stays. Burn-in mostly affects OLED panels, where each pixel makes its own light. Pixels used heavily in one spot dim first, and that cannot be undone. LCDs use a backlight and rarely burn in.</p>
+<p>To reduce the risk, lower the brightness, shorten the screen timeout and auto-hide the taskbar. A small dot on the gray field is more likely a defective pixel than burn-in. To see whether one color has weakened, use the <a href="/en/tools/life/screen-color-test">Screen Color Test</a>. If fullscreen is blocked, press F11. The sliding bar moves 2 pixels per frame, so it can look jerky when other programs are busy.</p>
       </div>
         <aside class="tn-rail"><nav class="tn-others" aria-label="More life tools"><h2>More life tools</h2><a href="/en/tools/life/screen-color-test">Screen Color Test</a><a href="/en/tools/life/lottery-generator">Lottery Number Generator</a><a href="/en/tools/life/roulette">Roulette</a><a href="/en/tools/life/dice-roller">Dice Roller</a><a href="/en/tools/life/coin-flip">Coin Flip</a><a href="/en/tools/life/typing-test">Typing Test</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>
