@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2048 - Toolneat</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://toolneat.com/en/tools/game/2048">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/assets/css/style.css?v=7d5728a4">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XFC6R4YHXS"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XFC6R4YHXS',{page_path:'/en/embed/2048',page_referrer:document.referrer});</script>
+  <style>
+    .game-container {
+      touch-action: none;
+      user-select: none;
+    }
+    .grid-container {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 8px;
+      background: #bbada0;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 400px;
+      aspect-ratio: 1;
+    }
+    /* Background cells (empty slots) */
+    .cell-bg {
+      aspect-ratio: 1;
+      border-radius: 6px;
+      background: rgba(238, 228, 218, 0.35);
+    }
+    /* Tile layer (positioned above background) */
+    .tile-container {
+      position: absolute;
+      inset: 8px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 8px;
+      pointer-events: none;
+    }
+    /* Individual tile */
+    .tile {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      border-radius: 6px;
+      font-size: clamp(20px, 5vw, 36px);
+      transition: left 0.12s ease-out, top 0.12s ease-out, opacity 0.12s ease-out;
+    }
+    .tile[data-value="2"] { background: #eee4da; color: #776e65; }
+    .tile[data-value="4"] { background: #ede0c8; color: #776e65; }
+    .tile[data-value="8"] { background: #f2b179; color: #f9f6f2; }
+    .tile[data-value="16"] { background: #f59563; color: #f9f6f2; }
+    .tile[data-value="32"] { background: #f67c5f; color: #f9f6f2; }
+    .tile[data-value="64"] { background: #f65e3b; color: #f9f6f2; }
+    .tile[data-value="128"] { background: #edcf72; color: #f9f6f2; font-size: clamp(18px, 4.5vw, 32px); }
+    .tile[data-value="256"] { background: #edcc61; color: #f9f6f2; font-size: clamp(18px, 4.5vw, 32px); }
+    .tile[data-value="512"] { background: #edc850; color: #f9f6f2; font-size: clamp(18px, 4.5vw, 32px); }
+    .tile[data-value="1024"] { background: #edc53f; color: #f9f6f2; font-size: clamp(16px, 4vw, 28px); }
+    .tile[data-value="2048"] { background: #edc22e; color: #f9f6f2; font-size: clamp(16px, 4vw, 28px); }
+    .tile[data-value="4096"] { background: #3c3a32; color: #f9f6f2; font-size: clamp(14px, 3.5vw, 24px); }
+    .tile[data-value="8192"] { background: #3c3a32; color: #f9f6f2; font-size: clamp(14px, 3.5vw, 24px); }
+    .tile.new {
+      animation: pop 0.15s ease forwards;
+    }
+    .tile.merged {
+      animation: pulse 0.15s ease;
+    }
+    @keyframes pop {
+      0% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    .game-over-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(238, 228, 218, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      z-index: 10;
+    }
+    .game-over-overlay.hidden {
+      display: none;
+    }
+    .dark .game-over-overlay {
+      background: rgba(30, 30, 30, 0.9);
+    }
+    .score-box {
+      background: #bbada0;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-align: center;
+      min-width: 80px;
+    }
+    .score-box .label {
+      font-size: 12px;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+    .score-box .value {
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .mobile-controls {
+      display: none;
+    }
+    @media (max-width: 640px) {
+      .mobile-controls {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        width: 100%;
+        max-width: 200px;
+      }
+      .mobile-controls button {
+        aspect-ratio: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #8f7a66;
+        color: white;
+        border-radius: 8px;
+        font-size: 24px;
+      }
+      .mobile-controls button:active {
+        background: #776e65;
+        transform: scale(0.95);
+      }
+    }
+  </style>
+  <style>
+    html, body { margin: 0; background: transparent; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .embed-wrap .card { margin: 0; box-shadow: none; }
+    /* 조작법 설명은 원본 페이지에서 보게 하고, 위젯은 게임만 */
+    .embed-wrap .game-container > .mt-6.text-sm { display: none; }
+    .embed-bar { display: flex; justify-content: flex-end; padding: 6px 4px 0; font-size: 12px; }
+    .embed-bar a { color: #2563eb; text-decoration: none; }
+    .embed-bar a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="embed-wrap">
+<div class="card game-container">
+        <!-- Score Header -->
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex gap-2">
+            <div class="score-box">
+              <div class="label">Score</div>
+              <div class="value" id="score">0</div>
+            </div>
+            <div class="score-box">
+              <div class="label">Best</div>
+              <div class="value" id="best">0</div>
+            </div>
+          </div>
+          <button onclick="newGame()" class="btn-primary px-4 py-2 rounded-lg">New Game</button>
+        </div>
+
+        <!-- Game Grid -->
+        <div class="flex flex-col items-center gap-4">
+          <div class="relative w-full max-w-[400px]">
+            <div class="grid-container" id="grid">
+              <!-- Background cells -->
+              <div class="cell-bg"></div><div class="cell-bg"></div><div class="cell-bg"></div><div class="cell-bg"></div>
+              <div class="cell-bg"></div><div class="cell-bg"></div><div class="cell-bg"></div><div class="cell-bg"></div>
+              <div class="cell-bg"></div><div class="cell-bg"></div><div class="cell-bg"></div><div class="cell-bg"></div>
+              <div class="cell-bg"></div><div class="cell-bg"></div><div class="cell-bg"></div><div class="cell-bg"></div>
+              <!-- Tile container (animated tiles go here) -->
+              <div class="tile-container" id="tileContainer"></div>
+            </div>
+            <div id="gameOverlay" class="game-over-overlay hidden">
+              <div class="text-2xl font-bold text-gray-800 dark:text-white mb-2" id="gameMessage">Game Over!</div>
+              <button onclick="newGame()" class="btn-primary px-6 py-2 rounded-lg">Try Again</button>
+            </div>
+          </div>
+
+          <!-- Mobile Controls -->
+          <div class="mobile-controls">
+            <div></div>
+            <button onclick="move('up')">↑</button>
+            <div></div>
+            <button onclick="move('left')">←</button>
+            <button onclick="move('down')">↓</button>
+            <button onclick="move('right')">→</button>
+          </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="mt-6 text-sm text-gray-600 dark:text-gray-400">
+          <p class="mb-2"><strong>How to Play:</strong></p>
+          <ul class="list-disc list-inside space-y-1">
+            <li>Keyboard: Arrow keys (←↑→↓) or WASD</li>
+            <li>Touch: Swipe on screen</li>
+            <li>Merge same numbers to reach 2048!</li>
+          </ul>
+        </div>
+      </div>
+  </div>
+  <div class="embed-bar"><a href="https://toolneat.com/en/tools/game/2048?utm_source=embed&amp;utm_medium=widget" target="_blank" rel="noopener">Play full size on Toolneat ↗</a></div>
+  <script>
+    // Game state
+    let tiles = [];       // Array of tile objects: { id, value, row, col, element }
+    let tileIdCounter = 0;
+    let score = 0;
+    let best = parseInt(localStorage.getItem('2048-best') || '0');
+    let gameOver = false;
+    let won = false;
+    let isAnimating = false;
+
+    // DOM elements
+    const tileContainer = document.getElementById('tileContainer');
+    const scoreEl = document.getElementById('score');
+    const bestEl = document.getElementById('best');
+    const overlayEl = document.getElementById('gameOverlay');
+    const messageEl = document.getElementById('gameMessage');
+
+    // Tile size calculation
+    let cellSize = 0;
+    let gapSize = 8;
+
+    function calculateSizes() {
+      const container = document.querySelector('.grid-container');
+      const containerWidth = container.clientWidth - 16; // minus padding
+      cellSize = (containerWidth - gapSize * 3) / 4;
+    }
+
+    function getPosition(row, col) {
+      return {
+        x: col * (cellSize + gapSize),
+        y: row * (cellSize + gapSize)
+      };
+    }
+
+    function createTileElement(tile) {
+      const el = document.createElement('div');
+      el.className = 'tile new';
+      el.dataset.value = tile.value;
+      el.textContent = tile.value;
+      el.style.width = cellSize + 'px';
+      el.style.height = cellSize + 'px';
+      const pos = getPosition(tile.row, tile.col);
+      el.style.left = pos.x + 'px';
+      el.style.top = pos.y + 'px';
+      return el;
+    }
+
+    function updateTilePosition(tile) {
+      const pos = getPosition(tile.row, tile.col);
+      tile.element.style.left = pos.x + 'px';
+      tile.element.style.top = pos.y + 'px';
+    }
+
+    function updateTileValue(tile, newValue) {
+      tile.value = newValue;
+      tile.element.dataset.value = newValue;
+      tile.element.textContent = newValue;
+      tile.element.classList.add('merged');
+      setTimeout(() => tile.element.classList.remove('merged'), 150);
+    }
+
+    function init() {
+      calculateSizes();
+      bestEl.textContent = best;
+      newGame();
+      setupControls();
+      window.addEventListener('resize', () => {
+        calculateSizes();
+        tiles.forEach(tile => {
+          tile.element.style.width = cellSize + 'px';
+          tile.element.style.height = cellSize + 'px';
+          const pos = getPosition(tile.row, tile.col);
+          tile.element.style.left = pos.x + 'px';
+          tile.element.style.top = pos.y + 'px';
+        });
+      });
+    }
+
+    function newGame() {
+      // Clear all tiles
+      tiles.forEach(tile => tile.element.remove());
+      tiles = [];
+      tileIdCounter = 0;
+      score = 0;
+      gameOver = false;
+      won = false;
+      isAnimating = false;
+      overlayEl.classList.add('hidden');
+      scoreEl.textContent = '0';
+
+      calculateSizes();
+      addRandomTile();
+      addRandomTile();
+    }
+
+    function addRandomTile() {
+      const empty = getEmptyCells();
+      if (empty.length === 0) return null;
+
+      const { row, col } = empty[Math.floor(Math.random() * empty.length)];
+      const value = Math.random() < 0.9 ? 2 : 4;
+
+      const tile = {
+        id: tileIdCounter++,
+        value,
+        row,
+        col,
+        element: null
+      };
+
+      tile.element = createTileElement(tile);
+      tileContainer.appendChild(tile.element);
+      tiles.push(tile);
+
+      // Remove 'new' animation class after animation completes
+      setTimeout(() => tile.element.classList.remove('new'), 150);
+
+      return tile;
+    }
+
+    function getEmptyCells() {
+      const occupied = new Set(tiles.map(t => `${t.row},${t.col}`));
+      const empty = [];
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          if (!occupied.has(`${r},${c}`)) {
+            empty.push({ row: r, col: c });
+          }
+        }
+      }
+      return empty;
+    }
+
+    function getTileAt(row, col) {
+      return tiles.find(t => t.row === row && t.col === col);
+    }
+
+    function move(direction) {
+      if (gameOver || isAnimating) return;
+
+      let moved = false;
+      const tilesToRemove = [];
+      const mergedPositions = new Set();
+
+      // Get traversal order based on direction
+      const traversals = getTraversals(direction);
+
+      traversals.cells.forEach(({ row, col }) => {
+        const tile = getTileAt(row, col);
+        if (!tile) return;
+
+        const { newRow, newCol, mergeWith } = findFarthestPosition(tile, direction, mergedPositions);
+
+        if (mergeWith) {
+          // Merge tiles
+          tile.row = newRow;
+          tile.col = newCol;
+          updateTilePosition(tile);
+
+          tilesToRemove.push(tile);
+
+          const newValue = mergeWith.value * 2;
+          setTimeout(() => {
+            updateTileValue(mergeWith, newValue);
+          }, 120);
+
+          score += newValue;
+          mergedPositions.add(`${newRow},${newCol}`);
+          moved = true;
+        } else if (tile.row !== newRow || tile.col !== newCol) {
+          // Move tile
+          tile.row = newRow;
+          tile.col = newCol;
+          updateTilePosition(tile);
+          moved = true;
+        }
+      });
+
+      if (moved) {
+        isAnimating = true;
+
+        setTimeout(() => {
+          // Remove merged tiles
+          tilesToRemove.forEach(tile => {
+            tile.element.remove();
+            const idx = tiles.indexOf(tile);
+            if (idx > -1) tiles.splice(idx, 1);
+          });
+
+          // Add new random tile
+          addRandomTile();
+
+          // Update score
+          scoreEl.textContent = score;
+          if (score > best) {
+            best = score;
+            bestEl.textContent = best;
+            localStorage.setItem('2048-best', best.toString());
+          }
+
+          isAnimating = false;
+          checkGameState();
+        }, 130);
+      }
+    }
+
+    function getTraversals(direction) {
+      const cells = [];
+      const rows = [0, 1, 2, 3];
+      const cols = [0, 1, 2, 3];
+
+      if (direction === 'right') cols.reverse();
+      if (direction === 'down') rows.reverse();
+
+      rows.forEach(row => {
+        cols.forEach(col => {
+          cells.push({ row, col });
+        });
+      });
+
+      return { cells };
+    }
+
+    function findFarthestPosition(tile, direction, mergedPositions) {
+      const vectors = {
+        up: { row: -1, col: 0 },
+        down: { row: 1, col: 0 },
+        left: { row: 0, col: -1 },
+        right: { row: 0, col: 1 }
+      };
+      const vector = vectors[direction];
+
+      let newRow = tile.row;
+      let newCol = tile.col;
+      let mergeWith = null;
+
+      while (true) {
+        const nextRow = newRow + vector.row;
+        const nextCol = newCol + vector.col;
+
+        // Check bounds
+        if (nextRow < 0 || nextRow > 3 || nextCol < 0 || nextCol > 3) break;
+
+        const targetTile = getTileAt(nextRow, nextCol);
+
+        if (!targetTile) {
+          // Empty cell, can move
+          newRow = nextRow;
+          newCol = nextCol;
+        } else if (targetTile.value === tile.value && !mergedPositions.has(`${nextRow},${nextCol}`)) {
+          // Can merge
+          newRow = nextRow;
+          newCol = nextCol;
+          mergeWith = targetTile;
+          break;
+        } else {
+          // Blocked
+          break;
+        }
+      }
+
+      return { newRow, newCol, mergeWith };
+    }
+
+    function checkGameState() {
+      // Check for 2048 win
+      for (const tile of tiles) {
+        if (tile.value === 2048 && !won) {
+          won = true;
+          messageEl.textContent = 'You Win! 2048!';
+          overlayEl.classList.remove('hidden');
+          setTimeout(() => overlayEl.classList.add('hidden'), 2000);
+          return;
+        }
+      }
+
+      // Check for game over (no empty cells and no possible merges)
+      if (getEmptyCells().length > 0) return;
+
+      // Check for possible merges
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          const tile = getTileAt(r, c);
+          if (!tile) continue;
+
+          // Check right neighbor
+          if (c < 3) {
+            const right = getTileAt(r, c + 1);
+            if (right && right.value === tile.value) return;
+          }
+          // Check bottom neighbor
+          if (r < 3) {
+            const bottom = getTileAt(r + 1, c);
+            if (bottom && bottom.value === tile.value) return;
+          }
+        }
+      }
+
+      // No moves available
+      gameOver = true;
+      messageEl.textContent = 'Game Over!';
+      overlayEl.classList.remove('hidden');
+    }
+
+    function setupControls() {
+      // Keyboard
+      document.addEventListener('keydown', (e) => {
+        const keyMap = {
+          'ArrowUp': 'up', 'ArrowDown': 'down', 'ArrowLeft': 'left', 'ArrowRight': 'right',
+          'w': 'up', 's': 'down', 'a': 'left', 'd': 'right',
+          'W': 'up', 'S': 'down', 'A': 'left', 'D': 'right'
+        };
+        if (keyMap[e.key]) {
+          e.preventDefault();
+          move(keyMap[e.key]);
+        }
+      });
+
+      // Touch/Swipe
+      let touchStartX, touchStartY;
+      const gameArea = document.querySelector('.game-container');
+
+      gameArea.addEventListener('touchstart', (e) => {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      gameArea.addEventListener('touchend', (e) => {
+        if (!touchStartX || !touchStartY) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        const absDx = Math.abs(dx);
+        const absDy = Math.abs(dy);
+
+        if (Math.max(absDx, absDy) > 30) {
+          if (absDx > absDy) {
+            move(dx > 0 ? 'right' : 'left');
+          } else {
+            move(dy > 0 ? 'down' : 'up');
+          }
+        }
+        touchStartX = touchStartY = null;
+      }, { passive: true });
+    }
+
+    init();
+  </script>
+  <script>
+    // 붙인 쪽(블로그)에 실제 높이를 알려 iframe 이 잘리거나 남지 않게 한다
+    (function () {
+      if (window.parent === window) return;
+      var bar = document.querySelector('.embed-bar'), last = 0;
+      function send() {
+        var h = Math.ceil(bar.getBoundingClientRect().bottom + window.scrollY) + 4;
+        if (Math.abs(h - last) < 2) return;
+        last = h;
+        window.parent.postMessage({ toolneatEmbed: '2048', height: h }, '*');
+      }
+      if (window.ResizeObserver) new ResizeObserver(send).observe(document.body);
+      window.addEventListener('load', send);
+      window.addEventListener('resize', send);
+      send();
+    })();
+  </script>
+</body>
+</html>

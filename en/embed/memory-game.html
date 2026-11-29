@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Game - Toolneat</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://toolneat.com/en/tools/game/memory-game">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/assets/css/style.css?v=7d5728a4">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XFC6R4YHXS"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XFC6R4YHXS',{page_path:'/en/embed/memory-game',page_referrer:document.referrer});</script>
+  <style>
+    .game-container { user-select: none; }
+    .board {
+      display: grid;
+      gap: 10px;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 16px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border-radius: 16px;
+    }
+    .memory-card {
+      aspect-ratio: 1;
+      perspective: 1000px;
+      cursor: pointer;
+      min-width: 50px;
+      min-height: 50px;
+    }
+    .memory-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.4s ease;
+    }
+    .memory-card.flipped .memory-card-inner {
+      transform: rotateY(180deg);
+    }
+    .memory-card-front, .memory-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(24px, 6vw, 48px);
+    }
+    .memory-card-front {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .memory-card-back {
+      background: white;
+      transform: rotateY(180deg);
+      border: 2px solid #e5e7eb;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+    .dark .memory-card-back {
+      background: #374151;
+      border-color: #4b5563;
+    }
+    .memory-card.matched .memory-card-back {
+      background: #dcfce7;
+      border-color: #22c55e;
+    }
+    .dark .memory-card.matched .memory-card-back {
+      background: #166534;
+      border-color: #22c55e;
+    }
+    .stats-bar {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .stat-box .label {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+    .stat-box .value {
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .difficulty-btns {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .difficulty-btns button {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      background: #e0e0e0;
+      color: #333;
+      transition: all 0.2s;
+    }
+    .difficulty-btns button:hover { background: #d0d0d0; }
+    .difficulty-btns button.active {
+      background: #3b82f6;
+      color: white;
+    }
+    .dark .difficulty-btns button { background: #4b5563; color: #e5e7eb; }
+    .dark .difficulty-btns button:hover { background: #6b7280; }
+    .dark .difficulty-btns button.active { background: #3b82f6; color: white; }
+    .game-complete {
+      text-align: center;
+      padding: 24px;
+      background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+    .dark .game-complete {
+      background: linear-gradient(135deg, #166534, #15803d);
+    }
+  </style>
+  <style>
+    html, body { margin: 0; background: transparent; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .embed-wrap .card { margin: 0; box-shadow: none; }
+    /* 조작법 설명은 원본 페이지에서 보게 하고, 위젯은 게임만 */
+    .embed-wrap .game-container > .mt-6.text-sm { display: none; }
+    .embed-bar { display: flex; justify-content: flex-end; padding: 6px 4px 0; font-size: 12px; }
+    .embed-bar a { color: #2563eb; text-decoration: none; }
+    .embed-bar a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="embed-wrap">
+<div class="card game-container">
+        <!-- Stats -->
+        <div class="stats-bar">
+          <div class="stat-box">
+            <div class="label">Moves</div>
+            <div class="value" id="moves">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Time</div>
+            <div class="value" id="timer">0:00</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Pairs</div>
+            <div class="value"><span id="matched">0</span>/<span id="total">8</span></div>
+          </div>
+        </div>
+
+        <!-- Difficulty -->
+        <div class="difficulty-btns">
+          <button onclick="setDifficulty(4)" id="btn-4">4x4 (Easy)</button>
+          <button onclick="setDifficulty(6)" class="active" id="btn-6">6x6 (Medium)</button>
+          <button onclick="setDifficulty(8)" id="btn-8">8x8 (Hard)</button>
+        </div>
+
+        <!-- Game Board -->
+        <div class="board" id="board"></div>
+
+        <!-- Completion Message -->
+        <div class="game-complete hidden" id="completeMsg">
+          <div class="text-2xl font-bold text-green-700 dark:text-green-300 mb-2">🎉 Congratulations!</div>
+          <div class="text-gray-700 dark:text-gray-300 mb-4">
+            Completed in <span id="finalMoves">0</span> moves and <span id="finalTime">0:00</span>!
+          </div>
+          <button onclick="newGame()" class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-medium">Play Again</button>
+        </div>
+
+        <!-- Instructions -->
+        <div class="mt-6 text-sm text-gray-600 dark:text-gray-400">
+          <p class="mb-2"><strong>How to Play:</strong></p>
+          <ul class="list-disc list-inside space-y-1">
+            <li>Click cards to flip them</li>
+            <li>Find matching emoji pairs</li>
+            <li>Complete with the fewest moves possible!</li>
+          </ul>
+        </div>
+      </div>
+  </div>
+  <div class="embed-bar"><a href="https://toolneat.com/en/tools/game/memory-game?utm_source=embed&amp;utm_medium=widget" target="_blank" rel="noopener">Play full size on Toolneat ↗</a></div>
+  <script>
+    const emojis = ['🐶', '🐱', '🐭', '🐹', '🐰', '🦊', '🐻', '🐼', '🐨', '🐯', '🦁', '🐮', '🐷', '🐸', '🐵', '🐔',
+                   '🦄', '🐝', '🦋', '🐌', '🐞', '🦀', '🐙', '🐠', '🐬', '🦈', '🐳', '🦜', '🦚', '🦩', '🦔', '🐿️'];
+
+    let gridSize = 6;
+    let cards = [];
+    let flippedCards = [];
+    let matchedPairs = 0;
+    let moves = 0;
+    let timer = 0;
+    let timerInterval = null;
+    let gameStarted = false;
+    let canFlip = true;
+
+    const boardEl = document.getElementById('board');
+    const movesEl = document.getElementById('moves');
+    const timerEl = document.getElementById('timer');
+    const matchedEl = document.getElementById('matched');
+    const totalEl = document.getElementById('total');
+    const completeMsgEl = document.getElementById('completeMsg');
+
+    function setDifficulty(size) {
+      gridSize = size;
+      document.querySelectorAll('.difficulty-btns button').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(`btn-${size}`).classList.add('active');
+      newGame();
+    }
+
+    function newGame() {
+      const pairCount = (gridSize * gridSize) / 2;
+      const selectedEmojis = emojis.slice(0, pairCount);
+      cards = [...selectedEmojis, ...selectedEmojis];
+      shuffle(cards);
+
+      flippedCards = [];
+      matchedPairs = 0;
+      moves = 0;
+      timer = 0;
+      gameStarted = false;
+      canFlip = true;
+
+      clearInterval(timerInterval);
+      timerInterval = null;
+
+      movesEl.textContent = '0';
+      timerEl.textContent = '0:00';
+      matchedEl.textContent = '0';
+      totalEl.textContent = pairCount;
+      completeMsgEl.classList.add('hidden');
+
+      render();
+    }
+
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    function render() {
+      boardEl.style.gridTemplateColumns = `repeat(${gridSize}, 1fr)`;
+      boardEl.innerHTML = '';
+
+      cards.forEach((emoji, index) => {
+        const card = document.createElement('div');
+        card.className = 'memory-card';
+        card.dataset.index = index;
+        card.innerHTML = `
+          <div class="memory-card-inner">
+            <div class="memory-card-front">?</div>
+            <div class="memory-card-back">${emoji}</div>
+          </div>
+        `;
+        card.addEventListener('click', () => flipCard(index));
+        boardEl.appendChild(card);
+      });
+    }
+
+    function flipCard(index) {
+      if (!canFlip) return;
+
+      const cardEl = boardEl.children[index];
+      if (cardEl.classList.contains('flipped') || cardEl.classList.contains('matched')) return;
+      if (flippedCards.length >= 2) return;
+
+      if (!gameStarted) {
+        gameStarted = true;
+        timerInterval = setInterval(() => {
+          timer++;
+          const mins = Math.floor(timer / 60);
+          const secs = timer % 60;
+          timerEl.textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
+        }, 1000);
+      }
+
+      cardEl.classList.add('flipped');
+      flippedCards.push(index);
+
+      if (flippedCards.length === 2) {
+        moves++;
+        movesEl.textContent = moves;
+        checkMatch();
+      }
+    }
+
+    function checkMatch() {
+      const [idx1, idx2] = flippedCards;
+      const card1 = boardEl.children[idx1];
+      const card2 = boardEl.children[idx2];
+
+      if (cards[idx1] === cards[idx2]) {
+        card1.classList.add('matched');
+        card2.classList.add('matched');
+        matchedPairs++;
+        matchedEl.textContent = matchedPairs;
+        flippedCards = [];
+
+        if (matchedPairs === cards.length / 2) {
+          gameComplete();
+        }
+      } else {
+        canFlip = false;
+        setTimeout(() => {
+          card1.classList.remove('flipped');
+          card2.classList.remove('flipped');
+          flippedCards = [];
+          canFlip = true;
+        }, 800);
+      }
+    }
+
+    function gameComplete() {
+      clearInterval(timerInterval);
+      const mins = Math.floor(timer / 60);
+      const secs = timer % 60;
+      document.getElementById('finalMoves').textContent = moves;
+      document.getElementById('finalTime').textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
+      completeMsgEl.classList.remove('hidden');
+    }
+
+    newGame();
+  </script>
+  <script>
+    // 붙인 쪽(블로그)에 실제 높이를 알려 iframe 이 잘리거나 남지 않게 한다
+    (function () {
+      if (window.parent === window) return;
+      var bar = document.querySelector('.embed-bar'), last = 0;
+      function send() {
+        var h = Math.ceil(bar.getBoundingClientRect().bottom + window.scrollY) + 4;
+        if (Math.abs(h - last) < 2) return;
+        last = h;
+        window.parent.postMessage({ toolneatEmbed: 'memory-game', height: h }, '*');
+      }
+      if (window.ResizeObserver) new ResizeObserver(send).observe(document.body);
+      window.addEventListener('load', send);
+      window.addEventListener('resize', send);
+      send();
+    })();
+  </script>
+</body>
+</html>

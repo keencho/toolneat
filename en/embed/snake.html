@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake - Toolneat</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://toolneat.com/en/tools/game/snake">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/assets/css/style.css?v=7d5728a4">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XFC6R4YHXS"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XFC6R4YHXS',{page_path:'/en/embed/snake',page_referrer:document.referrer});</script>
+  <style>
+    .game-container {
+      touch-action: none;
+      user-select: none;
+    }
+    .game-layout {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .game-main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .game-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 140px;
+    }
+    .stats-panel {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      border-radius: 12px;
+      padding: 16px;
+      color: white;
+    }
+    .stats-panel h4 {
+      font-size: 12px;
+      opacity: 0.9;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+    }
+    .stats-row .label {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    .stats-row .value {
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .options-panel {
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .options-panel h4 {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .option-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .option-row:last-child {
+      margin-bottom: 0;
+    }
+    .option-row label {
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+    .toggle-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      background: #475569;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .toggle-switch.active {
+      background: #22c55e;
+    }
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+    .toggle-switch.active::after {
+      transform: translateX(20px);
+    }
+    .speed-select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: none;
+      background: #334155;
+      color: #e2e8f0;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .speed-select:focus {
+      outline: 2px solid #22c55e;
+    }
+    #gameCanvas {
+      border: 4px solid #22c55e;
+      border-radius: 8px;
+      background: #1a1a2e;
+      max-width: 100%;
+      height: auto;
+    }
+    .game-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      color: white;
+    }
+    .game-overlay.hidden {
+      display: none;
+    }
+    .pause-btn {
+      margin-top: 12px;
+      padding: 8px 20px;
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.1s;
+    }
+    .pause-btn:hover {
+      transform: scale(1.05);
+    }
+    .mobile-controls {
+      display: none;
+      margin-top: 16px;
+    }
+    @media (max-width: 768px) {
+      .game-sidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+      }
+      .stats-panel, .options-panel {
+        flex: 1;
+        min-width: 140px;
+        max-width: 200px;
+      }
+    }
+    @media (max-width: 640px) {
+      .mobile-controls {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        max-width: 200px;
+      }
+      .mobile-controls .row {
+        display: flex;
+        gap: 8px;
+      }
+      .mobile-controls button {
+        width: 60px;
+        height: 60px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+        color: white;
+        border-radius: 12px;
+        font-size: 24px;
+        border: none;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+      }
+      .mobile-controls button .label {
+        font-size: 10px;
+        margin-top: 2px;
+        opacity: 0.9;
+      }
+      .mobile-controls button:active {
+        transform: scale(0.95);
+        box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      }
+      .mobile-controls button.pause-mobile {
+        width: 130px;
+        height: 44px;
+        flex-direction: row;
+        gap: 6px;
+        background: linear-gradient(135deg, #6366f1, #4f46e5);
+        font-size: 18px;
+      }
+      .mobile-controls button.pause-mobile .label {
+        font-size: 14px;
+        margin-top: 0;
+      }
+    }
+    .instructions-box {
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: #1e293b;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .instructions-box strong {
+      color: #e2e8f0;
+    }
+    .instructions-box kbd {
+      display: inline-block;
+      padding: 2px 6px;
+      background: #334155;
+      border-radius: 4px;
+      font-size: 11px;
+      color: #22c55e;
+      margin: 0 2px;
+    }
+  </style>
+  <style>
+    html, body { margin: 0; background: transparent; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .embed-wrap .card { margin: 0; box-shadow: none; }
+    /* 조작법 설명은 원본 페이지에서 보게 하고, 위젯은 게임만 */
+    .embed-wrap .game-container > .mt-6.text-sm { display: none; }
+    .embed-bar { display: flex; justify-content: flex-end; padding: 6px 4px 0; font-size: 12px; }
+    .embed-bar a { color: #2563eb; text-decoration: none; }
+    .embed-bar a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="embed-wrap">
+<div class="card game-container">
+        <div class="game-layout">
+          <!-- Game Main Area -->
+          <div class="game-main">
+            <div class="relative">
+              <canvas id="gameCanvas" width="400" height="400"></canvas>
+              <div id="gameOverlay" class="game-overlay">
+                <div class="text-3xl font-bold mb-2">🐍 Snake</div>
+                <div class="text-lg mb-4" id="overlayMessage">Press Space or Tap to Start</div>
+                <button onclick="startGame()" class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-medium">Start Game</button>
+              </div>
+            </div>
+            <button class="pause-btn" onclick="togglePause()">
+              <span id="pauseIcon">⏸</span>
+              <span id="pauseText">Pause</span>
+            </button>
+
+            <!-- Mobile Controls -->
+            <div class="mobile-controls">
+              <div class="row">
+                <button onclick="changeDirection('up')">↑<span class="label">Up</span></button>
+              </div>
+              <div class="row">
+                <button onclick="changeDirection('left')">←<span class="label">Left</span></button>
+                <button onclick="changeDirection('down')">↓<span class="label">Down</span></button>
+                <button onclick="changeDirection('right')">→<span class="label">Right</span></button>
+              </div>
+              <div class="row">
+                <button class="pause-mobile" onclick="togglePause()">
+                  <span id="pauseIconMobile">⏸</span>
+                  <span class="label" id="pauseTextMobile">Pause</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar -->
+          <div class="game-sidebar">
+            <!-- Stats Panel -->
+            <div class="stats-panel">
+              <h4>Score</h4>
+              <div class="stats-row">
+                <span class="label">Current</span>
+                <span class="value" id="score">0</span>
+              </div>
+              <div class="stats-row">
+                <span class="label">Best</span>
+                <span class="value" id="best">0</span>
+              </div>
+              <div class="stats-row">
+                <span class="label">Length</span>
+                <span class="value" id="length">1</span>
+              </div>
+            </div>
+
+            <!-- Options Panel -->
+            <div class="options-panel">
+              <h4>Options</h4>
+              <div class="option-row">
+                <label>Speed</label>
+                <select class="speed-select" id="speedSelect" onchange="setSpeed(this.value)">
+                  <option value="slow">Slow</option>
+                  <option value="normal" selected="">Normal</option>
+                  <option value="fast">Fast</option>
+                </select>
+              </div>
+              <div class="option-row">
+                <label>Show Grid</label>
+                <div class="toggle-switch active" id="gridToggle" onclick="toggleGrid()"></div>
+              </div>
+              <div class="option-row">
+                <label>Wall Wrap</label>
+                <div class="toggle-switch" id="wrapToggle" onclick="toggleWrap()"></div>
+              </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="instructions-box">
+              <strong>Controls</strong><br>
+              <kbd>←↑→↓</kbd> or <kbd>WASD</kbd> Move<br>
+              <kbd>P</kbd> or <kbd>ESC</kbd> Pause<br>
+              <kbd>Space</kbd> Start/Restart
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <div class="embed-bar"><a href="https://toolneat.com/en/tools/game/snake?utm_source=embed&amp;utm_medium=widget" target="_blank" rel="noopener">Play full size on Toolneat ↗</a></div>
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const scoreEl = document.getElementById('score');
+    const bestEl = document.getElementById('best');
+    const lengthEl = document.getElementById('length');
+    const overlayEl = document.getElementById('gameOverlay');
+    const overlayMsgEl = document.getElementById('overlayMessage');
+
+    const gridSize = 20;
+    const tileCount = 20;
+
+    let snake = [];
+    let food = { x: 0, y: 0 };
+    let direction = { x: 1, y: 0 };
+    let nextDirection = { x: 1, y: 0 };
+    let score = 0;
+    let best = parseInt(localStorage.getItem('snake-best') || '0');
+    let gameRunning = false;
+    let gamePaused = false;
+    let gameLoop = null;
+    let speed = 100;
+    let showGrid = true;
+    let wallWrap = false;
+
+    // Smooth animation
+    let animationId = null;
+    let lastUpdateTime = 0;
+    let interpolation = 0;
+    let previousSnake = [];
+    let foodParticles = [];
+
+    bestEl.textContent = best;
+
+    const speeds = { slow: 150, normal: 100, fast: 60 };
+
+    function setSpeed(level) {
+      speed = speeds[level];
+      document.getElementById('speedSelect').value = level;
+    }
+
+    function toggleGrid() {
+      showGrid = !showGrid;
+      document.getElementById('gridToggle').classList.toggle('active', showGrid);
+      if (!gameRunning) drawSmooth();
+    }
+
+    function toggleWrap() {
+      wallWrap = !wallWrap;
+      document.getElementById('wrapToggle').classList.toggle('active', wallWrap);
+    }
+
+    function togglePause() {
+      if (!gameRunning) return;
+
+      gamePaused = !gamePaused;
+      const icon = gamePaused ? '▶' : '⏸';
+      const text = gamePaused ? 'Resume' : 'Pause';
+
+      document.getElementById('pauseIcon').textContent = icon;
+      document.getElementById('pauseText').textContent = text;
+      document.getElementById('pauseIconMobile').textContent = icon;
+      document.getElementById('pauseTextMobile').textContent = text;
+
+      if (gamePaused) {
+        drawSmooth();
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = 'white';
+        ctx.font = 'bold 32px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('PAUSED', canvas.width / 2, canvas.height / 2);
+        ctx.font = '16px sans-serif';
+        ctx.fillText('Press P or ESC to resume', canvas.width / 2, canvas.height / 2 + 30);
+      } else {
+        lastUpdateTime = performance.now();
+      }
+    }
+
+    function startGame() {
+      snake = [{ x: 10, y: 10 }];
+      previousSnake = [{ x: 10, y: 10 }];
+      direction = { x: 1, y: 0 };
+      nextDirection = { x: 1, y: 0 };
+      score = 0;
+      gamePaused = false;
+      interpolation = 0;
+      lastUpdateTime = performance.now();
+      foodParticles = [];
+      scoreEl.textContent = '0';
+      lengthEl.textContent = '1';
+
+      // Reset pause buttons
+      document.getElementById('pauseIcon').textContent = '⏸';
+      document.getElementById('pauseText').textContent = 'Pause';
+      document.getElementById('pauseIconMobile').textContent = '⏸';
+      document.getElementById('pauseTextMobile').textContent = 'Pause';
+
+      placeFood();
+      overlayEl.classList.add('hidden');
+      gameRunning = true;
+      if (animationId) cancelAnimationFrame(animationId);
+      animationLoop();
+    }
+
+    function animationLoop(currentTime = performance.now()) {
+      if (!gameRunning) return;
+
+      animationId = requestAnimationFrame(animationLoop);
+
+      if (gamePaused) return;
+
+      const elapsed = currentTime - lastUpdateTime;
+      interpolation = Math.min(elapsed / speed, 1);
+
+      updateParticles();
+      drawSmooth();
+
+      if (elapsed >= speed) {
+        lastUpdateTime = currentTime;
+        interpolation = 0;
+        update();
+      }
+    }
+
+    function placeFood() {
+      while (true) {
+        food.x = Math.floor(Math.random() * tileCount);
+        food.y = Math.floor(Math.random() * tileCount);
+        let onSnake = snake.some(s => s.x === food.x && s.y === food.y);
+        if (!onSnake) break;
+      }
+    }
+
+    function update() {
+      previousSnake = snake.map(s => ({ ...s }));
+
+      direction = { ...nextDirection };
+
+      let head = { x: snake[0].x + direction.x, y: snake[0].y + direction.y };
+
+      // Wall handling
+      if (wallWrap) {
+        if (head.x < 0) head.x = tileCount - 1;
+        if (head.x >= tileCount) head.x = 0;
+        if (head.y < 0) head.y = tileCount - 1;
+        if (head.y >= tileCount) head.y = 0;
+      } else {
+        if (head.x < 0 || head.x >= tileCount || head.y < 0 || head.y >= tileCount) {
+          gameOver();
+          return;
+        }
+      }
+
+      if (snake.some(s => s.x === head.x && s.y === head.y)) {
+        gameOver();
+        return;
+      }
+
+      snake.unshift(head);
+
+      if (head.x === food.x && head.y === food.y) {
+        score += 10;
+        scoreEl.textContent = score;
+        lengthEl.textContent = snake.length;
+        if (score > best) {
+          best = score;
+          bestEl.textContent = best;
+          localStorage.setItem('snake-best', best.toString());
+        }
+        createFoodParticles(food.x, food.y);
+        placeFood();
+        previousSnake.push({ ...previousSnake[previousSnake.length - 1] });
+      } else {
+        snake.pop();
+      }
+    }
+
+    function createFoodParticles(x, y) {
+      const centerX = x * gridSize + gridSize / 2;
+      const centerY = y * gridSize + gridSize / 2;
+      for (let i = 0; i < 8; i++) {
+        const angle = (Math.PI * 2 / 8) * i;
+        foodParticles.push({
+          x: centerX, y: centerY,
+          vx: Math.cos(angle) * 3, vy: Math.sin(angle) * 3,
+          life: 1, color: '#ef4444'
+        });
+      }
+    }
+
+    function updateParticles() {
+      for (let i = foodParticles.length - 1; i >= 0; i--) {
+        const p = foodParticles[i];
+        p.x += p.vx; p.y += p.vy; p.life -= 0.03;
+        if (p.life <= 0) foodParticles.splice(i, 1);
+      }
+    }
+
+    function lerp(a, b, t) { return a + (b - a) * t; }
+
+    function drawSmooth() {
+      ctx.fillStyle = '#1a1a2e';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (showGrid) {
+        ctx.strokeStyle = '#2a2a4e';
+        ctx.lineWidth = 0.5;
+        for (let i = 0; i <= tileCount; i++) {
+          ctx.beginPath();
+          ctx.moveTo(i * gridSize, 0);
+          ctx.lineTo(i * gridSize, canvas.height);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(0, i * gridSize);
+          ctx.lineTo(canvas.width, i * gridSize);
+          ctx.stroke();
+        }
+      }
+
+      ctx.shadowColor = '#ef4444';
+      ctx.shadowBlur = 15;
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.arc(food.x * gridSize + gridSize/2, food.y * gridSize + gridSize/2, gridSize/2 - 2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      foodParticles.forEach(p => {
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3 * p.life, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+
+      const t = interpolation;
+
+      snake.forEach((segment, index) => {
+        const prev = previousSnake[index] || segment;
+        let prevX = prev.x, prevY = prev.y, currX = segment.x, currY = segment.y;
+
+        if (wallWrap) {
+          if (Math.abs(currX - prevX) > tileCount / 2) {
+            if (currX > prevX) prevX += tileCount; else currX += tileCount;
+          }
+          if (Math.abs(currY - prevY) > tileCount / 2) {
+            if (currY > prevY) prevY += tileCount; else currY += tileCount;
+          }
+        }
+
+        let drawX = lerp(prevX, currX, t);
+        let drawY = lerp(prevY, currY, t);
+
+        if (wallWrap) {
+          drawX = ((drawX % tileCount) + tileCount) % tileCount;
+          drawY = ((drawY % tileCount) + tileCount) % tileCount;
+        }
+
+        const gradient = ctx.createRadialGradient(
+          drawX * gridSize + gridSize/2,
+          drawY * gridSize + gridSize/2,
+          0,
+          drawX * gridSize + gridSize/2,
+          drawY * gridSize + gridSize/2,
+          gridSize/2
+        );
+        gradient.addColorStop(0, index === 0 ? '#4ade80' : '#22c55e');
+        gradient.addColorStop(1, index === 0 ? '#22c55e' : '#16a34a');
+
+        if (index === 0) {
+          ctx.shadowColor = '#4ade80';
+          ctx.shadowBlur = 8;
+        }
+
+        ctx.fillStyle = gradient;
+
+        const x = drawX * gridSize + 1;
+        const y = drawY * gridSize + 1;
+        const size = gridSize - 2;
+        const radius = 5;
+
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + size - radius, y);
+        ctx.quadraticCurveTo(x + size, y, x + size, y + radius);
+        ctx.lineTo(x + size, y + size - radius);
+        ctx.quadraticCurveTo(x + size, y + size, x + size - radius, y + size);
+        ctx.lineTo(x + radius, y + size);
+        ctx.quadraticCurveTo(x, y + size, x, y + size - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.shadowBlur = 0;
+
+        if (index === 0) {
+          ctx.fillStyle = 'white';
+          let eye1X, eye1Y, eye2X, eye2Y;
+
+          if (direction.x === 1) {
+            eye1X = drawX * gridSize + gridSize - 6;
+            eye1Y = drawY * gridSize + 6;
+            eye2X = drawX * gridSize + gridSize - 6;
+            eye2Y = drawY * gridSize + gridSize - 6;
+          } else if (direction.x === -1) {
+            eye1X = drawX * gridSize + 6;
+            eye1Y = drawY * gridSize + 6;
+            eye2X = drawX * gridSize + 6;
+            eye2Y = drawY * gridSize + gridSize - 6;
+          } else if (direction.y === -1) {
+            eye1X = drawX * gridSize + 6;
+            eye1Y = drawY * gridSize + 6;
+            eye2X = drawX * gridSize + gridSize - 6;
+            eye2Y = drawY * gridSize + 6;
+          } else {
+            eye1X = drawX * gridSize + 6;
+            eye1Y = drawY * gridSize + gridSize - 6;
+            eye2X = drawX * gridSize + gridSize - 6;
+            eye2Y = drawY * gridSize + gridSize - 6;
+          }
+
+          ctx.beginPath();
+          ctx.arc(eye1X, eye1Y, 3, 0, Math.PI * 2);
+          ctx.arc(eye2X, eye2Y, 3, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#1a1a2e';
+          ctx.beginPath();
+          ctx.arc(eye1X + direction.x, eye1Y + direction.y, 1.5, 0, Math.PI * 2);
+          ctx.arc(eye2X + direction.x, eye2Y + direction.y, 1.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+    }
+
+    function gameOver() {
+      gameRunning = false;
+      gamePaused = false;
+      if (animationId) cancelAnimationFrame(animationId);
+      overlayMsgEl.textContent = `Game Over! Score: ${score}`;
+      overlayEl.classList.remove('hidden');
+    }
+
+    function changeDirection(dir) {
+      if (gamePaused) return;
+
+      const dirs = {
+        up: { x: 0, y: -1 },
+        down: { x: 0, y: 1 },
+        left: { x: -1, y: 0 },
+        right: { x: 1, y: 0 }
+      };
+      const newDir = dirs[dir];
+      // Prevent reverse
+      if (newDir.x !== -direction.x || newDir.y !== -direction.y) {
+        nextDirection = newDir;
+      }
+    }
+
+    // Keyboard controls
+    document.addEventListener('keydown', (e) => {
+      // Pause controls
+      if ((e.key === 'p' || e.key === 'P' || e.key === 'Escape') && gameRunning) {
+        e.preventDefault();
+        togglePause();
+        return;
+      }
+
+      if (!gameRunning && (e.key === ' ' || e.code === 'Space')) {
+        e.preventDefault();
+        startGame();
+        return;
+      }
+
+      const keyMap = {
+        'ArrowUp': 'up', 'ArrowDown': 'down', 'ArrowLeft': 'left', 'ArrowRight': 'right',
+        'w': 'up', 's': 'down', 'a': 'left', 'd': 'right',
+        'W': 'up', 'S': 'down', 'A': 'left', 'D': 'right'
+      };
+      if (keyMap[e.key]) {
+        e.preventDefault();
+        changeDirection(keyMap[e.key]);
+      }
+    });
+
+    // Touch swipe controls
+    let touchStartX, touchStartY;
+    canvas.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    canvas.addEventListener('touchend', (e) => {
+      if (!touchStartX || !touchStartY) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      const absDx = Math.abs(dx);
+      const absDy = Math.abs(dy);
+
+      if (Math.max(absDx, absDy) > 30) {
+        if (absDx > absDy) {
+          changeDirection(dx > 0 ? 'right' : 'left');
+        } else {
+          changeDirection(dy > 0 ? 'down' : 'up');
+        }
+      }
+      touchStartX = touchStartY = null;
+    }, { passive: true });
+
+    // Initial draw
+    snake = [{ x: 10, y: 10 }];
+    previousSnake = [{ x: 10, y: 10 }];
+    placeFood();
+    drawSmooth();
+  </script>
+  <script>
+    // 붙인 쪽(블로그)에 실제 높이를 알려 iframe 이 잘리거나 남지 않게 한다
+    (function () {
+      if (window.parent === window) return;
+      var bar = document.querySelector('.embed-bar'), last = 0;
+      function send() {
+        var h = Math.ceil(bar.getBoundingClientRect().bottom + window.scrollY) + 4;
+        if (Math.abs(h - last) < 2) return;
+        last = h;
+        window.parent.postMessage({ toolneatEmbed: 'snake', height: h }, '*');
+      }
+      if (window.ResizeObserver) new ResizeObserver(send).observe(document.body);
+      window.addEventListener('load', send);
+      window.addEventListener('resize', send);
+      send();
+    })();
+  </script>
+</body>
+</html>
