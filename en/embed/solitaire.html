@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solitaire - Toolneat</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://toolneat.com/en/tools/game/solitaire">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/assets/css/style.css?v=7d5728a4">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XFC6R4YHXS"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XFC6R4YHXS',{page_path:'/en/embed/solitaire',page_referrer:document.referrer});</script>
+  <style>
+    .game-container { user-select: none; -webkit-user-select: none; }
+    .sol [hidden] { display: none !important; }
+    .sol { --sol-felt: #e9f1ec; --sol-felt-line: #c5d8cc; --sol-slot: rgba(21,94,56,0.16); }
+    .dark .sol { --sol-felt: #1b2820; --sol-felt-line: #2c4033; --sol-slot: rgba(167,243,208,0.14); }
+    .sol-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .sol-modes, .sol-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sol-mode, .sol-btn {
+      padding: 6px 12px; border-radius: 6px; font-size: 14px; border: none; cursor: pointer;
+      background: #e5e7eb; color: #1f2937; transition: background 0.15s;
+    }
+    .sol-mode:hover, .sol-btn:hover:not(:disabled) { background: #d1d5db; }
+    .sol-mode.active { background: #3b82f6; color: #fff; }
+    .sol-btn-accent { background: #16a34a; color: #fff; }
+    .sol-btn-accent:hover:not(:disabled) { background: #15803d; }
+    .sol-btn:disabled { opacity: 0.45; cursor: default; }
+    .dark .sol-mode, .dark .sol-btn { background: #4b5563; color: #e5e7eb; }
+    .dark .sol-mode:hover, .dark .sol-btn:hover:not(:disabled) { background: #6b7280; }
+    .dark .sol-mode.active { background: #3b82f6; color: #fff; }
+    .dark .sol-btn-accent { background: #16a34a; color: #fff; }
+    .sol-stats { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 10px; font-size: 13px; color: #4b5563; }
+    .sol-stats b { color: #111827; font-variant-numeric: tabular-nums; margin-left: 4px; }
+    .dark .sol-stats { color: #9ca3af; }
+    .dark .sol-stats b { color: #f3f4f6; }
+    .sol-stage { position: relative; overflow: hidden; border-radius: 10px; background: var(--sol-felt); border: 1px solid var(--sol-felt-line); }
+    .sol-board { position: relative; width: 100%; --cw: 48px; --ch: 67px; font-size: calc(var(--cw) * 0.3); touch-action: manipulation; }
+    .sol-slot {
+      position: absolute; left: 0; top: 0; width: var(--cw); height: var(--ch); box-sizing: border-box;
+      border: 2px dashed var(--sol-slot); border-radius: 6%; pointer-events: none;
+      display: flex; align-items: center; justify-content: center; color: var(--sol-slot);
+      font-size: 1.6em; line-height: 1;
+    }
+    .sol-slot.sol-stock { pointer-events: auto; cursor: pointer; }
+    .sol-slot.sol-stock:not(.empty) { color: transparent; }
+    .sol-slot.red { color: var(--sol-slot); }
+    .sol-tslot { visibility: hidden; font-size: 1.2em; }
+    .sol-tslot.show { visibility: visible; }
+    .sol-card {
+      position: absolute; left: 0; top: 0; width: var(--cw); height: var(--ch); box-sizing: border-box;
+      border-radius: 6%; border: 1px solid #b6c0cc; background: #fff; color: #111827;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.18);
+      transition: transform 0.16s ease; touch-action: none; cursor: grab; will-change: transform;
+    }
+    .sol-board.notrans .sol-card { transition: none; }
+    .sol-card.red { color: #dc2626; }
+    .sol-card .cf-tl { position: absolute; left: 0.28em; top: 0.12em; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+    .sol-card .cf-c { position: absolute; right: 0.22em; bottom: 0.05em; font-size: 2em; line-height: 1; }
+    .sol-card:not(.up) {
+      cursor: default; border-color: #1e3a8a;
+      background: repeating-linear-gradient(45deg, #2563eb 0 5px, #1d4ed8 5px 10px);
+    }
+    .sol-card:not(.up) > span { visibility: hidden; }
+    .sol-card.inert { pointer-events: none; }
+    .sol-card.drag { transition: none; cursor: grabbing; box-shadow: 0 6px 14px rgba(0,0,0,0.35); }
+    .sol-card.nope { animation: solnope 0.3s ease; }
+    @keyframes solnope { 0%, 100% { filter: none; } 50% { filter: brightness(0.78); } }
+    .sol-win {
+      position: absolute; inset: 0; z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 6px; text-align: center; padding: 16px; background: rgba(15,23,42,0.78); color: #fff;
+    }
+    .sol-win h2 { font-size: 24px; font-weight: 700; margin: 0; }
+    .sol-win p { margin: 0; font-size: 15px; }
+    .sol-win .rec { color: #86efac; font-weight: 600; min-height: 1.4em; }
+    .sol-win .sol-btn { margin-top: 8px; padding: 8px 20px; background: #3b82f6; color: #fff; }
+    .sol-win .sol-btn:hover { background: #2563eb !important; }
+</style>
+  <style>
+    html, body { margin: 0; background: transparent; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .embed-wrap .card { margin: 0; box-shadow: none; }
+    /* 조작법 설명은 원본 페이지에서 보게 하고, 위젯은 게임만 */
+    .embed-wrap .game-container > .mt-6.text-sm { display: none; }
+    .embed-bar { display: flex; justify-content: flex-end; padding: 6px 4px 0; font-size: 12px; }
+    .embed-bar a { color: #2563eb; text-decoration: none; }
+    .embed-bar a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="embed-wrap">
+<div class="card game-container">
+        <div class="sol">
+          <div class="sol-toolbar">
+            <div class="sol-modes" role="group" aria-label="Draw mode">
+              <button type="button" id="solMode1" class="sol-mode active">Draw 1</button>
+              <button type="button" id="solMode3" class="sol-mode">Draw 3</button>
+            </div>
+            <div class="sol-actions">
+              <button type="button" id="solUndo" class="sol-btn" disabled>Undo</button>
+              <button type="button" id="solAuto" class="sol-btn sol-btn-accent" hidden>Auto Complete</button>
+              <button type="button" id="solNew" class="sol-btn">New Game</button>
+            </div>
+          </div>
+          <div class="sol-stats">
+            <span>Score<b id="solScore">0</b></span>
+            <span>Moves<b id="solMoves">0</b></span>
+            <span>Time<b id="solTime">0:00</b></span>
+            <span>Best (time / moves)<b id="solBest">-</b></span>
+          </div>
+          <div class="sol-stage">
+            <div class="sol-board" id="solBoard" aria-label="Solitaire board"></div>
+            <div class="sol-win" id="solWin" hidden>
+              <h2>You won</h2>
+              <p id="solWinStats"></p>
+              <p class="rec" id="solWinRec"></p>
+              <button type="button" class="sol-btn" id="solWinNew">New Game</button>
+            </div>
+          </div>
+          <div class="mt-4 text-sm text-gray-600 dark:text-gray-400">
+            <p class="mb-2"><strong>Controls:</strong></p>
+            <ul class="list-disc list-inside space-y-1">
+              <li>Drag a card to move it, or tap a card once to send it to the first place it can go.</li>
+              <li>Tap the pile at the top left to draw. When it runs out, tap it again to turn the waste back over.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+  </div>
+  <div class="embed-bar"><a href="https://toolneat.com/en/tools/game/solitaire?utm_source=embed&amp;utm_medium=widget" target="_blank" rel="noopener">Play full size on Toolneat ↗</a></div>
+  <script>
+(function () {
+  'use strict';
+  const T = { winStats: (t, m, s) => 'Time ' + t + ' / ' + m + ' moves / score ' + s, record: 'New best record' };
+
+  // LOGIC-START
+  const SUITS = ['♠', '♥', '♦', '♣'];
+  const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+  const suitOf = id => (id / 13) | 0;
+  const rankOf = id => (id % 13) + 1;
+  const isRed = id => { const s = suitOf(id); return s === 1 || s === 2; };
+
+  function newState(draw, deck) {
+    const st = { draw: draw, stock: [], waste: [], found: [[], [], [], []], tab: [[], [], [], [], [], [], []], up: new Array(52).fill(false), score: 0, moves: 0 };
+    let k = 0;
+    for (let c = 0; c < 7; c++) {
+      for (let i = 0; i <= c; i++) {
+        const id = deck[k++];
+        st.tab[c].push(id);
+        st.up[id] = (i === c);
+      }
+    }
+    while (k < 52) st.stock.push(deck[k++]);
+    return st;
+  }
+
+  function cloneState(st) {
+    return {
+      draw: st.draw, stock: st.stock.slice(), waste: st.waste.slice(),
+      found: st.found.map(a => a.slice()), tab: st.tab.map(a => a.slice()),
+      up: st.up.slice(), score: st.score, moves: st.moves
+    };
+  }
+
+  // src: {t:'waste'} | {t:'found', s} | {t:'tab', c, i}
+  function getRun(st, src) {
+    if (src.t === 'waste') return st.waste.length ? [st.waste[st.waste.length - 1]] : [];
+    if (src.t === 'found') { const f = st.found[src.s]; return f.length ? [f[f.length - 1]] : []; }
+    const p = st.tab[src.c];
+    if (src.i < 0 || src.i >= p.length) return [];
+    const run = p.slice(src.i);
+    for (let j = 0; j < run.length; j++) {
+      if (!st.up[run[j]]) return [];
+      if (j > 0 && !(rankOf(run[j - 1]) === rankOf(run[j]) + 1 && isRed(run[j - 1]) !== isRed(run[j]))) return [];
+    }
+    return run;
+  }
+
+  // dst: {t:'found'} | {t:'tab', c}
+  function canDrop(st, run, dst) {
+    if (!run.length) return false;
+    const first = run[0];
+    if (dst.t === 'found') return run.length === 1 && st.found[suitOf(first)].length === rankOf(first) - 1;
+    const p = st.tab[dst.c];
+    if (!p.length) return rankOf(first) === 13;
+    const top = p[p.length - 1];
+    return st.up[top] && rankOf(top) === rankOf(first) + 1 && isRed(top) !== isRed(first);
+  }
+
+  function applyMove(st, src, dst) {
+    if (src.t === 'tab' && dst.t === 'tab' && src.c === dst.c) return false;
+    const run = getRun(st, src);
+    if (!canDrop(st, run, dst)) return false;
+    if (src.t === 'waste') st.waste.pop();
+    else if (src.t === 'found') st.found[src.s].pop();
+    else st.tab[src.c].length = src.i;
+    if (dst.t === 'found') st.found[suitOf(run[0])].push(run[0]);
+    else for (let j = 0; j < run.length; j++) st.tab[dst.c].push(run[j]);
+    let pts = 0;
+    if (dst.t === 'found') { if (src.t !== 'found') pts += 10; }
+    else if (src.t === 'waste') pts += 5;
+    else if (src.t === 'found') pts -= 15;
+    if (src.t === 'tab') {
+      const p = st.tab[src.c];
+      if (p.length && !st.up[p[p.length - 1]]) { st.up[p[p.length - 1]] = true; pts += 5; }
+    }
+    st.score = Math.max(0, st.score + pts);
+    st.moves++;
+    return true;
+  }
+
+  function drawStock(st) {
+    if (st.stock.length) {
+      const n = Math.min(st.draw, st.stock.length);
+      for (let i = 0; i < n; i++) { const id = st.stock.pop(); st.up[id] = true; st.waste.push(id); }
+      st.moves++;
+      return 'draw';
+    }
+    if (st.waste.length) {
+      while (st.waste.length) { const id = st.waste.pop(); st.up[id] = false; st.stock.push(id); }
+      st.score = Math.max(0, st.score - (st.draw === 1 ? 100 : 20));
+      st.moves++;
+      return 'recycle';
+    }
+    return null;
+  }
+
+  function autoTarget(st, src) {
+    const run = getRun(st, src);
+    if (!run.length) return null;
+    if (src.t !== 'found') {
+      const f = { t: 'found' };
+      if (canDrop(st, run, f)) return f;
+    }
+    let emptyCol = -1;
+    for (let c = 0; c < 7; c++) {
+      if (src.t === 'tab' && src.c === c) continue;
+      const d = { t: 'tab', c: c };
+      if (!canDrop(st, run, d)) continue;
+      if (st.tab[c].length) return d;
+      if (emptyCol < 0) emptyCol = c;
+    }
+    if (emptyCol >= 0 && !(src.t === 'tab' && src.i === 0)) return { t: 'tab', c: emptyCol };
+    return null;
+  }
+
+  function isWon(st) { return st.found.every(f => f.length === 13); }
+
+  function canAutoComplete(st) {
+    if (isWon(st)) return false;
+    for (let c = 0; c < 7; c++) for (let j = 0; j < st.tab[c].length; j++) if (!st.up[st.tab[c][j]]) return false;
+    return true;
+  }
+
+  function autoStep(st) {
+    if (st.waste.length) {
+      const w = { t: 'waste' };
+      if (applyMove(st, w, { t: 'found' })) return 'move';
+    }
+    for (let c = 0; c < 7; c++) {
+      const p = st.tab[c];
+      if (!p.length) continue;
+      if (applyMove(st, { t: 'tab', c: c, i: p.length - 1 }, { t: 'found' })) return 'move';
+    }
+    // nothing playable on top: take a playable card straight out of the stock or waste
+    const piles = [st.waste, st.stock];
+    for (let p = 0; p < 2; p++) {
+      const pile = piles[p];
+      for (let i = pile.length - 1; i >= 0; i--) {
+        const id = pile[i];
+        if (st.found[suitOf(id)].length === rankOf(id) - 1) {
+          pile.splice(i, 1);
+          st.up[id] = true;
+          st.found[suitOf(id)].push(id);
+          st.score += 10;
+          st.moves++;
+          return 'move';
+        }
+      }
+    }
+    return null;
+  }
+
+  function shuffledDeck(rnd) {
+    const d = [];
+    for (let i = 0; i < 52; i++) d.push(i);
+    for (let i = 51; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1));
+      const t = d[i]; d[i] = d[j]; d[j] = t;
+    }
+    return d;
+  }
+  // LOGIC-END
+
+  const $ = id => document.getElementById(id);
+  const boardEl = $('solBoard');
+  const winEl = $('solWin');
+  const scoreEl = $('solScore'), movesEl = $('solMoves'), timeEl = $('solTime'), bestEl = $('solBest');
+  const undoBtn = $('solUndo'), autoBtn = $('solAuto'), newBtn = $('solNew');
+  const modeBtns = { 1: $('solMode1'), 3: $('solMode3') };
+
+  let st = null, undo = [];
+  let running = false, won = false, busy = false;
+  let elapsed = 0, startedAt = 0, timerId = null, autoId = null, winTimer = null;
+  let draw = 1;
+  try { if (localStorage.getItem('toolneat-solitaire-draw') === '3') draw = 3; } catch (e) {}
+
+  // metrics
+  let W = 0, cw = 0, ch = 0, gap = 0, dOff = 0, uOff = 0, fan = 0, tabY = 0, x0 = 0;
+  const colX = i => x0 + i * (cw + gap);
+
+  // slots (under the cards)
+  function makeSlot(cls, text) {
+    const d = document.createElement('div');
+    d.className = 'sol-slot ' + cls;
+    if (text) d.textContent = text;
+    boardEl.appendChild(d);
+    return d;
+  }
+  const stockSlot = makeSlot('sol-stock', '↻');
+  const wasteSlot = makeSlot('sol-wslot', '');
+  const foundSlots = [0, 1, 2, 3].map(s => makeSlot('sol-fslot' + (s === 1 || s === 2 ? ' red' : ''), SUITS[s]));
+  const tabSlots = [0, 1, 2, 3, 4, 5, 6].map(() => makeSlot('sol-tslot', 'K'));
+
+  const cardEls = [];
+  for (let id = 0; id < 52; id++) {
+    const el = document.createElement('div');
+    el.className = 'sol-card' + (isRed(id) ? ' red' : '');
+    el.dataset.id = id;
+    el.innerHTML = '<span class="cf-tl">' + RANKS[rankOf(id) - 1] + SUITS[suitOf(id)] + '</span><span class="cf-c">' + SUITS[suitOf(id)] + '</span>';
+    boardEl.appendChild(el);
+    cardEls.push(el);
+  }
+
+  function place(el, x, y) { el.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }
+
+  function layout() {
+    const w = boardEl.clientWidth;
+    if (!w || !st) return;
+    W = w;
+    gap = Math.max(3, Math.round(W * 0.014));
+    cw = Math.floor((W - 6 * gap) / 7);
+    ch = Math.round(cw * 1.4);
+    dOff = Math.round(cw * 0.2);
+    uOff = Math.round(cw * 0.4);
+    fan = Math.round(cw * 0.22);
+    tabY = ch + Math.round(cw * 0.3);
+    x0 = Math.floor((W - (7 * cw + 6 * gap)) / 2);
+    boardEl.style.setProperty('--cw', cw + 'px');
+    boardEl.style.setProperty('--ch', ch + 'px');
+    place(stockSlot, colX(0), 0);
+    place(wasteSlot, colX(1), 0);
+    for (let s = 0; s < 4; s++) place(foundSlots[s], colX(3 + s), 0);
+    for (let c = 0; c < 7; c++) place(tabSlots[c], colX(c), tabY);
+    render();
+  }
+
+  function computePositions() {
+    const P = new Array(52);
+    let maxH = 0;
+    st.stock.forEach((id, i) => { P[id] = { x: colX(0), y: 0, z: i + 1, inert: true }; });
+    const n = st.waste.length;
+    const k = st.draw === 3 ? Math.min(3, n) : Math.min(1, n);
+    st.waste.forEach((id, i) => {
+      const vis = i - (n - k);
+      P[id] = { x: colX(1) + (vis > 0 ? vis * fan : 0), y: 0, z: i + 1, inert: false };
+    });
+    for (let s = 0; s < 4; s++) st.found[s].forEach((id, i) => { P[id] = { x: colX(3 + s), y: 0, z: i + 1, inert: false }; });
+    for (let c = 0; c < 7; c++) {
+      let y = tabY;
+      st.tab[c].forEach((id, i) => {
+        P[id] = { x: colX(c), y: y, z: i + 1, inert: false };
+        y += st.up[id] ? uOff : dOff;
+      });
+      const h = st.tab[c].length ? (y - (st.up[st.tab[c][st.tab[c].length - 1]] ? uOff : dOff) + ch - tabY) : ch;
+      if (h > maxH) maxH = h;
+    }
+    P.maxH = maxH;
+    return P;
+  }
+
+  function render(collapse) {
+    if (!st || !cw) return;
+    const P = computePositions();
+    for (let id = 0; id < 52; id++) {
+      const el = cardEls[id];
+      const p = collapse ? { x: colX(0), y: 0, z: 1, inert: true } : P[id];
+      place(el, p.x, p.y);
+      el.style.zIndex = p.z;
+      el.classList.toggle('up', st.up[id]);
+      el.classList.toggle('inert', !!p.inert);
+      el.classList.remove('drag');
+    }
+    stockSlot.classList.toggle('empty', st.stock.length === 0);
+    for (let c = 0; c < 7; c++) tabSlots[c].classList.toggle('show', st.tab[c].length === 0);
+    boardEl.style.height = (tabY + Math.max(P.maxH, Math.round(ch * 2.6)) + Math.round(ch * 0.3)) + 'px';
+  }
+
+  // UI
+  function fmt(s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function curElapsed() { return running ? elapsed + (Date.now() - startedAt) / 1000 : elapsed; }
+  function startTimer() {
+    if (running || won) return;
+    running = true; startedAt = Date.now();
+    timerId = setInterval(updTime, 500);
+  }
+  function stopTimer() {
+    if (running) { elapsed += (Date.now() - startedAt) / 1000; running = false; }
+    clearInterval(timerId); timerId = null;
+  }
+  function updTime() { timeEl.textContent = fmt(curElapsed()); }
+
+  function loadBest() {
+    try {
+      const b = JSON.parse(localStorage.getItem('toolneat-solitaire-best-' + draw));
+      if (b && typeof b.t === 'number' && typeof b.m === 'number') return b;
+    } catch (e) {}
+    return null;
+  }
+  function updBest() {
+    const b = loadBest();
+    bestEl.textContent = b ? fmt(b.t) + ' / ' + b.m : '-';
+  }
+
+  function updateUI() {
+    scoreEl.textContent = st.score;
+    movesEl.textContent = st.moves;
+    updTime();
+    undoBtn.disabled = busy || won || undo.length === 0;
+    autoBtn.hidden = !(canAutoComplete(st) && !won && !busy);
+    modeBtns[1].classList.toggle('active', draw === 1);
+    modeBtns[3].classList.toggle('active', draw === 3);
+    modeBtns[1].setAttribute('aria-pressed', draw === 1);
+    modeBtns[3].setAttribute('aria-pressed', draw === 3);
+  }
+
+  function afterAction() {
+    startTimer();
+    render();
+    updateUI();
+    if (isWon(st)) finishWin();
+  }
+
+  function finishWin() {
+    won = true; busy = false;
+    clearInterval(autoId); autoId = null;
+    stopTimer();
+    const t = Math.round(elapsed);
+    const prev = loadBest();
+    const bestT = prev ? Math.min(prev.t, t) : t;
+    const bestM = prev ? Math.min(prev.m, st.moves) : st.moves;
+    const rec = !prev || t < prev.t || st.moves < prev.m;
+    try { localStorage.setItem('toolneat-solitaire-best-' + draw, JSON.stringify({ t: bestT, m: bestM })); } catch (e) {}
+    $('solWinStats').textContent = T.winStats(fmt(t), st.moves, st.score);
+    $('solWinRec').textContent = rec ? T.record : '';
+    updBest();
+    updateUI();
+    clearTimeout(winTimer);
+    winTimer = setTimeout(() => { winEl.hidden = false; }, 450);
+  }
+
+  function newGame() {
+    clearInterval(autoId); autoId = null; busy = false;
+    clearTimeout(winTimer);
+    stopTimer();
+    elapsed = 0; won = false; undo = [];
+    winEl.hidden = true;
+    st = newState(draw, shuffledDeck(Math.random));
+    updBest();
+    boardEl.classList.add('notrans');
+    layout();
+    render(true);
+    void boardEl.offsetWidth;
+    boardEl.classList.remove('notrans');
+    requestAnimationFrame(() => { render(); });
+    updateUI();
+  }
+
+  function perform(src, dst) {
+    const prev = cloneState(st);
+    if (!applyMove(st, src, dst)) return false;
+    undo.push(prev);
+    afterAction();
+    return true;
+  }
+
+  function doDraw() {
+    if (busy || won) return;
+    const prev = cloneState(st);
+    if (drawStock(st)) { undo.push(prev); afterAction(); }
+  }
+
+  function doUndo() {
+    if (busy || won || !undo.length) return;
+    st = undo.pop();
+    render();
+    updateUI();
+  }
+
+  function startAuto() {
+    if (busy || won || !canAutoComplete(st)) return;
+    busy = true;
+    undo.push(cloneState(st));
+    startTimer();
+    updateUI();
+    autoId = setInterval(() => {
+      const r = autoStep(st);
+      render();
+      if (isWon(st)) { finishWin(); return; }
+      if (!r) { clearInterval(autoId); autoId = null; busy = false; }
+      updateUI();
+    }, 90);
+  }
+
+  function setMode(d) {
+    if (d === draw) return;
+    draw = d;
+    try { localStorage.setItem('toolneat-solitaire-draw', String(d)); } catch (e) {}
+    newGame();
+  }
+
+  // input
+  function findSrc(id) {
+    const w = st.waste;
+    if (w.length && w[w.length - 1] === id) return { t: 'waste' };
+    for (let s = 0; s < 4; s++) { const f = st.found[s]; if (f.length && f[f.length - 1] === id) return { t: 'found', s: s }; }
+    for (let c = 0; c < 7; c++) { const i = st.tab[c].indexOf(id); if (i >= 0) return { t: 'tab', c: c, i: i }; }
+    return null;
+  }
+
+  let drag = null;
+
+  function nope(run) {
+    run.forEach(id => {
+      const el = cardEls[id];
+      el.classList.remove('nope'); void el.offsetWidth; el.classList.add('nope');
+      setTimeout(() => el.classList.remove('nope'), 320);
+    });
+  }
+
+  boardEl.addEventListener('pointerdown', e => {
+    if (busy || won || !st) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (e.target.closest('.sol-stock')) { e.preventDefault(); doDraw(); return; }
+    const el = e.target.closest('.sol-card');
+    if (!el || drag) return;
+    const id = +el.dataset.id;
+    if (!st.up[id]) return;
+    const src = findSrc(id);
+    if (!src) return;
+    const run = getRun(st, src);
+    if (!run.length || run[0] !== id) return;
+    const P = computePositions();
+    drag = { src: src, run: run, sx: e.clientX, sy: e.clientY, moved: false, pid: e.pointerId, base: run.map(r => P[r]) };
+    try { boardEl.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  });
+
+  boardEl.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.pid) return;
+    const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+    if (!drag.moved) {
+      if (Math.hypot(dx, dy) < 6) return;
+      drag.moved = true;
+      drag.run.forEach((id, k) => { cardEls[id].classList.add('drag'); cardEls[id].style.zIndex = 1000 + k; });
+    }
+    drag.run.forEach((id, k) => place(cardEls[id], drag.base[k].x + dx, drag.base[k].y + dy));
+  });
+
+  function endDrag(e, cancel) {
+    if (!drag || e.pointerId !== drag.pid) return;
+    const d = drag; drag = null;
+    try { boardEl.releasePointerCapture(e.pointerId); } catch (err) {}
+    if (cancel) { render(); return; }
+    if (!d.moved) {
+      const dst = autoTarget(st, d.src);
+      if (dst && perform(d.src, dst)) return;
+      nope(d.run);
+      return;
+    }
+    const dx = e.clientX - d.sx, dy = e.clientY - d.sy;
+    const cx = d.base[0].x + dx + cw / 2, cy = d.base[0].y + dy + ch / 2;
+    let col = Math.floor((cx - x0 + gap / 2) / (cw + gap));
+    col = Math.max(0, Math.min(6, col));
+    let dst;
+    if (cy < tabY - gap && col >= 3) dst = { t: 'found' };
+    else if (cy < tabY - gap) dst = null;
+    else dst = { t: 'tab', c: col };
+    if (dst && perform(d.src, dst)) return;
+    render();
+  }
+  boardEl.addEventListener('pointerup', e => endDrag(e, false));
+  boardEl.addEventListener('pointercancel', e => endDrag(e, true));
+  boardEl.addEventListener('contextmenu', e => e.preventDefault());
+
+  undoBtn.addEventListener('click', doUndo);
+  autoBtn.addEventListener('click', startAuto);
+  newBtn.addEventListener('click', newGame);
+  $('solWinNew').addEventListener('click', newGame);
+  modeBtns[1].addEventListener('click', () => setMode(1));
+  modeBtns[3].addEventListener('click', () => setMode(3));
+
+  let lastW = 0;
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => { if (boardEl.clientWidth !== lastW) { lastW = boardEl.clientWidth; layout(); } }).observe(boardEl);
+  } else {
+    window.addEventListener('resize', layout);
+  }
+
+  newGame();
+})();
+  </script>
+  <script>
+    // 붙인 쪽(블로그)에 실제 높이를 알려 iframe 이 잘리거나 남지 않게 한다
+    (function () {
+      if (window.parent === window) return;
+      var bar = document.querySelector('.embed-bar'), last = 0;
+      function send() {
+        var h = Math.ceil(bar.getBoundingClientRect().bottom + window.scrollY) + 4;
+        if (Math.abs(h - last) < 2) return;
+        last = h;
+        window.parent.postMessage({ toolneatEmbed: 'solitaire', height: h }, '*');
+      }
+      if (window.ResizeObserver) new ResizeObserver(send).observe(document.body);
+      window.addEventListener('load', send);
+      window.addEventListener('resize', send);
+      send();
+    })();
+  </script>
+</body>
+</html>

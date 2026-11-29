@@ -1,0 +1,1076 @@
+<!DOCTYPE html><html lang="en"><head>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex,follow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Typing Game - Toolneat</title>
+  <meta name="description" content="Type the falling words before they hit the bottom. Choose English or Korean words, speed goes up with each level, and you get your typing speed and accuracy at the end.">
+  <link rel="canonical" href="https://toolneat.com/en/tools/game/typing-game">
+  <link rel="alternate" hreflang="ko" href="https://toolneat.com/tools/game/typing-game">
+  <link rel="alternate" hreflang="en" href="https://toolneat.com/en/tools/game/typing-game">
+  <link rel="alternate" hreflang="x-default" href="https://toolneat.com/tools/game/typing-game">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/assets/css/style.css?v=7d5728a4">
+  <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
+  <script src="/assets/js/common.js?v=338bc603"></script>
+  <script src="/assets/js/i18n.js?v=647adffb"></script>
+  <script src="/assets/js/tools-data.js?v=5e92ef17"></script>
+  <script src="/assets/js/components.js?v=0d20fa83"></script>
+  <script src="/assets/js/search.js?v=f1d6fd93" defer=""></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Typing Game",
+    "description": "Type the falling words before they hit the bottom. Choose English or Korean words, speed goes up with each level, and you get your typing speed and accuracy at the end.",
+    "url": "https://toolneat.com/en/tools/game/typing-game",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "provider": { "@type": "Organization", "name": "Toolneat", "url": "https://toolneat.com" }
+  }
+  </script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Toolneat">
+  <meta property="og:title" content="Typing Game - Toolneat">
+  <meta property="og:description" content="Type the falling words before they hit the bottom. Choose English or Korean words, speed goes up with each level, and you get your typing speed and accuracy at the end.">
+  <meta property="og:url" content="https://toolneat.com/en/tools/game/typing-game">
+  <meta property="og:image" content="https://toolneat.com/assets/images/og-image.png">
+  <meta property="og:locale" content="en_US">
+
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#2563eb">  <style>
+    .tg-root { --tg-bg: #f5f7fb; --tg-line: #dfe5ee; --tg-word: #ffffff; --tg-ink: #1f2937; --tg-dim: #6b7280; --tg-accent: #2563eb; --tg-hit: #ef4444; --tg-slow: #0891b2; }
+    html.dark .tg-root { --tg-bg: #111827; --tg-line: #273244; --tg-word: #1f2937; --tg-ink: #e5e7eb; --tg-dim: #9ca3af; --tg-accent: #60a5fa; --tg-hit: #f87171; --tg-slow: #22d3ee; }
+    .tg-root { color: var(--tg-ink); }
+
+    .tg-toolbar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 12px; font-size: 14px; }
+    .tg-group { display: inline-flex; align-items: center; gap: 6px; }
+    .tg-group-label { color: var(--tg-dim); font-size: 13px; }
+    .tg-seg { display: inline-flex; border: 1px solid var(--tg-line); border-radius: 8px; overflow: hidden; }
+    .tg-seg button { padding: 5px 10px; background: transparent; color: var(--tg-dim); font-size: 13px; border: 0; cursor: pointer; }
+    .tg-seg button + button { border-left: 1px solid var(--tg-line); }
+    .tg-seg button.active { background: var(--tg-accent); color: #fff; }
+    .tg-seg button:disabled { cursor: default; opacity: .55; }
+    .tg-pause { margin-left: auto; padding: 5px 12px; border: 1px solid var(--tg-line); border-radius: 8px; background: transparent; color: var(--tg-ink); font-size: 13px; cursor: pointer; }
+    .tg-pause:disabled { opacity: .4; cursor: default; }
+
+    .tg-hud { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .tg-hud div { background: var(--tg-bg); border: 1px solid var(--tg-line); border-radius: 8px; padding: 6px 8px; text-align: center; }
+    .tg-hud span { display: block; font-size: 11px; color: var(--tg-dim); }
+    .tg-hud strong { display: block; font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tg-hud [data-tg="lives"] { color: var(--tg-hit); letter-spacing: 1px; font-size: 13px; line-height: 21px; }
+
+    .tg-field { position: relative; height: 420px; background: var(--tg-bg); border: 1px solid var(--tg-line); border-radius: 12px; overflow: hidden; cursor: text; user-select: none; }
+    .tg-field::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--tg-hit); opacity: .55; }
+    .tg-field.tg-slowmo { box-shadow: inset 0 0 0 2px var(--tg-slow); }
+    .tg-field.tg-hit { animation: tg-hit .35s; }
+    @keyframes tg-hit { 0%, 100% { background: var(--tg-bg); } 40% { background: color-mix(in srgb, var(--tg-hit) 18%, var(--tg-bg)); } }
+
+    .tg-word { position: absolute; left: 0; top: 0; padding: 3px 10px; border-radius: 6px; background: var(--tg-word); border: 1px solid var(--tg-line); font-size: 17px; font-weight: 600; white-space: nowrap; will-change: transform; transition: color .1s, border-color .1s; }
+    .tg-word.tg-match { border-color: var(--tg-accent); color: var(--tg-accent); }
+    .tg-word.tg-word-slow { border-color: var(--tg-slow); color: var(--tg-slow); }
+    .tg-word.tg-pop { opacity: 0; transition: opacity .25s, transform .25s; }
+    .tg-word.tg-miss { color: var(--tg-hit); border-color: var(--tg-hit); opacity: 0; transition: opacity .3s .05s; }
+
+    .tg-float { position: absolute; font-weight: 700; font-size: 14px; color: var(--tg-accent); pointer-events: none; animation: tg-float .7s ease-out forwards; }
+    .tg-float-slow { color: var(--tg-slow); }
+    .tg-float-level { font-size: 22px; color: var(--tg-ink); }
+    @keyframes tg-float { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-28px); } }
+
+    .tg-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--tg-bg) 88%, transparent); z-index: 5; }
+    .tg-overlay[hidden] { display: none; }
+    .tg-ov-card { text-align: center; max-width: 320px; padding: 20px; }
+    .tg-ov-title { font-size: 22px; font-weight: 700; margin-bottom: 10px; }
+    .tg-ov-body { font-size: 14px; color: var(--tg-dim); margin-bottom: 16px; line-height: 1.6; }
+    .tg-ov-body p { margin: 0 0 6px; }
+    .tg-start { padding: 9px 22px; border-radius: 8px; border: 0; background: var(--tg-accent); color: #fff; font-weight: 600; font-size: 15px; cursor: pointer; }
+    .tg-newbest { color: var(--tg-accent); font-weight: 700; }
+    .tg-stats { display: grid; grid-template-columns: auto auto; gap: 4px 16px; justify-content: center; margin: 8px 0 0; text-align: left; }
+    .tg-stats dt { color: var(--tg-dim); }
+    .tg-stats dd { margin: 0; font-weight: 700; color: var(--tg-ink); font-variant-numeric: tabular-nums; }
+
+    .tg-input { display: block; width: 100%; margin-top: 10px; padding: 11px 14px; font-size: 18px; border-radius: 10px; border: 2px solid var(--tg-line); background: var(--tg-word); color: var(--tg-ink); outline: none; ime-mode: active; }
+    .tg-input:focus { border-color: var(--tg-accent); }
+    .tg-input.tg-shake { animation: tg-shake .3s; border-color: var(--tg-hit); }
+    @keyframes tg-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+    @media (max-width: 640px) {
+      .tg-field { height: 320px; }
+      .tg-word { font-size: 15px; padding: 2px 8px; }
+      .tg-hud { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .tg-hud .tg-hud-opt { display: none; }
+      .tg-pause { margin-left: 0; }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 min-h-screen flex flex-col">
+  <div id="header">
+<header class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-b border-gray-200/60 dark:border-gray-700/60">
+  <div class="container-main">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href="/en" class="nav-link text-xl font-bold text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+        Toolneat
+      </a>
+
+      <!-- Desktop Nav - 오버레이 트리거 버튼들 -->
+      <nav class="hidden md:flex items-center gap-2">
+        <button class="tools-overlay-trigger nav-dropdown-btn" data-category="dev">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+          </svg>
+          <span data-i18n="nav.dev">Dev Tools</span>
+        </button>
+
+        <button class="tools-overlay-trigger nav-dropdown-btn" data-category="pdf">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+          </svg>
+          <span data-i18n="nav.pdf">PDF Tools</span>
+        </button>
+
+        <button class="tools-overlay-trigger nav-dropdown-btn" data-category="life">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+          </svg>
+          <span data-i18n="nav.life">Life Tools</span>
+        </button>
+
+        <button class="tools-overlay-trigger nav-dropdown-btn" data-category="game">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span data-i18n="nav.game">Games</span>
+        </button>
+
+        <a href="/blog" class="nav-link nav-dropdown-btn">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+          </svg>
+          <span data-i18n="nav.blog">Blog</span>
+        </a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <!-- Search Button -->
+        <button id="header-search-btn" class="hidden sm:flex items-center gap-2 px-3 py-1.5 text-sm text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <span class="hidden lg:inline" data-i18n="nav.search">Search</span>
+          <kbd class="hidden lg:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-medium bg-gray-200 dark:bg-gray-700 rounded">
+            <span class="text-[9px]">Ctrl</span>K
+          </kbd>
+        </button>
+
+        <!-- Language Toggle -->
+        <div class="hidden sm:flex items-center gap-1 text-sm">
+          <button data-lang="ko" class="px-2 py-1 rounded text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all">KO</button>
+          <span class="text-gray-300 dark:text-gray-600">|</span>
+          <button data-lang="en" class="px-2 py-1 rounded text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all">EN</button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
+          <svg id="sun-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg id="moon-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="menu-toggle" class="icon-btn md:hidden" aria-label="Menu">
+          <svg id="menu-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu (2-level accordion) -->
+    <nav id="mobile-menu" class="hidden md:hidden pb-4 max-h-[calc(100vh-4rem)] overflow-y-auto">
+      <!-- Mobile Search Button -->
+      <button id="mobile-search-btn" class="w-full flex items-center gap-3 py-3 px-3 mb-2 bg-gray-100 dark:bg-gray-800 rounded-xl text-gray-500 dark:text-gray-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <span data-i18n="nav.search">Search</span>
+      </button>
+
+      <!-- Language (Mobile) -->
+      <div class="flex items-center gap-2 py-3 border-b border-gray-100 dark:border-gray-800 mb-2">
+        <span class="text-sm text-gray-500">Language:</span>
+        <button data-lang="ko" class="px-3 py-1 rounded text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">KO</button>
+        <button data-lang="en" class="px-3 py-1 rounded text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">EN</button>
+      </div>
+
+      <!-- Dev Tools (Mobile - 2-level) -->
+      <div class="mobile-accordion">
+        <button class="mobile-accordion-btn w-full flex items-center justify-between py-3 text-gray-900 dark:text-white font-medium">
+          <span class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+            </svg>
+            <span data-i18n="nav.dev">Dev Tools</span>
+          </span>
+          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="mobile-accordion-content hidden pl-4">
+          <!-- Encoding/Decoding -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.encoding">Encoding</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/dev/base64" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.base64.title">Base64 Encode/Decode</a>
+              <a href="/en/tools/dev/url-encoder" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.urlEncoder.title">URL Encode/Decode</a>
+              <a href="/en/tools/dev/html-entity" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.htmlEntity.title">HTML Entity Encoder</a>
+              <a href="/en/tools/dev/text-escape" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400">텍스트 이스케이프</a>
+            </div>
+          </div>
+          <!-- Generators -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.generators">Generators</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/dev/uuid-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.uuidGenerator.title">UUID Generator</a>
+              <a href="/en/tools/dev/hash-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.hashGenerator.title">Hash Generator</a>
+              <a href="/en/tools/dev/lorem-ipsum" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.loremIpsum.title">Lorem Ipsum Generator</a>
+              <a href="/en/tools/dev/jwt-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jwtGenerator.title">JWT Generator</a>
+              <a href="/en/tools/dev/password-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.passwordGenerator.title">Password Generator</a>
+              <a href="/en/tools/dev/cron-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.cronGenerator.title">Cron Expression Generator</a>
+              <a href="/en/tools/dev/gradient-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.gradientGenerator.title">Gradient Generator</a>
+              <a href="/en/tools/dev/meta-tag-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.metaTagGenerator.title">Meta Tag Generator</a>
+              <a href="/en/tools/dev/utm-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.utmGenerator.title">UTM Builder</a>
+              <a href="/en/tools/dev/robots-txt" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.robotsTxt.title">Robots.txt Generator</a>
+              <a href="/en/tools/dev/box-shadow" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.boxShadow.title">Box Shadow Generator</a>
+            </div>
+          </div>
+          <!-- Converters -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.converters">Converters</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/dev/json-formatter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jsonFormatter.title">JSON Formatter</a>
+              <a href="/en/tools/dev/color-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.colorConverter.title">Color Converter</a>
+              <a href="/en/tools/dev/color-palette" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.colorPalette.title">Color Palette Extractor</a>
+              <a href="/en/tools/dev/timestamp-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.timestampConverter.title">Unix Timestamp Converter</a>
+              <a href="/en/tools/dev/yaml-json" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.yamlJson.title">YAML ↔ JSON Converter</a>
+              <a href="/en/tools/dev/xml-json" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.xmlJson.title">XML ↔ JSON Converter</a>
+              <a href="/en/tools/dev/markdown-preview" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.markdownPreview.title">Markdown Preview</a>
+              <a href="/en/tools/dev/case-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.caseConverter.title">Case Converter</a>
+              <a href="/en/tools/dev/sql-formatter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.sqlFormatter.title">SQL Formatter</a>
+              <a href="/en/tools/dev/css-minifier" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.cssMinifier.title">CSS Minifier/Beautifier</a>
+              <a href="/en/tools/dev/line-ending" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.lineEnding.title">Line Ending Converter</a>
+              <a href="/en/tools/dev/json-csv" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jsonCsv.title">JSON CSV Converter</a>
+              <a href="/en/tools/dev/js-minifier" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jsMinifier.title">JavaScript Minifier</a>
+              <a href="/en/tools/dev/html-minifier" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.htmlMinifier.title">HTML Minifier</a>
+            </div>
+          </div>
+          <!-- Testers -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.testers">Testers</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/dev/regex-tester" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.regexTester.title">Regex Tester</a>
+              <a href="/en/tools/dev/jwt-decoder" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jwtDecoder.title">JWT Decoder</a>
+              <a href="/en/tools/dev/diff-checker" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.diffChecker.title">Text Diff Checker</a>
+              <a href="/en/tools/dev/color-contrast" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.colorContrast.title">Color Contrast Checker</a>
+              <a href="/en/tools/dev/og-preview" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ogPreview.title">Open Graph Preview</a>
+              <a href="/en/tools/dev/json-validator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jsonValidator.title">JSON Validator</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PDF Tools (Mobile - 2-level) -->
+      <div class="mobile-accordion">
+        <button class="mobile-accordion-btn w-full flex items-center justify-between py-3 text-gray-900 dark:text-white font-medium">
+          <span class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+            </svg>
+            <span data-i18n="nav.pdf">PDF Tools</span>
+          </span>
+          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="mobile-accordion-content hidden pl-4">
+          <!-- PDF Edit -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.pdfEdit">PDF Edit</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/pdf/merge-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.mergePdf.title">Merge PDF</a>
+              <a href="/en/tools/pdf/split-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.splitPdf.title">Split PDF</a>
+              <a href="/en/tools/pdf/compress-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.compressPdf.title">Compress PDF</a>
+              <a href="/en/tools/pdf/rotate-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.rotatePdf.title">Rotate PDF</a>
+              <a href="/en/tools/pdf/watermark-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.watermarkPdf.title">PDF Watermark</a>
+              <a href="/en/tools/pdf/delete-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.deletePdf.title">Delete PDF Pages</a>
+              <a href="/en/tools/pdf/reorder-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.reorderPdf.title">Reorder PDF Pages</a>
+            </div>
+          </div>
+          <!-- PDF Convert -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.pdfConvert">PDF Convert</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/pdf/pdf-to-image" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.pdfToImage.title">PDF to Image</a>
+              <a href="/en/tools/pdf/image-to-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageToPdf.title">Image to PDF</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Life Tools (Mobile - 2-level) -->
+      <div class="mobile-accordion">
+        <button class="mobile-accordion-btn w-full flex items-center justify-between py-3 text-gray-900 dark:text-white font-medium">
+          <span class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+            </svg>
+            <span data-i18n="nav.life">Life Tools</span>
+          </span>
+          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="mobile-accordion-content hidden pl-4">
+          <!-- Calculators -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.calculators">Calculators</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/life/salary-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.salaryCalculator.title">Salary Calculator (Korea)</a>
+              <a href="/en/tools/life/dday-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ddayCalculator.title">D-day Calculator</a>
+              <a href="/en/tools/life/bmi-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.bmiCalculator.title">BMI Calculator</a>
+              <a href="/en/tools/life/loan-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.loanCalculator.title">Loan Calculator</a>
+              <a href="/en/tools/life/age-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ageCalculator.title">Age Calculator</a>
+              <a href="/en/tools/life/percent-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.percentCalculator.title">Percentage Calculator</a>
+              <a href="/en/tools/life/compound-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.compoundCalculator.title">Compound Interest Calculator</a>
+              <a href="/en/tools/life/tip-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.tipCalculator.title">Tip Calculator</a>
+              <a href="/en/tools/life/sleep-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.sleepCalculator.title">Sleep Calculator</a>
+            </div>
+          </div>
+          <!-- Media & AI -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.mediaAi">Media & AI</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/life/background-remover" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.backgroundRemover.title">Background Remover AI</a>
+              <a href="/en/tools/life/video-to-gif" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.videoToGif.title">Video to GIF</a>
+              <a href="/en/tools/life/screen-recorder" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.screenRecorder.title">Screen Recorder</a>
+              <a href="/en/tools/life/ocr" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ocr.title">OCR Text Extractor</a>
+              <a href="/en/tools/life/meme-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.memeGenerator.title">Meme Generator</a>
+              <a href="/en/tools/life/speech-to-text" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.speechToText.title">Speech to Text</a>
+              <a href="/en/tools/life/text-to-speech" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.textToSpeech.title">Text to Speech</a>
+            </div>
+          </div>
+          <!-- Utilities -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.utilities">Utilities</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/life/character-counter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.characterCounter.title">Character Counter</a>
+              <a href="/en/tools/life/unit-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.unitConverter.title">Unit Converter</a>
+              <a href="/en/tools/life/qr-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.qrGenerator.title">QR Code Generator</a>
+              <a href="/en/tools/life/qr-scanner" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.qrScanner.title">QR Code Scanner</a>
+              <a href="/en/tools/life/barcode-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.barcodeGenerator.title">Barcode Generator</a>
+              <a href="/en/tools/life/favicon-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.faviconGenerator.title">Favicon Generator</a>
+              <a href="/en/tools/life/image-compressor" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageCompressor.title">Image Compressor</a>
+              <a href="/en/tools/life/image-resizer" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageResizer.title">Image Resizer</a>
+              <a href="/en/tools/life/image-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageConverter.title">Image Format Converter</a>
+              <a href="/en/tools/life/image-watermark" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageWatermark.title">Image Watermark</a>
+              <a href="/en/tools/life/image-crop" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageCrop.title">Image Crop</a>
+              <a href="/en/tools/life/image-rotate" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageRotate.title">Image Rotate</a>
+              <a href="/en/tools/life/exif-remover" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.exifRemover.title">EXIF Remover</a>
+              <a href="/en/tools/life/color-picker" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.colorPicker.title">Color Picker (EyeDropper)</a>
+              <a href="/en/tools/life/pomodoro-timer" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.pomodoroTimer.title">Pomodoro Timer</a>
+              <a href="/en/tools/life/base-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.baseConverter.title">Number Base Converter</a>
+              <a href="/en/tools/life/ascii-unicode" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.asciiUnicode.title">ASCII/Unicode Converter</a>
+              <a href="/en/tools/life/emoji-picker" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.emojiPicker.title">Emoji Picker</a>
+              <a href="/en/tools/life/countdown-timer" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.countdownTimer.title">Countdown Timer</a>
+              <a href="/en/tools/life/aspect-ratio" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.aspectRatio.title">Aspect Ratio Calculator</a>
+              <a href="/en/tools/life/ip-lookup" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ipLookup.title">IP Address Lookup</a>
+              <a href="/en/tools/life/ai-detector" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.aiDetector.title">AI Text Detector</a>
+              <a href="/en/tools/life/youtube-thumbnail" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.youtubeThumbnail.title">YouTube Thumbnail Downloader</a>
+              <a href="/en/tools/life/morse-code" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.morseCode.title">Morse Code Converter</a>
+              <a href="/en/tools/life/noise-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.noiseGenerator.title">Noise Generator</a>
+              <a href="/en/tools/life/fake-chat" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.fakeChat.title">Fake Chat Generator</a>
+              <a href="/en/tools/life/fancy-text" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.fancyText.title">Fancy Text Generator</a>
+              <a href="/en/tools/life/webcam-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.webcamTest.title">Webcam Test</a>
+              <a href="/en/tools/life/mic-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.micTest.title">Microphone Test</a>
+              <a href="/en/tools/life/image-blur" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageBlur.title">Image Blur/Mosaic</a>
+              <a href="/en/tools/life/korean-name-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.koreanNameGenerator.title">Korean Name Generator</a>
+            </div>
+          </div>
+          <!-- Monitor Test -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.monitorTest">Monitor Test</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/life/dead-pixel-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.deadPixelTest.title">Dead Pixel Test</a>
+              <a href="/en/tools/life/pixel-fixer" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.pixelFixer.title">Pixel Fixer</a>
+              <a href="/en/tools/life/screen-burn-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.screenBurnTest.title">Screen Burn-In Test</a>
+              <a href="/en/tools/life/screen-color-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.screenColorTest.title">Screen Color Test</a>
+            </div>
+          </div>
+          <!-- Fun & Games -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.funGames">Fun & Games</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/life/lottery-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.lotteryGenerator.title">Lottery Number Generator</a>
+              <a href="/en/tools/life/roulette" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.roulette.title">Roulette Wheel</a>
+              <a href="/en/tools/life/dice-roller" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.diceRoller.title">Dice Roller</a>
+              <a href="/en/tools/life/coin-flip" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.coinFlip.title">Coin Flip</a>
+              <a href="/en/tools/life/typing-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.typingTest.title">Typing Test</a>
+              <a href="/en/tools/life/reaction-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.reactionTest.title">Reaction Time Test</a>
+              <a href="/en/tools/life/stopwatch" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.stopwatch.title">Stopwatch</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game (Mobile) -->
+      <div class="mobile-accordion">
+        <button class="mobile-accordion-btn w-full flex items-center justify-between py-3 text-gray-900 dark:text-white font-medium">
+          <span class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span data-i18n="nav.game">Games</span>
+          </span>
+          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="mobile-accordion-content hidden pl-4 space-y-1">
+          <a href="/en/tools/game/2048" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.2048.title">2048</a>
+          <a href="/en/tools/game/minesweeper" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.minesweeper.title">Minesweeper</a>
+          <a href="/en/tools/game/snake" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.snake.title">Snake</a>
+          <a href="/en/tools/game/memory-game" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.memoryGame.title">Memory Game</a>
+          <a href="/en/tools/game/tetris" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.tetris.title">Tetris</a>
+        </div>
+      </div>
+
+      <!-- Blog (Mobile) -->
+      <a href="/blog" class="nav-link flex items-center gap-2 py-3 text-gray-900 dark:text-white font-medium">
+        <svg class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+        </svg>
+        <span data-i18n="nav.blog">Blog</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- Tools Dropdown (PC Only - 헤더 바로 아래 붙는 방식) -->
+<div id="tools-dropdown" class="hidden fixed left-0 right-0 top-16 z-[60] bg-white dark:bg-gray-900 shadow-2xl border-b border-gray-200 dark:border-gray-700">
+  <div class="container-main py-4">
+    <!-- Header: Tabs + Search + Close -->
+    <div class="flex items-center justify-between gap-4 mb-4">
+      <!-- Category Tabs -->
+      <div class="flex items-center gap-1">
+        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="all">
+          <span data-i18n="nav.all">All</span>
+        </button>
+        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="dev">
+          <span data-i18n="nav.dev">Dev Tools</span>
+        </button>
+        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="pdf">
+          <span data-i18n="nav.pdf">PDF Tools</span>
+        </button>
+        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="life">
+          <span data-i18n="nav.life">Life Tools</span>
+        </button>
+        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="game">
+          <span data-i18n="nav.game">Games</span>
+        </button>
+      </div>
+
+      <!-- Search + Close -->
+      <div class="flex items-center gap-2">
+        <div class="relative">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input type="text" id="tools-dropdown-search" class="w-64 pl-9 pr-4 py-1.5 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="도구 검색..." data-i18n-placeholder="nav.searchPlaceholder">
+        </div>
+        <button id="tools-dropdown-close" class="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tools Grid (고정 높이 + 스크롤) -->
+    <div class="max-h-[420px] overflow-y-auto">
+      <div id="tools-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 gap-2">
+        <!-- Tools will be populated by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dropdown Backdrop (헤더 아래부터 시작) -->
+<div id="tools-dropdown-backdrop" class="hidden fixed inset-0 top-16 z-[55] bg-black/60"></div>
+
+</div><main class="flex-1 mt-16 py-10 md:py-14">
+    <div class="container-main">
+      <div class="mb-6">
+        <h1 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2" data-i18n="tools.typingGame.title">Typing Game</h1>
+        <p class="text-gray-600 dark:text-gray-400" data-i18n="tools.typingGame.description">Type the falling words before they hit the bottom</p>
+      </div>
+
+      <div class="card game-container">
+        <div class="tg-root">
+          <div class="tg-toolbar">
+            <div class="tg-group">
+              <span class="tg-group-label">Words</span>
+              <div class="tg-seg">
+                <button type="button" data-tg-lang="en">English</button>
+                <button type="button" data-tg-lang="ko">Korean</button>
+              </div>
+            </div>
+            <div class="tg-group">
+              <span class="tg-group-label">Start level</span>
+              <div class="tg-seg">
+                <button type="button" data-tg-start-level="1" class="active">1</button>
+                <button type="button" data-tg-start-level="3">3</button>
+                <button type="button" data-tg-start-level="5">5</button>
+              </div>
+            </div>
+            <button type="button" class="tg-pause" disabled>Pause</button>
+          </div>
+
+          <div class="tg-hud">
+            <div><span>Score</span><strong data-tg="score">0</strong></div>
+            <div><span>Level</span><strong data-tg="level">1</strong></div>
+            <div><span>Lives</span><strong data-tg="lives">●●●●●</strong></div>
+            <div class="tg-hud-opt"><span>Combo</span><strong data-tg="combo">-</strong></div>
+            <div class="tg-hud-opt"><span>Best</span><strong data-tg="best">0</strong></div>
+          </div>
+
+          <div class="tg-field">
+            <div class="tg-overlay">
+              <div class="tg-ov-card">
+                <div class="tg-ov-title">Typing Game</div>
+                <div class="tg-ov-body">
+                  <p>Type a falling word and press Enter or Space to clear it.</p>
+                  <p>A word that reaches the bottom costs one life. You have five.</p>
+                </div>
+                <button type="button" class="tg-start">Start</button>
+              </div>
+            </div>
+          </div>
+
+          <input type="text" class="tg-input" placeholder="Type here and press Enter" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type a word">
+        </div>
+      </div>
+
+      <!-- embed-share:start -->
+      <section class="mt-8 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700" id="embed-share">
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Embed Typing Game on your site</h2>
+        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Copy the code below and paste it into the HTML view of your post or page. It works on WordPress, Blogger and most site builders that allow iframes.</p>
+        <textarea id="embed-code" readonly rows="6" class="w-full font-mono text-xs p-3 rounded-lg bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200" onclick="this.select()">&lt;iframe src=&quot;https://toolneat.com/en/embed/typing-game&quot; data-toolneat=&quot;typing-game&quot; width=&quot;100%&quot; height=&quot;680&quot; style=&quot;max-width:800px;border:0;border-radius:12px;display:block&quot; loading=&quot;lazy&quot; title=&quot;Typing Game game&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin-top:6px&quot;&gt;&lt;a href=&quot;https://toolneat.com/en/tools/game/typing-game&quot;&gt;Free online Typing Game&lt;/a&gt; · Toolneat&lt;/p&gt;
+&lt;script&gt;addEventListener(&quot;message&quot;,function(e){var d=e.data;if(e.origin!==&quot;https://toolneat.com&quot;||!d||!d.toolneatEmbed)return;document.querySelectorAll('iframe[data-toolneat=&quot;'+d.toolneatEmbed+'&quot;]').forEach(function(f){if(f.contentWindow===e.source)f.style.height=d.height+&quot;px&quot;})});&lt;/script&gt;</textarea>
+        <button type="button" class="btn btn-primary text-sm mt-3" onclick="(function(b){var t=document.getElementById('embed-code');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(function(){document.execCommand('copy')}).finally(function(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},1500)})})(this)">Copy code</button>
+      </section>
+      <!-- embed-share:end -->
+
+      <!-- Description Section -->
+      <section class="mt-8 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">How the typing game works</h2>
+        <div class="text-gray-600 dark:text-gray-400 space-y-3 leading-relaxed">
+          <p>Words drop from the top of the board one at a time. Type a word exactly as shown in the box below and press Enter or Space. The word disappears and you score points. If the same word is on screen twice, the one closer to the bottom goes first.</p>
+          <p>When a word touches the red line at the bottom, you lose a life. You start with five, and the game ends when they are gone. While you type, any word that starts with the letters you have entered gets a blue outline, so you can see which word you are aiming at.</p>
+
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-2">Levels and speed</h3>
+          <p>Every 10 words you clear, the level goes up by one. Higher levels make words fall faster, bring new words in more often, and mix in longer words. If you want a faster start, pick start level 3 or 5.</p>
+          <p>From level 2, a teal word shows up now and then. Typing it slows every word on the board for 4 seconds. It is most useful when the screen is crowded.</p>
+
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-2">Scoring</h3>
+          <p>Each word is worth <strong>letters × 10 × current level</strong>. Clearing words in a row without a mistake adds 10% per word, up to double. Submitting a word that is not on screen, or letting a word hit the bottom, resets the combo.</p>
+
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-2">Controls</h3>
+          <ul class="list-disc list-inside space-y-1">
+            <li>Enter or Space: submit the word</li>
+            <li>Esc: pause and resume</li>
+            <li>Switching to another tab pauses the game</li>
+            <li>Tapping the board puts the cursor back in the input box</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="mt-8 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Reading your results, and a few tips</h2>
+        <div class="text-gray-600 dark:text-gray-400 space-y-3 leading-relaxed">
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-2 mb-2">How speed is counted</h3>
+          <p>At the end you get keystrokes per minute, based on the words you cleared. For English words, each letter is one keystroke. For Korean words, each consonant and vowel counts as one, and the compound vowels and final consonants that take two key presses count as two. Time spent paused is left out.</p>
+          <p>Accuracy is the share of your submissions that matched a word on screen. Words that hit the bottom do not count against accuracy; only submitting a word that is not there does.</p>
+
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-2">Tips for lasting longer</h3>
+          <ul class="list-disc list-inside space-y-1">
+            <li>Clear the lowest words first. The ones near the top can wait.</li>
+            <li>If a long word is close to the bottom, clear the short ones quickly and then focus on it.</li>
+            <li>When you mistype, it is often faster to submit and start over than to fix it, though the combo resets.</li>
+            <li>Save the teal word for when the board gets busy.</li>
+          </ul>
+
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-2">Questions</h3>
+          <h4 class="font-semibold text-gray-900 dark:text-white mt-4">Where is my high score saved?</h4>
+          <p>Only in the browser you are using. English and Korean words keep separate high scores. Clearing your browser data removes them.</p>
+          <h4 class="font-semibold text-gray-900 dark:text-white mt-4">Does it work on a phone?</h4>
+          <p>Yes. The board gets a little shorter when the on-screen keyboard is open, and the keyboard's space key also submits.</p>
+          <h4 class="font-semibold text-gray-900 dark:text-white mt-4">What are the words?</h4>
+          <p>Everyday nouns and simple words: food, places, animals, weather, things around the house and office. Low levels favor short words.</p>
+
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-2">You might also like</h3>
+          <ul class="list-disc list-inside space-y-1">
+            <li><a href="/en/tools/life/typing-test" class="text-blue-600 dark:text-blue-400 hover:underline">Typing speed test</a>: type a passage for 1, 3 or 5 minutes and get your WPM</li>
+            <li><a href="/en/tools/game/tetris" class="text-blue-600 dark:text-blue-400 hover:underline">Tetris</a></li>
+            <li><a href="/en/tools/game/snake" class="text-blue-600 dark:text-blue-400 hover:underline">Snake</a></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer">
+<footer class="mt-auto py-10 border-t border-gray-200/60 dark:border-gray-700/60">
+  <div class="container-main">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-500 dark:text-gray-400">
+      <div class="flex flex-col items-center md:items-start gap-1">
+        <p>&copy; 2026 Toolneat. All rights reserved.</p>
+        <a href="mailto:contact@toolneat.com" class="hover:text-gray-900 dark:hover:text-white transition-colors">contact@toolneat.com</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="/en/pages/about" class="nav-link hover:text-gray-900 dark:hover:text-white transition-colors" data-i18n="footer.about">About</a>
+        <a href="/en/pages/contact" class="nav-link hover:text-gray-900 dark:hover:text-white transition-colors" data-i18n="footer.contact">Contact</a>
+        <a href="/en/pages/privacy" class="nav-link hover:text-gray-900 dark:hover:text-white transition-colors" data-i18n="footer.privacy">Privacy</a>
+        <a href="/en/pages/terms" class="nav-link hover:text-gray-900 dark:hover:text-white transition-colors" data-i18n="footer.terms">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</div>
+    
+  
+
+
+
+    
+  
+
+
+
+    
+  
+
+
+
+    
+  
+
+
+
+
+  <script>
+    (function () {
+      'use strict';
+      var PAGE_LANG = 'en';
+      var T = {"ui":{"score":"Score","level":"Level","cleared":"Words typed","speed":"Speed","speedUnit":"keys/min","accuracy":"Accuracy","comboSuffix":"x combo","levelUp":"Level","pause":"Pause","resume":"Resume","paused":"Paused","pausedHint":"Press Esc or Resume to continue.","gameOver":"Game over","again":"Play again","newBest":"New high score"},"words":{"ko":["하늘","바다","구름","나무","사과","우유","의자","책상","연필","시계","가방","신발","모자","안경","우산","거울","창문","열쇠","지갑","사진","라면","김치","두부","계란","감자","고구마","당근","오이","수박","포도","딸기","귤","배추","마늘","양파","고추","국수","만두","떡볶이","김밥","버스","지하철","택시","기차","비행기","자전거","신호등","횡단보도","정류장","공항","항구","다리","터널","고속도로","주차장","학교","교실","칠판","공책","지우개","운동장","도서관","시험","숙제","방학","졸업","친구","선생님","동아리","급식","회사","회의","출근","퇴근","야근","월급","휴가","메일","보고서","일정","계약","고객","사무실","명함","엘리베이터","컴퓨터","키보드","마우스","모니터","노트북","휴대폰","충전기","이어폰","프린터","인터넷","비밀번호","화면","버튼","파일","폴더","봄","여름","가을","겨울","아침","점심","저녁","새벽","주말","오늘","내일","어제","생일","명절","설날","추석","고양이","강아지","토끼","거북이","호랑이","사자","코끼리","기린","펭귄","다람쥐","참새","비둘기","고래","상어","문어","산책","운동","수영","등산","낚시","요리","청소","빨래","독서","영화","음악","노래","춤","그림","여행","캠핑","병원","약국","은행","우체국","편의점","시장","마트","식당","카페","빵집","꽃집","미용실","세탁소","서점","극장","행복","사랑","희망","용기","감사","웃음","눈물","기억","약속","비밀","질문","대답","이야기","생각","마음","바람","햇살","무지개","번개","소나기","눈사람","단풍","벚꽃","해바라기","민들레","소나무","대나무","조약돌","모래","파도","냉장고","세탁기","청소기","전자레인지","선풍기","에어컨","이불","베개","칫솔","수건","비누","냄비","프라이팬","숟가락","젓가락","축구","야구","농구","배구","탁구","테니스","마라톤","줄넘기","태권도","씨름","서울","부산","대구","인천","광주","대전","울산","제주","강릉","전주","경주","수원","춘천","목포","여수"],"en":["apple","river","cloud","stone","chair","table","pencil","clock","bag","shoe","hat","glasses","window","mirror","key","wallet","photo","bread","milk","egg","rice","soup","noodle","cheese","butter","honey","lemon","orange","grape","melon","peach","cherry","onion","garlic","potato","carrot","bus","train","taxi","plane","bike","bridge","tunnel","road","street","station","airport","harbor","ticket","map","school","class","board","paper","eraser","library","test","homework","friend","teacher","lunch","summer","winter","spring","autumn","office","meeting","email","report","schedule","client","desk","coffee","break","salary","holiday","weekend","morning","evening","computer","keyboard","mouse","monitor","laptop","phone","charger","screen","button","folder","file","password","printer","network","cable","cat","dog","rabbit","turtle","tiger","lion","elephant","giraffe","penguin","squirrel","sparrow","whale","shark","octopus","horse","walk","run","swim","climb","fish","cook","clean","read","write","draw","sing","dance","travel","camp","jump","hospital","bank","post","market","store","cafe","bakery","cinema","garden","park","museum","hotel","kitchen","bedroom","happy","brave","quiet","bright","gentle","simple","honest","lucky","clever","calm","wind","sun","rain","snow","storm","rainbow","thunder","ocean","wave","sand","forest","flower","leaf","grass","mountain","island","valley","desert","pillow","blanket","towel","soap","spoon","fork","knife","plate","cup","bottle","basket","candle","lamp","door","soccer","tennis","golf","hockey","boxing","chess","puzzle","marble","kite","balloon","answer","question","story","memory","promise","secret","music","movie","picture","letter","number","circle","square","planet","rocket"]}};
+
+      var root = document.querySelector('.tg-root');
+      var field = root.querySelector('.tg-field');
+      var input = root.querySelector('.tg-input');
+      var elScore = root.querySelector('[data-tg="score"]');
+      var elLevel = root.querySelector('[data-tg="level"]');
+      var elLives = root.querySelector('[data-tg="lives"]');
+      var elCombo = root.querySelector('[data-tg="combo"]');
+      var elBest = root.querySelector('[data-tg="best"]');
+      var overlay = root.querySelector('.tg-overlay');
+      var ovTitle = root.querySelector('.tg-ov-title');
+      var ovBody = root.querySelector('.tg-ov-body');
+      var startBtn = root.querySelector('.tg-start');
+      var pauseBtn = root.querySelector('.tg-pause');
+      var langBtns = root.querySelectorAll('[data-tg-lang]');
+      var levelBtns = root.querySelectorAll('[data-tg-start-level]');
+
+      var MAX_LIVES = 5;
+      var LEVEL_EVERY = 10;      // 낱말 10개마다 레벨 업
+      var SLOW_MS = 4000;        // 파란 낱말을 치면 4초 동안 느려짐
+      var SLOW_RATE = 0.35;
+
+      var wordLang = PAGE_LANG === 'ko' ? 'ko' : 'en';
+      var startLevel = 1;
+      var s = null;              // 게임 상태
+      var rafId = 0;
+      var pendingSubmit = false;
+
+      function store(key, val) {
+        try {
+          if (val === undefined) return localStorage.getItem(key);
+          localStorage.setItem(key, String(val));
+        } catch (e) { return null; }
+      }
+      function bestKey() { return 'tn-typing-game-best-' + wordLang; }
+      function getBest() { return parseInt(store(bestKey()) || '0', 10) || 0; }
+
+      // 한글 타수: 낱자 하나를 한 타로, 겹모음·겹받침은 두 타로 센다
+      var COMPLEX_JUNG = [9, 10, 11, 14, 15, 16, 19];          // ㅘ ㅙ ㅚ ㅝ ㅞ ㅟ ㅢ
+      var COMPLEX_JONG = [3, 5, 6, 9, 10, 11, 12, 13, 14, 15, 18]; // ㄳ ㄵ ㄶ ㄺ ㄻ ㄼ ㄽ ㄾ ㄿ ㅀ ㅄ
+      function strokes(word) {
+        var n = 0;
+        for (var i = 0; i < word.length; i++) {
+          var c = word.charCodeAt(i) - 0xac00;
+          if (c >= 0 && c < 11172) {
+            var jung = Math.floor((c % 588) / 28), jong = c % 28;
+            n += 1 + (COMPLEX_JUNG.indexOf(jung) >= 0 ? 2 : 1);
+            if (jong) n += COMPLEX_JONG.indexOf(jong) >= 0 ? 2 : 1;
+          } else {
+            n += 1;
+          }
+        }
+        return n;
+      }
+
+      function spawnInterval(level) { return Math.max(650, 2300 - (level - 1) * 160); }
+      function fallSpeed(level) {
+        // 판 높이 420px 기준 초당 픽셀. 판이 작으면 같이 줄인다
+        var base = 26 + (level - 1) * 5.5;
+        return base * (field.clientHeight / 420);
+      }
+
+      function setText(el, v) { if (el) el.textContent = v; }
+      function hud() {
+        setText(elScore, s ? s.score.toLocaleString() : '0');
+        setText(elLevel, s ? s.level : startLevel);
+        setText(elLives, s ? '●'.repeat(s.lives) + '○'.repeat(MAX_LIVES - s.lives) : '●●●●●');
+        setText(elCombo, s && s.combo > 1 ? s.combo + T.ui.comboSuffix : '-');
+        setText(elBest, getBest().toLocaleString());
+      }
+
+      function pickWord() {
+        var list = T.words[wordLang];
+        var onScreen = {};
+        s.words.forEach(function (w) { onScreen[w.text] = 1; });
+        for (var tries = 0; tries < 20; tries++) {
+          var w = list[Math.floor(Math.random() * list.length)];
+          // 레벨이 낮을 때는 짧은 낱말 위주
+          var maxLen = wordLang === 'ko' ? 2 + Math.floor(s.level / 2) : 4 + s.level;
+          if (onScreen[w]) continue;
+          if (w.length > maxLen && tries < 15) continue;
+          return w;
+        }
+        return list[Math.floor(Math.random() * list.length)];
+      }
+
+      function spawn() {
+        var text = pickWord();
+        var el = document.createElement('div');
+        var special = s.level >= 2 && Math.random() < 0.08;
+        el.className = 'tg-word' + (special ? ' tg-word-slow' : '');
+        el.textContent = text;
+        field.appendChild(el);
+        var maxX = Math.max(8, field.clientWidth - el.offsetWidth - 8);
+        var x = 8 + Math.random() * (maxX - 8);
+        el.style.transform = 'translate(' + x + 'px,-40px)';
+        s.words.push({ text: text, el: el, x: x, y: -34, special: special, speed: 0.85 + Math.random() * 0.3 });
+        markMatches();
+      }
+
+      function removeWord(w, cls) {
+        var i = s.words.indexOf(w);
+        if (i >= 0) s.words.splice(i, 1);
+        w.el.classList.add(cls);
+        setTimeout(function () { if (w.el.parentNode) w.el.parentNode.removeChild(w.el); }, 260);
+      }
+
+      function markMatches() {
+        if (!s) return;
+        var v = input.value.trim();
+        s.words.forEach(function (w) {
+          w.el.classList.toggle('tg-match', !!v && w.text.indexOf(v) === 0);
+        });
+      }
+
+      function floatText(x, y, text, cls) {
+        var el = document.createElement('div');
+        el.className = 'tg-float ' + (cls || '');
+        el.textContent = text;
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        field.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 700);
+      }
+
+      function submit() {
+        pendingSubmit = false;
+        if (!s || !s.running || s.paused) { input.value = ''; return; }
+        var v = input.value.trim();
+        input.value = '';
+        markMatches();
+        if (!v) return;
+        // 같은 낱말이 여럿이면 바닥에 가장 가까운 것부터
+        var target = null;
+        s.words.forEach(function (w) { if (w.text === v && (!target || w.y > target.y)) target = w; });
+        if (!target) {
+          s.misses++;
+          s.combo = 0;
+          input.classList.remove('tg-shake');
+          void input.offsetWidth;
+          input.classList.add('tg-shake');
+          hud();
+          return;
+        }
+        s.combo++;
+        s.cleared++;
+        s.strokes += strokes(v);
+        var gain = Math.round(v.length * 10 * s.level * (1 + Math.min(s.combo - 1, 10) * 0.1));
+        s.score += gain;
+        floatText(target.x + 10, Math.max(0, target.y), '+' + gain, target.special ? 'tg-float-slow' : '');
+        if (target.special) {
+          s.slowUntil = performance.now() + SLOW_MS;
+          field.classList.add('tg-slowmo');
+        }
+        removeWord(target, 'tg-pop');
+        if (s.cleared % LEVEL_EVERY === 0) {
+          s.level++;
+          floatText(field.clientWidth / 2 - 40, field.clientHeight / 2 - 20, T.ui.levelUp + ' ' + s.level, 'tg-float-level');
+        }
+        hud();
+      }
+
+      function loseLife(w) {
+        removeWord(w, 'tg-miss');
+        s.lives--;
+        s.combo = 0;
+        field.classList.remove('tg-hit');
+        void field.offsetWidth;
+        field.classList.add('tg-hit');
+        hud();
+        if (s.lives <= 0) gameOver();
+      }
+
+      function tick(now) {
+        if (!s || !s.running) return;
+        rafId = requestAnimationFrame(tick);
+        if (s.paused) { s.last = now; return; }
+        var dt = Math.min(0.05, (now - s.last) / 1000);
+        s.last = now;
+        s.playMs += dt * 1000;
+
+        var slow = now < s.slowUntil;
+        if (!slow) field.classList.remove('tg-slowmo');
+        var rate = slow ? SLOW_RATE : 1;
+
+        s.spawnAcc += dt * 1000 * rate;
+        if (s.spawnAcc >= spawnInterval(s.level) || s.words.length === 0) {
+          s.spawnAcc = 0;
+          spawn();
+        }
+        var speed = fallSpeed(s.level) * rate;
+        var floor = field.clientHeight - 30;
+        s.words.slice().forEach(function (w) {
+          w.y += speed * w.speed * dt;
+          w.el.style.transform = 'translate(' + w.x + 'px,' + w.y + 'px)';
+          if (w.y >= floor) loseLife(w);
+        });
+      }
+
+      function lockOptions(lock) {
+        Array.prototype.forEach.call(langBtns, function (b) { b.disabled = lock; });
+        Array.prototype.forEach.call(levelBtns, function (b) { b.disabled = lock; });
+      }
+
+      function clearField() {
+        Array.prototype.slice.call(field.querySelectorAll('.tg-word,.tg-float')).forEach(function (el) { el.parentNode.removeChild(el); });
+      }
+
+      function start() {
+        cancelAnimationFrame(rafId);
+        clearField();
+        s = {
+          running: true, paused: false, score: 0, level: startLevel, cleared: 0, lives: MAX_LIVES,
+          combo: 0, misses: 0, strokes: 0, words: [], spawnAcc: 99999, last: performance.now(),
+          playMs: 0, slowUntil: 0
+        };
+        overlay.hidden = true;
+        lockOptions(true);
+        pauseBtn.disabled = false;
+        pauseBtn.textContent = T.ui.pause;
+        field.classList.remove('tg-slowmo', 'tg-hit');
+        input.value = '';
+        input.disabled = false;
+        input.focus();
+        hud();
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function setPaused(p) {
+        if (!s || !s.running) return;
+        s.paused = p;
+        pauseBtn.textContent = p ? T.ui.resume : T.ui.pause;
+        if (p) {
+          showOverlay(T.ui.paused, '<p>' + T.ui.pausedHint + '</p>', T.ui.resume);
+        } else {
+          overlay.hidden = true;
+          input.focus();
+        }
+      }
+
+      function showOverlay(title, body, btnText) {
+        ovTitle.textContent = title;
+        ovBody.innerHTML = body;
+        startBtn.textContent = btnText;
+        overlay.hidden = false;
+      }
+
+      function gameOver() {
+        s.running = false;
+        s.endedAt = performance.now();
+        cancelAnimationFrame(rafId);
+        pauseBtn.disabled = true;
+        input.disabled = true;
+        lockOptions(false);
+        var mins = Math.max(s.playMs / 60000, 1 / 60);
+        var spm = Math.round(s.strokes / mins);
+        var tries = s.cleared + s.misses;
+        var acc = tries ? Math.round((s.cleared / tries) * 100) : 0;
+        var best = getBest();
+        var isBest = s.score > best;
+        if (isBest) store(bestKey(), s.score);
+        hud();
+        var rows = [
+          [T.ui.score, s.score.toLocaleString()],
+          [T.ui.level, s.level],
+          [T.ui.cleared, s.cleared],
+          [T.ui.speed, spm + ' ' + T.ui.speedUnit],
+          [T.ui.accuracy, acc + '%']
+        ];
+        var body = (isBest ? '<p class="tg-newbest">' + T.ui.newBest + '</p>' : '') +
+          '<dl class="tg-stats">' + rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl>';
+        showOverlay(T.ui.gameOver, body, T.ui.again);
+        setTimeout(function () { input.disabled = false; }, 0);
+      }
+
+      // 입력: Enter 또는 스페이스로 제출. 한글 조합 중이면 조합이 끝난 뒤 판정한다
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { e.preventDefault(); if (s && s.running) setPaused(!s.paused); return; }
+        if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space') {
+          e.preventDefault();
+          if (e.isComposing || e.keyCode === 229) { pendingSubmit = true; return; }
+          // 게임이 끝난 직후 치던 Enter 로 바로 다시 시작되지 않게 잠깐 막는다
+          if (!s || !s.running) { if (!s || performance.now() - (s.endedAt || 0) > 900) start(); return; }
+          submit();
+        }
+      });
+      input.addEventListener('compositionend', function () {
+        if (pendingSubmit) setTimeout(submit, 0);
+      });
+      input.addEventListener('input', function () {
+        // 일부 모바일 키보드는 keydown 없이 공백을 넣는다
+        if (/\s$/.test(input.value) && s && s.running) { submit(); return; }
+        markMatches();
+      });
+
+      field.addEventListener('pointerdown', function () { setTimeout(function () { input.focus(); }, 0); });
+      pauseBtn.addEventListener('click', function () { if (s && s.running) setPaused(!s.paused); });
+      startBtn.addEventListener('click', function () {
+        if (s && s.running && s.paused) setPaused(false); else start();
+      });
+      Array.prototype.forEach.call(langBtns, function (b) {
+        b.addEventListener('click', function () {
+          wordLang = b.getAttribute('data-tg-lang');
+          Array.prototype.forEach.call(langBtns, function (x) { x.classList.toggle('active', x === b); });
+          hud();
+        });
+        b.classList.toggle('active', b.getAttribute('data-tg-lang') === wordLang);
+      });
+      Array.prototype.forEach.call(levelBtns, function (b) {
+        b.addEventListener('click', function () {
+          startLevel = parseInt(b.getAttribute('data-tg-start-level'), 10);
+          Array.prototype.forEach.call(levelBtns, function (x) { x.classList.toggle('active', x === b); });
+          hud();
+        });
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden && s && s.running && !s.paused) setPaused(true);
+      });
+
+      hud();
+    })();
+  </script>
+
+  <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
+
+
+</body></html>

@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gomoku - Toolneat</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://toolneat.com/en/tools/game/gomoku">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/assets/css/style.css?v=7d5728a4">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XFC6R4YHXS"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XFC6R4YHXS',{page_path:'/en/embed/gomoku',page_referrer:document.referrer});</script>
+  <style>
+    .game-container { user-select: none; }
+    .gm-row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 10px; }
+    .gm-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .gm-label { font-size: 13px; color: #4b5563; }
+    .dark .gm-label { color: #9ca3af; }
+    .gm-seg { display: inline-flex; border-radius: 8px; overflow: hidden; border: 1px solid #d1d5db; }
+    .dark .gm-seg { border-color: #4b5563; }
+    .gm-seg button { padding: 6px 12px; font-size: 14px; border: none; cursor: pointer; background: #f3f4f6; color: #333; }
+    .gm-seg button + button { border-left: 1px solid #d1d5db; }
+    .dark .gm-seg button { background: #374151; color: #e5e7eb; }
+    .dark .gm-seg button + button { border-left-color: #4b5563; }
+    .gm-seg button:hover { background: #e5e7eb; }
+    .dark .gm-seg button:hover { background: #4b5563; }
+    .gm-seg button.active, .dark .gm-seg button.active { background: #3b82f6; color: #fff; }
+    .gm-check { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #374151; cursor: pointer; }
+    .dark .gm-check { color: #d1d5db; }
+    .gm-status { font-size: 15px; font-weight: 600; margin: 4px 0 8px; color: #111827; min-height: 22px; }
+    .dark .gm-status { color: #f3f4f6; }
+    .gm-boardwrap { position: relative; width: 100%; max-width: 600px; margin: 0 auto; }
+    .gm-boardwrap canvas { display: block; width: 100%; border-radius: 6px; touch-action: manipulation; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
+    .gm-toast { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); background: rgba(17,24,39,0.92); color: #fff; font-size: 14px; padding: 6px 14px; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity 0.2s; white-space: nowrap; }
+    .gm-toast.show { opacity: 1; }
+    .gm-overlay { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,0.38); border-radius: 6px; }
+    .gm-overlay-box { background: #fff; color: #111827; border-radius: 12px; padding: 20px 24px; text-align: center; min-width: 220px; box-shadow: 0 6px 24px rgba(0,0,0,0.35); }
+    .dark .gm-overlay-box { background: #1f2937; color: #f3f4f6; }
+    .gm-overlay-title { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+    .gm-overlay-sub { font-size: 14px; color: #6b7280; margin-bottom: 14px; }
+    .dark .gm-overlay-sub { color: #9ca3af; }
+    .gm-overlay-btns, .gm-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .gm-actions { margin-top: 12px; }
+    .gm-btn { padding: 8px 16px; border-radius: 8px; font-size: 14px; border: 1px solid #d1d5db; cursor: pointer; background: #f3f4f6; color: #333; }
+    .gm-btn:hover { background: #e5e7eb; }
+    .gm-btn:disabled { opacity: 0.45; cursor: default; }
+    .gm-btn.primary { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+    .gm-btn.primary:hover { background: #2563eb; }
+    .dark .gm-btn { background: #374151; border-color: #4b5563; color: #e5e7eb; }
+    .dark .gm-btn:hover { background: #4b5563; }
+    .dark .gm-btn.primary { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+    .gm-stats { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: center; font-size: 13px; color: #4b5563; }
+    .dark .gm-stats { color: #9ca3af; }
+    .gm-stats-title { font-weight: 700; }
+    @media (max-width: 400px) {
+      .gm-seg button { padding: 6px 9px; font-size: 13px; }
+    }
+  </style>
+  <style>
+    html, body { margin: 0; background: transparent; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .embed-wrap .card { margin: 0; box-shadow: none; }
+    /* 조작법 설명은 원본 페이지에서 보게 하고, 위젯은 게임만 */
+    .embed-wrap .game-container > .mt-6.text-sm { display: none; }
+    .embed-bar { display: flex; justify-content: flex-end; padding: 6px 4px 0; font-size: 12px; }
+    .embed-bar a { color: #2563eb; text-decoration: none; }
+    .embed-bar a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="embed-wrap">
+<div class="card game-container">
+        <div class="gm-row">
+          <div class="gm-seg" id="gmMode">
+            <button type="button" class="active" data-mode="cpu">vs Computer</button>
+            <button type="button" data-mode="pvp">Two Players</button>
+          </div>
+        </div>
+        <div class="gm-row" id="gmCpuRow">
+          <div class="gm-group">
+            <span class="gm-label">Level</span>
+            <div class="gm-seg" id="gmLevel">
+              <button type="button" data-level="easy">Easy</button>
+              <button type="button" class="active" data-level="normal">Normal</button>
+              <button type="button" data-level="hard">Hard</button>
+            </div>
+          </div>
+          <div class="gm-group">
+            <span class="gm-label">My stone</span>
+            <div class="gm-seg" id="gmColor">
+              <button type="button" class="active" data-color="1">Black (first)</button>
+              <button type="button" data-color="2">White (second)</button>
+            </div>
+          </div>
+        </div>
+        <div class="gm-row">
+          <label class="gm-check"><input type="checkbox" id="gmForbid"> Forbidden moves (Black: no 3-3, 4-4)</label>
+          <label class="gm-check"><input type="checkbox" id="gmNums"> Move numbers</label>
+        </div>
+
+        <div class="gm-status" id="gmStatus"></div>
+        <div class="gm-boardwrap" id="gmWrap">
+          <canvas id="gmCanvas" aria-label="Gomoku board"></canvas>
+          <div class="gm-toast" id="gmToast"></div>
+          <div class="gm-overlay" id="gmOverlay">
+            <div class="gm-overlay-box">
+              <div class="gm-overlay-title" id="gmOverTitle"></div>
+              <div class="gm-overlay-sub" id="gmOverSub"></div>
+              <div class="gm-overlay-btns">
+                <button type="button" class="gm-btn primary" id="gmOverNew">New Game</button>
+                <button type="button" class="gm-btn" id="gmOverView">View Board</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="gm-actions">
+          <button type="button" class="gm-btn" id="gmUndo">Undo</button>
+          <button type="button" class="gm-btn primary" id="gmNew">New Game</button>
+          <button type="button" class="gm-btn" id="gmReopen" style="display:none">Show Result</button>
+        </div>
+        <div class="gm-stats" id="gmStats"></div>
+
+        <div class="mt-6 text-sm text-gray-600 dark:text-gray-400">
+          <p class="mb-2"><strong>Controls:</strong></p>
+          <ul class="list-disc list-inside space-y-1">
+            <li>Mouse: click an intersection to place a stone</li>
+            <li>Touch: tap once to preview, tap the same spot again to place</li>
+            <li>Exactly five in a row wins; six or more does not count</li>
+          </ul>
+        </div>
+      </div>
+  </div>
+  <div class="embed-bar"><a href="https://toolneat.com/en/tools/game/gomoku?utm_source=embed&amp;utm_medium=widget" target="_blank" rel="noopener">Play full size on Toolneat ↗</a></div>
+  <script>
+  (function () {
+    /* ENGINE START */
+    var N = 15, BLACK = 1, WHITE = 2;
+    var bd = new Int8Array(N * N);
+    var near = new Int8Array(N * N);
+    var stoneCount = 0;
+    var DIRS = [[0, 1], [1, 0], [1, 1], [1, -1]];
+    var nowFn = (typeof performance !== 'undefined' && performance.now) ? function () { return performance.now(); } : function () { return Date.now(); };
+
+    function inb(r, c) { return r >= 0 && r < N && c >= 0 && c < N; }
+    function at(r, c) { return (r >= 0 && r < N && c >= 0 && c < N) ? bd[r * N + c] : -1; }
+    function adjustNear(r, c, d) {
+      for (var dr = -2; dr <= 2; dr++) for (var dc = -2; dc <= 2; dc++) {
+        var rr = r + dr, cc = c + dc;
+        if (rr >= 0 && rr < N && cc >= 0 && cc < N) near[rr * N + cc] += d;
+      }
+    }
+    function setStone(r, c, p) { bd[r * N + c] = p; stoneCount++; adjustNear(r, c, 1); }
+    function clearStone(r, c) { bd[r * N + c] = 0; stoneCount--; adjustNear(r, c, -1); }
+    function resetBoard() { bd.fill(0); near.fill(0); stoneCount = 0; }
+
+    /* (r,c)에 p 색이 있다고 보고, 그 방향으로 이어진 개수를 센다 */
+    function runLen(r, c, dr, dc, p) {
+      var a = 0, b = 0;
+      while (at(r - dr * (a + 1), c - dc * (a + 1)) === p) a++;
+      while (at(r + dr * (b + 1), c + dc * (b + 1)) === p) b++;
+      return a + b + 1;
+    }
+    /* 정확히 5개가 이어지면 그 다섯 칸을, 아니면 null */
+    function winLineAt(r, c, p) {
+      for (var d = 0; d < 4; d++) {
+        var dr = DIRS[d][0], dc = DIRS[d][1];
+        var a = 0, b = 0;
+        while (at(r - dr * (a + 1), c - dc * (a + 1)) === p) a++;
+        while (at(r + dr * (b + 1), c + dc * (b + 1)) === p) b++;
+        if (a + b + 1 === 5) {
+          var cells = [];
+          for (var k = -a; k <= b; k++) cells.push([r + dr * k, c + dc * k]);
+          return cells;
+        }
+      }
+      return null;
+    }
+
+    /* ---- 금수 (흑 3-3, 4-4) ---- */
+    function fourCount(r, c) {
+      var total = 0;
+      for (var d = 0; d < 4; d++) {
+        var dr = DIRS[d][0], dc = DIRS[d][1], ks = [];
+        for (var k = -4; k <= 4; k++) {
+          if (k === 0) continue;
+          var rr = r + dr * k, cc = c + dc * k;
+          if (at(rr, cc) !== 0) continue;
+          bd[rr * N + cc] = BLACK;
+          if (runLen(r, c, dr, dc, BLACK) === 5) ks.push(k);
+          bd[rr * N + cc] = 0;
+        }
+        if (ks.length === 1) total += 1;
+        else if (ks.length >= 2) total += (ks.length === 2 && Math.abs(ks[0] - ks[1]) === 5) ? 1 : 2;
+      }
+      return total;
+    }
+    function hasOpenFourAfter(r, c, dr, dc) {
+      var a = 0, b = 0;
+      while (at(r - dr * (a + 1), c - dc * (a + 1)) === BLACK) a++;
+      while (at(r + dr * (b + 1), c + dc * (b + 1)) === BLACK) b++;
+      if (a + b + 1 !== 4) return false;
+      var e1 = at(r - dr * (a + 1), c - dc * (a + 1)), e2 = at(r + dr * (b + 1), c + dc * (b + 1));
+      if (e1 !== 0 || e2 !== 0) return false;
+      if (at(r - dr * (a + 2), c - dc * (a + 2)) === BLACK) return false;
+      if (at(r + dr * (b + 2), c + dc * (b + 2)) === BLACK) return false;
+      return true;
+    }
+    function threeCount(r, c) {
+      var total = 0;
+      for (var d = 0; d < 4; d++) {
+        var dr = DIRS[d][0], dc = DIRS[d][1];
+        if (runLen(r, c, dr, dc, BLACK) >= 4) continue;
+        for (var k = -3; k <= 3; k++) {
+          if (k === 0) continue;
+          var rr = r + dr * k, cc = c + dc * k;
+          if (at(rr, cc) !== 0) continue;
+          bd[rr * N + cc] = BLACK;
+          var ok = hasOpenFourAfter(r, c, dr, dc);
+          bd[rr * N + cc] = 0;
+          if (ok) { total++; break; }
+        }
+      }
+      return total;
+    }
+    /* 빈 칸 (r,c)가 흑의 금수면 '33' 또는 '44', 아니면 null */
+    function forbiddenType(r, c) {
+      if (at(r, c) !== 0) return null;
+      bd[r * N + c] = BLACK;
+      var res = null;
+      var five = false;
+      for (var d = 0; d < 4; d++) if (runLen(r, c, DIRS[d][0], DIRS[d][1], BLACK) === 5) five = true;
+      if (!five) {
+        if (fourCount(r, c) >= 2) res = '44';
+        else if (threeCount(r, c) >= 2) res = '33';
+      }
+      bd[r * N + c] = 0;
+      return res;
+    }
+
+    /* ---- 평가 ---- */
+    function brokenScore(t, otherOpen, farOpen) {
+      if (t === 4) return 2000;
+      if (t === 3) return (otherOpen && farOpen) ? 1200 : 60;
+      if (t === 2) return (otherOpen && farOpen) ? 15 : 3;
+      return 0;
+    }
+    function lineScore(r, c, dr, dc, p) {
+      var a = 0, b = 0;
+      while (at(r - dr * (a + 1), c - dc * (a + 1)) === p) a++;
+      while (at(r + dr * (b + 1), c + dc * (b + 1)) === p) b++;
+      var n = a + b + 1;
+      if (n === 5) return 100000;
+      if (n > 5) return 0;
+      var eb = at(r - dr * (a + 1), c - dc * (a + 1));
+      var ef = at(r + dr * (b + 1), c + dc * (b + 1));
+      var open = (eb === 0 ? 1 : 0) + (ef === 0 ? 1 : 0);
+      var s;
+      if (n === 4) s = open === 2 ? 10000 : (open === 1 ? 2000 : 0);
+      else if (n === 3) s = open === 2 ? 1500 : (open === 1 ? 100 : 0);
+      else if (n === 2) s = open === 2 ? 100 : (open === 1 ? 10 : 0);
+      else s = open === 2 ? 10 : (open === 1 ? 1 : 0);
+      var g, far;
+      if (eb === 0) {
+        g = 0;
+        while (at(r - dr * (a + 2 + g), c - dc * (a + 2 + g)) === p) g++;
+        if (g > 0) {
+          far = at(r - dr * (a + 2 + g), c - dc * (a + 2 + g));
+          var s1 = brokenScore(n + g, ef === 0, far === 0);
+          if (s1 > s) s = s1;
+        }
+      }
+      if (ef === 0) {
+        g = 0;
+        while (at(r + dr * (b + 2 + g), c + dc * (b + 2 + g)) === p) g++;
+        if (g > 0) {
+          far = at(r + dr * (b + 2 + g), c + dc * (b + 2 + g));
+          var s2 = brokenScore(n + g, eb === 0, far === 0);
+          if (s2 > s) s = s2;
+        }
+      }
+      return s;
+    }
+    /* (r,c)에 p가 둔다고 가정한 점수 */
+    function cellScore(r, c, p) {
+      var sum = 0, fours = 0, threes = 0;
+      for (var d = 0; d < 4; d++) {
+        var s = lineScore(r, c, DIRS[d][0], DIRS[d][1], p);
+        if (s >= 100000) return 100000;
+        sum += s;
+        if (s >= 2000) fours++; else if (s >= 1000) threes++;
+      }
+      if (fours >= 2) sum += 10000;
+      else if (fours === 1 && threes >= 1) sum += 8000;
+      else if (threes >= 2) sum += 3000;
+      return sum;
+    }
+
+    var WV = [0, 1, 12, 120, 1500, 0];
+    /* 판 전체 평가 (p 입장에서 p 점수 - 상대 점수) */
+    function evalBoard(p) {
+      var mine = 0, theirs = 0;
+      for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) {
+        for (var d = 0; d < 4; d++) {
+          var dr = DIRS[d][0], dc = DIRS[d][1];
+          var er = r + dr * 4, ec = c + dc * 4;
+          if (er < 0 || er >= N || ec < 0 || ec >= N) continue;
+          var bk = 0, wh = 0;
+          for (var k = 0; k < 5; k++) {
+            var v = bd[(r + dr * k) * N + c + dc * k];
+            if (v === BLACK) bk++; else if (v === WHITE) wh++;
+          }
+          if (bk && wh) continue;
+          if (bk) { if (p === BLACK) mine += WV[bk]; else theirs += WV[bk]; }
+          else if (wh) { if (p === WHITE) mine += WV[wh]; else theirs += WV[wh]; }
+        }
+      }
+      return mine - theirs;
+    }
+    /* p가 다음 수로 5목을 만들 수 있는 칸이 있는가 */
+    function quickWin(p) {
+      for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) {
+        var i = r * N + c;
+        if (bd[i] !== 0 || near[i] === 0) continue;
+        for (var d = 0; d < 4; d++) if (runLen(r, c, DIRS[d][0], DIRS[d][1], p) === 5) return true;
+      }
+      return false;
+    }
+
+    /* ---- 후보 수 ---- */
+    function genCands(p, K, defW, forbidOn) {
+      var q = 3 - p, list = [], i, r, c;
+      for (r = 0; r < N; r++) for (c = 0; c < N; c++) {
+        i = r * N + c;
+        if (bd[i] !== 0 || near[i] === 0) continue;
+        var att = cellScore(r, c, p), def = cellScore(r, c, q);
+        var center = 14 - (Math.abs(r - 7) + Math.abs(c - 7));
+        list.push({ r: r, c: c, att: att, def: def, s: att + def * defW + center });
+      }
+      list.sort(function (x, y) { return y.s - x.s; });
+      var out = [];
+      for (var k = 0; k < list.length && out.length < K; k++) {
+        var m = list[k];
+        if (forbidOn && p === BLACK && m.att < 100000 && forbiddenType(m.r, m.c)) continue;
+        out.push(m);
+      }
+      return out;
+    }
+
+    var TIMEOUT = { timeout: true };
+    var deadline = 0;
+    var SEARCH_K = [0, 8, 10];
+    var forbidSearch = false;
+    function search(p, depth, alpha, beta) {
+      if (nowFn() > deadline) throw TIMEOUT;
+      if (depth === 0) {
+        if (quickWin(p)) return 900000;
+        return evalBoard(p);
+      }
+      var cands = genCands(p, SEARCH_K[Math.min(depth, 2)], 1.0, forbidSearch);
+      if (!cands.length) return 0;
+      if (cands[0].att >= 100000) return 900000 + depth;
+      for (var k = 0; k < cands.length; k++) {
+        if (cands[k].def >= 100000) { cands = [cands[k]]; break; }
+      }
+      var best = -Infinity;
+      for (var j = 0; j < cands.length; j++) {
+        var m = cands[j];
+        setStone(m.r, m.c, p);
+        var v;
+        try { v = -search(3 - p, depth - 1, -beta, -alpha); }
+        finally { clearStone(m.r, m.c); }
+        if (v > best) best = v;
+        if (best > alpha) alpha = best;
+        if (alpha >= beta) break;
+      }
+      return best;
+    }
+    function rootSearch(p, cands, depth) {
+      var bestV = -Infinity, best = cands[0], alpha = -Infinity;
+      for (var j = 0; j < cands.length; j++) {
+        var m = cands[j];
+        setStone(m.r, m.c, p);
+        var v;
+        try { v = -search(3 - p, depth - 1, -Infinity, -alpha); }
+        finally { clearStone(m.r, m.c); }
+        v += Math.random() * 0.5;
+        if (v > bestV) { bestV = v; best = m; }
+        if (bestV > alpha) alpha = bestV;
+      }
+      return best;
+    }
+
+    /* 컴퓨터가 둘 곳을 [r, c] 로 돌려준다. level: easy | normal | hard */
+    function aiChoose(level, me, forbidOn, budgetMs) {
+      if (stoneCount === 0) return [7, 7];
+      var defW = level === 'easy' ? 0.55 : (level === 'normal' ? 1.0 : 1.0);
+      var K = level === 'hard' ? 12 : 8;
+      var cands = genCands(me, level === 'hard' ? K : 20, defW, forbidOn);
+      if (!cands.length) return null;
+      var k, m;
+      for (k = 0; k < cands.length; k++) if (cands[k].att >= 100000) return [cands[k].r, cands[k].c];
+      for (k = 0; k < cands.length; k++) if (cands[k].def >= 100000) return [cands[k].r, cands[k].c];
+      if (level === 'easy') {
+        if (Math.random() < 0.15) {
+          m = cands[Math.floor(Math.random() * Math.min(cands.length, 12))];
+        } else {
+          var top = cands.slice(0, 4);
+          m = top[Math.floor(Math.random() * top.length)];
+        }
+        return [m.r, m.c];
+      }
+      if (level === 'normal') {
+        var ties = [cands[0]];
+        for (k = 1; k < cands.length && cands[k].s >= cands[0].s - 2; k++) ties.push(cands[k]);
+        m = ties[Math.floor(Math.random() * ties.length)];
+        return [m.r, m.c];
+      }
+      /* hard */
+      deadline = nowFn() + (budgetMs || 250);
+      forbidSearch = !!forbidOn;
+      var best = cands[0];
+      try {
+        for (var depth = 2; depth <= 4; depth++) best = rootSearch(me, cands, depth);
+      } catch (e) {
+        if (e !== TIMEOUT) throw e;
+      }
+      return [best.r, best.c];
+    }
+    /* ENGINE END */
+
+    /* ---- 화면 ---- */
+    var T = {
+      black: 'Black', white: 'White', yourTurn: 'Your turn', cpuTurn: 'Computer\'s turn', thinking: 'Computer is thinking',
+      turnOf: function (c) { return c + '\'s turn'; },
+      moves: function (n) { return n + (n === 1 ? ' move' : ' moves'); },
+      wonStatus: function (c) { return c + ' wins'; },
+      drawTitle: 'Draw', youWin: 'You won', youLose: 'You lost',
+      fb33: 'Forbidden move (3-3)', fb44: 'Forbidden move (4-4)',
+      tapAgain: 'tap the same spot again to place',
+      lv_easy: 'Easy', lv_normal: 'Normal', lv_hard: 'Hard',
+      winLose: function (w, l) { return w + 'W ' + l + 'L'; },
+      statsTitle: 'Vs computer'
+    };
+    var gid = function (id) { return document.getElementById(id); };
+    var canvas = gid('gmCanvas'), ctx = canvas.getContext('2d'), wrap = gid('gmWrap');
+    var S = {
+      mode: 'cpu', level: 'normal', human: BLACK, forbid: false, nums: false,
+      turn: BLACK, over: false, winner: 0, hist: [], winLine: null,
+      preview: null, hover: null, thinking: false, aiToken: 0, overlayHidden: false,
+      fb: {}, hint: ''
+    };
+    var cssSize = 300, toastTimer = 0;
+
+    function isDark() { return document.documentElement.classList.contains('dark'); }
+    function humanTurn() { return !S.over && !S.thinking && (S.mode === 'pvp' || S.turn === S.human); }
+    function colorName(p) { return p === BLACK ? T.black : T.white; }
+
+    function loadStats() {
+      var d = { easy: [0, 0], normal: [0, 0], hard: [0, 0] };
+      try {
+        var raw = JSON.parse(localStorage.getItem('gomoku-stats') || 'null');
+        if (raw) ['easy', 'normal', 'hard'].forEach(function (k) {
+          if (raw[k] && raw[k].length === 2) d[k] = [raw[k][0] | 0, raw[k][1] | 0];
+        });
+      } catch (e) {}
+      return d;
+    }
+    var stats = loadStats();
+    function saveStats() { try { localStorage.setItem('gomoku-stats', JSON.stringify(stats)); } catch (e) {} }
+    function renderStats() {
+      var parts = ['easy', 'normal', 'hard'].map(function (k) {
+        return '<span class="gm-stat"><b>' + T['lv_' + k] + '</b> ' + T.winLose(stats[k][0], stats[k][1]) + '</span>';
+      });
+      gid('gmStats').innerHTML = '<span class="gm-stats-title">' + T.statsTitle + '</span>' + parts.join('');
+    }
+
+    function refreshForbid() {
+      S.fb = {};
+      if (!S.forbid || S.over || S.turn !== BLACK) return;
+      if (S.mode === 'cpu' && S.human !== BLACK) return;
+      for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) {
+        var i = r * N + c;
+        if (bd[i] === 0 && near[i] > 0) {
+          var f = forbiddenType(r, c);
+          if (f) S.fb[i] = f;
+        }
+      }
+    }
+
+    function toast(msg) {
+      var t = gid('gmToast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1800);
+    }
+
+    function statusText() {
+      if (S.over) return S.winner ? T.wonStatus(colorName(S.winner)) : T.drawTitle;
+      if (S.thinking) return T.thinking;
+      if (S.mode === 'cpu') return (S.turn === S.human ? T.yourTurn : T.cpuTurn) + ' (' + colorName(S.turn) + ')';
+      return T.turnOf(colorName(S.turn));
+    }
+    function updateUI() {
+      gid('gmStatus').textContent = statusText() + ' · ' + T.moves(S.hist.length) + (S.hint ? ' · ' + S.hint : '');
+      var canUndo = !S.over && !S.thinking && (S.mode === 'pvp' ? S.hist.length > 0 : S.hist.some(function (m) { return m.p === S.human; }));
+      gid('gmUndo').disabled = !canUndo;
+      gid('gmCpuRow').style.display = S.mode === 'cpu' ? '' : 'none';
+      gid('gmOverlay').style.display = (S.over && !S.overlayHidden) ? 'flex' : 'none';
+      gid('gmReopen').style.display = (S.over && S.overlayHidden) ? '' : 'none';
+    }
+
+    /* ---- 그리기 ---- */
+    function resize() {
+      var w = Math.floor(wrap.clientWidth);
+      if (w < 100) w = 100;
+      cssSize = w;
+      var dpr = window.devicePixelRatio || 1;
+      canvas.style.width = w + 'px';
+      canvas.style.height = w + 'px';
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(w * dpr);
+      draw();
+    }
+    function stoneAt(x, y, rad, p, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.shadowColor = 'rgba(0,0,0,0.35)';
+      ctx.shadowBlur = rad * 0.25;
+      ctx.shadowOffsetY = rad * 0.1;
+      var g = ctx.createRadialGradient(x - rad * 0.35, y - rad * 0.35, rad * 0.1, x, y, rad);
+      if (p === BLACK) { g.addColorStop(0, '#666'); g.addColorStop(1, '#050505'); }
+      else { g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#cfcfcf'); }
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
+      if (p === WHITE) { ctx.shadowColor = 'transparent'; ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 1; ctx.stroke(); }
+      ctx.restore();
+    }
+    function draw() {
+      var dpr = canvas.width / cssSize;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var cell = cssSize / N, dark = isDark();
+      ctx.fillStyle = dark ? '#a8793c' : '#e3b565';
+      ctx.fillRect(0, 0, cssSize, cssSize);
+      ctx.strokeStyle = dark ? '#3b2a14' : '#5b4524';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (var i = 0; i < N; i++) {
+        var q = Math.round((i + 0.5) * cell) + 0.5;
+        ctx.moveTo(Math.round(0.5 * cell) + 0.5, q); ctx.lineTo(Math.round((N - 0.5) * cell) + 0.5, q);
+        ctx.moveTo(q, Math.round(0.5 * cell) + 0.5); ctx.lineTo(q, Math.round((N - 0.5) * cell) + 0.5);
+      }
+      ctx.stroke();
+      ctx.fillStyle = dark ? '#3b2a14' : '#5b4524';
+      [[3, 3], [3, 11], [11, 3], [11, 11], [7, 7]].forEach(function (s) {
+        ctx.beginPath(); ctx.arc((s[1] + 0.5) * cell, (s[0] + 0.5) * cell, Math.max(2.5, cell * 0.12), 0, Math.PI * 2); ctx.fill();
+      });
+      var rad = cell * 0.45;
+      var k;
+      for (k in S.fb) {
+        var fr = Math.floor(k / N), fc = k % N, fx = (fc + 0.5) * cell, fy = (fr + 0.5) * cell, d = cell * 0.2;
+        ctx.strokeStyle = '#dc2626'; ctx.lineWidth = Math.max(2, cell * 0.08); ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(fx - d, fy - d); ctx.lineTo(fx + d, fy + d); ctx.moveTo(fx + d, fy - d); ctx.lineTo(fx - d, fy + d); ctx.stroke();
+      }
+      for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) {
+        var v = bd[r * N + c];
+        if (v) stoneAt((c + 0.5) * cell, (r + 0.5) * cell, rad, v, 1);
+      }
+      if (S.winLine) {
+        var a = S.winLine[0], z = S.winLine[S.winLine.length - 1];
+        ctx.strokeStyle = 'rgba(239,68,68,0.9)'; ctx.lineWidth = Math.max(3, cell * 0.14); ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo((a[1] + 0.5) * cell, (a[0] + 0.5) * cell); ctx.lineTo((z[1] + 0.5) * cell, (z[0] + 0.5) * cell); ctx.stroke();
+        ctx.lineWidth = Math.max(2, cell * 0.07);
+        S.winLine.forEach(function (s) {
+          ctx.beginPath(); ctx.arc((s[1] + 0.5) * cell, (s[0] + 0.5) * cell, rad + 1, 0, Math.PI * 2); ctx.stroke();
+        });
+      }
+      var last = S.hist.length ? S.hist[S.hist.length - 1] : null;
+      if (S.nums) {
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.font = 'bold ' + Math.floor(cell * (S.hist.length > 99 ? 0.34 : 0.42)) + 'px sans-serif';
+        S.hist.forEach(function (m, idx) {
+          ctx.fillStyle = m === last ? '#ef4444' : (m.p === BLACK ? '#fff' : '#111');
+          ctx.fillText(String(idx + 1), (m.c + 0.5) * cell, (m.r + 0.5) * cell + 1);
+        });
+      }
+      if (last) {
+        var lx = (last.c + 0.5) * cell, ly = (last.r + 0.5) * cell;
+        if (S.nums) {
+          ctx.strokeStyle = '#ef4444'; ctx.lineWidth = Math.max(1.5, cell * 0.06);
+          ctx.beginPath(); ctx.arc(lx, ly, rad * 0.9, 0, Math.PI * 2); ctx.stroke();
+        } else {
+          ctx.fillStyle = '#ef4444';
+          ctx.beginPath(); ctx.arc(lx, ly, Math.max(2.5, cell * 0.12), 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      var pv = S.preview || S.hover;
+      if (pv && humanTurn() && bd[pv.r * N + pv.c] === 0) {
+        stoneAt((pv.c + 0.5) * cell, (pv.r + 0.5) * cell, rad, S.turn, 0.55);
+        if (S.preview) {
+          ctx.strokeStyle = '#2563eb'; ctx.lineWidth = Math.max(2, cell * 0.07);
+          ctx.beginPath(); ctx.arc((pv.c + 0.5) * cell, (pv.r + 0.5) * cell, rad + 2, 0, Math.PI * 2); ctx.stroke();
+        }
+      }
+    }
+    function render() { updateUI(); draw(); }
+
+    /* ---- 진행 ---- */
+    function endGame() {
+      var title, sub = T.moves(S.hist.length);
+      if (S.winner) {
+        if (S.mode === 'cpu') {
+          var won = S.winner === S.human;
+          title = won ? T.youWin : T.youLose;
+          stats[S.level][won ? 0 : 1]++;
+          saveStats(); renderStats();
+        } else title = T.wonStatus(colorName(S.winner));
+      } else title = T.drawTitle;
+      gid('gmOverTitle').textContent = title;
+      gid('gmOverSub').textContent = sub;
+      S.overlayHidden = false;
+    }
+    function doMove(r, c) {
+      var p = S.turn;
+      setStone(r, c, p);
+      S.hist.push({ r: r, c: c, p: p });
+      S.preview = null; S.hover = null; S.hint = '';
+      var line = winLineAt(r, c, p);
+      if (line) { S.over = true; S.winner = p; S.winLine = line; }
+      else if (stoneCount >= N * N) { S.over = true; S.winner = 0; }
+      else S.turn = 3 - p;
+      refreshForbid();
+      if (S.over) endGame();
+      render();
+      if (!S.over && S.mode === 'cpu' && S.turn !== S.human) scheduleAI();
+    }
+    function scheduleAI() {
+      S.thinking = true;
+      var token = ++S.aiToken;
+      render();
+      setTimeout(function () {
+        if (token !== S.aiToken) return;
+        var mv = aiChoose(S.level, S.turn, S.forbid, 250);
+        S.thinking = false;
+        if (mv) doMove(mv[0], mv[1]);
+        else { S.over = true; S.winner = 0; endGame(); render(); }
+      }, 150);
+    }
+    function tryPlace(r, c) {
+      if (bd[r * N + c] !== 0) return;
+      if (S.turn === BLACK && S.forbid) {
+        var f = forbiddenType(r, c);
+        if (f) { toast(f === '33' ? T.fb33 : T.fb44); S.preview = null; render(); return; }
+      }
+      doMove(r, c);
+    }
+    function newGame() {
+      S.aiToken++;
+      S.thinking = false;
+      resetBoard();
+      S.turn = BLACK; S.over = false; S.winner = 0; S.hist = []; S.winLine = null;
+      S.preview = null; S.hover = null; S.overlayHidden = false; S.hint = '';
+      refreshForbid();
+      render();
+      if (S.mode === 'cpu' && S.human === WHITE) scheduleAI();
+    }
+    function undo() {
+      if (S.thinking || S.over || !S.hist.length) return;
+      var m;
+      if (S.mode === 'cpu') {
+        if (!S.hist.some(function (x) { return x.p === S.human; })) return;
+        while (S.hist.length) {
+          m = S.hist.pop(); clearStone(m.r, m.c);
+          if (m.p === S.human) break;
+        }
+        S.turn = S.human;
+      } else {
+        m = S.hist.pop(); clearStone(m.r, m.c);
+        S.turn = m.p;
+      }
+      S.preview = null; S.hint = '';
+      refreshForbid();
+      render();
+    }
+
+    /* ---- 입력 ---- */
+    function cellFromEvent(e) {
+      var rect = canvas.getBoundingClientRect();
+      var c = Math.floor((e.clientX - rect.left) / rect.width * N);
+      var r = Math.floor((e.clientY - rect.top) / rect.height * N);
+      if (r < 0 || r >= N || c < 0 || c >= N) return null;
+      return { r: r, c: c };
+    }
+    canvas.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var p = cellFromEvent(e);
+      var nh = (p && bd[p.r * N + p.c] === 0) ? p : null;
+      var same = (!nh && !S.hover) || (nh && S.hover && nh.r === S.hover.r && nh.c === S.hover.c);
+      S.hover = nh;
+      if (!same) draw();
+    });
+    canvas.addEventListener('pointerleave', function () { if (S.hover) { S.hover = null; draw(); } });
+    canvas.addEventListener('pointerup', function (e) {
+      if (!humanTurn()) return;
+      var p = cellFromEvent(e);
+      if (!p || bd[p.r * N + p.c] !== 0) return;
+      if (e.pointerType === 'mouse') { tryPlace(p.r, p.c); return; }
+      if (S.preview && S.preview.r === p.r && S.preview.c === p.c) { tryPlace(p.r, p.c); return; }
+      if (S.turn === BLACK && S.forbid && S.fb[p.r * N + p.c]) {
+        toast(S.fb[p.r * N + p.c] === '33' ? T.fb33 : T.fb44); return;
+      }
+      S.preview = p; S.hint = T.tapAgain; render();
+    });
+
+    function setSeg(id, attr, val) {
+      var btns = gid(id).querySelectorAll('button');
+      for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('active', btns[i].getAttribute(attr) === String(val));
+    }
+    function bindSeg(id, attr, fn) {
+      gid(id).addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b) return;
+        fn(b.getAttribute(attr));
+      });
+    }
+    bindSeg('gmMode', 'data-mode', function (v) { S.mode = v; setSeg('gmMode', 'data-mode', v); newGame(); });
+    bindSeg('gmLevel', 'data-level', function (v) { S.level = v; setSeg('gmLevel', 'data-level', v); newGame(); });
+    bindSeg('gmColor', 'data-color', function (v) { S.human = +v; setSeg('gmColor', 'data-color', v); newGame(); });
+    gid('gmForbid').addEventListener('change', function () { S.forbid = this.checked; refreshForbid(); render(); });
+    gid('gmNums').addEventListener('change', function () { S.nums = this.checked; draw(); });
+    gid('gmUndo').addEventListener('click', undo);
+    gid('gmNew').addEventListener('click', newGame);
+    gid('gmOverNew').addEventListener('click', newGame);
+    gid('gmOverView').addEventListener('click', function () { S.overlayHidden = true; updateUI(); });
+    gid('gmReopen').addEventListener('click', function () { S.overlayHidden = false; updateUI(); });
+    window.addEventListener('resize', resize);
+    if (window.MutationObserver) new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+    S.forbid = gid('gmForbid').checked; S.nums = gid('gmNums').checked;
+    renderStats();
+    resize();
+    newGame();
+  })();
+  </script>
+  <script>
+    // 붙인 쪽(블로그)에 실제 높이를 알려 iframe 이 잘리거나 남지 않게 한다
+    (function () {
+      if (window.parent === window) return;
+      var bar = document.querySelector('.embed-bar'), last = 0;
+      function send() {
+        var h = Math.ceil(bar.getBoundingClientRect().bottom + window.scrollY) + 4;
+        if (Math.abs(h - last) < 2) return;
+        last = h;
+        window.parent.postMessage({ toolneatEmbed: 'gomoku', height: h }, '*');
+      }
+      if (window.ResizeObserver) new ResizeObserver(send).observe(document.body);
+      window.addEventListener('load', send);
+      window.addEventListener('resize', send);
+      send();
+    })();
+  </script>
+</body>
+</html>

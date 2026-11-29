@@ -6,8 +6,8 @@
 | Dev | 35 | `from-blue-500 to-blue-600` |
 | Life | 58 | `from-green-500 to-green-600` |
 | PDF | 9 | `from-red-500 to-red-600` |
-| Game | 5 | `from-purple-500 to-pink-500` |
-| **총합** | **107** | |
+| Game | 10 | `from-purple-500 to-pink-500` |
+| **총합** | **112** | |
 
 ---
 
@@ -202,7 +202,7 @@
 
 **PDF (9):** compress-pdf, delete-pdf, image-to-pdf, merge-pdf, pdf-to-image, reorder-pdf, rotate-pdf, split-pdf, watermark-pdf
 
-**Game (5):** 2048, minesweeper, snake, memory-game, tetris
+**Game (10):** 2048, minesweeper, snake, memory-game, tetris, typing-game, sudoku, solitaire, gomoku, block-puzzle
 
 ---
 

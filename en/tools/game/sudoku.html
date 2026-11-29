@@ -1,0 +1,1288 @@
+<!DOCTYPE html><html lang="en"><head>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex,follow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Sudoku - Toolneat</title>
+  <meta name="description" content="Free online Sudoku in your browser. Three difficulty levels, pencil notes, hints, undo, and saved best times.">
+  <link rel="canonical" href="https://toolneat.com/en/tools/game/sudoku">
+  <link rel="alternate" hreflang="ko" href="https://toolneat.com/tools/game/sudoku">
+  <link rel="alternate" hreflang="en" href="https://toolneat.com/en/tools/game/sudoku">
+  <link rel="alternate" hreflang="x-default" href="https://toolneat.com/tools/game/sudoku">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/assets/css/style.css?v=7d5728a4">
+  <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
+  <script src="/assets/js/common.js?v=338bc603"></script>
+  <script src="/assets/js/i18n.js?v=647adffb"></script>
+  <script src="/assets/js/tools-data.js?v=5e92ef17"></script>
+  <script src="/assets/js/components.js?v=0d20fa83"></script>
+  <script src="/assets/js/search.js?v=f1d6fd93" defer=""></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Sudoku",
+    "description": "Free online Sudoku in your browser. Three difficulty levels, pencil notes, hints, undo, and saved best times.",
+    "url": "https://toolneat.com/en/tools/game/sudoku",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "provider": { "@type": "Organization", "name": "Toolneat", "url": "https://toolneat.com" }
+  }
+  </script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Toolneat">
+  <meta property="og:title" content="Sudoku - Toolneat">
+  <meta property="og:description" content="Free online Sudoku in your browser. Three difficulty levels, pencil notes, hints, undo, and saved best times.">
+  <meta property="og:url" content="https://toolneat.com/en/tools/game/sudoku">
+  <meta property="og:image" content="https://toolneat.com/assets/images/og-image.png">
+  <meta property="og:locale" content="en_US">
+
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#2563eb">    <style>
+    .game-container {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      --sd-bg: #ffffff;
+      --sd-line: #cbd5e1;
+      --sd-strong: #334155;
+      --sd-given: #0f172a;
+      --sd-user: #2563eb;
+      --sd-peer: #eff3fa;
+      --sd-sel: #bfdbfe;
+      --sd-same: #dbeafe;
+      --sd-err: #dc2626;
+      --sd-errbg: #fee2e2;
+      --sd-note: #64748b;
+      --sd-btn: #e2e8f0;
+      --sd-btn-hover: #cbd5e1;
+      --sd-btn-text: #1e293b;
+      --sd-muted: #64748b;
+    }
+    .dark .game-container {
+      --sd-bg: #1e293b;
+      --sd-line: #475569;
+      --sd-strong: #cbd5e1;
+      --sd-given: #f1f5f9;
+      --sd-user: #60a5fa;
+      --sd-peer: #273449;
+      --sd-sel: #1e4f8f;
+      --sd-same: #2c4a73;
+      --sd-err: #f87171;
+      --sd-errbg: #4c1d1d;
+      --sd-note: #94a3b8;
+      --sd-btn: #475569;
+      --sd-btn-hover: #64748b;
+      --sd-btn-text: #e5e7eb;
+      --sd-muted: #94a3b8;
+    }
+    .sd-wrap { max-width: 500px; margin: 0 auto; }
+    .sd-diff { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .sd-diff button, .sd-tool, .sd-ov-btn {
+      border: none;
+      border-radius: 6px;
+      background: var(--sd-btn);
+      color: var(--sd-btn-text);
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.15s;
+    }
+    .sd-diff button { padding: 6px 14px; }
+    .sd-diff button:hover, .sd-tool:hover:not(:disabled), .sd-ov-btn:hover { background: var(--sd-btn-hover); }
+    .sd-diff button.active, .sd-tool.on { background: #3b82f6; color: #fff; }
+    .sd-diff .sd-newbtn { margin-left: auto; }
+    .sd-info {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: var(--sd-muted);
+    }
+    .sd-info b { color: var(--sd-btn-text); font-variant-numeric: tabular-nums; }
+    .sd-msg { min-height: 18px; font-size: 13px; color: var(--sd-muted); margin-bottom: 4px; }
+    .sd-boardwrap { position: relative; }
+    .sd-board {
+      container-type: inline-size;
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      grid-template-rows: repeat(9, 1fr);
+      width: 100%;
+      aspect-ratio: 1;
+      background: var(--sd-bg);
+      border: 2px solid var(--sd-strong);
+      box-sizing: border-box;
+    }
+    .sd-cell {
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      border-right: 1px solid var(--sd-line);
+      border-bottom: 1px solid var(--sd-line);
+      font-size: 20px;
+      font-size: 5.6cqw;
+      line-height: 1;
+      cursor: pointer;
+      background: var(--sd-bg);
+      color: var(--sd-given);
+    }
+    .sd-cell:nth-child(9n) { border-right: none; }
+    .sd-cell:nth-child(n+73) { border-bottom: none; }
+    .sd-cell.br { border-right: 2px solid var(--sd-strong); }
+    .sd-cell.bb { border-bottom: 2px solid var(--sd-strong); }
+    .sd-cell.peer { background: var(--sd-peer); }
+    .sd-cell.same { background: var(--sd-same); }
+    .sd-cell.sel { background: var(--sd-sel); }
+    .sd-cell.fx { font-weight: 700; }
+    .sd-cell.us { color: var(--sd-user); }
+    .sd-cell.err { color: var(--sd-err); background: var(--sd-errbg); }
+    .sd-cell.nt {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      font-size: 2.7cqw;
+      color: var(--sd-note);
+    }
+    .sd-cell.nt i {
+      font-style: normal;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sd-cell.nt i.h { color: var(--sd-user); font-weight: 700; }
+    .sd-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.82);
+      z-index: 5;
+    }
+    .sd-overlay[hidden] { display: none; }
+    .sd-ov-box { text-align: center; color: #fff; padding: 16px; }
+    .sd-ov-title { font-size: 30px; font-weight: 700; margin-bottom: 6px; }
+    .sd-ov-time { font-size: 38px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .sd-ov-sub, .sd-ov-best { font-size: 14px; margin-top: 6px; color: #cbd5e1; }
+    .sd-ov-btn { margin-top: 16px; padding: 10px 22px; background: #3b82f6; color: #fff; font-size: 15px; }
+    .sd-ov-btn:hover { background: #2563eb; }
+    .sd-tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .sd-tool { padding: 10px 4px; }
+    .sd-tool:disabled { opacity: 0.45; cursor: default; }
+    .sd-pad { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; margin-top: 10px; }
+    .sd-num {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 58px;
+      padding: 0;
+      border: none;
+      border-radius: 8px;
+      background: var(--sd-btn);
+      color: var(--sd-btn-text);
+      cursor: pointer;
+    }
+    .sd-num b { font-size: 24px; line-height: 1.1; }
+    .sd-num small { font-size: 11px; line-height: 1; height: 11px; color: var(--sd-muted); }
+    .sd-num:hover:not(:disabled) { background: var(--sd-btn-hover); }
+    .sd-num:disabled { opacity: 0.35; cursor: default; }
+    @media (max-width: 400px) {
+      .sd-diff button { padding: 6px 10px; font-size: 13px; }
+      .sd-num { height: 54px; }
+      .sd-num b { font-size: 21px; }
+      .sd-tool { font-size: 13px; }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 min-h-screen flex flex-col">
+  <div id="header">
+<header class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-b border-gray-200/60 dark:border-gray-700/60">
+  <div class="container-main">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href="/en" class="nav-link text-xl font-bold text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+        Toolneat
+      </a>
+
+      <!-- Desktop Nav - 오버레이 트리거 버튼들 -->
+      <nav class="hidden md:flex items-center gap-2">
+        <button class="tools-overlay-trigger nav-dropdown-btn" data-category="dev">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+          </svg>
+          <span data-i18n="nav.dev">Dev Tools</span>
+        </button>
+
+        <button class="tools-overlay-trigger nav-dropdown-btn" data-category="pdf">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+          </svg>
+          <span data-i18n="nav.pdf">PDF Tools</span>
+        </button>
+
+        <button class="tools-overlay-trigger nav-dropdown-btn" data-category="life">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+          </svg>
+          <span data-i18n="nav.life">Life Tools</span>
+        </button>
+
+        <button class="tools-overlay-trigger nav-dropdown-btn" data-category="game">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span data-i18n="nav.game">Games</span>
+        </button>
+
+        <a href="/blog" class="nav-link nav-dropdown-btn">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+          </svg>
+          <span data-i18n="nav.blog">Blog</span>
+        </a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <!-- Search Button -->
+        <button id="header-search-btn" class="hidden sm:flex items-center gap-2 px-3 py-1.5 text-sm text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <span class="hidden lg:inline" data-i18n="nav.search">Search</span>
+          <kbd class="hidden lg:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-medium bg-gray-200 dark:bg-gray-700 rounded">
+            <span class="text-[9px]">Ctrl</span>K
+          </kbd>
+        </button>
+
+        <!-- Language Toggle -->
+        <div class="hidden sm:flex items-center gap-1 text-sm">
+          <button data-lang="ko" class="px-2 py-1 rounded text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all">KO</button>
+          <span class="text-gray-300 dark:text-gray-600">|</span>
+          <button data-lang="en" class="px-2 py-1 rounded text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all">EN</button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
+          <svg id="sun-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg id="moon-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="menu-toggle" class="icon-btn md:hidden" aria-label="Menu">
+          <svg id="menu-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu (2-level accordion) -->
+    <nav id="mobile-menu" class="hidden md:hidden pb-4 max-h-[calc(100vh-4rem)] overflow-y-auto">
+      <!-- Mobile Search Button -->
+      <button id="mobile-search-btn" class="w-full flex items-center gap-3 py-3 px-3 mb-2 bg-gray-100 dark:bg-gray-800 rounded-xl text-gray-500 dark:text-gray-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <span data-i18n="nav.search">Search</span>
+      </button>
+
+      <!-- Language (Mobile) -->
+      <div class="flex items-center gap-2 py-3 border-b border-gray-100 dark:border-gray-800 mb-2">
+        <span class="text-sm text-gray-500">Language:</span>
+        <button data-lang="ko" class="px-3 py-1 rounded text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">KO</button>
+        <button data-lang="en" class="px-3 py-1 rounded text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">EN</button>
+      </div>
+
+      <!-- Dev Tools (Mobile - 2-level) -->
+      <div class="mobile-accordion">
+        <button class="mobile-accordion-btn w-full flex items-center justify-between py-3 text-gray-900 dark:text-white font-medium">
+          <span class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+            </svg>
+            <span data-i18n="nav.dev">Dev Tools</span>
+          </span>
+          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="mobile-accordion-content hidden pl-4">
+          <!-- Encoding/Decoding -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.encoding">Encoding</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/dev/base64" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.base64.title">Base64 Encode/Decode</a>
+              <a href="/en/tools/dev/url-encoder" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.urlEncoder.title">URL Encode/Decode</a>
+              <a href="/en/tools/dev/html-entity" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.htmlEntity.title">HTML Entity Encoder</a>
+              <a href="/en/tools/dev/text-escape" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400">텍스트 이스케이프</a>
+            </div>
+          </div>
+          <!-- Generators -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.generators">Generators</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/dev/uuid-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.uuidGenerator.title">UUID Generator</a>
+              <a href="/en/tools/dev/hash-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.hashGenerator.title">Hash Generator</a>
+              <a href="/en/tools/dev/lorem-ipsum" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.loremIpsum.title">Lorem Ipsum Generator</a>
+              <a href="/en/tools/dev/jwt-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jwtGenerator.title">JWT Generator</a>
+              <a href="/en/tools/dev/password-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.passwordGenerator.title">Password Generator</a>
+              <a href="/en/tools/dev/cron-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.cronGenerator.title">Cron Expression Generator</a>
+              <a href="/en/tools/dev/gradient-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.gradientGenerator.title">Gradient Generator</a>
+              <a href="/en/tools/dev/meta-tag-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.metaTagGenerator.title">Meta Tag Generator</a>
+              <a href="/en/tools/dev/utm-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.utmGenerator.title">UTM Builder</a>
+              <a href="/en/tools/dev/robots-txt" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.robotsTxt.title">Robots.txt Generator</a>
+              <a href="/en/tools/dev/box-shadow" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.boxShadow.title">Box Shadow Generator</a>
+            </div>
+          </div>
+          <!-- Converters -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.converters">Converters</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/dev/json-formatter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jsonFormatter.title">JSON Formatter</a>
+              <a href="/en/tools/dev/color-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.colorConverter.title">Color Converter</a>
+              <a href="/en/tools/dev/color-palette" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.colorPalette.title">Color Palette Extractor</a>
+              <a href="/en/tools/dev/timestamp-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.timestampConverter.title">Unix Timestamp Converter</a>
+              <a href="/en/tools/dev/yaml-json" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.yamlJson.title">YAML ↔ JSON Converter</a>
+              <a href="/en/tools/dev/xml-json" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.xmlJson.title">XML ↔ JSON Converter</a>
+              <a href="/en/tools/dev/markdown-preview" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.markdownPreview.title">Markdown Preview</a>
+              <a href="/en/tools/dev/case-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.caseConverter.title">Case Converter</a>
+              <a href="/en/tools/dev/sql-formatter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.sqlFormatter.title">SQL Formatter</a>
+              <a href="/en/tools/dev/css-minifier" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.cssMinifier.title">CSS Minifier/Beautifier</a>
+              <a href="/en/tools/dev/line-ending" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.lineEnding.title">Line Ending Converter</a>
+              <a href="/en/tools/dev/json-csv" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jsonCsv.title">JSON CSV Converter</a>
+              <a href="/en/tools/dev/js-minifier" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jsMinifier.title">JavaScript Minifier</a>
+              <a href="/en/tools/dev/html-minifier" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.htmlMinifier.title">HTML Minifier</a>
+            </div>
+          </div>
+          <!-- Testers -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.testers">Testers</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/dev/regex-tester" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.regexTester.title">Regex Tester</a>
+              <a href="/en/tools/dev/jwt-decoder" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jwtDecoder.title">JWT Decoder</a>
+              <a href="/en/tools/dev/diff-checker" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.diffChecker.title">Text Diff Checker</a>
+              <a href="/en/tools/dev/color-contrast" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.colorContrast.title">Color Contrast Checker</a>
+              <a href="/en/tools/dev/og-preview" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ogPreview.title">Open Graph Preview</a>
+              <a href="/en/tools/dev/json-validator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jsonValidator.title">JSON Validator</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PDF Tools (Mobile - 2-level) -->
+      <div class="mobile-accordion">
+        <button class="mobile-accordion-btn w-full flex items-center justify-between py-3 text-gray-900 dark:text-white font-medium">
+          <span class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+            </svg>
+            <span data-i18n="nav.pdf">PDF Tools</span>
+          </span>
+          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="mobile-accordion-content hidden pl-4">
+          <!-- PDF Edit -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.pdfEdit">PDF Edit</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/pdf/merge-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.mergePdf.title">Merge PDF</a>
+              <a href="/en/tools/pdf/split-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.splitPdf.title">Split PDF</a>
+              <a href="/en/tools/pdf/compress-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.compressPdf.title">Compress PDF</a>
+              <a href="/en/tools/pdf/rotate-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.rotatePdf.title">Rotate PDF</a>
+              <a href="/en/tools/pdf/watermark-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.watermarkPdf.title">PDF Watermark</a>
+              <a href="/en/tools/pdf/delete-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.deletePdf.title">Delete PDF Pages</a>
+              <a href="/en/tools/pdf/reorder-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.reorderPdf.title">Reorder PDF Pages</a>
+            </div>
+          </div>
+          <!-- PDF Convert -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.pdfConvert">PDF Convert</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/pdf/pdf-to-image" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.pdfToImage.title">PDF to Image</a>
+              <a href="/en/tools/pdf/image-to-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageToPdf.title">Image to PDF</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Life Tools (Mobile - 2-level) -->
+      <div class="mobile-accordion">
+        <button class="mobile-accordion-btn w-full flex items-center justify-between py-3 text-gray-900 dark:text-white font-medium">
+          <span class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+            </svg>
+            <span data-i18n="nav.life">Life Tools</span>
+          </span>
+          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="mobile-accordion-content hidden pl-4">
+          <!-- Calculators -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.calculators">Calculators</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/life/salary-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.salaryCalculator.title">Salary Calculator (Korea)</a>
+              <a href="/en/tools/life/dday-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ddayCalculator.title">D-day Calculator</a>
+              <a href="/en/tools/life/bmi-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.bmiCalculator.title">BMI Calculator</a>
+              <a href="/en/tools/life/loan-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.loanCalculator.title">Loan Calculator</a>
+              <a href="/en/tools/life/age-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ageCalculator.title">Age Calculator</a>
+              <a href="/en/tools/life/percent-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.percentCalculator.title">Percentage Calculator</a>
+              <a href="/en/tools/life/compound-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.compoundCalculator.title">Compound Interest Calculator</a>
+              <a href="/en/tools/life/tip-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.tipCalculator.title">Tip Calculator</a>
+              <a href="/en/tools/life/sleep-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.sleepCalculator.title">Sleep Calculator</a>
+            </div>
+          </div>
+          <!-- Media & AI -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.mediaAi">Media & AI</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/life/background-remover" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.backgroundRemover.title">Background Remover AI</a>
+              <a href="/en/tools/life/video-to-gif" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.videoToGif.title">Video to GIF</a>
+              <a href="/en/tools/life/screen-recorder" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.screenRecorder.title">Screen Recorder</a>
+              <a href="/en/tools/life/ocr" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ocr.title">OCR Text Extractor</a>
+              <a href="/en/tools/life/meme-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.memeGenerator.title">Meme Generator</a>
+              <a href="/en/tools/life/speech-to-text" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.speechToText.title">Speech to Text</a>
+              <a href="/en/tools/life/text-to-speech" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.textToSpeech.title">Text to Speech</a>
+            </div>
+          </div>
+          <!-- Utilities -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.utilities">Utilities</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/life/character-counter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.characterCounter.title">Character Counter</a>
+              <a href="/en/tools/life/unit-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.unitConverter.title">Unit Converter</a>
+              <a href="/en/tools/life/qr-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.qrGenerator.title">QR Code Generator</a>
+              <a href="/en/tools/life/qr-scanner" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.qrScanner.title">QR Code Scanner</a>
+              <a href="/en/tools/life/barcode-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.barcodeGenerator.title">Barcode Generator</a>
+              <a href="/en/tools/life/favicon-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.faviconGenerator.title">Favicon Generator</a>
+              <a href="/en/tools/life/image-compressor" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageCompressor.title">Image Compressor</a>
+              <a href="/en/tools/life/image-resizer" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageResizer.title">Image Resizer</a>
+              <a href="/en/tools/life/image-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageConverter.title">Image Format Converter</a>
+              <a href="/en/tools/life/image-watermark" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageWatermark.title">Image Watermark</a>
+              <a href="/en/tools/life/image-crop" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageCrop.title">Image Crop</a>
+              <a href="/en/tools/life/image-rotate" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageRotate.title">Image Rotate</a>
+              <a href="/en/tools/life/exif-remover" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.exifRemover.title">EXIF Remover</a>
+              <a href="/en/tools/life/color-picker" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.colorPicker.title">Color Picker (EyeDropper)</a>
+              <a href="/en/tools/life/pomodoro-timer" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.pomodoroTimer.title">Pomodoro Timer</a>
+              <a href="/en/tools/life/base-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.baseConverter.title">Number Base Converter</a>
+              <a href="/en/tools/life/ascii-unicode" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.asciiUnicode.title">ASCII/Unicode Converter</a>
+              <a href="/en/tools/life/emoji-picker" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.emojiPicker.title">Emoji Picker</a>
+              <a href="/en/tools/life/countdown-timer" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.countdownTimer.title">Countdown Timer</a>
+              <a href="/en/tools/life/aspect-ratio" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.aspectRatio.title">Aspect Ratio Calculator</a>
+              <a href="/en/tools/life/ip-lookup" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ipLookup.title">IP Address Lookup</a>
+              <a href="/en/tools/life/ai-detector" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.aiDetector.title">AI Text Detector</a>
+              <a href="/en/tools/life/youtube-thumbnail" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.youtubeThumbnail.title">YouTube Thumbnail Downloader</a>
+              <a href="/en/tools/life/morse-code" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.morseCode.title">Morse Code Converter</a>
+              <a href="/en/tools/life/noise-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.noiseGenerator.title">Noise Generator</a>
+              <a href="/en/tools/life/fake-chat" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.fakeChat.title">Fake Chat Generator</a>
+              <a href="/en/tools/life/fancy-text" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.fancyText.title">Fancy Text Generator</a>
+              <a href="/en/tools/life/webcam-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.webcamTest.title">Webcam Test</a>
+              <a href="/en/tools/life/mic-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.micTest.title">Microphone Test</a>
+              <a href="/en/tools/life/image-blur" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageBlur.title">Image Blur/Mosaic</a>
+              <a href="/en/tools/life/korean-name-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.koreanNameGenerator.title">Korean Name Generator</a>
+            </div>
+          </div>
+          <!-- Monitor Test -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.monitorTest">Monitor Test</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/life/dead-pixel-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.deadPixelTest.title">Dead Pixel Test</a>
+              <a href="/en/tools/life/pixel-fixer" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.pixelFixer.title">Pixel Fixer</a>
+              <a href="/en/tools/life/screen-burn-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.screenBurnTest.title">Screen Burn-In Test</a>
+              <a href="/en/tools/life/screen-color-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.screenColorTest.title">Screen Color Test</a>
+            </div>
+          </div>
+          <!-- Fun & Games -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.funGames">Fun & Games</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/life/lottery-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.lotteryGenerator.title">Lottery Number Generator</a>
+              <a href="/en/tools/life/roulette" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.roulette.title">Roulette Wheel</a>
+              <a href="/en/tools/life/dice-roller" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.diceRoller.title">Dice Roller</a>
+              <a href="/en/tools/life/coin-flip" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.coinFlip.title">Coin Flip</a>
+              <a href="/en/tools/life/typing-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.typingTest.title">Typing Test</a>
+              <a href="/en/tools/life/reaction-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.reactionTest.title">Reaction Time Test</a>
+              <a href="/en/tools/life/stopwatch" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.stopwatch.title">Stopwatch</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game (Mobile) -->
+      <div class="mobile-accordion">
+        <button class="mobile-accordion-btn w-full flex items-center justify-between py-3 text-gray-900 dark:text-white font-medium">
+          <span class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span data-i18n="nav.game">Games</span>
+          </span>
+          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="mobile-accordion-content hidden pl-4 space-y-1">
+          <a href="/en/tools/game/2048" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.2048.title">2048</a>
+          <a href="/en/tools/game/minesweeper" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.minesweeper.title">Minesweeper</a>
+          <a href="/en/tools/game/snake" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.snake.title">Snake</a>
+          <a href="/en/tools/game/memory-game" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.memoryGame.title">Memory Game</a>
+          <a href="/en/tools/game/tetris" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.tetris.title">Tetris</a>
+        </div>
+      </div>
+
+      <!-- Blog (Mobile) -->
+      <a href="/blog" class="nav-link flex items-center gap-2 py-3 text-gray-900 dark:text-white font-medium">
+        <svg class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+        </svg>
+        <span data-i18n="nav.blog">Blog</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- Tools Dropdown (PC Only - 헤더 바로 아래 붙는 방식) -->
+<div id="tools-dropdown" class="hidden fixed left-0 right-0 top-16 z-[60] bg-white dark:bg-gray-900 shadow-2xl border-b border-gray-200 dark:border-gray-700">
+  <div class="container-main py-4">
+    <!-- Header: Tabs + Search + Close -->
+    <div class="flex items-center justify-between gap-4 mb-4">
+      <!-- Category Tabs -->
+      <div class="flex items-center gap-1">
+        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="all">
+          <span data-i18n="nav.all">All</span>
+        </button>
+        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="dev">
+          <span data-i18n="nav.dev">Dev Tools</span>
+        </button>
+        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="pdf">
+          <span data-i18n="nav.pdf">PDF Tools</span>
+        </button>
+        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="life">
+          <span data-i18n="nav.life">Life Tools</span>
+        </button>
+        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="game">
+          <span data-i18n="nav.game">Games</span>
+        </button>
+      </div>
+
+      <!-- Search + Close -->
+      <div class="flex items-center gap-2">
+        <div class="relative">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input type="text" id="tools-dropdown-search" class="w-64 pl-9 pr-4 py-1.5 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="도구 검색..." data-i18n-placeholder="nav.searchPlaceholder">
+        </div>
+        <button id="tools-dropdown-close" class="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tools Grid (고정 높이 + 스크롤) -->
+    <div class="max-h-[420px] overflow-y-auto">
+      <div id="tools-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 gap-2">
+        <!-- Tools will be populated by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dropdown Backdrop (헤더 아래부터 시작) -->
+<div id="tools-dropdown-backdrop" class="hidden fixed inset-0 top-16 z-[55] bg-black/60"></div>
+
+</div><main class="flex-1 mt-16 py-10 md:py-14">
+    <div class="container-main">
+      <div class="mb-6">
+        <h1 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2" data-i18n="tools.sudoku.title">Sudoku</h1>
+        <p class="text-gray-600 dark:text-gray-400" data-i18n="tools.sudoku.description">Fill the grid so every row, column, and 3x3 box contains the digits 1 to 9 once.</p>
+      </div>
+
+      <div class="card game-container">
+        <div class="sd-wrap">
+          <div class="sd-diff">
+            <button type="button" id="sd-d-easy" class="active">Easy</button>
+            <button type="button" id="sd-d-medium">Medium</button>
+            <button type="button" id="sd-d-hard">Hard</button>
+            <button type="button" id="sd-new" class="sd-newbtn">New game</button>
+          </div>
+          <div class="sd-info">
+            <span>Time <b id="sd-time">00:00</b></span>
+            <span>Mistakes <b id="sd-mist">0</b></span>
+            <span>Hints <b id="sd-hints">0</b></span>
+            <span>Best <b id="sd-best">-</b></span>
+          </div>
+          <div class="sd-msg" id="sd-msg" aria-live="polite"></div>
+          <div class="sd-boardwrap">
+            <div class="sd-board" id="sd-board" role="grid"></div>
+            <div class="sd-overlay" id="sd-overlay" hidden>
+              <div class="sd-ov-box">
+                <div class="sd-ov-title">Solved</div>
+                <div class="sd-ov-time" id="sd-ov-time">00:00</div>
+                <div class="sd-ov-sub" id="sd-ov-sub"></div>
+                <div class="sd-ov-best" id="sd-ov-best"></div>
+                <button type="button" class="sd-ov-btn" id="sd-ov-new">New game</button>
+              </div>
+            </div>
+          </div>
+          <div class="sd-tools">
+            <button type="button" class="sd-tool" id="sd-undo">Undo</button>
+            <button type="button" class="sd-tool" id="sd-erase">Erase</button>
+            <button type="button" class="sd-tool" id="sd-notes" aria-pressed="false">Notes</button>
+            <button type="button" class="sd-tool" id="sd-hint">Hint</button>
+          </div>
+          <div class="sd-pad" id="sd-pad"></div>
+
+          <div class="mt-6 text-sm text-gray-600 dark:text-gray-400">
+            <p class="mb-2"><strong>How to Play:</strong></p>
+            <ul class="list-disc list-inside space-y-1">
+            <li>Select a cell, then use the number buttons or keys 1 to 9. Entering the same digit again clears it.</li>
+            <li>Backspace, Delete, or the Erase button empties the selected cell. Arrow keys move the selection.</li>
+            <li>The Notes button or the N key switches to pencil mode for small candidate digits.</li>
+            <li>Undo also works with Ctrl+Z.</li>
+            <li>Blue digits are yours. A red digit means the same number already appears in its row, column, or box.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- embed-share:start -->
+      <section class="mt-8 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700" id="embed-share">
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Embed Sudoku on your site</h2>
+        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Copy the code below and paste it into the HTML view of your post or page. It works on WordPress, Blogger and most site builders that allow iframes.</p>
+        <textarea id="embed-code" readonly rows="6" class="w-full font-mono text-xs p-3 rounded-lg bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200" onclick="this.select()">&lt;iframe src=&quot;https://toolneat.com/en/embed/sudoku&quot; data-toolneat=&quot;sudoku&quot; width=&quot;100%&quot; height=&quot;1030&quot; style=&quot;max-width:800px;border:0;border-radius:12px;display:block&quot; loading=&quot;lazy&quot; title=&quot;Sudoku game&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin-top:6px&quot;&gt;&lt;a href=&quot;https://toolneat.com/en/tools/game/sudoku&quot;&gt;Free online Sudoku&lt;/a&gt; · Toolneat&lt;/p&gt;
+&lt;script&gt;addEventListener(&quot;message&quot;,function(e){var d=e.data;if(e.origin!==&quot;https://toolneat.com&quot;||!d||!d.toolneatEmbed)return;document.querySelectorAll('iframe[data-toolneat=&quot;'+d.toolneatEmbed+'&quot;]').forEach(function(f){if(f.contentWindow===e.source)f.style.height=d.height+&quot;px&quot;})});&lt;/script&gt;</textarea>
+        <button type="button" class="btn btn-primary text-sm mt-3" onclick="(function(b){var t=document.getElementById('embed-code');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(function(){document.execCommand('copy')}).finally(function(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},1500)})})(this)">Copy code</button>
+      </section>
+      <!-- embed-share:end -->
+
+      <!-- Description Section -->
+      <section class="mt-8 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">What is Sudoku?</h2>
+        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
+          <p>Sudoku is a puzzle played on a 9x9 grid. Some cells start with a digit from 1 to 9, and you work out the rest by logic. A well-formed puzzle has exactly one solution. This page builds a new puzzle in your browser every time, and after each cell is removed it checks that the solution is still unique. A cell that would allow a second solution stays filled.</p>
+
+          <h3 class="text-lg font-semibold mt-6 mb-3">Rules</h3>
+          <ul class="list-disc list-inside space-y-2">
+            <li>Each row contains the digits 1 to 9 once.</li>
+            <li>Each column contains the digits 1 to 9 once.</li>
+            <li>Each of the nine 3x3 boxes, marked by thick lines, contains the digits 1 to 9 once.</li>
+          </ul>
+          <p>No arithmetic is involved. The digits could be letters or symbols. All you do is work out which values a cell cannot take.</p>
+
+          <h3 class="text-lg font-semibold mt-6 mb-3">Difficulty</h3>
+          <p>Difficulty is set by how many cells are blanked. Easy removes 36 cells, Medium removes 46, and Hard removes 54, leaving 45, 35, and 27 given digits. With fewer givens, fewer cells can be settled at a glance, so you spend longer on candidate notes. The generator does not rate the techniques a puzzle needs, so two puzzles of the same level can feel different.</p>
+
+          <h3 class="text-lg font-semibold mt-6 mb-3">Controls</h3>
+          <ul class="list-disc list-inside space-y-2">
+            <li><strong>Select a cell:</strong> click or tap it. Arrow keys also move the selection.</li>
+            <li><strong>Enter a digit:</strong> use the number buttons below the board or keys 1 to 9. The small figure under each button shows how many of that digit are still missing.</li>
+            <li><strong>Erase:</strong> Backspace, Delete, or the Erase button.</li>
+            <li><strong>Notes:</strong> toggle with the N key or the Notes button. When you place a digit, the same digit is removed from the notes in its row, column, and box.</li>
+            <li><strong>Undo:</strong> the button or Ctrl+Z. It steps back one input at a time.</li>
+            <li><strong>Hint:</strong> fills the selected cell with the correct digit if it is empty or wrong, otherwise a random unsolved cell. The number of hints used is shown on screen.</li>
+          </ul>
+          <p>The row, column, and box of the selected cell are lightly shaded, and cells holding the same digit are highlighted. If the same digit appears twice in a row, column, or box, it turns red.</p>
+
+          <h3 class="text-lg font-semibold mt-6 mb-3">Best times and resuming</h3>
+          <p>Your fastest time for each difficulty is saved in the browser's localStorage. The game in progress is saved too, so you can reload the page or close and reopen the tab and carry on. Clearing browser data or switching browsers removes the records. Nothing is sent to a server.</p>
+
+          <h3 class="text-lg font-semibold mt-6 mb-3">Solving tips</h3>
+          <ol class="list-decimal list-inside space-y-2">
+            <li><strong>Scan one digit at a time:</strong> pick 1 and look for where it can go across the whole board, then move on to 2. The same-digit highlight makes this easier to see.</li>
+            <li><strong>Start with crowded lines:</strong> a row, column, or box with seven or eight digits has one or two blanks and can be finished first.</li>
+            <li><strong>Use notes when stuck:</strong> once no cell can be settled directly, write candidates in the blanks. Filling in every cell from the start only makes the board messy.</li>
+            <li><strong>Do not guess:</strong> a digit placed without proof is hard to track down later. If a cell has two candidates, leave them as notes.</li>
+            <li><strong>Undo early:</strong> when a red digit appears, step back through the recent inputs near it.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Related Content -->
+      <section class="mt-8 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Solving Techniques</h2>
+        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
+          <h3 class="text-lg font-semibold mt-6 mb-3">Naked single</h3>
+          <p>A cell can take only one digit. Say its row holds 1, 2, 3, 4, its column holds 5, 6, 7, and its box holds 8. The only digit left is 9, so the cell is 9. This is the basic technique, and most Easy puzzles can be solved with it alone.</p>
+
+          <h3 class="text-lg font-semibold mt-6 mb-3">Hidden single</h3>
+          <p>Here you look at a line instead of a cell. If the digit 7 can go in only one cell of a row, that cell is 7, even if it has other candidates. It applies to rows, columns, and boxes. With candidates in your notes, it is easier to spot where a digit appears only once in a line.</p>
+
+          <h3 class="text-lg font-semibold mt-6 mb-3">Pointing and claiming</h3>
+          <p>If every possible cell for 5 inside a box lies in the same row, the 5 of that box is in that row. You can then remove 5 from the candidates of the other cells in that row that belong to different boxes. The reverse also works: if the candidates for 5 in a row all sit inside one box, remove 5 from the rest of that box. Columns work the same way.</p>
+
+          <h3 class="text-lg font-semibold mt-6 mb-3">Naked pair</h3>
+          <p>If two cells in a line both have exactly the candidates 2 and 6, they must hold 2 and 6 between them. Remove 2 and 6 from the other cells of that line. Three cells sharing three candidates follow the same logic. You need accurate notes to use it.</p>
+
+          <h3 class="text-lg font-semibold mt-6 mb-3">Similar Tools</h3>
+          <ul class="list-disc list-inside space-y-2">
+            <li><a href="/en/tools/game/minesweeper" class="text-blue-600 dark:text-blue-400 hover:underline">Minesweeper</a> - Deduce mine positions from number clues</li>
+            <li><a href="/en/tools/game/2048" class="text-blue-600 dark:text-blue-400 hover:underline">2048</a> - Merge matching number tiles to reach 2048</li>
+            <li><a href="/en/tools/game/tetris" class="text-blue-600 dark:text-blue-400 hover:underline">Tetris</a> - Stack falling blocks to clear lines</li>
+          </ul>
+
+          <h3 class="text-lg font-semibold mt-6 mb-3">FAQ</h3>
+          <h3 class="text-base font-semibold mt-4 mb-1">Does every puzzle have exactly one solution?</h3>
+          <p>Yes. After each cell is removed from a finished grid, a solver counts solutions up to two. The cell stays blank only if there is exactly one. On Hard, if 54 cells cannot be removed that way, you may get a puzzle with a few more givens.</p>
+          <h3 class="text-base font-semibold mt-4 mb-1">How are mistakes counted?</h3>
+          <p>Entering a digit that differs from the solution adds one. Erasing or undoing does not reduce the count. Red marks only show rule conflicts, so a digit that fits the rules but is not the answer counts as a mistake without turning red.</p>
+          <h3 class="text-base font-semibold mt-4 mb-1">Is my best time saved if I use hints?</h3>
+          <p>Yes. Best times compare only elapsed time. The hint and mistake counts are shown on the completion screen.</p>
+          <h3 class="text-base font-semibold mt-4 mb-1">Do I lose my game if I reload?</h3>
+          <p>No. The grid, your digits, notes, time, and mistake and hint counts are stored in the browser and restored. A solved game is removed from storage.</p>
+          <h3 class="text-base font-semibold mt-4 mb-1">Can the same puzzle appear twice?</h3>
+          <p>Puzzles are generated at random, so a repeat is practically impossible. It also means you cannot replay an earlier puzzle.</p>
+          <h3 class="text-base font-semibold mt-4 mb-1">When does the timer stop?</h3>
+          <p>It does not run while the tab is hidden, and it stops when you solve the puzzle.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer">
+<footer class="mt-auto py-10 border-t border-gray-200/60 dark:border-gray-700/60">
+  <div class="container-main">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-500 dark:text-gray-400">
+      <div class="flex flex-col items-center md:items-start gap-1">
+        <p>&copy; 2026 Toolneat. All rights reserved.</p>
+        <a href="mailto:contact@toolneat.com" class="hover:text-gray-900 dark:hover:text-white transition-colors">contact@toolneat.com</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="/en/pages/about" class="nav-link hover:text-gray-900 dark:hover:text-white transition-colors" data-i18n="footer.about">About</a>
+        <a href="/en/pages/contact" class="nav-link hover:text-gray-900 dark:hover:text-white transition-colors" data-i18n="footer.contact">Contact</a>
+        <a href="/en/pages/privacy" class="nav-link hover:text-gray-900 dark:hover:text-white transition-colors" data-i18n="footer.privacy">Privacy</a>
+        <a href="/en/pages/terms" class="nav-link hover:text-gray-900 dark:hover:text-white transition-colors" data-i18n="footer.terms">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</div>
+    
+  
+
+
+
+    
+  
+
+
+
+    
+  
+
+
+
+    
+  
+
+
+
+
+  <script>
+    (function () {
+        'use strict';
+        var T = {"generating":"Generating a puzzle...","again":"The current game will be lost. Press again to start a new game.","mistakes":"Mistakes","hints":"Hints","best":"Best","newBest":"New best time","diffName":{"easy":"Easy","medium":"Medium","hard":"Hard"}};
+    
+        /* logic:start */
+        var ROW = [], COL = [], BOX = [], PEERS = [];
+        var POP = new Uint8Array(512);
+        var i0, j0;
+        for (i0 = 1; i0 < 512; i0++) POP[i0] = POP[i0 >> 1] + (i0 & 1);
+        for (i0 = 0; i0 < 81; i0++) {
+          ROW[i0] = Math.floor(i0 / 9);
+          COL[i0] = i0 % 9;
+          BOX[i0] = Math.floor(ROW[i0] / 3) * 3 + Math.floor(COL[i0] / 3);
+        }
+        for (i0 = 0; i0 < 81; i0++) {
+          PEERS[i0] = [];
+          for (j0 = 0; j0 < 81; j0++) {
+            if (j0 !== i0 && (ROW[j0] === ROW[i0] || COL[j0] === COL[i0] || BOX[j0] === BOX[i0])) PEERS[i0].push(j0);
+          }
+        }
+    
+        function shuffle(a) {
+          for (var i = a.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var t = a[i]; a[i] = a[j]; a[j] = t;
+          }
+          return a;
+        }
+    
+        // 해 개수를 limit 개까지 센다. randomize 가 true 면 무작위 순서로 하나를 찾아 grid 로 돌려준다.
+        function solve(grid, limit, randomize) {
+          var g = Int8Array.from(grid);
+          var rows = new Int16Array(9), cols = new Int16Array(9), boxes = new Int16Array(9);
+          var i;
+          for (i = 0; i < 81; i++) {
+            if (g[i]) {
+              var b = 1 << (g[i] - 1);
+              rows[ROW[i]] |= b; cols[COL[i]] |= b; boxes[BOX[i]] |= b;
+            }
+          }
+          var count = 0;
+          function rec() {
+            var best = -1, bm = 0, bn = 10, k;
+            for (k = 0; k < 81; k++) {
+              if (g[k]) continue;
+              var m = ~(rows[ROW[k]] | cols[COL[k]] | boxes[BOX[k]]) & 511;
+              var n = POP[m];
+              if (n < bn) { bn = n; best = k; bm = m; if (n < 2) break; }
+            }
+            if (best < 0) { count++; return count >= limit; }
+            if (bn === 0) return false;
+            var digs = [], d;
+            for (d = 0; d < 9; d++) if (bm & (1 << d)) digs.push(d);
+            if (randomize) shuffle(digs);
+            for (var x = 0; x < digs.length; x++) {
+              d = digs[x];
+              var bit = 1 << d;
+              g[best] = d + 1;
+              rows[ROW[best]] |= bit; cols[COL[best]] |= bit; boxes[BOX[best]] |= bit;
+              if (rec()) return true;
+              rows[ROW[best]] &= ~bit; cols[COL[best]] &= ~bit; boxes[BOX[best]] &= ~bit;
+              g[best] = 0;
+            }
+            return false;
+          }
+          rec();
+          return { count: count, grid: g };
+        }
+    
+        function generate(removeTarget) {
+          var t0 = Date.now(), best = null, order = [], k;
+          for (k = 0; k < 81; k++) order.push(k);
+          for (var attempt = 0; attempt < 20; attempt++) {
+            var sol = solve(new Int8Array(81), 1, true).grid;
+            var puz = Int8Array.from(sol);
+            shuffle(order);
+            var removed = 0;
+            for (k = 0; k < 81 && removed < removeTarget; k++) {
+              var idx = order[k], v = puz[idx];
+              puz[idx] = 0;
+              if (solve(puz, 2, false).count === 1) removed++; else puz[idx] = v;
+            }
+            if (!best || removed > best.removed) best = { puzzle: puz, solution: sol, removed: removed };
+            if (removed >= removeTarget || Date.now() - t0 > 900) break;
+          }
+          return best;
+        }
+        /* logic:end */
+    
+        var REMOVE = { easy: 36, medium: 46, hard: 54 };
+        var SAVE_KEY = 'toolneat-sudoku-save';
+        var BEST_KEY = 'toolneat-sudoku-best';
+    
+        var root = document.querySelector('.card.game-container');
+        if (!root) return;
+        function $(sel) { return root.querySelector(sel); }
+        var boardEl = $('#sd-board'), overlayEl = $('#sd-overlay');
+        var timeEl = $('#sd-time'), mistEl = $('#sd-mist'), hintEl = $('#sd-hints'), bestEl = $('#sd-best');
+        var msgEl = $('#sd-msg'), padEl = $('#sd-pad');
+        var btnUndo = $('#sd-undo'), btnErase = $('#sd-erase'), btnNotes = $('#sd-notes'), btnHint = $('#sd-hint');
+        var cells = [], padBtns = [];
+    
+        var S = null;            // 현재 판 상태
+        var sel = -1;
+        var notesMode = false;
+        var pendingNew = null, pendingTimer = null, busy = false, tickCount = 0;
+    
+        function readBest() {
+          try { var b = JSON.parse(localStorage.getItem(BEST_KEY)); return (b && typeof b === 'object') ? b : {}; } catch (e) { return {}; }
+        }
+        function writeBest(b) { try { localStorage.setItem(BEST_KEY, JSON.stringify(b)); } catch (e) {} }
+    
+        function fmt(sec) {
+          var m = Math.floor(sec / 60), s = sec % 60;
+          return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+        }
+    
+        function save() {
+          if (!S || S.done) return;
+          try {
+            localStorage.setItem(SAVE_KEY, JSON.stringify({
+              diff: S.diff, solution: Array.from(S.solution), grid: Array.from(S.grid), fixed: Array.from(S.fixed),
+              notes: Array.from(S.notes), time: S.time, mistakes: S.mistakes, hints: S.hints, moves: S.moves
+            }));
+          } catch (e) {}
+        }
+        function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+    
+        function validArr(a, max) {
+          if (!Array.isArray(a) || a.length !== 81) return false;
+          for (var i = 0; i < 81; i++) if (typeof a[i] !== 'number' || a[i] < 0 || a[i] > max) return false;
+          return true;
+        }
+        function tryLoad() {
+          try {
+            var d = JSON.parse(localStorage.getItem(SAVE_KEY));
+            if (!d || !REMOVE[d.diff]) return false;
+            if (!validArr(d.solution, 9) || !validArr(d.grid, 9) || !validArr(d.fixed, 1) || !validArr(d.notes, 511)) return false;
+            for (var i = 0; i < 81; i++) if (d.fixed[i] && d.grid[i] !== d.solution[i]) return false;
+            S = {
+              diff: d.diff, solution: Int8Array.from(d.solution), grid: Int8Array.from(d.grid), fixed: Int8Array.from(d.fixed),
+              notes: Int16Array.from(d.notes), time: Math.max(0, d.time | 0), mistakes: Math.max(0, d.mistakes | 0),
+              hints: Math.max(0, d.hints | 0), moves: Math.max(0, d.moves | 0), undo: [], done: false
+            };
+            return true;
+          } catch (e) { return false; }
+        }
+    
+        function setMsg(t) { msgEl.textContent = t || ''; }
+    
+        function startGame(diff) {
+          busy = true;
+          overlayEl.hidden = true;
+          setMsg(T.generating);
+          setTimeout(function () {
+            var p = generate(REMOVE[diff]);
+            S = {
+              diff: diff, solution: p.solution, grid: Int8Array.from(p.puzzle),
+              fixed: Int8Array.from(p.puzzle, function (v) { return v ? 1 : 0; }),
+              notes: new Int16Array(81), time: 0, mistakes: 0, hints: 0, moves: 0, undo: [], done: false
+            };
+            sel = -1;
+            busy = false;
+            setMsg('');
+            save();
+            render();
+          }, 30);
+        }
+    
+        function requestNew(diff) {
+          if (busy) return;
+          var hasProgress = S && !S.done && S.moves > 0;
+          if (hasProgress && pendingNew !== diff) {
+            pendingNew = diff;
+            setMsg(T.again);
+            clearTimeout(pendingTimer);
+            pendingTimer = setTimeout(function () { pendingNew = null; if (!busy) setMsg(''); }, 3500);
+            return;
+          }
+          pendingNew = null;
+          clearTimeout(pendingTimer);
+          startGame(diff);
+        }
+    
+        function render() {
+          if (!S) return;
+          var sv = sel >= 0 ? S.grid[sel] : 0;
+          var counts = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+          var i, j, v;
+          var err = [];
+          for (i = 0; i < 81; i++) {
+            v = S.grid[i];
+            if (v) counts[v]++;
+            err[i] = false;
+            if (v && !S.fixed[i]) {
+              var pe = PEERS[i];
+              for (j = 0; j < pe.length; j++) if (S.grid[pe[j]] === v) { err[i] = true; break; }
+            }
+          }
+          for (i = 0; i < 81; i++) {
+            var el = cells[i];
+            var r = ROW[i], c = COL[i];
+            var cls = 'sd-cell';
+            if (c % 3 === 2 && c < 8) cls += ' br';
+            if (r % 3 === 2 && r < 8) cls += ' bb';
+            v = S.grid[i];
+            if (i === sel) cls += ' sel';
+            else if (sel >= 0 && (ROW[sel] === r || COL[sel] === c || BOX[sel] === BOX[i])) cls += ' peer';
+            if (v) {
+              cls += S.fixed[i] ? ' fx' : ' us';
+              if (sv && v === sv && i !== sel) cls += ' same';
+              if (err[i]) cls += ' err';
+            } else if (S.notes[i]) {
+              cls += ' nt';
+            }
+            el.className = cls;
+            var key;
+            if (v) key = 'v' + v;
+            else if (S.notes[i]) key = 'n' + S.notes[i] + '_' + sv;
+            else key = '';
+            if (el._k !== key) {
+              el._k = key;
+              if (v) el.textContent = v;
+              else if (S.notes[i]) {
+                var h = '';
+                for (var d = 1; d <= 9; d++) {
+                  var on = S.notes[i] & (1 << (d - 1));
+                  h += '<i' + (on && sv === d ? ' class="h"' : '') + '>' + (on ? d : '') + '</i>';
+                }
+                el.innerHTML = h;
+              } else el.textContent = '';
+            }
+          }
+          for (i = 1; i <= 9; i++) {
+            var left = 9 - counts[i];
+            padBtns[i].querySelector('small').textContent = left > 0 ? left : '';
+            padBtns[i].disabled = left <= 0;
+          }
+          timeEl.textContent = fmt(S.time);
+          mistEl.textContent = S.mistakes;
+          hintEl.textContent = S.hints;
+          var best = readBest()[S.diff];
+          bestEl.textContent = best ? fmt(best) : '-';
+          btnUndo.disabled = S.undo.length === 0 || S.done;
+          btnNotes.classList.toggle('on', notesMode);
+          btnNotes.setAttribute('aria-pressed', notesMode ? 'true' : 'false');
+          ['easy', 'medium', 'hard'].forEach(function (k) {
+            var b = $('#sd-d-' + k);
+            b.classList.toggle('active', S.diff === k);
+          });
+        }
+    
+        function snapshot() {
+          S.undo.push({ g: Array.from(S.grid), n: Array.from(S.notes), f: Array.from(S.fixed) });
+          if (S.undo.length > 300) S.undo.shift();
+        }
+    
+        function removePeerNotes(i, v) {
+          var bit = ~(1 << (v - 1));
+          var pe = PEERS[i];
+          for (var k = 0; k < pe.length; k++) S.notes[pe[k]] &= bit;
+        }
+    
+        function inputDigit(v) {
+          if (!S || S.done || busy || sel < 0 || S.fixed[sel]) return;
+          if (notesMode) {
+            if (S.grid[sel]) return;
+            snapshot();
+            S.notes[sel] ^= (1 << (v - 1));
+          } else {
+            if (S.grid[sel] === v) { snapshot(); S.grid[sel] = 0; }
+            else {
+              snapshot();
+              S.grid[sel] = v;
+              S.notes[sel] = 0;
+              removePeerNotes(sel, v);
+              if (v !== S.solution[sel]) S.mistakes++;
+            }
+          }
+          S.moves++;
+          afterChange();
+        }
+    
+        function erase() {
+          if (!S || S.done || busy || sel < 0 || S.fixed[sel]) return;
+          if (!S.grid[sel] && !S.notes[sel]) return;
+          snapshot();
+          S.grid[sel] = 0;
+          S.notes[sel] = 0;
+          S.moves++;
+          afterChange();
+        }
+    
+        function undo() {
+          if (!S || S.done || busy || !S.undo.length) return;
+          var u = S.undo.pop();
+          S.grid = Int8Array.from(u.g);
+          S.notes = Int16Array.from(u.n);
+          S.fixed = Int8Array.from(u.f);
+          afterChange();
+        }
+    
+        function hint() {
+          if (!S || S.done || busy) return;
+          var target = -1, i;
+          if (sel >= 0 && !S.fixed[sel] && S.grid[sel] !== S.solution[sel]) target = sel;
+          else {
+            var cand = [];
+            for (i = 0; i < 81; i++) if (S.grid[i] !== S.solution[i]) cand.push(i);
+            if (!cand.length) return;
+            target = cand[Math.floor(Math.random() * cand.length)];
+          }
+          snapshot();
+          S.grid[target] = S.solution[target];
+          S.fixed[target] = 1;
+          S.notes[target] = 0;
+          removePeerNotes(target, S.solution[target]);
+          S.hints++;
+          S.moves++;
+          sel = target;
+          afterChange();
+        }
+    
+        function afterChange() {
+          var i, ok = true;
+          for (i = 0; i < 81; i++) if (S.grid[i] !== S.solution[i]) { ok = false; break; }
+          if (ok) { win(); return; }
+          save();
+          render();
+        }
+    
+        function win() {
+          S.done = true;
+          clearSave();
+          var b = readBest();
+          var newBest = !b[S.diff] || S.time < b[S.diff];
+          if (newBest) { b[S.diff] = S.time; writeBest(b); }
+          render();
+          $('#sd-ov-time').textContent = fmt(S.time);
+          $('#sd-ov-sub').textContent = T.diffName[S.diff] + ' / ' + T.mistakes + ' ' + S.mistakes + ' / ' + T.hints + ' ' + S.hints;
+          $('#sd-ov-best').textContent = newBest ? T.newBest : (T.best + ' ' + fmt(b[S.diff]));
+          overlayEl.hidden = false;
+          var nb = $('#sd-ov-new');
+          if (nb) nb.focus();
+        }
+    
+        function moveSel(dr, dc) {
+          if (sel < 0) { sel = 40; render(); return; }
+          var r = Math.max(0, Math.min(8, ROW[sel] + dr));
+          var c = Math.max(0, Math.min(8, COL[sel] + dc));
+          sel = r * 9 + c;
+          render();
+        }
+    
+        function build() {
+          var i, h = '';
+          for (i = 0; i < 81; i++) h += '<div class="sd-cell" data-i="' + i + '" role="gridcell"></div>';
+          boardEl.innerHTML = h;
+          cells = Array.prototype.slice.call(boardEl.children);
+          h = '';
+          for (i = 1; i <= 9; i++) h += '<button type="button" class="sd-num" data-n="' + i + '"><b>' + i + '</b><small></small></button>';
+          padEl.innerHTML = h;
+          for (i = 1; i <= 9; i++) padBtns[i] = padEl.children[i - 1];
+        }
+    
+        function bind() {
+          boardEl.addEventListener('click', function (e) {
+            var t = e.target.closest('.sd-cell');
+            if (!t || busy) return;
+            sel = parseInt(t.getAttribute('data-i'), 10);
+            render();
+          });
+          padEl.addEventListener('click', function (e) {
+            var t = e.target.closest('.sd-num');
+            if (!t) return;
+            inputDigit(parseInt(t.getAttribute('data-n'), 10));
+          });
+          btnUndo.addEventListener('click', undo);
+          btnErase.addEventListener('click', erase);
+          btnNotes.addEventListener('click', function () { notesMode = !notesMode; render(); });
+          btnHint.addEventListener('click', hint);
+          $('#sd-new').addEventListener('click', function () { requestNew(S ? S.diff : 'easy'); });
+          $('#sd-ov-new').addEventListener('click', function () { startGame(S ? S.diff : 'easy'); });
+          ['easy', 'medium', 'hard'].forEach(function (k) {
+            $('#sd-d-' + k).addEventListener('click', function () { if (S && S.diff === k && S.done) startGame(k); else if (S && S.diff === k && S.moves === 0) return; else requestNew(k); });
+          });
+          document.addEventListener('keydown', function (e) {
+            var tg = e.target;
+            if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA' || tg.tagName === 'SELECT' || tg.isContentEditable)) return;
+            if (e.altKey) return;
+            var k = e.key;
+            if ((e.ctrlKey || e.metaKey) && (k === 'z' || k === 'Z')) { e.preventDefault(); undo(); return; }
+            if (e.ctrlKey || e.metaKey) return;
+            if (k >= '1' && k <= '9') { e.preventDefault(); inputDigit(parseInt(k, 10)); }
+            else if (k === 'Backspace' || k === 'Delete' || k === '0') { e.preventDefault(); erase(); }
+            else if (k === 'n' || k === 'N') { notesMode = !notesMode; render(); }
+            else if (sel < 0 && k.indexOf('Arrow') === 0) { return; }
+            else if (k === 'ArrowUp') { e.preventDefault(); moveSel(-1, 0); }
+            else if (k === 'ArrowDown') { e.preventDefault(); moveSel(1, 0); }
+            else if (k === 'ArrowLeft') { e.preventDefault(); moveSel(0, -1); }
+            else if (k === 'ArrowRight') { e.preventDefault(); moveSel(0, 1); }
+          });
+          setInterval(function () {
+            if (!S || S.done || busy || document.hidden) return;
+            S.time++;
+            timeEl.textContent = fmt(S.time);
+            if (++tickCount % 10 === 0) save();
+          }, 1000);
+          window.addEventListener('pagehide', save);
+          document.addEventListener('visibilitychange', function () { if (document.hidden) save(); });
+        }
+    
+        build();
+        bind();
+        if (tryLoad()) { render(); } else { startGame('easy'); }
+      })();
+  </script>
+
+  <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
+
+
+</body></html>

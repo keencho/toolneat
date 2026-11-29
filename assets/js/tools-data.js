@@ -866,6 +866,46 @@ const TOOLS_DATA = {
       description: { ko: '블록을 쌓아 줄을 완성하세요', en: 'Stack blocks to complete lines' },
       tags: ['game', 'tetris', 'puzzle', 'block', '게임', '테트리스', '블록'],
       icon: 'puzzle'
+    },
+    {
+      id: 'typing-game',
+      path: '/tools/game/typing-game',
+      name: { ko: '타자 게임', en: 'Typing Game' },
+      description: { ko: '떨어지는 낱말을 쳐서 없애세요', en: 'Type the falling words before they land' },
+      tags: ['game', 'typing', 'keyboard', 'words', '게임', '타자', '타자연습', '한글', '낱말'],
+      icon: 'puzzle'
+    },
+    {
+      id: 'sudoku',
+      path: '/tools/game/sudoku',
+      name: { ko: '스도쿠', en: 'Sudoku' },
+      description: { ko: '9×9 숫자 퍼즐, 난이도 3단계', en: '9×9 number puzzle in three levels' },
+      tags: ['game', 'sudoku', 'puzzle', 'number', '게임', '스도쿠', '숫자', '퍼즐'],
+      icon: 'puzzle'
+    },
+    {
+      id: 'solitaire',
+      path: '/tools/game/solitaire',
+      name: { ko: '솔리테어', en: 'Solitaire' },
+      description: { ko: '클론다이크 카드 게임', en: 'Klondike card game' },
+      tags: ['game', 'solitaire', 'klondike', 'card', '게임', '솔리테어', '카드'],
+      icon: 'puzzle'
+    },
+    {
+      id: 'gomoku',
+      path: '/tools/game/gomoku',
+      name: { ko: '오목', en: 'Gomoku' },
+      description: { ko: '컴퓨터나 친구와 두는 오목', en: 'Five in a row against the computer or a friend' },
+      tags: ['game', 'gomoku', 'five in a row', 'board', '게임', '오목', '바둑판'],
+      icon: 'puzzle'
+    },
+    {
+      id: 'block-puzzle',
+      path: '/tools/game/block-puzzle',
+      name: { ko: '블록 퍼즐', en: 'Block Puzzle' },
+      description: { ko: '조각을 놓아 줄과 박스를 지우세요', en: 'Place pieces to clear rows, columns and boxes' },
+      tags: ['game', 'block', 'puzzle', '9x9', '게임', '블록', '퍼즐'],
+      icon: 'puzzle'
     }
   ]
 };

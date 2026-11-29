@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>블록 퍼즐 - Toolneat</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://toolneat.com/tools/game/block-puzzle">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/assets/css/style.css?v=7d5728a4">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XFC6R4YHXS"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XFC6R4YHXS',{page_path:'/embed/block-puzzle',page_referrer:document.referrer});</script>
+  <style>
+
+    .game-container { user-select: none; -webkit-user-select: none; --bp-line: #cbd5e1; --bp-strong: #64748b; --bp-cell: #f8fafc; --bp-cell2: #e9eef5; --bp-sub: #64748b; --bp-txt: #111827; --tc: 18px; }
+    .dark .game-container { --bp-line: #374151; --bp-strong: #9ca3af; --bp-cell: #1f2937; --bp-cell2: #2b384b; --bp-sub: #9ca3af; --bp-txt: #f3f4f6; }
+    .bp-top { display: flex; align-items: stretch; gap: 8px; max-width: 450px; margin: 0 auto 12px; }
+    .bp-stat { flex: 1; min-width: 0; background: var(--bp-cell2); border-radius: 8px; padding: 6px 10px; display: flex; flex-direction: column; line-height: 1.2; }
+    .bp-lbl { font-size: 11px; color: var(--bp-sub); }
+    .bp-stat strong { font-size: 20px; color: var(--bp-txt); font-variant-numeric: tabular-nums; }
+    .bp-btn { padding: 6px 14px; border-radius: 8px; border: none; background: #3b82f6; color: #fff; font-size: 14px; cursor: pointer; white-space: nowrap; }
+    .bp-btn:hover { background: #2563eb; }
+    .bp-wrap { position: relative; max-width: 450px; margin: 0 auto; }
+    .bp-board { display: grid; grid-template-columns: repeat(9, 1fr); grid-template-rows: repeat(9, 1fr); aspect-ratio: 1 / 1; width: 100%; box-sizing: border-box; border: 2px solid var(--bp-strong); border-radius: 6px; overflow: hidden; background: var(--bp-cell); }
+    .bp-c { position: relative; box-sizing: border-box; background: var(--bp-cell); border-right: 1px solid var(--bp-line); border-bottom: 1px solid var(--bp-line); min-width: 0; min-height: 0; }
+    .bp-c.alt { background: var(--bp-cell2); }
+    .bp-c.tr { border-right: 2px solid var(--bp-strong); }
+    .bp-c.tb { border-bottom: 2px solid var(--bp-strong); }
+    .bp-c.nr { border-right: none; }
+    .bp-c.nb { border-bottom: none; }
+    .bp-c.f::after, .bp-c.pv::after { content: ''; position: absolute; inset: 2px; border-radius: 4px; background: var(--pc); box-shadow: inset 0 -3px 0 rgba(0,0,0,.18), inset 0 2px 0 rgba(255,255,255,.28); }
+    .bp-c.pv::after { opacity: .5; }
+    .bp-c.wc { background: rgba(245, 158, 11, .35); }
+    .bp-c.wc::after { box-shadow: 0 0 0 2px #f59e0b, inset 0 -3px 0 rgba(0,0,0,.18); }
+    .bp-c.pv.wc::after { opacity: .9; }
+    .bp-c.clr::after { animation: bpClr .32s ease-in forwards; }
+    @keyframes bpClr { 0% { transform: scale(1); opacity: 1; filter: brightness(1.7); } 100% { transform: scale(0); opacity: 0; } }
+    .k1 { --pc: #ef4444; } .k2 { --pc: #f97316; } .k3 { --pc: #eab308; } .k4 { --pc: #22c55e; }
+    .k5 { --pc: #06b6d4; } .k6 { --pc: #3b82f6; } .k7 { --pc: #8b5cf6; } .k8 { --pc: #ec4899; }
+    .bp-over { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 6px; background: rgba(15, 23, 42, .8); color: #fff; text-align: center; }
+    .bp-over.bp-hide { display: none; }
+    .bp-over-title { font-size: 26px; font-weight: 700; }
+    .bp-over p { font-size: 15px; }
+    .bp-over .bp-btn { margin-top: 8px; padding: 8px 20px; font-size: 15px; }
+    .bp-pop { position: absolute; left: 50%; top: 38%; z-index: 4; pointer-events: none; text-align: center; font-weight: 700; font-size: 26px; color: #f59e0b; text-shadow: 0 1px 3px rgba(0,0,0,.55); animation: bpPop .95s ease-out forwards; white-space: nowrap; }
+    .bp-pop small { display: block; font-size: 14px; }
+    @keyframes bpPop { 0% { opacity: 0; transform: translate(-50%, 10px) scale(.8); } 20% { opacity: 1; transform: translate(-50%, 0) scale(1.1); } 100% { opacity: 0; transform: translate(-50%, -34px) scale(1); } }
+    .bp-tray { display: flex; gap: 8px; max-width: 450px; margin: 14px auto 0; }
+    .bp-slot { flex: 1; min-width: 0; height: calc(var(--tc) * 5 + 20px); display: flex; align-items: center; justify-content: center; background: var(--bp-cell2); border-radius: 10px; touch-action: none; cursor: grab; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+    .bp-slot.empty { cursor: default; }
+    .bp-slot.dim { cursor: not-allowed; }
+    .bp-slot.dim .bp-pc { opacity: .3; filter: grayscale(.6); }
+    .bp-slot.dragging .bp-pc { opacity: .25; }
+    .bp-pc { display: grid; grid-template-columns: repeat(var(--cw), var(--u)); grid-template-rows: repeat(var(--ch), var(--u)); pointer-events: none; }
+    .bp-pc i { display: block; box-sizing: border-box; border: calc(var(--u) / 12) solid transparent; background: var(--pc); background-clip: padding-box; border-radius: calc(var(--u) / 6); }
+    .bp-ghost { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; will-change: transform; filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)); }
+    .bp-msg { max-width: 450px; margin: 10px auto 0; text-align: center; font-size: 13px; color: var(--bp-sub); min-height: 1.4em; }
+  </style>
+  <style>
+    html, body { margin: 0; background: transparent; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .embed-wrap .card { margin: 0; box-shadow: none; }
+    /* 조작법 설명은 원본 페이지에서 보게 하고, 위젯은 게임만 */
+    .embed-wrap .game-container > .mt-6.text-sm { display: none; }
+    .embed-bar { display: flex; justify-content: flex-end; padding: 6px 4px 0; font-size: 12px; }
+    .embed-bar a { color: #2563eb; text-decoration: none; }
+    .embed-bar a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="embed-wrap">
+<div class="card game-container" id="bpGame">
+        <div class="bp-top">
+          <div class="bp-stat"><span class="bp-lbl">점수</span><strong id="bpScore">0</strong></div>
+          <div class="bp-stat"><span class="bp-lbl">최고 점수</span><strong id="bpBest">0</strong></div>
+          <button type="button" class="bp-btn" id="bpNew">새 게임</button>
+        </div>
+
+        <div class="bp-wrap" id="bpWrap">
+          <div class="bp-board" id="bpBoard" aria-label="블록 퍼즐 판"></div>
+          <div class="bp-over bp-hide" id="bpOver">
+            <div class="bp-over-title">게임 오버</div>
+            <p id="bpOverScore"></p>
+            <p id="bpOverBest"></p>
+            <button type="button" class="bp-btn" id="bpOverBtn">다시 시작</button>
+          </div>
+        </div>
+
+        <div class="bp-tray" id="bpTray"></div>
+        <p class="bp-msg" id="bpMsg"></p>
+
+        <div class="mt-6 text-sm text-gray-600 dark:text-gray-400">
+          <p class="mb-2"><strong>조작법:</strong></p>
+          <ul class="list-disc list-inside space-y-1">
+            <li>조각을 누른 채 판 위로 끌고 가서 놓을 자리에서 손을 뗍니다.</li>
+            <li>터치에서는 조각이 손가락보다 위에 떠서 보입니다.</li>
+            <li>놓일 자리가 옅게 표시되고, 지워질 줄은 주황색으로 강조됩니다.</li>
+            <li>흐리게 보이는 조각은 판 어디에도 놓을 수 없는 조각입니다.</li>
+          </ul>
+        </div>
+      </div>
+  </div>
+  <div class="embed-bar"><a href="https://toolneat.com/tools/game/block-puzzle?utm_source=embed&amp;utm_medium=widget" target="_blank" rel="noopener">Toolneat에서 크게 하기 ↗</a></div>
+  <script>
+(function () {
+  /* LOGIC:start */
+  var N = 9;
+  var PIECES = [
+    { id: 0, wt: 2, cells: [[0,0]] },
+    { id: 1, wt: 4, cells: [[0,0],[0,1]] },
+    { id: 2, wt: 4, cells: [[0,0],[1,0]] },
+    { id: 3, wt: 4, cells: [[0,0],[0,1],[0,2]] },
+    { id: 4, wt: 4, cells: [[0,0],[1,0],[2,0]] },
+    { id: 5, wt: 3, cells: [[0,0],[0,1],[0,2],[0,3]] },
+    { id: 6, wt: 3, cells: [[0,0],[1,0],[2,0],[3,0]] },
+    { id: 7, wt: 2, cells: [[0,0],[0,1],[0,2],[0,3],[0,4]] },
+    { id: 8, wt: 2, cells: [[0,0],[1,0],[2,0],[3,0],[4,0]] },
+    { id: 9, wt: 3, cells: [[0,0],[0,1],[1,0],[1,1]] },
+    { id: 10, wt: 1, cells: [[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]] },
+    { id: 11, wt: 3, cells: [[0,0],[1,0],[2,0],[2,1]] },
+    { id: 12, wt: 3, cells: [[0,1],[1,1],[2,1],[2,0]] },
+    { id: 13, wt: 3, cells: [[0,0],[0,1],[0,2],[1,1]] },
+    { id: 14, wt: 2, cells: [[0,1],[0,2],[1,0],[1,1]] },
+    { id: 15, wt: 2, cells: [[0,0],[0,1],[1,1],[1,2]] },
+    { id: 16, wt: 3, cells: [[0,0],[1,0],[1,1]] }
+  ];
+  PIECES.forEach(function (p) {
+    var mr = 0, mc = 0;
+    p.cells.forEach(function (x) { if (x[0] > mr) mr = x[0]; if (x[1] > mc) mc = x[1]; });
+    p.h = mr + 1; p.w = mc + 1;
+  });
+  function colorOf(p) { return (p.id % 8) + 1; }
+  function emptyBoard() { var b = []; for (var i = 0; i < N * N; i++) b.push(0); return b; }
+  function canPlace(b, p, r, c) {
+    if (r < 0 || c < 0 || r + p.h > N || c + p.w > N) return false;
+    for (var i = 0; i < p.cells.length; i++) {
+      if (b[(r + p.cells[i][0]) * N + c + p.cells[i][1]]) return false;
+    }
+    return true;
+  }
+  function canPlaceAnywhere(b, p) {
+    for (var r = 0; r + p.h <= N; r++) {
+      for (var c = 0; c + p.w <= N; c++) { if (canPlace(b, p, r, c)) return true; }
+    }
+    return false;
+  }
+  function placeOn(b, p, r, c, color) {
+    var nb = b.slice();
+    p.cells.forEach(function (x) { nb[(r + x[0]) * N + c + x[1]] = color; });
+    return nb;
+  }
+  function findClears(b) {
+    var mark = [], n = 0, i, r, c, ok, br, bc;
+    for (i = 0; i < N * N; i++) mark.push(0);
+    for (r = 0; r < N; r++) {
+      ok = true;
+      for (c = 0; c < N; c++) if (!b[r * N + c]) ok = false;
+      if (ok) { n++; for (c = 0; c < N; c++) mark[r * N + c] = 1; }
+    }
+    for (c = 0; c < N; c++) {
+      ok = true;
+      for (r = 0; r < N; r++) if (!b[r * N + c]) ok = false;
+      if (ok) { n++; for (r = 0; r < N; r++) mark[r * N + c] = 1; }
+    }
+    for (br = 0; br < 3; br++) {
+      for (bc = 0; bc < 3; bc++) {
+        ok = true;
+        for (r = 0; r < 3; r++) for (c = 0; c < 3; c++) if (!b[(br * 3 + r) * N + bc * 3 + c]) ok = false;
+        if (ok) { n++; for (r = 0; r < 3; r++) for (c = 0; c < 3; c++) mark[(br * 3 + r) * N + bc * 3 + c] = 1; }
+      }
+    }
+    var list = [];
+    for (i = 0; i < N * N; i++) if (mark[i]) list.push(i);
+    return { n: n, cells: list };
+  }
+  // placed: placed cell count, n: lines cleared at once, combo: consecutive clearing turns including this one
+  function scoreFor(placed, n, combo) {
+    var s = placed;
+    if (n > 0) {
+      s += 10 * n * n;
+      if (combo > 1) s += 20 * (combo - 1);
+    }
+    return s;
+  }
+  function applyMove(b, combo, p, r, c) {
+    var pre = placeOn(b, p, r, c, colorOf(p));
+    var cl = findClears(pre);
+    var nb = pre.slice();
+    cl.cells.forEach(function (i) { nb[i] = 0; });
+    var cb = cl.n > 0 ? combo + 1 : 0;
+    return { pre: pre, board: nb, cleared: cl.cells, n: cl.n, combo: cb, gained: scoreFor(p.cells.length, cl.n, cb) };
+  }
+  function isGameOver(b, tray) {
+    for (var i = 0; i < tray.length; i++) {
+      if (tray[i] >= 0 && canPlaceAnywhere(b, PIECES[tray[i]])) return false;
+    }
+    return true;
+  }
+  function pickWeighted(list, rnd) {
+    var total = 0, i;
+    for (i = 0; i < list.length; i++) total += list[i].wt;
+    var x = rnd() * total;
+    for (i = 0; i < list.length; i++) { x -= list[i].wt; if (x < 0) return list[i]; }
+    return list[list.length - 1];
+  }
+  function drawPieces(b, rnd) {
+    rnd = rnd || Math.random;
+    var t, k, i;
+    for (k = 0; k < 80; k++) {
+      t = [pickWeighted(PIECES, rnd).id, pickWeighted(PIECES, rnd).id, pickWeighted(PIECES, rnd).id];
+      for (i = 0; i < 3; i++) if (canPlaceAnywhere(b, PIECES[t[i]])) return t;
+    }
+    var ok = PIECES.filter(function (p) { return canPlaceAnywhere(b, p); });
+    if (ok.length) t[Math.floor(rnd() * 3)] = pickWeighted(ok, rnd).id;
+    return t;
+  }
+  /* LOGIC:end */
+
+  var T = {"newGame":"새 게임","confirm":"한 번 더 누르면 새로 시작","best":"최고 점수","finalScore":"점수","hint":"아래 조각을 끌어서 판에 놓으세요.","comboNow":"콤보 {c} 진행 중. 다음 조각으로도 줄을 지우면 이어집니다.","multi":"{n}줄 동시","comboPop":"콤보 {c}"};
+  var KEY_STATE = 'blockPuzzle.state.v1', KEY_BEST = 'blockPuzzle.best';
+  function $(id) { return document.getElementById(id); }
+  var elGame = $('bpGame'), elBoard = $('bpBoard'), elTray = $('bpTray'), elWrap = $('bpWrap');
+  var elScore = $('bpScore'), elBest = $('bpBest'), elNew = $('bpNew'), elMsg = $('bpMsg');
+  var elOver = $('bpOver'), elOverScore = $('bpOverScore'), elOverBest = $('bpOverBest'), elOverBtn = $('bpOverBtn');
+  var S = null, best = 0, busy = false, drag = null, armed = false, armTimer = null, timer = null;
+  var cells = [], base = [], slots = [];
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  (function buildBoard() {
+    for (var i = 0; i < N * N; i++) {
+      var r = Math.floor(i / N), c = i % N;
+      var cls = 'bp-c';
+      if ((Math.floor(r / 3) + Math.floor(c / 3)) % 2 === 1) cls += ' alt';
+      cls += c === N - 1 ? ' nr' : (c % 3 === 2 ? ' tr' : '');
+      cls += r === N - 1 ? ' nb' : (r % 3 === 2 ? ' tb' : '');
+      var d = document.createElement('div');
+      d.className = cls;
+      base.push(cls);
+      cells.push(d);
+      elBoard.appendChild(d);
+    }
+    for (var s = 0; s < 3; s++) {
+      var sl = document.createElement('div');
+      sl.className = 'bp-slot';
+      sl.setAttribute('data-i', s);
+      elTray.appendChild(sl);
+      slots.push(sl);
+      bindSlot(sl, s);
+    }
+  })();
+
+  function renderBoard(b) {
+    for (var i = 0; i < N * N; i++) {
+      cells[i].className = b[i] ? base[i] + ' f k' + b[i] : base[i];
+    }
+  }
+  function buildPiece(p, unit) {
+    var d = document.createElement('div');
+    d.className = 'bp-pc';
+    d.style.setProperty('--cw', p.w);
+    d.style.setProperty('--ch', p.h);
+    d.style.setProperty('--u', unit);
+    p.cells.forEach(function (x) {
+      var i = document.createElement('i');
+      i.className = 'k' + colorOf(p);
+      i.style.gridRow = (x[0] + 1) + '';
+      i.style.gridColumn = (x[1] + 1) + '';
+      d.appendChild(i);
+    });
+    return d;
+  }
+  function renderTray() {
+    for (var i = 0; i < 3; i++) {
+      var pid = S.t[i], sl = slots[i];
+      sl.innerHTML = '';
+      if (pid < 0) { sl.className = 'bp-slot empty'; continue; }
+      var p = PIECES[pid];
+      sl.className = 'bp-slot' + (canPlaceAnywhere(S.b, p) ? '' : ' dim');
+      sl.appendChild(buildPiece(p, 'var(--tc)'));
+    }
+  }
+  function renderInfo() {
+    elScore.textContent = S.s;
+    elBest.textContent = best;
+    elMsg.textContent = S.o ? '' : (S.cb > 0 ? T.comboNow.replace('{c}', S.cb) : T.hint);
+  }
+  function showOver() {
+    if (S.o) {
+      elOverScore.textContent = T.finalScore + ' ' + S.s;
+      elOverBest.textContent = T.best + ' ' + best;
+      elOver.classList.remove('bp-hide');
+    } else {
+      elOver.classList.add('bp-hide');
+    }
+  }
+  function renderAll() { renderBoard(S.b); renderTray(); renderInfo(); showOver(); layout(); }
+
+  function save() { lsSet(KEY_STATE, JSON.stringify({ b: S.b, t: S.t, s: S.s, cb: S.cb, o: S.o })); }
+  function loadState() {
+    var raw = lsGet(KEY_STATE);
+    if (!raw) return null;
+    try {
+      var o = JSON.parse(raw);
+      if (!o || !Array.isArray(o.b) || o.b.length !== N * N || !Array.isArray(o.t) || o.t.length !== 3) return null;
+      for (var i = 0; i < o.b.length; i++) if (!(o.b[i] >= 0 && o.b[i] <= 8 && o.b[i] === Math.floor(o.b[i]))) return null;
+      for (i = 0; i < 3; i++) if (!(o.t[i] >= -1 && o.t[i] < PIECES.length && o.t[i] === Math.floor(o.t[i]))) return null;
+      if (!(o.s >= 0) || !(o.cb >= 0)) return null;
+      var st = { b: o.b, t: o.t, s: o.s, cb: o.cb, o: !!o.o };
+      if (st.t.every(function (x) { return x < 0; })) st.t = drawPieces(st.b);
+      st.o = isGameOver(st.b, st.t);
+      return st;
+    } catch (e) { return null; }
+  }
+  function newGame() {
+    disarm();
+    clearTimeout(timer); busy = false;
+    var b = emptyBoard();
+    S = { b: b, t: drawPieces(b), s: 0, cb: 0, o: false };
+    S.o = isGameOver(S.b, S.t);
+    save();
+    renderAll();
+  }
+  window.newGame = newGame;
+
+  function disarm() { armed = false; clearTimeout(armTimer); elNew.textContent = T.newGame; }
+  elNew.addEventListener('click', function () {
+    if (S.o || S.s === 0) { newGame(); return; }
+    if (!armed) {
+      armed = true; elNew.textContent = T.confirm;
+      armTimer = setTimeout(disarm, 3000);
+    } else { newGame(); }
+  });
+  elOverBtn.addEventListener('click', newGame);
+
+  function popup(res) {
+    var d = document.createElement('div');
+    d.className = 'bp-pop';
+    d.appendChild(document.createTextNode('+' + res.gained));
+    var parts = [];
+    if (res.n >= 2) parts.push(T.multi.replace('{n}', res.n));
+    if (res.combo >= 2) parts.push(T.comboPop.replace('{c}', res.combo));
+    if (parts.length) { var sm = document.createElement('small'); sm.textContent = parts.join(' / '); d.appendChild(sm); }
+    elWrap.appendChild(d);
+    setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 1000);
+  }
+
+  function doPlace(slot, r, c) {
+    var p = PIECES[S.t[slot]];
+    var res = applyMove(S.b, S.cb, p, r, c);
+    S.t[slot] = -1;
+    S.s += res.gained;
+    S.cb = res.combo;
+    S.b = res.board;
+    if (S.t.every(function (x) { return x < 0; })) S.t = drawPieces(S.b);
+    S.o = isGameOver(S.b, S.t);
+    if (S.s > best) { best = S.s; lsSet(KEY_BEST, String(best)); }
+    save();
+    renderTray(); renderInfo();
+    busy = true;
+    if (res.n > 0) {
+      renderBoard(res.pre);
+      res.cleared.forEach(function (i) { cells[i].className += ' clr'; });
+      popup(res);
+    } else {
+      renderBoard(S.b);
+    }
+    clearTimeout(timer);
+    timer = setTimeout(function () { busy = false; renderBoard(S.b); showOver(); }, res.n > 0 ? 340 : (S.o ? 350 : 0));
+  }
+
+  // drag and drop with Pointer Events
+  function bindSlot(sl, idx) {
+    sl.addEventListener('pointerdown', function (e) {
+      if (drag || busy || S.o) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      var pid = S.t[idx];
+      if (pid < 0) return;
+      var p = PIECES[pid];
+      if (!canPlaceAnywhere(S.b, p)) return;
+      e.preventDefault();
+      try { sl.setPointerCapture(e.pointerId); } catch (err) {}
+      var r0 = cells[0].getBoundingClientRect(), r1 = cells[1].getBoundingClientRect();
+      var pitch = r1.left - r0.left;
+      var g = buildPiece(p, pitch + 'px');
+      g.classList.add('bp-ghost');
+      elGame.appendChild(g);
+      drag = { slot: idx, p: p, el: g, id: e.pointerId, touch: e.pointerType === 'touch', pitch: pitch, key: null, sl: sl };
+      sl.classList.add('dragging');
+      moveDrag(e);
+    });
+    sl.addEventListener('pointermove', function (e) { if (drag && e.pointerId === drag.id) moveDrag(e); });
+    sl.addEventListener('pointerup', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var t = calcTarget(e), d = drag, ok = canPlace(S.b, d.p, t.r, t.c);
+      endDrag();
+      if (ok) doPlace(d.slot, t.r, t.c);
+    });
+    sl.addEventListener('pointercancel', function (e) { if (drag && e.pointerId === drag.id) endDrag(); });
+    sl.addEventListener('lostpointercapture', function (e) { if (drag && e.pointerId === drag.id) endDrag(); });
+    sl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  }
+  function calcTarget(e) {
+    var gw = drag.p.w * drag.pitch, gh = drag.p.h * drag.pitch;
+    var gx = e.clientX - gw / 2;
+    var gy = drag.touch ? e.clientY - gh - 44 : e.clientY - gh / 2;
+    var o = cells[0].getBoundingClientRect();
+    return { gx: gx, gy: gy, c: Math.round((gx - o.left) / drag.pitch), r: Math.round((gy - o.top) / drag.pitch) };
+  }
+  function moveDrag(e) {
+    var t = calcTarget(e);
+    drag.el.style.transform = 'translate(' + t.gx + 'px,' + t.gy + 'px)';
+    var key = canPlace(S.b, drag.p, t.r, t.c) ? t.r * 100 + t.c : -1;
+    if (key === drag.key) return;
+    drag.key = key;
+    renderBoard(S.b);
+    if (key >= 0) showPreview(drag.p, t.r, t.c);
+  }
+  function showPreview(p, r, c) {
+    var color = colorOf(p);
+    var hyp = placeOn(S.b, p, r, c, color);
+    var cl = findClears(hyp), wc = {};
+    cl.cells.forEach(function (i) { wc[i] = 1; });
+    p.cells.forEach(function (x) {
+      var i = (r + x[0]) * N + c + x[1];
+      cells[i].className = base[i] + ' pv k' + color + (wc[i] ? ' wc' : '');
+    });
+    cl.cells.forEach(function (i) { if (S.b[i]) cells[i].className += ' wc'; });
+  }
+  function endDrag() {
+    if (!drag) return;
+    var d = drag; drag = null;
+    if (d.el.parentNode) d.el.parentNode.removeChild(d.el);
+    d.sl.classList.remove('dragging');
+    try { d.sl.releasePointerCapture(d.id); } catch (err) {}
+    renderBoard(S.b);
+  }
+
+  function layout() {
+    var cw = elBoard.getBoundingClientRect().width / N;
+    var tw = elTray.getBoundingClientRect().width;
+    var tc = Math.floor(Math.min(cw * 0.62, (tw / 3 - 12) / 5));
+    if (!(tc >= 8)) tc = 8;
+    elGame.style.setProperty('--tc', tc + 'px');
+  }
+  window.addEventListener('resize', layout);
+  window.addEventListener('load', layout);
+  if (window.ResizeObserver) new ResizeObserver(layout).observe(elGame);
+
+  best = parseInt(lsGet(KEY_BEST), 10) || 0;
+  S = loadState();
+  if (S) { if (S.s > best) best = S.s; renderAll(); } else { newGame(); }
+  elNew.textContent = T.newGame;
+})();
+  </script>
+  <script>
+    // 붙인 쪽(블로그)에 실제 높이를 알려 iframe 이 잘리거나 남지 않게 한다
+    (function () {
+      if (window.parent === window) return;
+      var bar = document.querySelector('.embed-bar'), last = 0;
+      function send() {
+        var h = Math.ceil(bar.getBoundingClientRect().bottom + window.scrollY) + 4;
+        if (Math.abs(h - last) < 2) return;
+        last = h;
+        window.parent.postMessage({ toolneatEmbed: 'block-puzzle', height: h }, '*');
+      }
+      if (window.ResizeObserver) new ResizeObserver(send).observe(document.body);
+      window.addEventListener('load', send);
+      window.addEventListener('resize', send);
+      send();
+    })();
+  </script>
+</body>
+</html>

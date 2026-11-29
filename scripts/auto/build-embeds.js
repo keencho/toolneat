@@ -30,6 +30,11 @@ const GAMES = [
   { id: '2048', height: 720, ko: '2048', en: '2048' },
   { id: 'snake', height: 1070, ko: '스네이크', en: 'Snake' },
   { id: 'memory-game', height: 840, ko: '메모리 게임', en: 'Memory Game' },
+  { id: 'typing-game', height: 680, ko: '타자 게임', en: 'Typing Game' },
+  { id: 'sudoku', height: 1030, ko: '스도쿠', en: 'Sudoku' },
+  { id: 'solitaire', height: 700, ko: '솔리테어', en: 'Solitaire' },
+  { id: 'gomoku', height: 920, ko: '오목', en: 'Gomoku' },
+  { id: 'block-puzzle', height: 800, ko: '블록 퍼즐', en: 'Block Puzzle' },
 ];
 
 // 붙여 넣는 쪽(블로그)에서 위젯 높이를 받아 iframe 높이를 맞추는 스크립트. 한 페이지에 여러 개 넣어도 된다.
@@ -94,7 +99,7 @@ function embedCode(L, g, name) {
 // 게임 영역이 끝나는 곳 = 설명 섹션 시작. 한국어 페이지엔 주석이 있고 영어 페이지엔 없어서 둘 다 본다.
 // 퍼가기 섹션이 이미 들어가 있으면 그 시작점이 가장 앞이다.
 function afterCard(html) {
-  const cardStart = html.indexOf('<div class="card game-container">');
+  const cardStart = html.search(/<div class="card game-container"[^>]*>/);
   if (cardStart < 0) return -1;
   const found = [
     html.indexOf(MARK_START, cardStart),
@@ -106,7 +111,7 @@ function afterCard(html) {
 
 function extract(html, file) {
   const styles = [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
-  const cardStart = html.indexOf('<div class="card game-container">');
+  const cardStart = html.search(/<div class="card game-container"[^>]*>/);
   const cardEnd = afterCard(html);
   const mainEnd = html.indexOf('</main>');
   if (cardStart < 0 || cardEnd < 0 || mainEnd < 0) throw new Error(`게임 영역을 못 찾음: ${file}`);

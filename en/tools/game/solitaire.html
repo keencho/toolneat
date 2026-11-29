@@ -1,0 +1,1257 @@
+<!DOCTYPE html><html lang="en"><head>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex,follow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Solitaire - Toolneat</title>
+  <meta name="description" content="Free online Klondike Solitaire. Draw 1 or Draw 3, unlimited undo and auto complete, playable with a mouse or touch.">
+  <link rel="canonical" href="https://toolneat.com/en/tools/game/solitaire">
+  <link rel="alternate" hreflang="ko" href="https://toolneat.com/tools/game/solitaire">
+  <link rel="alternate" hreflang="en" href="https://toolneat.com/en/tools/game/solitaire">
+  <link rel="alternate" hreflang="x-default" href="https://toolneat.com/tools/game/solitaire">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/assets/css/style.css?v=7d5728a4">
+  <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
+  <script src="/assets/js/common.js?v=338bc603"></script>
+  <script src="/assets/js/i18n.js?v=647adffb"></script>
+  <script src="/assets/js/tools-data.js?v=5e92ef17"></script>
+  <script src="/assets/js/components.js?v=0d20fa83"></script>
+  <script src="/assets/js/search.js?v=f1d6fd93" defer=""></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Solitaire",
+    "description": "Free online Klondike Solitaire. Draw 1 or Draw 3, unlimited undo and auto complete, playable with a mouse or touch.",
+    "url": "https://toolneat.com/en/tools/game/solitaire",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "provider": { "@type": "Organization", "name": "Toolneat", "url": "https://toolneat.com" }
+  }
+  </script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Toolneat">
+  <meta property="og:title" content="Solitaire - Toolneat">
+  <meta property="og:description" content="Free online Klondike Solitaire. Draw 1 or Draw 3, unlimited undo and auto complete, playable with a mouse or touch.">
+  <meta property="og:url" content="https://toolneat.com/en/tools/game/solitaire">
+  <meta property="og:image" content="https://toolneat.com/assets/images/og-image.png">
+  <meta property="og:locale" content="en_US">
+
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#2563eb">  <style>
+    .game-container { user-select: none; -webkit-user-select: none; }
+    .sol [hidden] { display: none !important; }
+    .sol { --sol-felt: #e9f1ec; --sol-felt-line: #c5d8cc; --sol-slot: rgba(21,94,56,0.16); }
+    .dark .sol { --sol-felt: #1b2820; --sol-felt-line: #2c4033; --sol-slot: rgba(167,243,208,0.14); }
+    .sol-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .sol-modes, .sol-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sol-mode, .sol-btn {
+      padding: 6px 12px; border-radius: 6px; font-size: 14px; border: none; cursor: pointer;
+      background: #e5e7eb; color: #1f2937; transition: background 0.15s;
+    }
+    .sol-mode:hover, .sol-btn:hover:not(:disabled) { background: #d1d5db; }
+    .sol-mode.active { background: #3b82f6; color: #fff; }
+    .sol-btn-accent { background: #16a34a; color: #fff; }
+    .sol-btn-accent:hover:not(:disabled) { background: #15803d; }
+    .sol-btn:disabled { opacity: 0.45; cursor: default; }
+    .dark .sol-mode, .dark .sol-btn { background: #4b5563; color: #e5e7eb; }
+    .dark .sol-mode:hover, .dark .sol-btn:hover:not(:disabled) { background: #6b7280; }
+    .dark .sol-mode.active { background: #3b82f6; color: #fff; }
+    .dark .sol-btn-accent { background: #16a34a; color: #fff; }
+    .sol-stats { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 10px; font-size: 13px; color: #4b5563; }
+    .sol-stats b { color: #111827; font-variant-numeric: tabular-nums; margin-left: 4px; }
+    .dark .sol-stats { color: #9ca3af; }
+    .dark .sol-stats b { color: #f3f4f6; }
+    .sol-stage { position: relative; overflow: hidden; border-radius: 10px; background: var(--sol-felt); border: 1px solid var(--sol-felt-line); }
+    .sol-board { position: relative; width: 100%; --cw: 48px; --ch: 67px; font-size: calc(var(--cw) * 0.3); touch-action: manipulation; }
+    .sol-slot {
+      position: absolute; left: 0; top: 0; width: var(--cw); height: var(--ch); box-sizing: border-box;
+      border: 2px dashed var(--sol-slot); border-radius: 6%; pointer-events: none;
+      display: flex; align-items: center; justify-content: center; color: var(--sol-slot);
+      font-size: 1.6em; line-height: 1;
+    }
+    .sol-slot.sol-stock { pointer-events: auto; cursor: pointer; }
+    .sol-slot.sol-stock:not(.empty) { color: transparent; }
+    .sol-slot.red { color: var(--sol-slot); }
+    .sol-tslot { visibility: hidden; font-size: 1.2em; }
+    .sol-tslot.show { visibility: visible; }
+    .sol-card {
+      position: absolute; left: 0; top: 0; width: var(--cw); height: var(--ch); box-sizing: border-box;
+      border-radius: 6%; border: 1px solid #b6c0cc; background: #fff; color: #111827;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.18);
+      transition: transform 0.16s ease; touch-action: none; cursor: grab; will-change: transform;
+    }
+    .sol-board.notrans .sol-card { transition: none; }
+    .sol-card.red { color: #dc2626; }
+    .sol-card .cf-tl { position: absolute; left: 0.28em; top: 0.12em; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+    .sol-card .cf-c { position: absolute; right: 0.22em; bottom: 0.05em; font-size: 2em; line-height: 1; }
+    .sol-card:not(.up) {
+      cursor: default; border-color: #1e3a8a;
+      background: repeating-linear-gradient(45deg, #2563eb 0 5px, #1d4ed8 5px 10px);
+    }
+    .sol-card:not(.up) > span { visibility: hidden; }
+    .sol-card.inert { pointer-events: none; }
+    .sol-card.drag { transition: none; cursor: grabbing; box-shadow: 0 6px 14px rgba(0,0,0,0.35); }
+    .sol-card.nope { animation: solnope 0.3s ease; }
+    @keyframes solnope { 0%, 100% { filter: none; } 50% { filter: brightness(0.78); } }
+    .sol-win {
+      position: absolute; inset: 0; z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 6px; text-align: center; padding: 16px; background: rgba(15,23,42,0.78); color: #fff;
+    }
+    .sol-win h2 { font-size: 24px; font-weight: 700; margin: 0; }
+    .sol-win p { margin: 0; font-size: 15px; }
+    .sol-win .rec { color: #86efac; font-weight: 600; min-height: 1.4em; }
+    .sol-win .sol-btn { margin-top: 8px; padding: 8px 20px; background: #3b82f6; color: #fff; }
+    .sol-win .sol-btn:hover { background: #2563eb !important; }
+</style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 min-h-screen flex flex-col">
+  <div id="header">
+<header class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-b border-gray-200/60 dark:border-gray-700/60">
+  <div class="container-main">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href="/en" class="nav-link text-xl font-bold text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+        Toolneat
+      </a>
+
+      <!-- Desktop Nav - 오버레이 트리거 버튼들 -->
+      <nav class="hidden md:flex items-center gap-2">
+        <button class="tools-overlay-trigger nav-dropdown-btn" data-category="dev">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+          </svg>
+          <span data-i18n="nav.dev">Dev Tools</span>
+        </button>
+
+        <button class="tools-overlay-trigger nav-dropdown-btn" data-category="pdf">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+          </svg>
+          <span data-i18n="nav.pdf">PDF Tools</span>
+        </button>
+
+        <button class="tools-overlay-trigger nav-dropdown-btn" data-category="life">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+          </svg>
+          <span data-i18n="nav.life">Life Tools</span>
+        </button>
+
+        <button class="tools-overlay-trigger nav-dropdown-btn" data-category="game">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span data-i18n="nav.game">Games</span>
+        </button>
+
+        <a href="/blog" class="nav-link nav-dropdown-btn">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+          </svg>
+          <span data-i18n="nav.blog">Blog</span>
+        </a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <!-- Search Button -->
+        <button id="header-search-btn" class="hidden sm:flex items-center gap-2 px-3 py-1.5 text-sm text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <span class="hidden lg:inline" data-i18n="nav.search">Search</span>
+          <kbd class="hidden lg:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-medium bg-gray-200 dark:bg-gray-700 rounded">
+            <span class="text-[9px]">Ctrl</span>K
+          </kbd>
+        </button>
+
+        <!-- Language Toggle -->
+        <div class="hidden sm:flex items-center gap-1 text-sm">
+          <button data-lang="ko" class="px-2 py-1 rounded text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all">KO</button>
+          <span class="text-gray-300 dark:text-gray-600">|</span>
+          <button data-lang="en" class="px-2 py-1 rounded text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all">EN</button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
+          <svg id="sun-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg id="moon-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="menu-toggle" class="icon-btn md:hidden" aria-label="Menu">
+          <svg id="menu-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu (2-level accordion) -->
+    <nav id="mobile-menu" class="hidden md:hidden pb-4 max-h-[calc(100vh-4rem)] overflow-y-auto">
+      <!-- Mobile Search Button -->
+      <button id="mobile-search-btn" class="w-full flex items-center gap-3 py-3 px-3 mb-2 bg-gray-100 dark:bg-gray-800 rounded-xl text-gray-500 dark:text-gray-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <span data-i18n="nav.search">Search</span>
+      </button>
+
+      <!-- Language (Mobile) -->
+      <div class="flex items-center gap-2 py-3 border-b border-gray-100 dark:border-gray-800 mb-2">
+        <span class="text-sm text-gray-500">Language:</span>
+        <button data-lang="ko" class="px-3 py-1 rounded text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">KO</button>
+        <button data-lang="en" class="px-3 py-1 rounded text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">EN</button>
+      </div>
+
+      <!-- Dev Tools (Mobile - 2-level) -->
+      <div class="mobile-accordion">
+        <button class="mobile-accordion-btn w-full flex items-center justify-between py-3 text-gray-900 dark:text-white font-medium">
+          <span class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+            </svg>
+            <span data-i18n="nav.dev">Dev Tools</span>
+          </span>
+          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="mobile-accordion-content hidden pl-4">
+          <!-- Encoding/Decoding -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.encoding">Encoding</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/dev/base64" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.base64.title">Base64 Encode/Decode</a>
+              <a href="/en/tools/dev/url-encoder" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.urlEncoder.title">URL Encode/Decode</a>
+              <a href="/en/tools/dev/html-entity" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.htmlEntity.title">HTML Entity Encoder</a>
+              <a href="/en/tools/dev/text-escape" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400">텍스트 이스케이프</a>
+            </div>
+          </div>
+          <!-- Generators -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.generators">Generators</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/dev/uuid-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.uuidGenerator.title">UUID Generator</a>
+              <a href="/en/tools/dev/hash-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.hashGenerator.title">Hash Generator</a>
+              <a href="/en/tools/dev/lorem-ipsum" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.loremIpsum.title">Lorem Ipsum Generator</a>
+              <a href="/en/tools/dev/jwt-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jwtGenerator.title">JWT Generator</a>
+              <a href="/en/tools/dev/password-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.passwordGenerator.title">Password Generator</a>
+              <a href="/en/tools/dev/cron-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.cronGenerator.title">Cron Expression Generator</a>
+              <a href="/en/tools/dev/gradient-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.gradientGenerator.title">Gradient Generator</a>
+              <a href="/en/tools/dev/meta-tag-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.metaTagGenerator.title">Meta Tag Generator</a>
+              <a href="/en/tools/dev/utm-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.utmGenerator.title">UTM Builder</a>
+              <a href="/en/tools/dev/robots-txt" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.robotsTxt.title">Robots.txt Generator</a>
+              <a href="/en/tools/dev/box-shadow" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.boxShadow.title">Box Shadow Generator</a>
+            </div>
+          </div>
+          <!-- Converters -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.converters">Converters</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/dev/json-formatter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jsonFormatter.title">JSON Formatter</a>
+              <a href="/en/tools/dev/color-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.colorConverter.title">Color Converter</a>
+              <a href="/en/tools/dev/color-palette" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.colorPalette.title">Color Palette Extractor</a>
+              <a href="/en/tools/dev/timestamp-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.timestampConverter.title">Unix Timestamp Converter</a>
+              <a href="/en/tools/dev/yaml-json" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.yamlJson.title">YAML ↔ JSON Converter</a>
+              <a href="/en/tools/dev/xml-json" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.xmlJson.title">XML ↔ JSON Converter</a>
+              <a href="/en/tools/dev/markdown-preview" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.markdownPreview.title">Markdown Preview</a>
+              <a href="/en/tools/dev/case-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.caseConverter.title">Case Converter</a>
+              <a href="/en/tools/dev/sql-formatter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.sqlFormatter.title">SQL Formatter</a>
+              <a href="/en/tools/dev/css-minifier" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.cssMinifier.title">CSS Minifier/Beautifier</a>
+              <a href="/en/tools/dev/line-ending" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.lineEnding.title">Line Ending Converter</a>
+              <a href="/en/tools/dev/json-csv" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jsonCsv.title">JSON CSV Converter</a>
+              <a href="/en/tools/dev/js-minifier" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jsMinifier.title">JavaScript Minifier</a>
+              <a href="/en/tools/dev/html-minifier" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.htmlMinifier.title">HTML Minifier</a>
+            </div>
+          </div>
+          <!-- Testers -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.testers">Testers</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/dev/regex-tester" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.regexTester.title">Regex Tester</a>
+              <a href="/en/tools/dev/jwt-decoder" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jwtDecoder.title">JWT Decoder</a>
+              <a href="/en/tools/dev/diff-checker" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.diffChecker.title">Text Diff Checker</a>
+              <a href="/en/tools/dev/color-contrast" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.colorContrast.title">Color Contrast Checker</a>
+              <a href="/en/tools/dev/og-preview" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ogPreview.title">Open Graph Preview</a>
+              <a href="/en/tools/dev/json-validator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jsonValidator.title">JSON Validator</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PDF Tools (Mobile - 2-level) -->
+      <div class="mobile-accordion">
+        <button class="mobile-accordion-btn w-full flex items-center justify-between py-3 text-gray-900 dark:text-white font-medium">
+          <span class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+            </svg>
+            <span data-i18n="nav.pdf">PDF Tools</span>
+          </span>
+          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="mobile-accordion-content hidden pl-4">
+          <!-- PDF Edit -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.pdfEdit">PDF Edit</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/pdf/merge-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.mergePdf.title">Merge PDF</a>
+              <a href="/en/tools/pdf/split-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.splitPdf.title">Split PDF</a>
+              <a href="/en/tools/pdf/compress-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.compressPdf.title">Compress PDF</a>
+              <a href="/en/tools/pdf/rotate-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.rotatePdf.title">Rotate PDF</a>
+              <a href="/en/tools/pdf/watermark-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.watermarkPdf.title">PDF Watermark</a>
+              <a href="/en/tools/pdf/delete-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.deletePdf.title">Delete PDF Pages</a>
+              <a href="/en/tools/pdf/reorder-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.reorderPdf.title">Reorder PDF Pages</a>
+            </div>
+          </div>
+          <!-- PDF Convert -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.pdfConvert">PDF Convert</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/pdf/pdf-to-image" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.pdfToImage.title">PDF to Image</a>
+              <a href="/en/tools/pdf/image-to-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageToPdf.title">Image to PDF</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Life Tools (Mobile - 2-level) -->
+      <div class="mobile-accordion">
+        <button class="mobile-accordion-btn w-full flex items-center justify-between py-3 text-gray-900 dark:text-white font-medium">
+          <span class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+            </svg>
+            <span data-i18n="nav.life">Life Tools</span>
+          </span>
+          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="mobile-accordion-content hidden pl-4">
+          <!-- Calculators -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.calculators">Calculators</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/life/salary-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.salaryCalculator.title">Salary Calculator (Korea)</a>
+              <a href="/en/tools/life/dday-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ddayCalculator.title">D-day Calculator</a>
+              <a href="/en/tools/life/bmi-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.bmiCalculator.title">BMI Calculator</a>
+              <a href="/en/tools/life/loan-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.loanCalculator.title">Loan Calculator</a>
+              <a href="/en/tools/life/age-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ageCalculator.title">Age Calculator</a>
+              <a href="/en/tools/life/percent-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.percentCalculator.title">Percentage Calculator</a>
+              <a href="/en/tools/life/compound-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.compoundCalculator.title">Compound Interest Calculator</a>
+              <a href="/en/tools/life/tip-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.tipCalculator.title">Tip Calculator</a>
+              <a href="/en/tools/life/sleep-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.sleepCalculator.title">Sleep Calculator</a>
+            </div>
+          </div>
+          <!-- Media & AI -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.mediaAi">Media & AI</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/life/background-remover" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.backgroundRemover.title">Background Remover AI</a>
+              <a href="/en/tools/life/video-to-gif" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.videoToGif.title">Video to GIF</a>
+              <a href="/en/tools/life/screen-recorder" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.screenRecorder.title">Screen Recorder</a>
+              <a href="/en/tools/life/ocr" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ocr.title">OCR Text Extractor</a>
+              <a href="/en/tools/life/meme-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.memeGenerator.title">Meme Generator</a>
+              <a href="/en/tools/life/speech-to-text" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.speechToText.title">Speech to Text</a>
+              <a href="/en/tools/life/text-to-speech" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.textToSpeech.title">Text to Speech</a>
+            </div>
+          </div>
+          <!-- Utilities -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.utilities">Utilities</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/life/character-counter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.characterCounter.title">Character Counter</a>
+              <a href="/en/tools/life/unit-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.unitConverter.title">Unit Converter</a>
+              <a href="/en/tools/life/qr-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.qrGenerator.title">QR Code Generator</a>
+              <a href="/en/tools/life/qr-scanner" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.qrScanner.title">QR Code Scanner</a>
+              <a href="/en/tools/life/barcode-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.barcodeGenerator.title">Barcode Generator</a>
+              <a href="/en/tools/life/favicon-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.faviconGenerator.title">Favicon Generator</a>
+              <a href="/en/tools/life/image-compressor" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageCompressor.title">Image Compressor</a>
+              <a href="/en/tools/life/image-resizer" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageResizer.title">Image Resizer</a>
+              <a href="/en/tools/life/image-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageConverter.title">Image Format Converter</a>
+              <a href="/en/tools/life/image-watermark" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageWatermark.title">Image Watermark</a>
+              <a href="/en/tools/life/image-crop" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageCrop.title">Image Crop</a>
+              <a href="/en/tools/life/image-rotate" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageRotate.title">Image Rotate</a>
+              <a href="/en/tools/life/exif-remover" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.exifRemover.title">EXIF Remover</a>
+              <a href="/en/tools/life/color-picker" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.colorPicker.title">Color Picker (EyeDropper)</a>
+              <a href="/en/tools/life/pomodoro-timer" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.pomodoroTimer.title">Pomodoro Timer</a>
+              <a href="/en/tools/life/base-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.baseConverter.title">Number Base Converter</a>
+              <a href="/en/tools/life/ascii-unicode" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.asciiUnicode.title">ASCII/Unicode Converter</a>
+              <a href="/en/tools/life/emoji-picker" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.emojiPicker.title">Emoji Picker</a>
+              <a href="/en/tools/life/countdown-timer" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.countdownTimer.title">Countdown Timer</a>
+              <a href="/en/tools/life/aspect-ratio" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.aspectRatio.title">Aspect Ratio Calculator</a>
+              <a href="/en/tools/life/ip-lookup" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ipLookup.title">IP Address Lookup</a>
+              <a href="/en/tools/life/ai-detector" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.aiDetector.title">AI Text Detector</a>
+              <a href="/en/tools/life/youtube-thumbnail" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.youtubeThumbnail.title">YouTube Thumbnail Downloader</a>
+              <a href="/en/tools/life/morse-code" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.morseCode.title">Morse Code Converter</a>
+              <a href="/en/tools/life/noise-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.noiseGenerator.title">Noise Generator</a>
+              <a href="/en/tools/life/fake-chat" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.fakeChat.title">Fake Chat Generator</a>
+              <a href="/en/tools/life/fancy-text" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.fancyText.title">Fancy Text Generator</a>
+              <a href="/en/tools/life/webcam-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.webcamTest.title">Webcam Test</a>
+              <a href="/en/tools/life/mic-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.micTest.title">Microphone Test</a>
+              <a href="/en/tools/life/image-blur" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageBlur.title">Image Blur/Mosaic</a>
+              <a href="/en/tools/life/korean-name-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.koreanNameGenerator.title">Korean Name Generator</a>
+            </div>
+          </div>
+          <!-- Monitor Test -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.monitorTest">Monitor Test</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/life/dead-pixel-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.deadPixelTest.title">Dead Pixel Test</a>
+              <a href="/en/tools/life/pixel-fixer" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.pixelFixer.title">Pixel Fixer</a>
+              <a href="/en/tools/life/screen-burn-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.screenBurnTest.title">Screen Burn-In Test</a>
+              <a href="/en/tools/life/screen-color-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.screenColorTest.title">Screen Color Test</a>
+            </div>
+          </div>
+          <!-- Fun & Games -->
+          <div class="mobile-sub-accordion">
+            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
+              <span data-i18n="nav.funGames">Fun & Games</span>
+              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="mobile-sub-content hidden pl-4 space-y-1">
+              <a href="/en/tools/life/lottery-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.lotteryGenerator.title">Lottery Number Generator</a>
+              <a href="/en/tools/life/roulette" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.roulette.title">Roulette Wheel</a>
+              <a href="/en/tools/life/dice-roller" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.diceRoller.title">Dice Roller</a>
+              <a href="/en/tools/life/coin-flip" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.coinFlip.title">Coin Flip</a>
+              <a href="/en/tools/life/typing-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.typingTest.title">Typing Test</a>
+              <a href="/en/tools/life/reaction-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.reactionTest.title">Reaction Time Test</a>
+              <a href="/en/tools/life/stopwatch" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.stopwatch.title">Stopwatch</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game (Mobile) -->
+      <div class="mobile-accordion">
+        <button class="mobile-accordion-btn w-full flex items-center justify-between py-3 text-gray-900 dark:text-white font-medium">
+          <span class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span data-i18n="nav.game">Games</span>
+          </span>
+          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="mobile-accordion-content hidden pl-4 space-y-1">
+          <a href="/en/tools/game/2048" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.2048.title">2048</a>
+          <a href="/en/tools/game/minesweeper" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.minesweeper.title">Minesweeper</a>
+          <a href="/en/tools/game/snake" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.snake.title">Snake</a>
+          <a href="/en/tools/game/memory-game" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.memoryGame.title">Memory Game</a>
+          <a href="/en/tools/game/tetris" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.tetris.title">Tetris</a>
+        </div>
+      </div>
+
+      <!-- Blog (Mobile) -->
+      <a href="/blog" class="nav-link flex items-center gap-2 py-3 text-gray-900 dark:text-white font-medium">
+        <svg class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+        </svg>
+        <span data-i18n="nav.blog">Blog</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- Tools Dropdown (PC Only - 헤더 바로 아래 붙는 방식) -->
+<div id="tools-dropdown" class="hidden fixed left-0 right-0 top-16 z-[60] bg-white dark:bg-gray-900 shadow-2xl border-b border-gray-200 dark:border-gray-700">
+  <div class="container-main py-4">
+    <!-- Header: Tabs + Search + Close -->
+    <div class="flex items-center justify-between gap-4 mb-4">
+      <!-- Category Tabs -->
+      <div class="flex items-center gap-1">
+        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="all">
+          <span data-i18n="nav.all">All</span>
+        </button>
+        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="dev">
+          <span data-i18n="nav.dev">Dev Tools</span>
+        </button>
+        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="pdf">
+          <span data-i18n="nav.pdf">PDF Tools</span>
+        </button>
+        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="life">
+          <span data-i18n="nav.life">Life Tools</span>
+        </button>
+        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="game">
+          <span data-i18n="nav.game">Games</span>
+        </button>
+      </div>
+
+      <!-- Search + Close -->
+      <div class="flex items-center gap-2">
+        <div class="relative">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input type="text" id="tools-dropdown-search" class="w-64 pl-9 pr-4 py-1.5 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="도구 검색..." data-i18n-placeholder="nav.searchPlaceholder">
+        </div>
+        <button id="tools-dropdown-close" class="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tools Grid (고정 높이 + 스크롤) -->
+    <div class="max-h-[420px] overflow-y-auto">
+      <div id="tools-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 gap-2">
+        <!-- Tools will be populated by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dropdown Backdrop (헤더 아래부터 시작) -->
+<div id="tools-dropdown-backdrop" class="hidden fixed inset-0 top-16 z-[55] bg-black/60"></div>
+
+</div><main class="flex-1 mt-16 py-10 md:py-14">
+    <div class="container-main">
+      <div class="mb-6">
+        <h1 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2" data-i18n="tools.solitaire.title">Solitaire</h1>
+        <p class="text-gray-600 dark:text-gray-400" data-i18n="tools.solitaire.description">Drag cards and build each suit from ace to king</p>
+      </div>
+
+      <div class="card game-container">
+        <div class="sol">
+          <div class="sol-toolbar">
+            <div class="sol-modes" role="group" aria-label="Draw mode">
+              <button type="button" id="solMode1" class="sol-mode active">Draw 1</button>
+              <button type="button" id="solMode3" class="sol-mode">Draw 3</button>
+            </div>
+            <div class="sol-actions">
+              <button type="button" id="solUndo" class="sol-btn" disabled>Undo</button>
+              <button type="button" id="solAuto" class="sol-btn sol-btn-accent" hidden>Auto Complete</button>
+              <button type="button" id="solNew" class="sol-btn">New Game</button>
+            </div>
+          </div>
+          <div class="sol-stats">
+            <span>Score<b id="solScore">0</b></span>
+            <span>Moves<b id="solMoves">0</b></span>
+            <span>Time<b id="solTime">0:00</b></span>
+            <span>Best (time / moves)<b id="solBest">-</b></span>
+          </div>
+          <div class="sol-stage">
+            <div class="sol-board" id="solBoard" aria-label="Solitaire board"></div>
+            <div class="sol-win" id="solWin" hidden>
+              <h2>You won</h2>
+              <p id="solWinStats"></p>
+              <p class="rec" id="solWinRec"></p>
+              <button type="button" class="sol-btn" id="solWinNew">New Game</button>
+            </div>
+          </div>
+          <div class="mt-4 text-sm text-gray-600 dark:text-gray-400">
+            <p class="mb-2"><strong>Controls:</strong></p>
+            <ul class="list-disc list-inside space-y-1">
+              <li>Drag a card to move it, or tap a card once to send it to the first place it can go.</li>
+              <li>Tap the pile at the top left to draw. When it runs out, tap it again to turn the waste back over.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- embed-share:start -->
+      <section class="mt-8 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700" id="embed-share">
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Embed Solitaire on your site</h2>
+        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Copy the code below and paste it into the HTML view of your post or page. It works on WordPress, Blogger and most site builders that allow iframes.</p>
+        <textarea id="embed-code" readonly rows="6" class="w-full font-mono text-xs p-3 rounded-lg bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200" onclick="this.select()">&lt;iframe src=&quot;https://toolneat.com/en/embed/solitaire&quot; data-toolneat=&quot;solitaire&quot; width=&quot;100%&quot; height=&quot;700&quot; style=&quot;max-width:800px;border:0;border-radius:12px;display:block&quot; loading=&quot;lazy&quot; title=&quot;Solitaire game&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin-top:6px&quot;&gt;&lt;a href=&quot;https://toolneat.com/en/tools/game/solitaire&quot;&gt;Free online Solitaire&lt;/a&gt; · Toolneat&lt;/p&gt;
+&lt;script&gt;addEventListener(&quot;message&quot;,function(e){var d=e.data;if(e.origin!==&quot;https://toolneat.com&quot;||!d||!d.toolneatEmbed)return;document.querySelectorAll('iframe[data-toolneat=&quot;'+d.toolneatEmbed+'&quot;]').forEach(function(f){if(f.contentWindow===e.source)f.style.height=d.height+&quot;px&quot;})});&lt;/script&gt;</textarea>
+        <button type="button" class="btn btn-primary text-sm mt-3" onclick="(function(b){var t=document.getElementById('embed-code');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(function(){document.execCommand('copy')}).finally(function(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},1500)})})(this)">Copy code</button>
+      </section>
+      <!-- embed-share:end -->
+
+      <!-- Description Section -->
+      <section class="mt-8 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">What Is Solitaire?</h2>
+        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
+          <p>Solitaire is a card game for one player, and this page uses the best-known version, Klondike. You deal 52 cards into seven columns and win by building all four suits on the foundations, from ace up to king. There is no opponent and no time limit, so you can take as long as you need to think.</p>
+
+          <h3 class="text-lg font-semibold mt-6 mb-3">Basic Rules</h3>
+          <ul class="list-disc list-inside space-y-2">
+            <li><strong>Setup:</strong> The columns get 1, 2, up to 7 cards from left to right, and only the top card of each column is face up. The other 24 cards go face down in the stock, the pile at the top left.</li>
+            <li><strong>Tableau (seven columns):</strong> You can place a card on a face-up card if it is the opposite color and one rank lower. A black 6 goes on a red 7.</li>
+            <li><strong>Empty columns:</strong> Only a king, or a run that starts with a king, can go into an empty column.</li>
+            <li><strong>Moving runs:</strong> Face-up cards that are in order can be moved together.</li>
+            <li><strong>Foundations (four slots, top right):</strong> Each suit is built up from ace, 2, 3 and so on to king. When all four suits reach king, you win.</li>
+            <li><strong>Stock and waste:</strong> Tapping the stock turns over one card, or three in Draw 3, onto the waste. Only the top waste card can be played. When the stock is empty, the waste is flipped back into it, and you can do this as many times as you like.</li>
+            <li><strong>Flipping:</strong> When you move the last face-up card off a column, the face-down card under it turns over by itself.</li>
+          </ul>
+
+          <h3 class="text-lg font-semibold mt-6 mb-3">Controls</h3>
+          <ul class="list-disc list-inside space-y-2">
+            <li><strong>Drag and drop:</strong> With a mouse or a finger, drag a card onto a column or a foundation. If the move is not legal, the card returns to where it was.</li>
+            <li><strong>Tap or click:</strong> A tap sends the card to a foundation if it fits there, and otherwise to a column where it can be placed. If there is nowhere to go, the card dims briefly.</li>
+            <li><strong>Undo:</strong> Steps back through your moves and draws, as many as you like, down to the starting deal. Score and move count go back too.</li>
+            <li><strong>Auto Complete:</strong> Once every card in the columns is face up, the button appears and moves the remaining cards to the foundations one after another.</li>
+            <li><strong>Draw mode:</strong> Switching between Draw 1 and Draw 3 starts a new game.</li>
+          </ul>
+
+          <h3 class="text-lg font-semibold mt-6 mb-3">Scoring</h3>
+          <p>The game uses standard scoring. The score never drops below zero, and there is no time bonus. The move counter adds one for each card move and one for each draw from the stock.</p>
+          <ul class="list-disc list-inside space-y-2">
+            <li>Waste to a column: +5</li>
+            <li>Waste or a column to a foundation: +10</li>
+            <li>Turning over a face-down card in a column: +5</li>
+            <li>Moving a card from a foundation back to a column: -15</li>
+            <li>Recycling the waste: -100 in Draw 1, -20 in Draw 3</li>
+          </ul>
+
+          <h3 class="text-lg font-semibold mt-6 mb-3">Saved Records</h3>
+          <p>The time and move count of each win are saved separately for each draw mode, and only the lowest value of each is kept. Records live in this browser's localStorage and are never sent to a server. Clearing your browser data also clears the records.</p>
+        </div>
+      </section>
+
+      <!-- Related Content -->
+      <section class="mt-8 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Tips for Winning Solitaire</h2>
+        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
+          <h3 class="text-lg font-semibold mt-6 mb-3">Open the Columns With the Most Hidden Cards</h3>
+          <p>A column with many face-down cards hides unknown cards, and those are what usually block a game. When you have several possible moves, take cards from the column with the most face-down cards first. Turning over one hidden card is worth more than a move or two that only shuffles visible cards around.</p>
+
+          <h3 class="text-lg font-semibold mt-6 mb-3">Keep Empty Columns Empty for a While</h3>
+          <p>Only kings fit in an empty column, so filling it with the first king you find can leave you stuck. If you have no king to move, leave the space open and make other moves first. Emptying a column is not the goal itself. It is a way to reach the face-down cards underneath.</p>
+
+          <h3 class="text-lg font-semibold mt-6 mb-3">Deciding When to Move a King</h3>
+          <p>Moving a king that already sits at the bottom of its column gains nothing, and the tap move in this game skips it. A king resting on top of other cards is different, because moving it frees what is underneath. If you have one empty column and see two kings, pick the one covering more face-down cards.</p>
+
+          <h3 class="text-lg font-semibold mt-6 mb-3">Do Not Rush the Foundations</h3>
+          <p>Aces and 2s can almost always go up right away. A 5 or higher sent up without thought can strand a card of the opposite color that needed it as a base. Send low cards up, and check whether a high card is still useful in the columns before you move it.</p>
+
+          <h3 class="text-lg font-semibold mt-6 mb-3">Remember the Stock Order</h3>
+          <p>If you note where cards sat during one pass through the stock, you can plan the next pass. Recycling is unlimited but costs points, so try to play every card you can during each pass.</p>
+
+          <h3 class="text-lg font-semibold mt-6 mb-3">Similar Tools</h3>
+          <ul class="list-disc list-inside space-y-2">
+            <li><a href="/en/tools/game/minesweeper" class="text-blue-600 dark:text-blue-400 hover:underline">Minesweeper</a> - A puzzle where number clues show where the mines are</li>
+            <li><a href="/en/tools/game/memory-game" class="text-blue-600 dark:text-blue-400 hover:underline">Memory Game</a> - Flip cards and find matching pairs</li>
+            <li><a href="/en/tools/game/2048" class="text-blue-600 dark:text-blue-400 hover:underline">2048</a> - Merge equal numbers to reach 2048</li>
+          </ul>
+
+          <h3 class="text-lg font-semibold mt-6 mb-3">Frequently Asked Questions</h3>
+          <h3 class="text-base font-semibold mt-4 mb-2">Why is Draw 3 harder to win?</h3>
+          <p>When you turn over three cards at a time, only the top one is playable, and the two under it are reachable only after that card is used. Each time you play one, the groups of three in the rest of the stock shift, so on each pass fewer cards come within reach. In Draw 1 you see every stock card on every pass, but in Draw 3 you do not, and the win rate drops noticeably.</p>
+
+          <h3 class="text-base font-semibold mt-4 mb-2">Can every deal be solved?</h3>
+          <p>No. Cards are shuffled at random, so some deals cannot be won from the start. This game does not filter for solvable deals. If you feel stuck, press New Game and start over.</p>
+
+          <h3 class="text-base font-semibold mt-4 mb-2">Do I still get a record if I use Undo?</h3>
+          <p>Yes. Undo restores your score and move count, but the timer keeps running, and the record stores the time and move count at the moment you win.</p>
+
+          <h3 class="text-base font-semibold mt-4 mb-2">When does the Auto Complete button show up?</h3>
+          <p>It appears when every card in the seven columns is face up. From that point the rest is just moving cards to the foundations, so the game is won either way. Cards still left in the stock and waste are cycled through automatically.</p>
+
+          <h3 class="text-base font-semibold mt-4 mb-2">Cards do not move well on my touch screen.</h3>
+          <p>Press a card and move your finger to start a drag, or lift your finger without moving to trigger the automatic move. A small allowance keeps a slight finger wobble from counting as a drag, so try one longer, steady drag.</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div id="footer">
+<footer class="mt-auto py-10 border-t border-gray-200/60 dark:border-gray-700/60">
+  <div class="container-main">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-500 dark:text-gray-400">
+      <div class="flex flex-col items-center md:items-start gap-1">
+        <p>&copy; 2026 Toolneat. All rights reserved.</p>
+        <a href="mailto:contact@toolneat.com" class="hover:text-gray-900 dark:hover:text-white transition-colors">contact@toolneat.com</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="/en/pages/about" class="nav-link hover:text-gray-900 dark:hover:text-white transition-colors" data-i18n="footer.about">About</a>
+        <a href="/en/pages/contact" class="nav-link hover:text-gray-900 dark:hover:text-white transition-colors" data-i18n="footer.contact">Contact</a>
+        <a href="/en/pages/privacy" class="nav-link hover:text-gray-900 dark:hover:text-white transition-colors" data-i18n="footer.privacy">Privacy</a>
+        <a href="/en/pages/terms" class="nav-link hover:text-gray-900 dark:hover:text-white transition-colors" data-i18n="footer.terms">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</div>
+    
+  
+
+
+
+    
+  
+
+
+
+    
+  
+
+
+
+    
+  
+
+
+
+
+
+
+  <script>
+(function () {
+  'use strict';
+  const T = { winStats: (t, m, s) => 'Time ' + t + ' / ' + m + ' moves / score ' + s, record: 'New best record' };
+
+  // LOGIC-START
+  const SUITS = ['♠', '♥', '♦', '♣'];
+  const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+  const suitOf = id => (id / 13) | 0;
+  const rankOf = id => (id % 13) + 1;
+  const isRed = id => { const s = suitOf(id); return s === 1 || s === 2; };
+
+  function newState(draw, deck) {
+    const st = { draw: draw, stock: [], waste: [], found: [[], [], [], []], tab: [[], [], [], [], [], [], []], up: new Array(52).fill(false), score: 0, moves: 0 };
+    let k = 0;
+    for (let c = 0; c < 7; c++) {
+      for (let i = 0; i <= c; i++) {
+        const id = deck[k++];
+        st.tab[c].push(id);
+        st.up[id] = (i === c);
+      }
+    }
+    while (k < 52) st.stock.push(deck[k++]);
+    return st;
+  }
+
+  function cloneState(st) {
+    return {
+      draw: st.draw, stock: st.stock.slice(), waste: st.waste.slice(),
+      found: st.found.map(a => a.slice()), tab: st.tab.map(a => a.slice()),
+      up: st.up.slice(), score: st.score, moves: st.moves
+    };
+  }
+
+  // src: {t:'waste'} | {t:'found', s} | {t:'tab', c, i}
+  function getRun(st, src) {
+    if (src.t === 'waste') return st.waste.length ? [st.waste[st.waste.length - 1]] : [];
+    if (src.t === 'found') { const f = st.found[src.s]; return f.length ? [f[f.length - 1]] : []; }
+    const p = st.tab[src.c];
+    if (src.i < 0 || src.i >= p.length) return [];
+    const run = p.slice(src.i);
+    for (let j = 0; j < run.length; j++) {
+      if (!st.up[run[j]]) return [];
+      if (j > 0 && !(rankOf(run[j - 1]) === rankOf(run[j]) + 1 && isRed(run[j - 1]) !== isRed(run[j]))) return [];
+    }
+    return run;
+  }
+
+  // dst: {t:'found'} | {t:'tab', c}
+  function canDrop(st, run, dst) {
+    if (!run.length) return false;
+    const first = run[0];
+    if (dst.t === 'found') return run.length === 1 && st.found[suitOf(first)].length === rankOf(first) - 1;
+    const p = st.tab[dst.c];
+    if (!p.length) return rankOf(first) === 13;
+    const top = p[p.length - 1];
+    return st.up[top] && rankOf(top) === rankOf(first) + 1 && isRed(top) !== isRed(first);
+  }
+
+  function applyMove(st, src, dst) {
+    if (src.t === 'tab' && dst.t === 'tab' && src.c === dst.c) return false;
+    const run = getRun(st, src);
+    if (!canDrop(st, run, dst)) return false;
+    if (src.t === 'waste') st.waste.pop();
+    else if (src.t === 'found') st.found[src.s].pop();
+    else st.tab[src.c].length = src.i;
+    if (dst.t === 'found') st.found[suitOf(run[0])].push(run[0]);
+    else for (let j = 0; j < run.length; j++) st.tab[dst.c].push(run[j]);
+    let pts = 0;
+    if (dst.t === 'found') { if (src.t !== 'found') pts += 10; }
+    else if (src.t === 'waste') pts += 5;
+    else if (src.t === 'found') pts -= 15;
+    if (src.t === 'tab') {
+      const p = st.tab[src.c];
+      if (p.length && !st.up[p[p.length - 1]]) { st.up[p[p.length - 1]] = true; pts += 5; }
+    }
+    st.score = Math.max(0, st.score + pts);
+    st.moves++;
+    return true;
+  }
+
+  function drawStock(st) {
+    if (st.stock.length) {
+      const n = Math.min(st.draw, st.stock.length);
+      for (let i = 0; i < n; i++) { const id = st.stock.pop(); st.up[id] = true; st.waste.push(id); }
+      st.moves++;
+      return 'draw';
+    }
+    if (st.waste.length) {
+      while (st.waste.length) { const id = st.waste.pop(); st.up[id] = false; st.stock.push(id); }
+      st.score = Math.max(0, st.score - (st.draw === 1 ? 100 : 20));
+      st.moves++;
+      return 'recycle';
+    }
+    return null;
+  }
+
+  function autoTarget(st, src) {
+    const run = getRun(st, src);
+    if (!run.length) return null;
+    if (src.t !== 'found') {
+      const f = { t: 'found' };
+      if (canDrop(st, run, f)) return f;
+    }
+    let emptyCol = -1;
+    for (let c = 0; c < 7; c++) {
+      if (src.t === 'tab' && src.c === c) continue;
+      const d = { t: 'tab', c: c };
+      if (!canDrop(st, run, d)) continue;
+      if (st.tab[c].length) return d;
+      if (emptyCol < 0) emptyCol = c;
+    }
+    if (emptyCol >= 0 && !(src.t === 'tab' && src.i === 0)) return { t: 'tab', c: emptyCol };
+    return null;
+  }
+
+  function isWon(st) { return st.found.every(f => f.length === 13); }
+
+  function canAutoComplete(st) {
+    if (isWon(st)) return false;
+    for (let c = 0; c < 7; c++) for (let j = 0; j < st.tab[c].length; j++) if (!st.up[st.tab[c][j]]) return false;
+    return true;
+  }
+
+  function autoStep(st) {
+    if (st.waste.length) {
+      const w = { t: 'waste' };
+      if (applyMove(st, w, { t: 'found' })) return 'move';
+    }
+    for (let c = 0; c < 7; c++) {
+      const p = st.tab[c];
+      if (!p.length) continue;
+      if (applyMove(st, { t: 'tab', c: c, i: p.length - 1 }, { t: 'found' })) return 'move';
+    }
+    // nothing playable on top: take a playable card straight out of the stock or waste
+    const piles = [st.waste, st.stock];
+    for (let p = 0; p < 2; p++) {
+      const pile = piles[p];
+      for (let i = pile.length - 1; i >= 0; i--) {
+        const id = pile[i];
+        if (st.found[suitOf(id)].length === rankOf(id) - 1) {
+          pile.splice(i, 1);
+          st.up[id] = true;
+          st.found[suitOf(id)].push(id);
+          st.score += 10;
+          st.moves++;
+          return 'move';
+        }
+      }
+    }
+    return null;
+  }
+
+  function shuffledDeck(rnd) {
+    const d = [];
+    for (let i = 0; i < 52; i++) d.push(i);
+    for (let i = 51; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1));
+      const t = d[i]; d[i] = d[j]; d[j] = t;
+    }
+    return d;
+  }
+  // LOGIC-END
+
+  const $ = id => document.getElementById(id);
+  const boardEl = $('solBoard');
+  const winEl = $('solWin');
+  const scoreEl = $('solScore'), movesEl = $('solMoves'), timeEl = $('solTime'), bestEl = $('solBest');
+  const undoBtn = $('solUndo'), autoBtn = $('solAuto'), newBtn = $('solNew');
+  const modeBtns = { 1: $('solMode1'), 3: $('solMode3') };
+
+  let st = null, undo = [];
+  let running = false, won = false, busy = false;
+  let elapsed = 0, startedAt = 0, timerId = null, autoId = null, winTimer = null;
+  let draw = 1;
+  try { if (localStorage.getItem('toolneat-solitaire-draw') === '3') draw = 3; } catch (e) {}
+
+  // metrics
+  let W = 0, cw = 0, ch = 0, gap = 0, dOff = 0, uOff = 0, fan = 0, tabY = 0, x0 = 0;
+  const colX = i => x0 + i * (cw + gap);
+
+  // slots (under the cards)
+  function makeSlot(cls, text) {
+    const d = document.createElement('div');
+    d.className = 'sol-slot ' + cls;
+    if (text) d.textContent = text;
+    boardEl.appendChild(d);
+    return d;
+  }
+  const stockSlot = makeSlot('sol-stock', '↻');
+  const wasteSlot = makeSlot('sol-wslot', '');
+  const foundSlots = [0, 1, 2, 3].map(s => makeSlot('sol-fslot' + (s === 1 || s === 2 ? ' red' : ''), SUITS[s]));
+  const tabSlots = [0, 1, 2, 3, 4, 5, 6].map(() => makeSlot('sol-tslot', 'K'));
+
+  const cardEls = [];
+  for (let id = 0; id < 52; id++) {
+    const el = document.createElement('div');
+    el.className = 'sol-card' + (isRed(id) ? ' red' : '');
+    el.dataset.id = id;
+    el.innerHTML = '<span class="cf-tl">' + RANKS[rankOf(id) - 1] + SUITS[suitOf(id)] + '</span><span class="cf-c">' + SUITS[suitOf(id)] + '</span>';
+    boardEl.appendChild(el);
+    cardEls.push(el);
+  }
+
+  function place(el, x, y) { el.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }
+
+  function layout() {
+    const w = boardEl.clientWidth;
+    if (!w || !st) return;
+    W = w;
+    gap = Math.max(3, Math.round(W * 0.014));
+    cw = Math.floor((W - 6 * gap) / 7);
+    ch = Math.round(cw * 1.4);
+    dOff = Math.round(cw * 0.2);
+    uOff = Math.round(cw * 0.4);
+    fan = Math.round(cw * 0.22);
+    tabY = ch + Math.round(cw * 0.3);
+    x0 = Math.floor((W - (7 * cw + 6 * gap)) / 2);
+    boardEl.style.setProperty('--cw', cw + 'px');
+    boardEl.style.setProperty('--ch', ch + 'px');
+    place(stockSlot, colX(0), 0);
+    place(wasteSlot, colX(1), 0);
+    for (let s = 0; s < 4; s++) place(foundSlots[s], colX(3 + s), 0);
+    for (let c = 0; c < 7; c++) place(tabSlots[c], colX(c), tabY);
+    render();
+  }
+
+  function computePositions() {
+    const P = new Array(52);
+    let maxH = 0;
+    st.stock.forEach((id, i) => { P[id] = { x: colX(0), y: 0, z: i + 1, inert: true }; });
+    const n = st.waste.length;
+    const k = st.draw === 3 ? Math.min(3, n) : Math.min(1, n);
+    st.waste.forEach((id, i) => {
+      const vis = i - (n - k);
+      P[id] = { x: colX(1) + (vis > 0 ? vis * fan : 0), y: 0, z: i + 1, inert: false };
+    });
+    for (let s = 0; s < 4; s++) st.found[s].forEach((id, i) => { P[id] = { x: colX(3 + s), y: 0, z: i + 1, inert: false }; });
+    for (let c = 0; c < 7; c++) {
+      let y = tabY;
+      st.tab[c].forEach((id, i) => {
+        P[id] = { x: colX(c), y: y, z: i + 1, inert: false };
+        y += st.up[id] ? uOff : dOff;
+      });
+      const h = st.tab[c].length ? (y - (st.up[st.tab[c][st.tab[c].length - 1]] ? uOff : dOff) + ch - tabY) : ch;
+      if (h > maxH) maxH = h;
+    }
+    P.maxH = maxH;
+    return P;
+  }
+
+  function render(collapse) {
+    if (!st || !cw) return;
+    const P = computePositions();
+    for (let id = 0; id < 52; id++) {
+      const el = cardEls[id];
+      const p = collapse ? { x: colX(0), y: 0, z: 1, inert: true } : P[id];
+      place(el, p.x, p.y);
+      el.style.zIndex = p.z;
+      el.classList.toggle('up', st.up[id]);
+      el.classList.toggle('inert', !!p.inert);
+      el.classList.remove('drag');
+    }
+    stockSlot.classList.toggle('empty', st.stock.length === 0);
+    for (let c = 0; c < 7; c++) tabSlots[c].classList.toggle('show', st.tab[c].length === 0);
+    boardEl.style.height = (tabY + Math.max(P.maxH, Math.round(ch * 2.6)) + Math.round(ch * 0.3)) + 'px';
+  }
+
+  // UI
+  function fmt(s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function curElapsed() { return running ? elapsed + (Date.now() - startedAt) / 1000 : elapsed; }
+  function startTimer() {
+    if (running || won) return;
+    running = true; startedAt = Date.now();
+    timerId = setInterval(updTime, 500);
+  }
+  function stopTimer() {
+    if (running) { elapsed += (Date.now() - startedAt) / 1000; running = false; }
+    clearInterval(timerId); timerId = null;
+  }
+  function updTime() { timeEl.textContent = fmt(curElapsed()); }
+
+  function loadBest() {
+    try {
+      const b = JSON.parse(localStorage.getItem('toolneat-solitaire-best-' + draw));
+      if (b && typeof b.t === 'number' && typeof b.m === 'number') return b;
+    } catch (e) {}
+    return null;
+  }
+  function updBest() {
+    const b = loadBest();
+    bestEl.textContent = b ? fmt(b.t) + ' / ' + b.m : '-';
+  }
+
+  function updateUI() {
+    scoreEl.textContent = st.score;
+    movesEl.textContent = st.moves;
+    updTime();
+    undoBtn.disabled = busy || won || undo.length === 0;
+    autoBtn.hidden = !(canAutoComplete(st) && !won && !busy);
+    modeBtns[1].classList.toggle('active', draw === 1);
+    modeBtns[3].classList.toggle('active', draw === 3);
+    modeBtns[1].setAttribute('aria-pressed', draw === 1);
+    modeBtns[3].setAttribute('aria-pressed', draw === 3);
+  }
+
+  function afterAction() {
+    startTimer();
+    render();
+    updateUI();
+    if (isWon(st)) finishWin();
+  }
+
+  function finishWin() {
+    won = true; busy = false;
+    clearInterval(autoId); autoId = null;
+    stopTimer();
+    const t = Math.round(elapsed);
+    const prev = loadBest();
+    const bestT = prev ? Math.min(prev.t, t) : t;
+    const bestM = prev ? Math.min(prev.m, st.moves) : st.moves;
+    const rec = !prev || t < prev.t || st.moves < prev.m;
+    try { localStorage.setItem('toolneat-solitaire-best-' + draw, JSON.stringify({ t: bestT, m: bestM })); } catch (e) {}
+    $('solWinStats').textContent = T.winStats(fmt(t), st.moves, st.score);
+    $('solWinRec').textContent = rec ? T.record : '';
+    updBest();
+    updateUI();
+    clearTimeout(winTimer);
+    winTimer = setTimeout(() => { winEl.hidden = false; }, 450);
+  }
+
+  function newGame() {
+    clearInterval(autoId); autoId = null; busy = false;
+    clearTimeout(winTimer);
+    stopTimer();
+    elapsed = 0; won = false; undo = [];
+    winEl.hidden = true;
+    st = newState(draw, shuffledDeck(Math.random));
+    updBest();
+    boardEl.classList.add('notrans');
+    layout();
+    render(true);
+    void boardEl.offsetWidth;
+    boardEl.classList.remove('notrans');
+    requestAnimationFrame(() => { render(); });
+    updateUI();
+  }
+
+  function perform(src, dst) {
+    const prev = cloneState(st);
+    if (!applyMove(st, src, dst)) return false;
+    undo.push(prev);
+    afterAction();
+    return true;
+  }
+
+  function doDraw() {
+    if (busy || won) return;
+    const prev = cloneState(st);
+    if (drawStock(st)) { undo.push(prev); afterAction(); }
+  }
+
+  function doUndo() {
+    if (busy || won || !undo.length) return;
+    st = undo.pop();
+    render();
+    updateUI();
+  }
+
+  function startAuto() {
+    if (busy || won || !canAutoComplete(st)) return;
+    busy = true;
+    undo.push(cloneState(st));
+    startTimer();
+    updateUI();
+    autoId = setInterval(() => {
+      const r = autoStep(st);
+      render();
+      if (isWon(st)) { finishWin(); return; }
+      if (!r) { clearInterval(autoId); autoId = null; busy = false; }
+      updateUI();
+    }, 90);
+  }
+
+  function setMode(d) {
+    if (d === draw) return;
+    draw = d;
+    try { localStorage.setItem('toolneat-solitaire-draw', String(d)); } catch (e) {}
+    newGame();
+  }
+
+  // input
+  function findSrc(id) {
+    const w = st.waste;
+    if (w.length && w[w.length - 1] === id) return { t: 'waste' };
+    for (let s = 0; s < 4; s++) { const f = st.found[s]; if (f.length && f[f.length - 1] === id) return { t: 'found', s: s }; }
+    for (let c = 0; c < 7; c++) { const i = st.tab[c].indexOf(id); if (i >= 0) return { t: 'tab', c: c, i: i }; }
+    return null;
+  }
+
+  let drag = null;
+
+  function nope(run) {
+    run.forEach(id => {
+      const el = cardEls[id];
+      el.classList.remove('nope'); void el.offsetWidth; el.classList.add('nope');
+      setTimeout(() => el.classList.remove('nope'), 320);
+    });
+  }
+
+  boardEl.addEventListener('pointerdown', e => {
+    if (busy || won || !st) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (e.target.closest('.sol-stock')) { e.preventDefault(); doDraw(); return; }
+    const el = e.target.closest('.sol-card');
+    if (!el || drag) return;
+    const id = +el.dataset.id;
+    if (!st.up[id]) return;
+    const src = findSrc(id);
+    if (!src) return;
+    const run = getRun(st, src);
+    if (!run.length || run[0] !== id) return;
+    const P = computePositions();
+    drag = { src: src, run: run, sx: e.clientX, sy: e.clientY, moved: false, pid: e.pointerId, base: run.map(r => P[r]) };
+    try { boardEl.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  });
+
+  boardEl.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.pid) return;
+    const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+    if (!drag.moved) {
+      if (Math.hypot(dx, dy) < 6) return;
+      drag.moved = true;
+      drag.run.forEach((id, k) => { cardEls[id].classList.add('drag'); cardEls[id].style.zIndex = 1000 + k; });
+    }
+    drag.run.forEach((id, k) => place(cardEls[id], drag.base[k].x + dx, drag.base[k].y + dy));
+  });
+
+  function endDrag(e, cancel) {
+    if (!drag || e.pointerId !== drag.pid) return;
+    const d = drag; drag = null;
+    try { boardEl.releasePointerCapture(e.pointerId); } catch (err) {}
+    if (cancel) { render(); return; }
+    if (!d.moved) {
+      const dst = autoTarget(st, d.src);
+      if (dst && perform(d.src, dst)) return;
+      nope(d.run);
+      return;
+    }
+    const dx = e.clientX - d.sx, dy = e.clientY - d.sy;
+    const cx = d.base[0].x + dx + cw / 2, cy = d.base[0].y + dy + ch / 2;
+    let col = Math.floor((cx - x0 + gap / 2) / (cw + gap));
+    col = Math.max(0, Math.min(6, col));
+    let dst;
+    if (cy < tabY - gap && col >= 3) dst = { t: 'found' };
+    else if (cy < tabY - gap) dst = null;
+    else dst = { t: 'tab', c: col };
+    if (dst && perform(d.src, dst)) return;
+    render();
+  }
+  boardEl.addEventListener('pointerup', e => endDrag(e, false));
+  boardEl.addEventListener('pointercancel', e => endDrag(e, true));
+  boardEl.addEventListener('contextmenu', e => e.preventDefault());
+
+  undoBtn.addEventListener('click', doUndo);
+  autoBtn.addEventListener('click', startAuto);
+  newBtn.addEventListener('click', newGame);
+  $('solWinNew').addEventListener('click', newGame);
+  modeBtns[1].addEventListener('click', () => setMode(1));
+  modeBtns[3].addEventListener('click', () => setMode(3));
+
+  let lastW = 0;
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => { if (boardEl.clientWidth !== lastW) { lastW = boardEl.clientWidth; layout(); } }).observe(boardEl);
+  } else {
+    window.addEventListener('resize', layout);
+  }
+
+  newGame();
+})();
+  </script>
+
+  <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
+
+
+</body></html>

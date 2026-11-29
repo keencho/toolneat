@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>스도쿠 - Toolneat</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://toolneat.com/tools/game/sudoku">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/assets/css/style.css?v=7d5728a4">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XFC6R4YHXS"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XFC6R4YHXS',{page_path:'/embed/sudoku',page_referrer:document.referrer});</script>
+  <style>
+    .game-container {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      --sd-bg: #ffffff;
+      --sd-line: #cbd5e1;
+      --sd-strong: #334155;
+      --sd-given: #0f172a;
+      --sd-user: #2563eb;
+      --sd-peer: #eff3fa;
+      --sd-sel: #bfdbfe;
+      --sd-same: #dbeafe;
+      --sd-err: #dc2626;
+      --sd-errbg: #fee2e2;
+      --sd-note: #64748b;
+      --sd-btn: #e2e8f0;
+      --sd-btn-hover: #cbd5e1;
+      --sd-btn-text: #1e293b;
+      --sd-muted: #64748b;
+    }
+    .dark .game-container {
+      --sd-bg: #1e293b;
+      --sd-line: #475569;
+      --sd-strong: #cbd5e1;
+      --sd-given: #f1f5f9;
+      --sd-user: #60a5fa;
+      --sd-peer: #273449;
+      --sd-sel: #1e4f8f;
+      --sd-same: #2c4a73;
+      --sd-err: #f87171;
+      --sd-errbg: #4c1d1d;
+      --sd-note: #94a3b8;
+      --sd-btn: #475569;
+      --sd-btn-hover: #64748b;
+      --sd-btn-text: #e5e7eb;
+      --sd-muted: #94a3b8;
+    }
+    .sd-wrap { max-width: 500px; margin: 0 auto; }
+    .sd-diff { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .sd-diff button, .sd-tool, .sd-ov-btn {
+      border: none;
+      border-radius: 6px;
+      background: var(--sd-btn);
+      color: var(--sd-btn-text);
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.15s;
+    }
+    .sd-diff button { padding: 6px 14px; }
+    .sd-diff button:hover, .sd-tool:hover:not(:disabled), .sd-ov-btn:hover { background: var(--sd-btn-hover); }
+    .sd-diff button.active, .sd-tool.on { background: #3b82f6; color: #fff; }
+    .sd-diff .sd-newbtn { margin-left: auto; }
+    .sd-info {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: var(--sd-muted);
+    }
+    .sd-info b { color: var(--sd-btn-text); font-variant-numeric: tabular-nums; }
+    .sd-msg { min-height: 18px; font-size: 13px; color: var(--sd-muted); margin-bottom: 4px; }
+    .sd-boardwrap { position: relative; }
+    .sd-board {
+      container-type: inline-size;
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      grid-template-rows: repeat(9, 1fr);
+      width: 100%;
+      aspect-ratio: 1;
+      background: var(--sd-bg);
+      border: 2px solid var(--sd-strong);
+      box-sizing: border-box;
+    }
+    .sd-cell {
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      border-right: 1px solid var(--sd-line);
+      border-bottom: 1px solid var(--sd-line);
+      font-size: 20px;
+      font-size: 5.6cqw;
+      line-height: 1;
+      cursor: pointer;
+      background: var(--sd-bg);
+      color: var(--sd-given);
+    }
+    .sd-cell:nth-child(9n) { border-right: none; }
+    .sd-cell:nth-child(n+73) { border-bottom: none; }
+    .sd-cell.br { border-right: 2px solid var(--sd-strong); }
+    .sd-cell.bb { border-bottom: 2px solid var(--sd-strong); }
+    .sd-cell.peer { background: var(--sd-peer); }
+    .sd-cell.same { background: var(--sd-same); }
+    .sd-cell.sel { background: var(--sd-sel); }
+    .sd-cell.fx { font-weight: 700; }
+    .sd-cell.us { color: var(--sd-user); }
+    .sd-cell.err { color: var(--sd-err); background: var(--sd-errbg); }
+    .sd-cell.nt {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      font-size: 2.7cqw;
+      color: var(--sd-note);
+    }
+    .sd-cell.nt i {
+      font-style: normal;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sd-cell.nt i.h { color: var(--sd-user); font-weight: 700; }
+    .sd-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.82);
+      z-index: 5;
+    }
+    .sd-overlay[hidden] { display: none; }
+    .sd-ov-box { text-align: center; color: #fff; padding: 16px; }
+    .sd-ov-title { font-size: 30px; font-weight: 700; margin-bottom: 6px; }
+    .sd-ov-time { font-size: 38px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .sd-ov-sub, .sd-ov-best { font-size: 14px; margin-top: 6px; color: #cbd5e1; }
+    .sd-ov-btn { margin-top: 16px; padding: 10px 22px; background: #3b82f6; color: #fff; font-size: 15px; }
+    .sd-ov-btn:hover { background: #2563eb; }
+    .sd-tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .sd-tool { padding: 10px 4px; }
+    .sd-tool:disabled { opacity: 0.45; cursor: default; }
+    .sd-pad { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; margin-top: 10px; }
+    .sd-num {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 58px;
+      padding: 0;
+      border: none;
+      border-radius: 8px;
+      background: var(--sd-btn);
+      color: var(--sd-btn-text);
+      cursor: pointer;
+    }
+    .sd-num b { font-size: 24px; line-height: 1.1; }
+    .sd-num small { font-size: 11px; line-height: 1; height: 11px; color: var(--sd-muted); }
+    .sd-num:hover:not(:disabled) { background: var(--sd-btn-hover); }
+    .sd-num:disabled { opacity: 0.35; cursor: default; }
+    @media (max-width: 400px) {
+      .sd-diff button { padding: 6px 10px; font-size: 13px; }
+      .sd-num { height: 54px; }
+      .sd-num b { font-size: 21px; }
+      .sd-tool { font-size: 13px; }
+    }
+  </style>
+  <style>
+    html, body { margin: 0; background: transparent; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .embed-wrap .card { margin: 0; box-shadow: none; }
+    /* 조작법 설명은 원본 페이지에서 보게 하고, 위젯은 게임만 */
+    .embed-wrap .game-container > .mt-6.text-sm { display: none; }
+    .embed-bar { display: flex; justify-content: flex-end; padding: 6px 4px 0; font-size: 12px; }
+    .embed-bar a { color: #2563eb; text-decoration: none; }
+    .embed-bar a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="embed-wrap">
+<div class="card game-container">
+        <div class="sd-wrap">
+          <div class="sd-diff">
+            <button type="button" id="sd-d-easy" class="active">쉬움</button>
+            <button type="button" id="sd-d-medium">보통</button>
+            <button type="button" id="sd-d-hard">어려움</button>
+            <button type="button" id="sd-new" class="sd-newbtn">새 게임</button>
+          </div>
+          <div class="sd-info">
+            <span>시간 <b id="sd-time">00:00</b></span>
+            <span>실수 <b id="sd-mist">0</b></span>
+            <span>힌트 <b id="sd-hints">0</b></span>
+            <span>최고 <b id="sd-best">-</b></span>
+          </div>
+          <div class="sd-msg" id="sd-msg" aria-live="polite"></div>
+          <div class="sd-boardwrap">
+            <div class="sd-board" id="sd-board" role="grid"></div>
+            <div class="sd-overlay" id="sd-overlay" hidden>
+              <div class="sd-ov-box">
+                <div class="sd-ov-title">완성</div>
+                <div class="sd-ov-time" id="sd-ov-time">00:00</div>
+                <div class="sd-ov-sub" id="sd-ov-sub"></div>
+                <div class="sd-ov-best" id="sd-ov-best"></div>
+                <button type="button" class="sd-ov-btn" id="sd-ov-new">새 게임</button>
+              </div>
+            </div>
+          </div>
+          <div class="sd-tools">
+            <button type="button" class="sd-tool" id="sd-undo">되돌리기</button>
+            <button type="button" class="sd-tool" id="sd-erase">지우기</button>
+            <button type="button" class="sd-tool" id="sd-notes" aria-pressed="false">메모</button>
+            <button type="button" class="sd-tool" id="sd-hint">힌트</button>
+          </div>
+          <div class="sd-pad" id="sd-pad"></div>
+
+          <div class="mt-6 text-sm text-gray-600 dark:text-gray-400">
+            <p class="mb-2"><strong>조작법:</strong></p>
+            <ul class="list-disc list-inside space-y-1">
+            <li>칸을 누른 뒤 숫자 버튼 또는 키보드 1~9 로 입력합니다. 같은 숫자를 다시 누르면 지워집니다.</li>
+            <li>Backspace, Delete 또는 지우기 버튼으로 선택한 칸을 비웁니다. 방향키로 선택 칸을 옮깁니다.</li>
+            <li>메모 버튼 또는 N 키를 누르면 후보 숫자를 작게 적는 모드가 됩니다.</li>
+            <li>되돌리기는 Ctrl+Z 로도 할 수 있습니다.</li>
+            <li>파란 숫자는 직접 입력한 것, 빨간 숫자는 같은 행, 열, 박스에 같은 숫자가 있다는 뜻입니다.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+  </div>
+  <div class="embed-bar"><a href="https://toolneat.com/tools/game/sudoku?utm_source=embed&amp;utm_medium=widget" target="_blank" rel="noopener">Toolneat에서 크게 하기 ↗</a></div>
+  <script>
+    (function () {
+        'use strict';
+        var T = {"generating":"퍼즐을 만드는 중입니다...","again":"진행 중인 판이 사라집니다. 한 번 더 누르면 새 게임을 시작합니다.","mistakes":"실수","hints":"힌트","best":"최고 기록","newBest":"최고 기록을 세웠습니다","diffName":{"easy":"쉬움","medium":"보통","hard":"어려움"}};
+    
+        /* logic:start */
+        var ROW = [], COL = [], BOX = [], PEERS = [];
+        var POP = new Uint8Array(512);
+        var i0, j0;
+        for (i0 = 1; i0 < 512; i0++) POP[i0] = POP[i0 >> 1] + (i0 & 1);
+        for (i0 = 0; i0 < 81; i0++) {
+          ROW[i0] = Math.floor(i0 / 9);
+          COL[i0] = i0 % 9;
+          BOX[i0] = Math.floor(ROW[i0] / 3) * 3 + Math.floor(COL[i0] / 3);
+        }
+        for (i0 = 0; i0 < 81; i0++) {
+          PEERS[i0] = [];
+          for (j0 = 0; j0 < 81; j0++) {
+            if (j0 !== i0 && (ROW[j0] === ROW[i0] || COL[j0] === COL[i0] || BOX[j0] === BOX[i0])) PEERS[i0].push(j0);
+          }
+        }
+    
+        function shuffle(a) {
+          for (var i = a.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var t = a[i]; a[i] = a[j]; a[j] = t;
+          }
+          return a;
+        }
+    
+        // 해 개수를 limit 개까지 센다. randomize 가 true 면 무작위 순서로 하나를 찾아 grid 로 돌려준다.
+        function solve(grid, limit, randomize) {
+          var g = Int8Array.from(grid);
+          var rows = new Int16Array(9), cols = new Int16Array(9), boxes = new Int16Array(9);
+          var i;
+          for (i = 0; i < 81; i++) {
+            if (g[i]) {
+              var b = 1 << (g[i] - 1);
+              rows[ROW[i]] |= b; cols[COL[i]] |= b; boxes[BOX[i]] |= b;
+            }
+          }
+          var count = 0;
+          function rec() {
+            var best = -1, bm = 0, bn = 10, k;
+            for (k = 0; k < 81; k++) {
+              if (g[k]) continue;
+              var m = ~(rows[ROW[k]] | cols[COL[k]] | boxes[BOX[k]]) & 511;
+              var n = POP[m];
+              if (n < bn) { bn = n; best = k; bm = m; if (n < 2) break; }
+            }
+            if (best < 0) { count++; return count >= limit; }
+            if (bn === 0) return false;
+            var digs = [], d;
+            for (d = 0; d < 9; d++) if (bm & (1 << d)) digs.push(d);
+            if (randomize) shuffle(digs);
+            for (var x = 0; x < digs.length; x++) {
+              d = digs[x];
+              var bit = 1 << d;
+              g[best] = d + 1;
+              rows[ROW[best]] |= bit; cols[COL[best]] |= bit; boxes[BOX[best]] |= bit;
+              if (rec()) return true;
+              rows[ROW[best]] &= ~bit; cols[COL[best]] &= ~bit; boxes[BOX[best]] &= ~bit;
+              g[best] = 0;
+            }
+            return false;
+          }
+          rec();
+          return { count: count, grid: g };
+        }
+    
+        function generate(removeTarget) {
+          var t0 = Date.now(), best = null, order = [], k;
+          for (k = 0; k < 81; k++) order.push(k);
+          for (var attempt = 0; attempt < 20; attempt++) {
+            var sol = solve(new Int8Array(81), 1, true).grid;
+            var puz = Int8Array.from(sol);
+            shuffle(order);
+            var removed = 0;
+            for (k = 0; k < 81 && removed < removeTarget; k++) {
+              var idx = order[k], v = puz[idx];
+              puz[idx] = 0;
+              if (solve(puz, 2, false).count === 1) removed++; else puz[idx] = v;
+            }
+            if (!best || removed > best.removed) best = { puzzle: puz, solution: sol, removed: removed };
+            if (removed >= removeTarget || Date.now() - t0 > 900) break;
+          }
+          return best;
+        }
+        /* logic:end */
+    
+        var REMOVE = { easy: 36, medium: 46, hard: 54 };
+        var SAVE_KEY = 'toolneat-sudoku-save';
+        var BEST_KEY = 'toolneat-sudoku-best';
+    
+        var root = document.querySelector('.card.game-container');
+        if (!root) return;
+        function $(sel) { return root.querySelector(sel); }
+        var boardEl = $('#sd-board'), overlayEl = $('#sd-overlay');
+        var timeEl = $('#sd-time'), mistEl = $('#sd-mist'), hintEl = $('#sd-hints'), bestEl = $('#sd-best');
+        var msgEl = $('#sd-msg'), padEl = $('#sd-pad');
+        var btnUndo = $('#sd-undo'), btnErase = $('#sd-erase'), btnNotes = $('#sd-notes'), btnHint = $('#sd-hint');
+        var cells = [], padBtns = [];
+    
+        var S = null;            // 현재 판 상태
+        var sel = -1;
+        var notesMode = false;
+        var pendingNew = null, pendingTimer = null, busy = false, tickCount = 0;
+    
+        function readBest() {
+          try { var b = JSON.parse(localStorage.getItem(BEST_KEY)); return (b && typeof b === 'object') ? b : {}; } catch (e) { return {}; }
+        }
+        function writeBest(b) { try { localStorage.setItem(BEST_KEY, JSON.stringify(b)); } catch (e) {} }
+    
+        function fmt(sec) {
+          var m = Math.floor(sec / 60), s = sec % 60;
+          return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+        }
+    
+        function save() {
+          if (!S || S.done) return;
+          try {
+            localStorage.setItem(SAVE_KEY, JSON.stringify({
+              diff: S.diff, solution: Array.from(S.solution), grid: Array.from(S.grid), fixed: Array.from(S.fixed),
+              notes: Array.from(S.notes), time: S.time, mistakes: S.mistakes, hints: S.hints, moves: S.moves
+            }));
+          } catch (e) {}
+        }
+        function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+    
+        function validArr(a, max) {
+          if (!Array.isArray(a) || a.length !== 81) return false;
+          for (var i = 0; i < 81; i++) if (typeof a[i] !== 'number' || a[i] < 0 || a[i] > max) return false;
+          return true;
+        }
+        function tryLoad() {
+          try {
+            var d = JSON.parse(localStorage.getItem(SAVE_KEY));
+            if (!d || !REMOVE[d.diff]) return false;
+            if (!validArr(d.solution, 9) || !validArr(d.grid, 9) || !validArr(d.fixed, 1) || !validArr(d.notes, 511)) return false;
+            for (var i = 0; i < 81; i++) if (d.fixed[i] && d.grid[i] !== d.solution[i]) return false;
+            S = {
+              diff: d.diff, solution: Int8Array.from(d.solution), grid: Int8Array.from(d.grid), fixed: Int8Array.from(d.fixed),
+              notes: Int16Array.from(d.notes), time: Math.max(0, d.time | 0), mistakes: Math.max(0, d.mistakes | 0),
+              hints: Math.max(0, d.hints | 0), moves: Math.max(0, d.moves | 0), undo: [], done: false
+            };
+            return true;
+          } catch (e) { return false; }
+        }
+    
+        function setMsg(t) { msgEl.textContent = t || ''; }
+    
+        function startGame(diff) {
+          busy = true;
+          overlayEl.hidden = true;
+          setMsg(T.generating);
+          setTimeout(function () {
+            var p = generate(REMOVE[diff]);
+            S = {
+              diff: diff, solution: p.solution, grid: Int8Array.from(p.puzzle),
+              fixed: Int8Array.from(p.puzzle, function (v) { return v ? 1 : 0; }),
+              notes: new Int16Array(81), time: 0, mistakes: 0, hints: 0, moves: 0, undo: [], done: false
+            };
+            sel = -1;
+            busy = false;
+            setMsg('');
+            save();
+            render();
+          }, 30);
+        }
+    
+        function requestNew(diff) {
+          if (busy) return;
+          var hasProgress = S && !S.done && S.moves > 0;
+          if (hasProgress && pendingNew !== diff) {
+            pendingNew = diff;
+            setMsg(T.again);
+            clearTimeout(pendingTimer);
+            pendingTimer = setTimeout(function () { pendingNew = null; if (!busy) setMsg(''); }, 3500);
+            return;
+          }
+          pendingNew = null;
+          clearTimeout(pendingTimer);
+          startGame(diff);
+        }
+    
+        function render() {
+          if (!S) return;
+          var sv = sel >= 0 ? S.grid[sel] : 0;
+          var counts = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+          var i, j, v;
+          var err = [];
+          for (i = 0; i < 81; i++) {
+            v = S.grid[i];
+            if (v) counts[v]++;
+            err[i] = false;
+            if (v && !S.fixed[i]) {
+              var pe = PEERS[i];
+              for (j = 0; j < pe.length; j++) if (S.grid[pe[j]] === v) { err[i] = true; break; }
+            }
+          }
+          for (i = 0; i < 81; i++) {
+            var el = cells[i];
+            var r = ROW[i], c = COL[i];
+            var cls = 'sd-cell';
+            if (c % 3 === 2 && c < 8) cls += ' br';
+            if (r % 3 === 2 && r < 8) cls += ' bb';
+            v = S.grid[i];
+            if (i === sel) cls += ' sel';
+            else if (sel >= 0 && (ROW[sel] === r || COL[sel] === c || BOX[sel] === BOX[i])) cls += ' peer';
+            if (v) {
+              cls += S.fixed[i] ? ' fx' : ' us';
+              if (sv && v === sv && i !== sel) cls += ' same';
+              if (err[i]) cls += ' err';
+            } else if (S.notes[i]) {
+              cls += ' nt';
+            }
+            el.className = cls;
+            var key;
+            if (v) key = 'v' + v;
+            else if (S.notes[i]) key = 'n' + S.notes[i] + '_' + sv;
+            else key = '';
+            if (el._k !== key) {
+              el._k = key;
+              if (v) el.textContent = v;
+              else if (S.notes[i]) {
+                var h = '';
+                for (var d = 1; d <= 9; d++) {
+                  var on = S.notes[i] & (1 << (d - 1));
+                  h += '<i' + (on && sv === d ? ' class="h"' : '') + '>' + (on ? d : '') + '</i>';
+                }
+                el.innerHTML = h;
+              } else el.textContent = '';
+            }
+          }
+          for (i = 1; i <= 9; i++) {
+            var left = 9 - counts[i];
+            padBtns[i].querySelector('small').textContent = left > 0 ? left : '';
+            padBtns[i].disabled = left <= 0;
+          }
+          timeEl.textContent = fmt(S.time);
+          mistEl.textContent = S.mistakes;
+          hintEl.textContent = S.hints;
+          var best = readBest()[S.diff];
+          bestEl.textContent = best ? fmt(best) : '-';
+          btnUndo.disabled = S.undo.length === 0 || S.done;
+          btnNotes.classList.toggle('on', notesMode);
+          btnNotes.setAttribute('aria-pressed', notesMode ? 'true' : 'false');
+          ['easy', 'medium', 'hard'].forEach(function (k) {
+            var b = $('#sd-d-' + k);
+            b.classList.toggle('active', S.diff === k);
+          });
+        }
+    
+        function snapshot() {
+          S.undo.push({ g: Array.from(S.grid), n: Array.from(S.notes), f: Array.from(S.fixed) });
+          if (S.undo.length > 300) S.undo.shift();
+        }
+    
+        function removePeerNotes(i, v) {
+          var bit = ~(1 << (v - 1));
+          var pe = PEERS[i];
+          for (var k = 0; k < pe.length; k++) S.notes[pe[k]] &= bit;
+        }
+    
+        function inputDigit(v) {
+          if (!S || S.done || busy || sel < 0 || S.fixed[sel]) return;
+          if (notesMode) {
+            if (S.grid[sel]) return;
+            snapshot();
+            S.notes[sel] ^= (1 << (v - 1));
+          } else {
+            if (S.grid[sel] === v) { snapshot(); S.grid[sel] = 0; }
+            else {
+              snapshot();
+              S.grid[sel] = v;
+              S.notes[sel] = 0;
+              removePeerNotes(sel, v);
+              if (v !== S.solution[sel]) S.mistakes++;
+            }
+          }
+          S.moves++;
+          afterChange();
+        }
+    
+        function erase() {
+          if (!S || S.done || busy || sel < 0 || S.fixed[sel]) return;
+          if (!S.grid[sel] && !S.notes[sel]) return;
+          snapshot();
+          S.grid[sel] = 0;
+          S.notes[sel] = 0;
+          S.moves++;
+          afterChange();
+        }
+    
+        function undo() {
+          if (!S || S.done || busy || !S.undo.length) return;
+          var u = S.undo.pop();
+          S.grid = Int8Array.from(u.g);
+          S.notes = Int16Array.from(u.n);
+          S.fixed = Int8Array.from(u.f);
+          afterChange();
+        }
+    
+        function hint() {
+          if (!S || S.done || busy) return;
+          var target = -1, i;
+          if (sel >= 0 && !S.fixed[sel] && S.grid[sel] !== S.solution[sel]) target = sel;
+          else {
+            var cand = [];
+            for (i = 0; i < 81; i++) if (S.grid[i] !== S.solution[i]) cand.push(i);
+            if (!cand.length) return;
+            target = cand[Math.floor(Math.random() * cand.length)];
+          }
+          snapshot();
+          S.grid[target] = S.solution[target];
+          S.fixed[target] = 1;
+          S.notes[target] = 0;
+          removePeerNotes(target, S.solution[target]);
+          S.hints++;
+          S.moves++;
+          sel = target;
+          afterChange();
+        }
+    
+        function afterChange() {
+          var i, ok = true;
+          for (i = 0; i < 81; i++) if (S.grid[i] !== S.solution[i]) { ok = false; break; }
+          if (ok) { win(); return; }
+          save();
+          render();
+        }
+    
+        function win() {
+          S.done = true;
+          clearSave();
+          var b = readBest();
+          var newBest = !b[S.diff] || S.time < b[S.diff];
+          if (newBest) { b[S.diff] = S.time; writeBest(b); }
+          render();
+          $('#sd-ov-time').textContent = fmt(S.time);
+          $('#sd-ov-sub').textContent = T.diffName[S.diff] + ' / ' + T.mistakes + ' ' + S.mistakes + ' / ' + T.hints + ' ' + S.hints;
+          $('#sd-ov-best').textContent = newBest ? T.newBest : (T.best + ' ' + fmt(b[S.diff]));
+          overlayEl.hidden = false;
+          var nb = $('#sd-ov-new');
+          if (nb) nb.focus();
+        }
+    
+        function moveSel(dr, dc) {
+          if (sel < 0) { sel = 40; render(); return; }
+          var r = Math.max(0, Math.min(8, ROW[sel] + dr));
+          var c = Math.max(0, Math.min(8, COL[sel] + dc));
+          sel = r * 9 + c;
+          render();
+        }
+    
+        function build() {
+          var i, h = '';
+          for (i = 0; i < 81; i++) h += '<div class="sd-cell" data-i="' + i + '" role="gridcell"></div>';
+          boardEl.innerHTML = h;
+          cells = Array.prototype.slice.call(boardEl.children);
+          h = '';
+          for (i = 1; i <= 9; i++) h += '<button type="button" class="sd-num" data-n="' + i + '"><b>' + i + '</b><small></small></button>';
+          padEl.innerHTML = h;
+          for (i = 1; i <= 9; i++) padBtns[i] = padEl.children[i - 1];
+        }
+    
+        function bind() {
+          boardEl.addEventListener('click', function (e) {
+            var t = e.target.closest('.sd-cell');
+            if (!t || busy) return;
+            sel = parseInt(t.getAttribute('data-i'), 10);
+            render();
+          });
+          padEl.addEventListener('click', function (e) {
+            var t = e.target.closest('.sd-num');
+            if (!t) return;
+            inputDigit(parseInt(t.getAttribute('data-n'), 10));
+          });
+          btnUndo.addEventListener('click', undo);
+          btnErase.addEventListener('click', erase);
+          btnNotes.addEventListener('click', function () { notesMode = !notesMode; render(); });
+          btnHint.addEventListener('click', hint);
+          $('#sd-new').addEventListener('click', function () { requestNew(S ? S.diff : 'easy'); });
+          $('#sd-ov-new').addEventListener('click', function () { startGame(S ? S.diff : 'easy'); });
+          ['easy', 'medium', 'hard'].forEach(function (k) {
+            $('#sd-d-' + k).addEventListener('click', function () { if (S && S.diff === k && S.done) startGame(k); else if (S && S.diff === k && S.moves === 0) return; else requestNew(k); });
+          });
+          document.addEventListener('keydown', function (e) {
+            var tg = e.target;
+            if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA' || tg.tagName === 'SELECT' || tg.isContentEditable)) return;
+            if (e.altKey) return;
+            var k = e.key;
+            if ((e.ctrlKey || e.metaKey) && (k === 'z' || k === 'Z')) { e.preventDefault(); undo(); return; }
+            if (e.ctrlKey || e.metaKey) return;
+            if (k >= '1' && k <= '9') { e.preventDefault(); inputDigit(parseInt(k, 10)); }
+            else if (k === 'Backspace' || k === 'Delete' || k === '0') { e.preventDefault(); erase(); }
+            else if (k === 'n' || k === 'N') { notesMode = !notesMode; render(); }
+            else if (sel < 0 && k.indexOf('Arrow') === 0) { return; }
+            else if (k === 'ArrowUp') { e.preventDefault(); moveSel(-1, 0); }
+            else if (k === 'ArrowDown') { e.preventDefault(); moveSel(1, 0); }
+            else if (k === 'ArrowLeft') { e.preventDefault(); moveSel(0, -1); }
+            else if (k === 'ArrowRight') { e.preventDefault(); moveSel(0, 1); }
+          });
+          setInterval(function () {
+            if (!S || S.done || busy || document.hidden) return;
+            S.time++;
+            timeEl.textContent = fmt(S.time);
+            if (++tickCount % 10 === 0) save();
+          }, 1000);
+          window.addEventListener('pagehide', save);
+          document.addEventListener('visibilitychange', function () { if (document.hidden) save(); });
+        }
+    
+        build();
+        bind();
+        if (tryLoad()) { render(); } else { startGame('easy'); }
+      })();
+  </script>
+  <script>
+    // 붙인 쪽(블로그)에 실제 높이를 알려 iframe 이 잘리거나 남지 않게 한다
+    (function () {
+      if (window.parent === window) return;
+      var bar = document.querySelector('.embed-bar'), last = 0;
+      function send() {
+        var h = Math.ceil(bar.getBoundingClientRect().bottom + window.scrollY) + 4;
+        if (Math.abs(h - last) < 2) return;
+        last = h;
+        window.parent.postMessage({ toolneatEmbed: 'sudoku', height: h }, '*');
+      }
+      if (window.ResizeObserver) new ResizeObserver(send).observe(document.body);
+      window.addEventListener('load', send);
+      window.addEventListener('resize', send);
+      send();
+    })();
+  </script>
+</body>
+</html>

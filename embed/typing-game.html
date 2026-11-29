@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>타자 게임 - Toolneat</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://toolneat.com/tools/game/typing-game">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/assets/css/style.css?v=7d5728a4">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XFC6R4YHXS"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XFC6R4YHXS',{page_path:'/embed/typing-game',page_referrer:document.referrer});</script>
+  <style>
+    .tg-root { --tg-bg: #f5f7fb; --tg-line: #dfe5ee; --tg-word: #ffffff; --tg-ink: #1f2937; --tg-dim: #6b7280; --tg-accent: #2563eb; --tg-hit: #ef4444; --tg-slow: #0891b2; }
+    html.dark .tg-root { --tg-bg: #111827; --tg-line: #273244; --tg-word: #1f2937; --tg-ink: #e5e7eb; --tg-dim: #9ca3af; --tg-accent: #60a5fa; --tg-hit: #f87171; --tg-slow: #22d3ee; }
+    .tg-root { color: var(--tg-ink); }
+
+    .tg-toolbar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 12px; font-size: 14px; }
+    .tg-group { display: inline-flex; align-items: center; gap: 6px; }
+    .tg-group-label { color: var(--tg-dim); font-size: 13px; }
+    .tg-seg { display: inline-flex; border: 1px solid var(--tg-line); border-radius: 8px; overflow: hidden; }
+    .tg-seg button { padding: 5px 10px; background: transparent; color: var(--tg-dim); font-size: 13px; border: 0; cursor: pointer; }
+    .tg-seg button + button { border-left: 1px solid var(--tg-line); }
+    .tg-seg button.active { background: var(--tg-accent); color: #fff; }
+    .tg-seg button:disabled { cursor: default; opacity: .55; }
+    .tg-pause { margin-left: auto; padding: 5px 12px; border: 1px solid var(--tg-line); border-radius: 8px; background: transparent; color: var(--tg-ink); font-size: 13px; cursor: pointer; }
+    .tg-pause:disabled { opacity: .4; cursor: default; }
+
+    .tg-hud { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .tg-hud div { background: var(--tg-bg); border: 1px solid var(--tg-line); border-radius: 8px; padding: 6px 8px; text-align: center; }
+    .tg-hud span { display: block; font-size: 11px; color: var(--tg-dim); }
+    .tg-hud strong { display: block; font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tg-hud [data-tg="lives"] { color: var(--tg-hit); letter-spacing: 1px; font-size: 13px; line-height: 21px; }
+
+    .tg-field { position: relative; height: 420px; background: var(--tg-bg); border: 1px solid var(--tg-line); border-radius: 12px; overflow: hidden; cursor: text; user-select: none; }
+    .tg-field::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--tg-hit); opacity: .55; }
+    .tg-field.tg-slowmo { box-shadow: inset 0 0 0 2px var(--tg-slow); }
+    .tg-field.tg-hit { animation: tg-hit .35s; }
+    @keyframes tg-hit { 0%, 100% { background: var(--tg-bg); } 40% { background: color-mix(in srgb, var(--tg-hit) 18%, var(--tg-bg)); } }
+
+    .tg-word { position: absolute; left: 0; top: 0; padding: 3px 10px; border-radius: 6px; background: var(--tg-word); border: 1px solid var(--tg-line); font-size: 17px; font-weight: 600; white-space: nowrap; will-change: transform; transition: color .1s, border-color .1s; }
+    .tg-word.tg-match { border-color: var(--tg-accent); color: var(--tg-accent); }
+    .tg-word.tg-word-slow { border-color: var(--tg-slow); color: var(--tg-slow); }
+    .tg-word.tg-pop { opacity: 0; transition: opacity .25s, transform .25s; }
+    .tg-word.tg-miss { color: var(--tg-hit); border-color: var(--tg-hit); opacity: 0; transition: opacity .3s .05s; }
+
+    .tg-float { position: absolute; font-weight: 700; font-size: 14px; color: var(--tg-accent); pointer-events: none; animation: tg-float .7s ease-out forwards; }
+    .tg-float-slow { color: var(--tg-slow); }
+    .tg-float-level { font-size: 22px; color: var(--tg-ink); }
+    @keyframes tg-float { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-28px); } }
+
+    .tg-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--tg-bg) 88%, transparent); z-index: 5; }
+    .tg-overlay[hidden] { display: none; }
+    .tg-ov-card { text-align: center; max-width: 320px; padding: 20px; }
+    .tg-ov-title { font-size: 22px; font-weight: 700; margin-bottom: 10px; }
+    .tg-ov-body { font-size: 14px; color: var(--tg-dim); margin-bottom: 16px; line-height: 1.6; }
+    .tg-ov-body p { margin: 0 0 6px; }
+    .tg-start { padding: 9px 22px; border-radius: 8px; border: 0; background: var(--tg-accent); color: #fff; font-weight: 600; font-size: 15px; cursor: pointer; }
+    .tg-newbest { color: var(--tg-accent); font-weight: 700; }
+    .tg-stats { display: grid; grid-template-columns: auto auto; gap: 4px 16px; justify-content: center; margin: 8px 0 0; text-align: left; }
+    .tg-stats dt { color: var(--tg-dim); }
+    .tg-stats dd { margin: 0; font-weight: 700; color: var(--tg-ink); font-variant-numeric: tabular-nums; }
+
+    .tg-input { display: block; width: 100%; margin-top: 10px; padding: 11px 14px; font-size: 18px; border-radius: 10px; border: 2px solid var(--tg-line); background: var(--tg-word); color: var(--tg-ink); outline: none; ime-mode: active; }
+    .tg-input:focus { border-color: var(--tg-accent); }
+    .tg-input.tg-shake { animation: tg-shake .3s; border-color: var(--tg-hit); }
+    @keyframes tg-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+    @media (max-width: 640px) {
+      .tg-field { height: 320px; }
+      .tg-word { font-size: 15px; padding: 2px 8px; }
+      .tg-hud { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .tg-hud .tg-hud-opt { display: none; }
+      .tg-pause { margin-left: 0; }
+    }
+  </style>
+  <style>
+    html, body { margin: 0; background: transparent; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .embed-wrap .card { margin: 0; box-shadow: none; }
+    /* 조작법 설명은 원본 페이지에서 보게 하고, 위젯은 게임만 */
+    .embed-wrap .game-container > .mt-6.text-sm { display: none; }
+    .embed-bar { display: flex; justify-content: flex-end; padding: 6px 4px 0; font-size: 12px; }
+    .embed-bar a { color: #2563eb; text-decoration: none; }
+    .embed-bar a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="embed-wrap">
+<div class="card game-container">
+        <div class="tg-root">
+          <div class="tg-toolbar">
+            <div class="tg-group">
+              <span class="tg-group-label">낱말</span>
+              <div class="tg-seg">
+                <button type="button" data-tg-lang="ko">한글</button>
+                <button type="button" data-tg-lang="en">영어</button>
+              </div>
+            </div>
+            <div class="tg-group">
+              <span class="tg-group-label">시작 레벨</span>
+              <div class="tg-seg">
+                <button type="button" data-tg-start-level="1" class="active">1</button>
+                <button type="button" data-tg-start-level="3">3</button>
+                <button type="button" data-tg-start-level="5">5</button>
+              </div>
+            </div>
+            <button type="button" class="tg-pause" disabled>일시정지</button>
+          </div>
+
+          <div class="tg-hud">
+            <div><span>점수</span><strong data-tg="score">0</strong></div>
+            <div><span>레벨</span><strong data-tg="level">1</strong></div>
+            <div><span>생명</span><strong data-tg="lives">●●●●●</strong></div>
+            <div class="tg-hud-opt"><span>연속</span><strong data-tg="combo">-</strong></div>
+            <div class="tg-hud-opt"><span>최고 점수</span><strong data-tg="best">0</strong></div>
+          </div>
+
+          <div class="tg-field">
+            <div class="tg-overlay">
+              <div class="tg-ov-card">
+                <div class="tg-ov-title">타자 게임</div>
+                <div class="tg-ov-body">
+                  <p>떨어지는 낱말을 치고 Enter 나 스페이스를 누르면 사라집니다.</p>
+                  <p>바닥에 닿으면 생명이 하나 줄고, 다섯 개를 모두 잃으면 끝납니다.</p>
+                </div>
+                <button type="button" class="tg-start">시작하기</button>
+              </div>
+            </div>
+          </div>
+
+          <input type="text" class="tg-input" placeholder="여기에 입력하고 Enter" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="낱말 입력">
+        </div>
+      </div>
+  </div>
+  <div class="embed-bar"><a href="https://toolneat.com/tools/game/typing-game?utm_source=embed&amp;utm_medium=widget" target="_blank" rel="noopener">Toolneat에서 크게 하기 ↗</a></div>
+  <script>
+    (function () {
+      'use strict';
+      var PAGE_LANG = 'ko';
+      var T = {"ui":{"score":"점수","level":"레벨","cleared":"맞힌 낱말","speed":"분당 타수","speedUnit":"타","accuracy":"정확도","comboSuffix":"연속","levelUp":"레벨","pause":"일시정지","resume":"계속하기","paused":"일시정지","pausedHint":"Esc 를 누르거나 계속하기를 누르면 이어서 합니다.","gameOver":"게임 끝","again":"다시 하기","newBest":"최고 점수를 새로 세웠습니다"},"words":{"ko":["하늘","바다","구름","나무","사과","우유","의자","책상","연필","시계","가방","신발","모자","안경","우산","거울","창문","열쇠","지갑","사진","라면","김치","두부","계란","감자","고구마","당근","오이","수박","포도","딸기","귤","배추","마늘","양파","고추","국수","만두","떡볶이","김밥","버스","지하철","택시","기차","비행기","자전거","신호등","횡단보도","정류장","공항","항구","다리","터널","고속도로","주차장","학교","교실","칠판","공책","지우개","운동장","도서관","시험","숙제","방학","졸업","친구","선생님","동아리","급식","회사","회의","출근","퇴근","야근","월급","휴가","메일","보고서","일정","계약","고객","사무실","명함","엘리베이터","컴퓨터","키보드","마우스","모니터","노트북","휴대폰","충전기","이어폰","프린터","인터넷","비밀번호","화면","버튼","파일","폴더","봄","여름","가을","겨울","아침","점심","저녁","새벽","주말","오늘","내일","어제","생일","명절","설날","추석","고양이","강아지","토끼","거북이","호랑이","사자","코끼리","기린","펭귄","다람쥐","참새","비둘기","고래","상어","문어","산책","운동","수영","등산","낚시","요리","청소","빨래","독서","영화","음악","노래","춤","그림","여행","캠핑","병원","약국","은행","우체국","편의점","시장","마트","식당","카페","빵집","꽃집","미용실","세탁소","서점","극장","행복","사랑","희망","용기","감사","웃음","눈물","기억","약속","비밀","질문","대답","이야기","생각","마음","바람","햇살","무지개","번개","소나기","눈사람","단풍","벚꽃","해바라기","민들레","소나무","대나무","조약돌","모래","파도","냉장고","세탁기","청소기","전자레인지","선풍기","에어컨","이불","베개","칫솔","수건","비누","냄비","프라이팬","숟가락","젓가락","축구","야구","농구","배구","탁구","테니스","마라톤","줄넘기","태권도","씨름","서울","부산","대구","인천","광주","대전","울산","제주","강릉","전주","경주","수원","춘천","목포","여수"],"en":["apple","river","cloud","stone","chair","table","pencil","clock","bag","shoe","hat","glasses","window","mirror","key","wallet","photo","bread","milk","egg","rice","soup","noodle","cheese","butter","honey","lemon","orange","grape","melon","peach","cherry","onion","garlic","potato","carrot","bus","train","taxi","plane","bike","bridge","tunnel","road","street","station","airport","harbor","ticket","map","school","class","board","paper","eraser","library","test","homework","friend","teacher","lunch","summer","winter","spring","autumn","office","meeting","email","report","schedule","client","desk","coffee","break","salary","holiday","weekend","morning","evening","computer","keyboard","mouse","monitor","laptop","phone","charger","screen","button","folder","file","password","printer","network","cable","cat","dog","rabbit","turtle","tiger","lion","elephant","giraffe","penguin","squirrel","sparrow","whale","shark","octopus","horse","walk","run","swim","climb","fish","cook","clean","read","write","draw","sing","dance","travel","camp","jump","hospital","bank","post","market","store","cafe","bakery","cinema","garden","park","museum","hotel","kitchen","bedroom","happy","brave","quiet","bright","gentle","simple","honest","lucky","clever","calm","wind","sun","rain","snow","storm","rainbow","thunder","ocean","wave","sand","forest","flower","leaf","grass","mountain","island","valley","desert","pillow","blanket","towel","soap","spoon","fork","knife","plate","cup","bottle","basket","candle","lamp","door","soccer","tennis","golf","hockey","boxing","chess","puzzle","marble","kite","balloon","answer","question","story","memory","promise","secret","music","movie","picture","letter","number","circle","square","planet","rocket"]}};
+
+      var root = document.querySelector('.tg-root');
+      var field = root.querySelector('.tg-field');
+      var input = root.querySelector('.tg-input');
+      var elScore = root.querySelector('[data-tg="score"]');
+      var elLevel = root.querySelector('[data-tg="level"]');
+      var elLives = root.querySelector('[data-tg="lives"]');
+      var elCombo = root.querySelector('[data-tg="combo"]');
+      var elBest = root.querySelector('[data-tg="best"]');
+      var overlay = root.querySelector('.tg-overlay');
+      var ovTitle = root.querySelector('.tg-ov-title');
+      var ovBody = root.querySelector('.tg-ov-body');
+      var startBtn = root.querySelector('.tg-start');
+      var pauseBtn = root.querySelector('.tg-pause');
+      var langBtns = root.querySelectorAll('[data-tg-lang]');
+      var levelBtns = root.querySelectorAll('[data-tg-start-level]');
+
+      var MAX_LIVES = 5;
+      var LEVEL_EVERY = 10;      // 낱말 10개마다 레벨 업
+      var SLOW_MS = 4000;        // 파란 낱말을 치면 4초 동안 느려짐
+      var SLOW_RATE = 0.35;
+
+      var wordLang = PAGE_LANG === 'ko' ? 'ko' : 'en';
+      var startLevel = 1;
+      var s = null;              // 게임 상태
+      var rafId = 0;
+      var pendingSubmit = false;
+
+      function store(key, val) {
+        try {
+          if (val === undefined) return localStorage.getItem(key);
+          localStorage.setItem(key, String(val));
+        } catch (e) { return null; }
+      }
+      function bestKey() { return 'tn-typing-game-best-' + wordLang; }
+      function getBest() { return parseInt(store(bestKey()) || '0', 10) || 0; }
+
+      // 한글 타수: 낱자 하나를 한 타로, 겹모음·겹받침은 두 타로 센다
+      var COMPLEX_JUNG = [9, 10, 11, 14, 15, 16, 19];          // ㅘ ㅙ ㅚ ㅝ ㅞ ㅟ ㅢ
+      var COMPLEX_JONG = [3, 5, 6, 9, 10, 11, 12, 13, 14, 15, 18]; // ㄳ ㄵ ㄶ ㄺ ㄻ ㄼ ㄽ ㄾ ㄿ ㅀ ㅄ
+      function strokes(word) {
+        var n = 0;
+        for (var i = 0; i < word.length; i++) {
+          var c = word.charCodeAt(i) - 0xac00;
+          if (c >= 0 && c < 11172) {
+            var jung = Math.floor((c % 588) / 28), jong = c % 28;
+            n += 1 + (COMPLEX_JUNG.indexOf(jung) >= 0 ? 2 : 1);
+            if (jong) n += COMPLEX_JONG.indexOf(jong) >= 0 ? 2 : 1;
+          } else {
+            n += 1;
+          }
+        }
+        return n;
+      }
+
+      function spawnInterval(level) { return Math.max(650, 2300 - (level - 1) * 160); }
+      function fallSpeed(level) {
+        // 판 높이 420px 기준 초당 픽셀. 판이 작으면 같이 줄인다
+        var base = 26 + (level - 1) * 5.5;
+        return base * (field.clientHeight / 420);
+      }
+
+      function setText(el, v) { if (el) el.textContent = v; }
+      function hud() {
+        setText(elScore, s ? s.score.toLocaleString() : '0');
+        setText(elLevel, s ? s.level : startLevel);
+        setText(elLives, s ? '●'.repeat(s.lives) + '○'.repeat(MAX_LIVES - s.lives) : '●●●●●');
+        setText(elCombo, s && s.combo > 1 ? s.combo + T.ui.comboSuffix : '-');
+        setText(elBest, getBest().toLocaleString());
+      }
+
+      function pickWord() {
+        var list = T.words[wordLang];
+        var onScreen = {};
+        s.words.forEach(function (w) { onScreen[w.text] = 1; });
+        for (var tries = 0; tries < 20; tries++) {
+          var w = list[Math.floor(Math.random() * list.length)];
+          // 레벨이 낮을 때는 짧은 낱말 위주
+          var maxLen = wordLang === 'ko' ? 2 + Math.floor(s.level / 2) : 4 + s.level;
+          if (onScreen[w]) continue;
+          if (w.length > maxLen && tries < 15) continue;
+          return w;
+        }
+        return list[Math.floor(Math.random() * list.length)];
+      }
+
+      function spawn() {
+        var text = pickWord();
+        var el = document.createElement('div');
+        var special = s.level >= 2 && Math.random() < 0.08;
+        el.className = 'tg-word' + (special ? ' tg-word-slow' : '');
+        el.textContent = text;
+        field.appendChild(el);
+        var maxX = Math.max(8, field.clientWidth - el.offsetWidth - 8);
+        var x = 8 + Math.random() * (maxX - 8);
+        el.style.transform = 'translate(' + x + 'px,-40px)';
+        s.words.push({ text: text, el: el, x: x, y: -34, special: special, speed: 0.85 + Math.random() * 0.3 });
+        markMatches();
+      }
+
+      function removeWord(w, cls) {
+        var i = s.words.indexOf(w);
+        if (i >= 0) s.words.splice(i, 1);
+        w.el.classList.add(cls);
+        setTimeout(function () { if (w.el.parentNode) w.el.parentNode.removeChild(w.el); }, 260);
+      }
+
+      function markMatches() {
+        if (!s) return;
+        var v = input.value.trim();
+        s.words.forEach(function (w) {
+          w.el.classList.toggle('tg-match', !!v && w.text.indexOf(v) === 0);
+        });
+      }
+
+      function floatText(x, y, text, cls) {
+        var el = document.createElement('div');
+        el.className = 'tg-float ' + (cls || '');
+        el.textContent = text;
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        field.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 700);
+      }
+
+      function submit() {
+        pendingSubmit = false;
+        if (!s || !s.running || s.paused) { input.value = ''; return; }
+        var v = input.value.trim();
+        input.value = '';
+        markMatches();
+        if (!v) return;
+        // 같은 낱말이 여럿이면 바닥에 가장 가까운 것부터
+        var target = null;
+        s.words.forEach(function (w) { if (w.text === v && (!target || w.y > target.y)) target = w; });
+        if (!target) {
+          s.misses++;
+          s.combo = 0;
+          input.classList.remove('tg-shake');
+          void input.offsetWidth;
+          input.classList.add('tg-shake');
+          hud();
+          return;
+        }
+        s.combo++;
+        s.cleared++;
+        s.strokes += strokes(v);
+        var gain = Math.round(v.length * 10 * s.level * (1 + Math.min(s.combo - 1, 10) * 0.1));
+        s.score += gain;
+        floatText(target.x + 10, Math.max(0, target.y), '+' + gain, target.special ? 'tg-float-slow' : '');
+        if (target.special) {
+          s.slowUntil = performance.now() + SLOW_MS;
+          field.classList.add('tg-slowmo');
+        }
+        removeWord(target, 'tg-pop');
+        if (s.cleared % LEVEL_EVERY === 0) {
+          s.level++;
+          floatText(field.clientWidth / 2 - 40, field.clientHeight / 2 - 20, T.ui.levelUp + ' ' + s.level, 'tg-float-level');
+        }
+        hud();
+      }
+
+      function loseLife(w) {
+        removeWord(w, 'tg-miss');
+        s.lives--;
+        s.combo = 0;
+        field.classList.remove('tg-hit');
+        void field.offsetWidth;
+        field.classList.add('tg-hit');
+        hud();
+        if (s.lives <= 0) gameOver();
+      }
+
+      function tick(now) {
+        if (!s || !s.running) return;
+        rafId = requestAnimationFrame(tick);
+        if (s.paused) { s.last = now; return; }
+        var dt = Math.min(0.05, (now - s.last) / 1000);
+        s.last = now;
+        s.playMs += dt * 1000;
+
+        var slow = now < s.slowUntil;
+        if (!slow) field.classList.remove('tg-slowmo');
+        var rate = slow ? SLOW_RATE : 1;
+
+        s.spawnAcc += dt * 1000 * rate;
+        if (s.spawnAcc >= spawnInterval(s.level) || s.words.length === 0) {
+          s.spawnAcc = 0;
+          spawn();
+        }
+        var speed = fallSpeed(s.level) * rate;
+        var floor = field.clientHeight - 30;
+        s.words.slice().forEach(function (w) {
+          w.y += speed * w.speed * dt;
+          w.el.style.transform = 'translate(' + w.x + 'px,' + w.y + 'px)';
+          if (w.y >= floor) loseLife(w);
+        });
+      }
+
+      function lockOptions(lock) {
+        Array.prototype.forEach.call(langBtns, function (b) { b.disabled = lock; });
+        Array.prototype.forEach.call(levelBtns, function (b) { b.disabled = lock; });
+      }
+
+      function clearField() {
+        Array.prototype.slice.call(field.querySelectorAll('.tg-word,.tg-float')).forEach(function (el) { el.parentNode.removeChild(el); });
+      }
+
+      function start() {
+        cancelAnimationFrame(rafId);
+        clearField();
+        s = {
+          running: true, paused: false, score: 0, level: startLevel, cleared: 0, lives: MAX_LIVES,
+          combo: 0, misses: 0, strokes: 0, words: [], spawnAcc: 99999, last: performance.now(),
+          playMs: 0, slowUntil: 0
+        };
+        overlay.hidden = true;
+        lockOptions(true);
+        pauseBtn.disabled = false;
+        pauseBtn.textContent = T.ui.pause;
+        field.classList.remove('tg-slowmo', 'tg-hit');
+        input.value = '';
+        input.disabled = false;
+        input.focus();
+        hud();
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function setPaused(p) {
+        if (!s || !s.running) return;
+        s.paused = p;
+        pauseBtn.textContent = p ? T.ui.resume : T.ui.pause;
+        if (p) {
+          showOverlay(T.ui.paused, '<p>' + T.ui.pausedHint + '</p>', T.ui.resume);
+        } else {
+          overlay.hidden = true;
+          input.focus();
+        }
+      }
+
+      function showOverlay(title, body, btnText) {
+        ovTitle.textContent = title;
+        ovBody.innerHTML = body;
+        startBtn.textContent = btnText;
+        overlay.hidden = false;
+      }
+
+      function gameOver() {
+        s.running = false;
+        s.endedAt = performance.now();
+        cancelAnimationFrame(rafId);
+        pauseBtn.disabled = true;
+        input.disabled = true;
+        lockOptions(false);
+        var mins = Math.max(s.playMs / 60000, 1 / 60);
+        var spm = Math.round(s.strokes / mins);
+        var tries = s.cleared + s.misses;
+        var acc = tries ? Math.round((s.cleared / tries) * 100) : 0;
+        var best = getBest();
+        var isBest = s.score > best;
+        if (isBest) store(bestKey(), s.score);
+        hud();
+        var rows = [
+          [T.ui.score, s.score.toLocaleString()],
+          [T.ui.level, s.level],
+          [T.ui.cleared, s.cleared],
+          [T.ui.speed, spm + ' ' + T.ui.speedUnit],
+          [T.ui.accuracy, acc + '%']
+        ];
+        var body = (isBest ? '<p class="tg-newbest">' + T.ui.newBest + '</p>' : '') +
+          '<dl class="tg-stats">' + rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl>';
+        showOverlay(T.ui.gameOver, body, T.ui.again);
+        setTimeout(function () { input.disabled = false; }, 0);
+      }
+
+      // 입력: Enter 또는 스페이스로 제출. 한글 조합 중이면 조합이 끝난 뒤 판정한다
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { e.preventDefault(); if (s && s.running) setPaused(!s.paused); return; }
+        if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space') {
+          e.preventDefault();
+          if (e.isComposing || e.keyCode === 229) { pendingSubmit = true; return; }
+          // 게임이 끝난 직후 치던 Enter 로 바로 다시 시작되지 않게 잠깐 막는다
+          if (!s || !s.running) { if (!s || performance.now() - (s.endedAt || 0) > 900) start(); return; }
+          submit();
+        }
+      });
+      input.addEventListener('compositionend', function () {
+        if (pendingSubmit) setTimeout(submit, 0);
+      });
+      input.addEventListener('input', function () {
+        // 일부 모바일 키보드는 keydown 없이 공백을 넣는다
+        if (/\s$/.test(input.value) && s && s.running) { submit(); return; }
+        markMatches();
+      });
+
+      field.addEventListener('pointerdown', function () { setTimeout(function () { input.focus(); }, 0); });
+      pauseBtn.addEventListener('click', function () { if (s && s.running) setPaused(!s.paused); });
+      startBtn.addEventListener('click', function () {
+        if (s && s.running && s.paused) setPaused(false); else start();
+      });
+      Array.prototype.forEach.call(langBtns, function (b) {
+        b.addEventListener('click', function () {
+          wordLang = b.getAttribute('data-tg-lang');
+          Array.prototype.forEach.call(langBtns, function (x) { x.classList.toggle('active', x === b); });
+          hud();
+        });
+        b.classList.toggle('active', b.getAttribute('data-tg-lang') === wordLang);
+      });
+      Array.prototype.forEach.call(levelBtns, function (b) {
+        b.addEventListener('click', function () {
+          startLevel = parseInt(b.getAttribute('data-tg-start-level'), 10);
+          Array.prototype.forEach.call(levelBtns, function (x) { x.classList.toggle('active', x === b); });
+          hud();
+        });
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden && s && s.running && !s.paused) setPaused(true);
+      });
+
+      hud();
+    })();
+  </script>
+  <script>
+    // 붙인 쪽(블로그)에 실제 높이를 알려 iframe 이 잘리거나 남지 않게 한다
+    (function () {
+      if (window.parent === window) return;
+      var bar = document.querySelector('.embed-bar'), last = 0;
+      function send() {
+        var h = Math.ceil(bar.getBoundingClientRect().bottom + window.scrollY) + 4;
+        if (Math.abs(h - last) < 2) return;
+        last = h;
+        window.parent.postMessage({ toolneatEmbed: 'typing-game', height: h }, '*');
+      }
+      if (window.ResizeObserver) new ResizeObserver(send).observe(document.body);
+      window.addEventListener('load', send);
+      window.addEventListener('resize', send);
+      send();
+    })();
+  </script>
+</body>
+</html>
