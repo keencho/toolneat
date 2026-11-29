@@ -29,12 +29,12 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
 
-  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
+  <link rel="stylesheet" href="/assets/css/style.css?v=18f164ce">
 
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
-  <script src="/assets/js/tools-data.js?v=709bd272"></script>
+  <script src="/assets/js/tools-data.js?v=fa7cade3"></script>
   <script src="/assets/js/components.js?v=0d3e6437"></script>
   <script src="/assets/js/search.js?v=0eb82b2e" defer></script>
   <script src="/assets/js/tn.js?v=eb222d14" defer></script>
@@ -107,33 +107,29 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="위치"><a href="/">홈</a><span aria-hidden="true">/</span><a href="/blog">블로그</a></nav>
         <h1>파비콘 제작 가이드: 브라우저 탭에서 눈에 띄는 법</h1>
-        <p class="tn-lede">2026년 4월 7일 · 6분 읽기</p>
+        <p class="tn-lede">2026년 4월 7일, 3분 읽기</p>
       </div>
     </div>
     <div class="container-main">
-      <nav class="tn-tocline" aria-label="이 글의 순서"><span>이 글의 순서</span><a href="#파비콘에-필요한-파일-목록">파비콘에 필요한 파일 목록</a><a href="#ico-vs-png-vs-svg-뭘-써야-하나">ICO vs PNG vs SVG — 뭘 써야 하나</a><a href="#svg-파비콘으로-다크모드-대응하기">SVG 파비콘으로 다크모드 대응하기</a><a href="#제작-시-주의사항">제작 시 주의사항</a><a href="#html에-파비콘-넣는-코드">HTML에 파비콘 넣는 코드</a><a href="#파비콘이-안-바뀔-때">파비콘이 안 바뀔 때</a></nav>
+      <nav class="tn-tocline" aria-label="이 글의 순서"><span>이 글의 순서</span><a href="#파비콘에-필요한-파일-목록">파비콘에 필요한 파일과 형식</a><a href="#svg-파비콘으로-다크모드-대응하기">SVG 파비콘으로 다크모드 대응하기</a><a href="#제작-시-주의사항">제작 시 주의사항</a><a href="#html에-파비콘-넣는-코드">HTML에 파비콘 넣는 코드</a><a href="#파비콘이-안-바뀔-때">파비콘이 안 바뀔 때</a></nav>
       <div class="tn-body">
         <article class="tn-doc tn-article">
         <div class="prose dark:prose-invert max-w-none">
-        <p>브라우저 탭을 20개 열어놓고 작업하다 보면, 결국 파비콘만 보고 탭을 찾게 됩니다. 그만큼 파비콘은 작지만 중요한 존재예요. 근데 막상 만들려고 하면 크기가 몇이어야 하는지, ICO를 써야 하는지 PNG를 써야 하는지 헷갈리기 시작합니다.</p>
+        <p>브라우저 탭을 20개 열어 놓고 작업하다 보면 결국 파비콘만 보고 탭을 찾게 돼요. 파비콘은 작지만 쓸모가 커요. 그런데 막상 만들려면 크기를 몇으로 해야 하는지, ICO와 PNG 중 뭘 써야 하는지 헷갈려요.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="파비콘에-필요한-파일-목록">파비콘에 필요한 파일 목록</h2>
-        <p>2026년 기준으로 모든 브라우저와 기기를 커버하려면 이 정도가 필요합니다:</p>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="파비콘에-필요한-파일-목록">파비콘에 필요한 파일과 형식</h2>
+        <p>2026년 기준으로 모든 브라우저와 기기를 커버하려면 아래 파일이 필요해요.</p>
         <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
-          <li><strong>favicon.ico</strong> — 16x16, 32x32 멀티사이즈. 레거시 브라우저용인데, 아직 필요합니다.</li>
-          <li><strong>favicon.svg</strong> — 벡터라서 어떤 크기에서도 선명. 다크모드 대응도 가능.</li>
-          <li><strong>apple-touch-icon.png</strong> — 180x180. 아이폰 홈 화면 추가 시 사용.</li>
-          <li><strong>favicon-32x32.png, favicon-16x16.png</strong> — PNG 기반 브라우저용.</li>
+          <li>favicon.ico는 16x16, 32x32 멀티사이즈예요. 레거시 브라우저용인데 아직 필요해요.</li>
+          <li>favicon.svg는 벡터라서 어떤 크기에서도 선명하고 다크모드 대응도 가능해요.</li>
+          <li>apple-touch-icon.png는 180x180이고 아이폰 홈 화면에 추가할 때 써요.</li>
+          <li>favicon-32x32.png, favicon-16x16.png는 PNG 기반 브라우저용이에요.</li>
         </ul>
-        <p class="mt-3">이 중에서 하나만 골라야 한다면? <strong>SVG</strong>입니다. 하나의 파일로 모든 해상도에 대응하고, CSS 미디어 쿼리로 다크모드까지 처리할 수 있거든요.</p>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="ico-vs-png-vs-svg-뭘-써야-하나">ICO vs PNG vs SVG — 뭘 써야 하나</h2>
-        <p><strong>ICO</strong>는 여러 크기를 하나의 파일에 담을 수 있어서 편리하지만, 2026년에 ICO만 쓰는 건 좀 구식이에요. 다만 오래된 브라우저 호환성 때문에 <code>favicon.ico</code>는 루트에 하나 두는 게 안전합니다.</p>
-        <p class="mt-2"><strong>PNG</strong>는 투명 배경을 지원하고 대부분의 상황에서 잘 동작합니다. 32x32와 16x16 두 가지면 충분해요.</p>
-        <p class="mt-2"><strong>SVG</strong>가 가장 현대적인 선택입니다. 크기에 무관하게 선명하고, 파일 크기도 보통 1KB 미만이에요. 단, Internet Explorer에서는 안 됩니다(IE는 이미 은퇴했지만).</p>
+        <p class="mt-2">ICO는 여러 크기를 한 파일에 담을 수 있어서 편하지만, 2026년에 ICO만 쓰는 건 구식이에요. 오래된 브라우저 호환성 때문에 <code>favicon.ico</code>는 루트에 하나 두는 게 안전해요. PNG는 투명 배경을 지원하고 대부분의 상황에서 잘 동작해요. 32x32와 16x16 두 가지면 충분해요.</p>
+        <p>하나만 골라야 한다면 SVG예요. 하나의 파일로 모든 해상도에 대응하고, 파일 크기도 보통 1KB 미만이에요. CSS 미디어 쿼리로 다크모드까지 처리할 수 있어요. 다만 Internet Explorer에서는 안 돼요(IE는 이미 은퇴했지만요).</p>
 
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="svg-파비콘으로-다크모드-대응하기">SVG 파비콘으로 다크모드 대응하기</h2>
-        <p>SVG의 진짜 장점은 CSS를 내장할 수 있다는 겁니다. 이걸로 다크모드에서 파비콘 색상을 바꿀 수 있어요.</p>
+        <p>SVG는 CSS를 내장할 수 있어서 다크모드에서 파비콘 색상을 바꿀 수 있어요.</p>
         <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
 <pre>&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"&gt;
   &lt;style&gt;
@@ -145,12 +141,11 @@
   &lt;circle cx="16" cy="16" r="14"/&gt;
 &lt;/svg&gt;</pre>
         </div>
-        <p>라이트모드에서는 진한 파란색, 다크모드에서는 밝은 파란색으로 자동 전환됩니다. 별도 JavaScript 없이 CSS만으로 동작하는 게 깔끔해요.</p>
+        <p>라이트모드에서는 진한 파란색, 다크모드에서는 밝은 파란색으로 자동 전환돼요. JavaScript 없이 CSS만으로 동작해요.</p>
 
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="제작-시-주의사항">제작 시 주의사항</h2>
-        <p><strong>단순하게 만드세요.</strong> 파비콘은 16x16 픽셀에서도 알아볼 수 있어야 합니다. 로고를 그대로 축소하면 대부분 뭉개져요. 로고의 핵심 도형이나 이니셜 한 글자만 따는 게 훨씬 나아요.</p>
-        <p class="mt-2"><strong>투명 배경을 쓰세요.</strong> 배경색이 들어간 파비콘은 브라우저 테마에 따라 어색하게 보일 수 있습니다.</p>
-        <p class="mt-2"><strong>고대비 색상을 쓰세요.</strong> 작은 아이콘이라 명암 대비가 약하면 그냥 점처럼 보입니다.</p>
+        <p>파비콘은 16x16 픽셀에서도 알아볼 수 있어야 해서 단순하게 만들어야 해요. 로고를 그대로 줄이면 대부분 뭉개져요. 로고의 핵심 도형이나 이니셜 한 글자만 따는 게 훨씬 나아요.</p>
+        <p>배경색이 들어간 파비콘은 브라우저 테마에 따라 어색하게 보일 수 있어서 투명 배경이 좋아요. 작은 아이콘은 명암 대비가 약하면 점처럼 보이니 고대비 색상을 쓰세요.</p>
 
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="html에-파비콘-넣는-코드">HTML에 파비콘 넣는 코드</h2>
         <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
@@ -159,11 +154,11 @@
 &lt;link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"&gt;
 &lt;link rel="apple-touch-icon" href="/apple-touch-icon.png"&gt;</pre>
         </div>
-        <p><code>sizes="any"</code>는 ICO 파일이 여러 크기를 포함한다는 걸 브라우저에 알려줍니다. SVG와 ICO를 함께 선언하면 모던 브라우저는 SVG를, 구형 브라우저는 ICO를 선택합니다.</p>
+        <p><code>sizes="any"</code>는 ICO 파일이 여러 크기를 포함한다는 걸 브라우저에 알려 줘요. SVG와 ICO를 함께 선언하면 모던 브라우저는 SVG를, 구형 브라우저는 ICO를 골라요.</p>
 
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="파비콘이-안-바뀔-때">파비콘이 안 바뀔 때</h2>
-        <p>파비콘을 교체했는데 브라우저에서 안 바뀌는 경우가 정말 많습니다. 브라우저가 파비콘을 강하게 캐싱하기 때문이에요.</p>
-        <p class="mt-2">해결 방법: 파비콘 URL에 쿼리 파라미터를 붙여보세요. <code>href="/favicon.svg?v=2"</code> 이런 식으로요. 또는 시크릿 모드에서 확인하면 캐시 영향 없이 새 파비콘을 볼 수 있습니다.</p>
+        <p>파비콘을 교체했는데 브라우저에서 안 바뀌는 경우가 많아요. 브라우저가 파비콘을 강하게 캐싱하기 때문이에요.</p>
+        <p>파비콘 URL에 쿼리 파라미터를 붙여 보세요. <code>href="/favicon.svg?v=2"</code> 같은 식이에요. 시크릿 모드에서 확인하면 캐시 영향 없이 새 파비콘을 볼 수 있어요.</p>
       </div>
 
       <!-- 관련 도구 -->

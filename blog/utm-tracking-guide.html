@@ -29,12 +29,12 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
 
-  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
+  <link rel="stylesheet" href="/assets/css/style.css?v=18f164ce">
 
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
-  <script src="/assets/js/tools-data.js?v=709bd272"></script>
+  <script src="/assets/js/tools-data.js?v=fa7cade3"></script>
   <script src="/assets/js/components.js?v=0d3e6437"></script>
   <script src="/assets/js/search.js?v=0eb82b2e" defer></script>
   <script src="/assets/js/tn.js?v=eb222d14" defer></script>
@@ -108,63 +108,48 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="위치"><a href="/">홈</a><span aria-hidden="true">/</span><a href="/blog">블로그</a></nav>
         <h1>UTM 파라미터로 마케팅 성과 추적하기</h1>
-        <p class="tn-lede">2026년 4월 3일 · 7분 읽기</p>
+        <p class="tn-lede">2026년 4월 3일, 4분 읽기</p>
       </div>
     </div>
     <div class="container-main">
-      <nav class="tn-tocline" aria-label="이 글의 순서"><span>이 글의 순서</span><a href="#utm이-뭔가요">UTM이 뭔가요?</a><a href="#5가지-utm-파라미터-파헤치기">5가지 UTM 파라미터 파헤치기</a><a href="#실전에서-겪은-네이밍-실수들">실전에서 겪은 네이밍 실수들</a><a href="#ga에서-utm-데이터-확인하는-법">GA에서 UTM 데이터 확인하는 법</a><a href="#자주-하는-실수와-주의사항">자주 하는 실수와 주의사항</a><a href="#utm-생성-도구로-편하게">UTM 생성, 도구로 편하게</a></nav>
+      <nav class="tn-tocline" aria-label="이 글의 순서"><span>이 글의 순서</span><a href="#utm이-뭔가요">UTM이 뭔가요</a><a href="#utm-파라미터-5개">UTM 파라미터 5개</a><a href="#네이밍-규칙">네이밍 규칙</a><a href="#ga에서-확인하기">GA에서 확인하기</a><a href="#자주-하는-실수">자주 하는 실수</a><a href="#생성-도구">생성 도구</a></nav>
       <div class="tn-body">
         <article class="tn-doc tn-article">
         <div class="prose dark:prose-invert max-w-none">
-        <p>마케팅 캠페인을 진행하면서 가장 답답한 순간이 있습니다. 분명 여러 채널에 광고를 돌렸는데, Google Analytics에 들어가 보면 유입 경로가 죄다 "direct"나 "referral"로 묶여 있는 거예요. 어떤 채널에서 얼마나 들어왔는지 구분이 안 되면, 다음 달 예산을 어디에 집중해야 할지 감으로 결정할 수밖에 없습니다.</p>
+        <p>마케팅 캠페인을 하면서 가장 답답한 순간이 있어요. 여러 채널에 광고를 돌렸는데 Google Analytics에 들어가 보면 유입 경로가 죄다 "direct"나 "referral"로 묶여 있는 거예요. 어떤 채널에서 얼마나 들어왔는지 모르면 다음 달 예산을 감으로 정할 수밖에 없어요.</p>
+        <p>이 문제를 풀어 주는 게 UTM 파라미터예요. 직접 마케팅을 맡으면서 UTM 없이 보낸 첫 한 달이 얼마나 비효율적이었는지를 바탕으로 핵심만 정리했어요.</p>
 
-        <p>이 문제를 해결해 주는 게 바로 UTM 파라미터입니다. 직접 마케팅을 맡으면서 UTM 없이 보낸 첫 한 달이 얼마나 비효율적이었는지, 그 경험을 바탕으로 UTM의 핵심만 정리해 봤습니다.</p>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-10 mb-4" id="utm이-뭔가요">UTM이 뭔가요</h2>
+        <p>UTM은 Urchin Tracking Module의 약자예요. Google이 Urchin이라는 웹 분석 회사를 인수하면서 만든 추적 체계로, URL 뒤에 특정 파라미터를 붙여 유입 경로를 구분해요. 기술적으로 복잡한 건 없고 URL에 ?utm_source=...&amp;utm_medium=... 형태로 꼬리표를 다는 거예요.</p>
+        <p>같은 페이지 URL이라도 인스타그램 광고에서 온 사용자와 뉴스레터에서 온 사용자를 구분할 수 있어요. GA가 이 정보를 자동으로 분류해서 별도 개발 없이 채널별 성과를 추적할 수 있어요.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="utm이-뭔가요">UTM이 뭔가요?</h2>
-        <p>UTM은 Urchin Tracking Module의 약자입니다. Google이 Urchin이라는 웹 분석 회사를 인수하면서 만든 추적 체계인데, URL 뒤에 특정 파라미터를 붙여서 유입 경로를 구분하는 방식이에요. 기술적으로 복잡한 건 전혀 없고, 단순히 URL에 ?utm_source=...&amp;utm_medium=... 형태로 꼬리표를 다는 겁니다.</p>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-10 mb-4" id="utm-파라미터-5개">UTM 파라미터 5개</h2>
+        <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
+          <li>utm_source는 트래픽이 어디서 오는지예요. "google", "facebook", "newsletter" 같은 값을 넣어요. 가장 중요해서 이게 없으면 나머지가 의미 없어요.</li>
+          <li>utm_medium은 마케팅 수단이에요. "cpc"(유료 클릭), "email", "social", "banner" 같은 값이에요. source가 "google"이라도 검색 광고인지 디스플레이 광고인지에 따라 medium이 달라져요.</li>
+          <li>utm_campaign은 캠페인 이름이에요. "summer_sale_2025", "blackfriday_event"처럼 붙여요. 같은 채널과 수단이라도 어떤 캠페인인지 구분돼요.</li>
+          <li>utm_term은 주로 유료 검색 광고에서 어떤 키워드로 유입됐는지 추적해요. 필수는 아니지만 검색 광고를 한다면 넣어 두는 게 좋아요.</li>
+          <li>utm_content는 같은 캠페인 안에서 A/B 테스트를 할 때 써요. 배너 디자인이 두 가지라면 "banner_red"와 "banner_blue"로 구분해요.</li>
+        </ul>
 
-        <p>예를 들어 같은 페이지 URL이라도 인스타그램 광고에서 온 사용자와 뉴스레터에서 온 사용자를 구분할 수 있게 됩니다. GA에서 이 정보를 자동으로 분류해 주니까, 별도 개발 없이도 마케팅 성과를 채널별로 추적할 수 있어요.</p>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-10 mb-4" id="네이밍-규칙">네이밍 규칙</h2>
+        <p>처음 UTM을 쓰면 대부분 규칙 없이 그때그때 만들어요. 그러면 3개월 뒤 GA를 열었을 때 "Facebook", "facebook", "fb", "페이스북"이 전부 다른 소스로 잡혀 있고, 데이터를 정리하는 데 시간을 쓰게 돼요.</p>
+        <p>UTM 파라미터는 대소문자를 구분해요. "Facebook"과 "facebook"은 GA에서 다른 소스로 인식되니 처음부터 소문자만 쓰기로 정하세요. 공백은 URL에서 %20으로 바뀌어 보기도 불편하고 오류 원인이 되니, "summer sale" 대신 "summer_sale"이나 "summer-sale"로 쓰세요.</p>
+        <p>팀 안에서는 네이밍 문서를 하나 만드세요. 스프레드시트면 돼요. source 칼럼에 "google", "facebook", "instagram", "newsletter"처럼 허용된 값을 미리 정의해 두면 팀원이 바뀌어도 데이터 일관성이 유지돼요.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="5가지-utm-파라미터-파헤치기">5가지 UTM 파라미터 파헤치기</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-10 mb-4" id="ga에서-확인하기">GA에서 확인하기</h2>
+        <p>GA4 기준이에요. 보고서 메뉴의 "트래픽 획득"에 "세션 소스/매체" 항목이 있어요. 여기서 utm_source와 utm_medium 조합별 유입량, 전환율, 이탈률을 한눈에 볼 수 있어요.</p>
+        <p>캠페인별 성과를 보려면 보조 측정기준에 "세션 캠페인"을 추가하세요. 어떤 캠페인이 실제 전환에 기여했는지 알 수 있어요. 실무에서 보고서를 뽑을 때 가장 많이 쓰는 조합이에요.</p>
 
-        <p><strong>utm_source</strong> - 트래픽이 어디서 오는지 알려줍니다. "google", "facebook", "newsletter" 같은 값을 넣어요. 가장 중요한 파라미터이고, 이것 없이는 나머지가 의미 없습니다.</p>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-10 mb-4" id="자주-하는-실수">자주 하는 실수</h2>
+        <p>내부 링크에는 UTM을 달지 마세요. 사이트 내부 이동에 UTM을 붙이면 기존 유입 정보가 덮어씌워져요. 네이버 광고로 들어온 사용자가 사이트 안 배너를 눌렀는데 그 배너에 UTM이 달려 있으면 원래 유입 경로가 사라져요.</p>
+        <p>UTM이 붙은 URL은 길어지니 SNS에 공유할 때는 Bit.ly 같은 단축 URL 서비스를 쓰면 깔끔해요. 단축해도 UTM 추적은 정상적으로 돼요.</p>
+        <p>일부 랜딩 페이지나 리다이렉트 설정은 쿼리 파라미터를 날려 버려요. 새 캠페인을 시작할 때는 직접 URL로 들어가 GA 실시간 보고서에 잡히는지 확인하세요.</p>
 
-        <p><strong>utm_medium</strong> - 어떤 마케팅 수단인지 구분합니다. "cpc"(유료 클릭), "email", "social", "banner" 같은 값이요. source가 "google"이라도 검색 광고인지 디스플레이 광고인지에 따라 medium이 달라집니다.</p>
-
-        <p><strong>utm_campaign</strong> - 구체적인 캠페인 이름입니다. "summer_sale_2025", "blackfriday_event" 같은 식으로 붙여요. 같은 채널, 같은 수단이라도 어떤 캠페인인지 구분할 수 있게 해줍니다.</p>
-
-        <p><strong>utm_term</strong> - 주로 유료 검색 광고에서 어떤 키워드로 유입되었는지 추적합니다. 필수는 아니지만, 검색 광고를 집행한다면 넣어두는 게 좋아요.</p>
-
-        <p><strong>utm_content</strong> - 같은 캠페인 안에서 A/B 테스트를 할 때 씁니다. 예를 들어 배너 광고 디자인이 두 가지라면 "banner_red"와 "banner_blue"로 구분할 수 있어요.</p>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="실전에서-겪은-네이밍-실수들">실전에서 겪은 네이밍 실수들</h2>
-        <p>처음 UTM을 쓰기 시작하면 대부분 네이밍 규칙 없이 그때그때 만듭니다. 저도 그랬어요. 3개월 뒤에 GA를 열어보면 "Facebook", "facebook", "fb", "페이스북"이 전부 다른 소스로 잡혀 있습니다. 데이터 정리하느라 반나절을 날린 적이 한두 번이 아닙니다.</p>
-
-        <p>그래서 반드시 지켜야 할 규칙 몇 가지를 공유합니다.</p>
-
-        <p><strong>전부 소문자로 통일하세요.</strong> UTM 파라미터는 대소문자를 구분합니다. "Facebook"과 "facebook"은 GA에서 다른 소스로 인식돼요. 처음부터 소문자만 쓰기로 정하면 이런 문제가 생기지 않습니다.</p>
-
-        <p><strong>공백 대신 언더스코어나 하이픈을 쓰세요.</strong> "summer sale"이 아니라 "summer_sale" 또는 "summer-sale"로 작성해야 합니다. 공백은 URL에서 %20으로 변환되어 보기도 불편하고 오류 원인이 되기도 해요.</p>
-
-        <p><strong>팀 내 네이밍 문서를 만드세요.</strong> 스프레드시트 하나면 됩니다. source 칼럼에 "google", "facebook", "instagram", "newsletter"처럼 허용된 값을 미리 정의해 놓으면, 팀원이 바뀌어도 데이터 일관성이 유지됩니다.</p>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="ga에서-utm-데이터-확인하는-법">GA에서 UTM 데이터 확인하는 법</h2>
-        <p>GA4 기준으로 설명할게요. 보고서 메뉴에서 "트래픽 획득"으로 들어가면 "세션 소스/매체" 항목이 있습니다. 여기서 utm_source와 utm_medium 조합별 유입량, 전환율, 이탈률을 한눈에 볼 수 있어요.</p>
-
-        <p>캠페인별 성과를 보려면 보조 측정기준에 "세션 캠페인"을 추가하면 됩니다. 이렇게 하면 어떤 캠페인이 실제 전환에 기여했는지 명확하게 파악할 수 있어요. 실무에서 보고서를 뽑을 때 가장 많이 쓰는 조합이니 기억해 두세요.</p>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="자주-하는-실수와-주의사항">자주 하는 실수와 주의사항</h2>
-        <p><strong>내부 링크에 UTM을 달지 마세요.</strong> 사이트 내부 이동에 UTM을 붙이면 기존 유입 정보가 덮어씌워집니다. 네이버 광고로 들어온 사용자가 사이트 내 배너를 클릭했는데, 그 배너에 UTM이 달려 있으면 원래 유입 경로가 사라져요.</p>
-
-        <p><strong>UTM이 붙은 URL을 줄여서 쓰세요.</strong> UTM 파라미터가 붙으면 URL이 한없이 길어집니다. SNS에 공유할 때는 Bit.ly 같은 단축 URL 서비스를 이용하면 깔끔해요. 단축해도 UTM 추적은 정상적으로 됩니다.</p>
-
-        <p><strong>리다이렉트 과정에서 UTM이 누락되는지 확인하세요.</strong> 일부 랜딩 페이지나 리다이렉트 설정에서 쿼리 파라미터를 날려버리는 경우가 있어요. 새 캠페인을 시작할 때 직접 URL을 타고 들어가서 GA 실시간 보고서에 잡히는지 꼭 확인하시기 바랍니다.</p>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="utm-생성-도구로-편하게">UTM 생성, 도구로 편하게</h2>
-        <p>매번 수동으로 URL 뒤에 파라미터를 붙이는 건 비효율적이고 실수하기도 쉽습니다. UTM 생성 도구를 쓰면 source, medium, campaign 값만 입력하면 완성된 URL이 바로 나옵니다. 오타 걱정 없이 빠르게 생성할 수 있어서, 캠페인이 많은 시기에 특히 유용해요.</p>
-
-        <p>또한 URL에 한글이나 특수문자가 포함된 경우, URL 인코딩이 제대로 되어 있는지도 확인해야 합니다. 인코딩이 깨지면 UTM 추적이 안 되는 경우가 종종 있거든요.</p>
-      </div>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-10 mb-4" id="생성-도구">생성 도구</h2>
+        <p>URL 뒤에 파라미터를 매번 손으로 붙이면 비효율적이고 실수하기 쉬워요. UTM 생성 도구는 source, medium, campaign 값만 넣으면 완성된 URL을 바로 만들어 줘요. 캠페인이 많은 시기에 특히 유용해요.</p>
+        <p>URL에 한글이나 특수문자가 들어간 경우 인코딩이 제대로 됐는지도 확인하세요. 인코딩이 깨지면 UTM 추적이 안 되는 경우가 종종 있어요.</p>
+        </div>
 
       <!-- 관련 도구 -->
       <div class="mt-12 p-6 bg-blue-50 dark:bg-blue-900/20 rounded-2xl">

@@ -29,12 +29,12 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
 
-  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
+  <link rel="stylesheet" href="/assets/css/style.css?v=18f164ce">
 
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
-  <script src="/assets/js/tools-data.js?v=709bd272"></script>
+  <script src="/assets/js/tools-data.js?v=fa7cade3"></script>
   <script src="/assets/js/components.js?v=0d3e6437"></script>
   <script src="/assets/js/search.js?v=0eb82b2e" defer></script>
   <script src="/assets/js/tn.js?v=eb222d14" defer></script>
@@ -105,34 +105,49 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="위치"><a href="/">홈</a><span aria-hidden="true">/</span><a href="/blog">블로그</a></nav>
         <h1>JWT 토큰 이해하기: 웹 인증의 핵심</h1>
-        <p class="tn-lede">2026년 1월 22일 · 9분 읽기</p>
+        <p class="tn-lede">2026년 1월 22일, 8분 읽기</p>
       </div>
     </div>
     <div class="container-main">
-      <nav class="tn-tocline" aria-label="이 글의 순서"><span>이 글의 순서</span><a href="#먼저-세션-방식-이해하기">먼저, 세션 방식 이해하기</a><a href="#jwt-서버가-기억하지-않아도-되는-방식">JWT: 서버가 기억하지 않아도 되는 방식</a><a href="#jwt의-구조-점-두-개로-나뉜-세-부분">JWT의 구조: 점 두 개로 나뉜 세 부분</a><a href="#jwt-인증-흐름">JWT 인증 흐름</a><a href="#세션-vs-jwt">세션 vs JWT</a><a href="#jwt-보안-주의사항">JWT 보안 주의사항</a><a href="#언제-jwt를-쓸까">언제 JWT를 쓸까?</a><a href="#클레임claim-종류-상세">클레임(Claim) 종류 상세</a><a href="#서명-알고리즘-hs256-vs-rs256">서명 알고리즘: HS256 vs RS256</a><a href="#access-token과-refresh-token">Access Token과 Refresh Token</a><a href="#jwt-보안-모범-사례">JWT 보안 모범 사례</a><a href="#none-알고리즘-공격">"none" 알고리즘 공격</a><a href="#실전-nodejs에서-jwt-사용하기">실전: Node.js에서 JWT 사용하기</a><a href="#세션-vs-jwt-언제-무엇을-선택할까">세션 vs JWT: 언제 무엇을 선택할까</a><a href="#자주-묻는-질문">자주 묻는 질문</a></nav>
+      <nav class="tn-tocline" aria-label="이 글의 순서"><span>이 글의 순서</span><a href="#세션과-jwt-뭐가-다른가">세션과 JWT, 뭐가 다른가</a><a href="#jwt의-구조-점-두-개로-나뉜-세-부분">JWT의 구조: 점 두 개로 나뉜 세 부분</a><a href="#인증-흐름과-토큰-갱신">인증 흐름과 토큰 갱신</a><a href="#서명-알고리즘-hs256-vs-rs256">서명 알고리즘: HS256 vs RS256</a><a href="#jwt-보안-주의사항">JWT 보안 주의사항</a><a href="#실전-nodejs에서-jwt-사용하기">실전: Node.js에서 JWT 사용하기</a></nav>
       <div class="tn-body">
         <article class="tn-doc tn-article">
-        <div class="prose dark:prose-invert max-w-none">
-        <p class="text-lg text-gray-700 dark:text-gray-300">"로그인 유지는 어떻게 되는 거지?" 웹 개발을 처음 배울 때 가졌던 질문입니다. HTTP는 상태가 없는(stateless) 프로토콜인데, 서버가 어떻게 나를 기억할까요?</p>
+        <p class="text-lg text-gray-700 dark:text-gray-300">"로그인 유지는 어떻게 되는 거지?" 웹 개발을 처음 배울 때 가졌던 질문이에요. HTTP는 상태가 없는(stateless) 프로토콜인데, 서버가 어떻게 나를 기억할까요?</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="먼저-세션-방식-이해하기">먼저, 세션 방식 이해하기</h2>
-        <p>JWT를 이해하려면 먼저 전통적인 세션 방식을 알아야 합니다.</p>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="세션과-jwt-뭐가-다른가">세션과 JWT, 뭐가 다른가</h2>
+        <p>JWT를 이해하려면 먼저 전통적인 세션 방식을 알아야 해요.</p>
         <ol class="list-decimal list-inside space-y-2 text-gray-700 dark:text-gray-300">
-          <li>사용자가 로그인</li>
-          <li>서버가 세션 ID를 생성하고 서버 메모리/DB에 저장</li>
-          <li>세션 ID를 쿠키로 브라우저에 전달</li>
-          <li>이후 요청마다 쿠키가 자동 전송</li>
-          <li>서버가 세션 ID로 사용자 정보 조회</li>
+          <li>사용자가 로그인해요.</li>
+          <li>서버가 세션 ID를 생성하고 서버 메모리나 DB에 저장해요.</li>
+          <li>세션 ID를 쿠키로 브라우저에 전달해요.</li>
+          <li>이후 요청마다 쿠키가 자동으로 전송돼요.</li>
+          <li>서버가 세션 ID로 사용자 정보를 조회해요.</li>
         </ol>
-        <p class="mt-4"><strong>문제점:</strong> 서버가 모든 세션을 기억해야 합니다. 서버가 여러 대면? 세션 동기화가 필요하고, 이건 복잡합니다.</p>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="jwt-서버가-기억하지-않아도-되는-방식">JWT: 서버가 기억하지 않아도 되는 방식</h2>
-        <p>JWT(JSON Web Token)는 다른 접근법입니다. 서버가 사용자 정보를 기억하는 대신, <strong>토큰 자체에 정보를 담아서</strong> 클라이언트에게 줍니다.</p>
-        <p class="mt-2">토큰에는 서버의 서명이 포함되어 있어서, 나중에 토큰을 받으면 "이거 내가 만든 게 맞네"라고 확인할 수 있습니다.</p>
+        <p class="mt-2">문제는 서버가 모든 세션을 기억해야 한다는 거예요. 서버가 여러 대면 세션 동기화가 필요한데, 이게 복잡해요.</p>
+        <p>JWT(JSON Web Token)는 접근이 달라요. 서버가 사용자 정보를 기억하는 대신 토큰 자체에 정보를 담아서 클라이언트에게 줘요. 토큰에는 서버의 서명이 들어 있어서, 나중에 토큰을 받으면 "내가 만든 게 맞네" 하고 확인할 수 있어요.</p>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-sm mt-4">
+            <thead>
+              <tr class="bg-gray-100 dark:bg-gray-800">
+                <th class="px-4 py-2 text-left"></th>
+                <th class="px-4 py-2 text-left">세션</th>
+                <th class="px-4 py-2 text-left">JWT</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+              <tr><td class="px-4 py-2">저장 위치</td><td class="px-4 py-2">서버</td><td class="px-4 py-2">클라이언트</td></tr>
+              <tr><td class="px-4 py-2">확장성</td><td class="px-4 py-2">세션 동기화 필요</td><td class="px-4 py-2">서버 간 공유 불필요</td></tr>
+              <tr><td class="px-4 py-2">로그아웃</td><td class="px-4 py-2">세션 삭제하면 끝</td><td class="px-4 py-2">토큰 무효화 어려움</td></tr>
+              <tr><td class="px-4 py-2">보안</td><td class="px-4 py-2">서버에서 관리</td><td class="px-4 py-2">토큰 탈취 시 위험</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4">단일 서버 환경, 즉시 로그아웃이 중요한 서비스(은행, 결제), 서버 측 렌더링(SSR) 위주의 전통적인 웹 애플리케이션에는 세션이 맞아요. 세션은 서버에서 완전히 제어할 수 있어서 사용자를 즉시 강제 로그아웃시킬 수 있어요. JWT는 마이크로서비스, 여러 도메인 간 인증 공유(SSO), 모바일 앱 백엔드, 서버리스 환경에 맞아요. 서버 상태 없이 인증할 수 있어서 수평 확장이 쉬워요. 단순한 웹사이트라면 세션이 더 간단할 수 있어요.</p>
+        <p>둘을 조합하는 경우도 많아요. Refresh Token을 서버 DB에 저장하면 세션과 JWT의 장점을 함께 얻어요. Access Token의 짧은 수명으로 매 요청의 DB 조회를 줄이면서, Refresh Token 관리로 즉시 무효화도 할 수 있어요.</p>
 
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="jwt의-구조-점-두-개로-나뉜-세-부분">JWT의 구조: 점 두 개로 나뉜 세 부분</h2>
-        <p>JWT는 이렇게 생겼습니다:</p>
-        <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm overflow-x-auto">
+        <p>JWT는 이렇게 생겼어요.</p>
+        <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
           <p><span class="text-red-500">xxxxx</span>.<span class="text-purple-500">yyyyy</span>.<span class="text-blue-500">zzzzz</span></p>
           <p class="mt-2 text-gray-500">Header.Payload.Signature</p>
         </div>
@@ -169,7 +184,7 @@
             <text x="295" y="180" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="currentColor">"name": "John Doe",</text>
             <text x="295" y="197" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="currentColor">"iat": 1516239022</text>
             <text x="283" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="currentColor">}</text>
-            <text x="380" y="246" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="currentColor" opacity="0.7">암호화 아님 — 민감정보 금지</text>
+            <text x="380" y="246" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="currentColor" opacity="0.7">암호화 아님, 민감정보 금지</text>
             <rect x="518" y="100" width="226" height="162" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"></rect>
             <text x="631" y="124" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="bold" fill="currentColor">Signature (서명)</text>
             <text x="534" y="148" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="currentColor">HMACSHA256(</text>
@@ -179,44 +194,75 @@
             <text x="534" y="216" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="currentColor">)</text>
             <text x="631" y="246" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="currentColor" opacity="0.7">비밀키 없이는 위조 불가</text>
           </svg>
-          <figcaption class="text-center text-sm text-gray-500 dark:text-gray-400 mt-3">JWT는 Base64Url로 인코딩된 세 부분(헤더 · 페이로드 · 서명)을 점(.)으로 이어붙인 문자열입니다.</figcaption>
+          <figcaption class="text-center text-sm text-gray-500 dark:text-gray-400 mt-3">JWT는 Base64Url로 인코딩된 세 부분(헤더, 페이로드, 서명)을 점(.)으로 이어붙인 문자열이에요.</figcaption>
         </figure>
 
         <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">1. Header (헤더)</h3>
-        <p>토큰 타입과 서명 알고리즘 정보. Base64Url로 인코딩됩니다.</p>
+        <p>토큰 타입과 서명 알고리즘 정보예요. Base64Url로 인코딩돼요.</p>
         <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
-          <p>{"alg": "HS256", "typ": "JWT"}</p>
+<pre>{"alg": "HS256", "typ": "JWT"}</pre>
         </div>
 
         <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">2. Payload (페이로드)</h3>
-        <p>실제 정보가 담기는 부분입니다. "클레임(claim)"이라고 불립니다.</p>
+        <p>실제 정보가 담기는 부분이고 "클레임(claim)"이라고 불러요.</p>
         <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
-          <p>{</p>
-          <p>  "sub": "1234567890",</p>
-          <p>  "name": "홍길동",</p>
-          <p>  "admin": true,</p>
-          <p>  "exp": 1706234567</p>
-          <p>}</p>
+<pre>{
+  "sub": "1234567890",
+  "name": "홍길동",
+  "admin": true,
+  "exp": 1706234567
+}</pre>
         </div>
-        <p class="text-red-600 dark:text-red-400 text-sm">⚠️ 중요: 페이로드는 암호화되지 않습니다! 누구나 디코딩해서 볼 수 있어요. 민감한 정보 넣지 마세요.</p>
+        <p>페이로드는 암호화되지 않아요. 누구나 디코딩해서 볼 수 있으니 민감한 정보는 넣지 마세요. 암호화가 필요하면 JWE(JSON Web Encryption)를 쓸 수 있지만, 일반적인 JWT는 서명만 포함해요.</p>
 
         <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">3. Signature (서명)</h3>
-        <p>헤더 + 페이로드 + 비밀키를 조합해서 만든 서명입니다.</p>
+        <p>헤더, 페이로드, 비밀키를 조합해서 만든 서명이에요. 이 서명 덕분에 토큰이 변조되면 서버가 알 수 있어요.</p>
         <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
-          <p>HMACSHA256(</p>
-          <p>  base64UrlEncode(header) + "." + base64UrlEncode(payload),</p>
-          <p>  secret</p>
-          <p>)</p>
+<pre>HMACSHA256(
+  base64UrlEncode(header) + "." + base64UrlEncode(payload),
+  secret
+)</pre>
         </div>
-        <p>이 서명 덕분에 토큰이 변조되면 서버가 알 수 있습니다.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="jwt-인증-흐름">JWT 인증 흐름</h2>
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">클레임(Claim) 종류</h3>
+        <p>클레임은 세 가지로 나뉘어요. 등록된 클레임(Registered Claims)은 JWT 표준(RFC 7519)에서 미리 정의한 클레임이에요. 필수는 아니지만 쓰기를 권장해요.</p>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-sm mt-4">
+            <thead>
+              <tr class="bg-gray-100 dark:bg-gray-800">
+                <th class="px-4 py-2 text-left">클레임</th>
+                <th class="px-4 py-2 text-left">이름</th>
+                <th class="px-4 py-2 text-left">설명</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+              <tr><td class="px-4 py-2">iss</td><td class="px-4 py-2">Issuer</td><td class="px-4 py-2">토큰 발급자</td></tr>
+              <tr><td class="px-4 py-2">sub</td><td class="px-4 py-2">Subject</td><td class="px-4 py-2">토큰 주체 (보통 사용자 ID)</td></tr>
+              <tr><td class="px-4 py-2">aud</td><td class="px-4 py-2">Audience</td><td class="px-4 py-2">토큰 대상자 (이 토큰을 사용할 서비스)</td></tr>
+              <tr><td class="px-4 py-2">exp</td><td class="px-4 py-2">Expiration</td><td class="px-4 py-2">만료 시간 (Unix 타임스탬프)</td></tr>
+              <tr><td class="px-4 py-2">iat</td><td class="px-4 py-2">Issued At</td><td class="px-4 py-2">발급 시간</td></tr>
+              <tr><td class="px-4 py-2">nbf</td><td class="px-4 py-2">Not Before</td><td class="px-4 py-2">이 시간 이전에는 사용 불가</td></tr>
+              <tr><td class="px-4 py-2">jti</td><td class="px-4 py-2">JWT ID</td><td class="px-4 py-2">토큰 고유 식별자 (재사용 방지)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4">공개 클레임(Public Claims)은 IANA에 등록하거나 URI 형태로 정의해서 충돌을 막는 클레임이에요. 비공개 클레임(Private Claims)은 서버와 클라이언트가 합의한 커스텀 클레임이고, 실무에서는 비공개 클레임을 주로 써요.</p>
+        <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
+<pre>{
+  "sub": "user123",           // 등록된 클레임
+  "exp": 1706234567,          // 등록된 클레임
+  "role": "admin",            // 비공개 클레임
+  "permissions": ["read", "write"]  // 비공개 클레임
+}</pre>
+        </div>
+
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="인증-흐름과-토큰-갱신">인증 흐름과 토큰 갱신</h2>
         <ol class="list-decimal list-inside space-y-2 text-gray-700 dark:text-gray-300">
-          <li>사용자가 로그인</li>
-          <li>서버가 JWT 생성해서 응답</li>
-          <li>클라이언트가 JWT를 저장 (보통 localStorage나 httpOnly 쿠키)</li>
-          <li>이후 요청마다 <code>Authorization: Bearer {token}</code> 헤더로 전송</li>
-          <li>서버가 서명 검증 후 payload 정보 사용</li>
+          <li>사용자가 로그인해요.</li>
+          <li>서버가 JWT를 만들어 응답해요.</li>
+          <li>클라이언트가 JWT를 저장해요(보통 localStorage나 httpOnly 쿠키).</li>
+          <li>이후 요청마다 <code>Authorization: Bearer {token}</code> 헤더로 보내요.</li>
+          <li>서버가 서명을 검증한 뒤 payload 정보를 써요.</li>
         </ol>
 
         <figure class="my-8">
@@ -252,141 +298,30 @@
             <line x1="590" y1="160" x2="490" y2="204" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#jwt-flow-arrow)"></line>
             <line x1="680" y1="160" x2="664" y2="204" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#jwt-flow-arrow)"></line>
             <rect x="400" y="208" width="170" height="36" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"></rect>
-            <text x="485" y="231" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="currentColor">일치 → 유효한 토큰 ✓</text>
+            <text x="485" y="231" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="currentColor">일치: 유효한 토큰 ✓</text>
             <rect x="584" y="208" width="160" height="36" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"></rect>
-            <text x="664" y="231" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="currentColor">불일치 → 거부 ✗</text>
-            <text x="16" y="231" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="currentColor" opacity="0.7">페이로드가 1글자만 바뀌어도 서명이 달라집니다.</text>
+            <text x="664" y="231" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="currentColor">불일치: 거부 ✗</text>
+            <text x="16" y="231" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="currentColor" opacity="0.7">페이로드가 1글자만 바뀌어도 서명이 달라져요.</text>
           </svg>
-          <figcaption class="text-center text-sm text-gray-500 dark:text-gray-400 mt-3">서명 검증 흐름 — 서버는 토큰을 저장하지 않고, 서명을 재계산해 위조 여부만 확인합니다.</figcaption>
+          <figcaption class="text-center text-sm text-gray-500 dark:text-gray-400 mt-3">서명 검증 흐름. 서버는 토큰을 저장하지 않고, 서명을 재계산해 위조 여부만 확인해요.</figcaption>
         </figure>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="세션-vs-jwt">세션 vs JWT</h2>
-        <div class="overflow-x-auto">
-          <table class="min-w-full text-sm mt-4">
-            <thead>
-              <tr class="bg-gray-100 dark:bg-gray-800">
-                <th class="px-4 py-2 text-left"></th>
-                <th class="px-4 py-2 text-left">세션</th>
-                <th class="px-4 py-2 text-left">JWT</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
-              <tr>
-                <td class="px-4 py-2 font-medium">저장 위치</td>
-                <td class="px-4 py-2">서버</td>
-                <td class="px-4 py-2">클라이언트</td>
-              </tr>
-              <tr>
-                <td class="px-4 py-2 font-medium">확장성</td>
-                <td class="px-4 py-2">세션 동기화 필요</td>
-                <td class="px-4 py-2">서버 간 공유 불필요</td>
-              </tr>
-              <tr>
-                <td class="px-4 py-2 font-medium">로그아웃</td>
-                <td class="px-4 py-2">세션 삭제하면 끝</td>
-                <td class="px-4 py-2">토큰 무효화 어려움</td>
-              </tr>
-              <tr>
-                <td class="px-4 py-2 font-medium">보안</td>
-                <td class="px-4 py-2">서버에서 관리</td>
-                <td class="px-4 py-2">토큰 탈취 시 위험</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="jwt-보안-주의사항">JWT 보안 주의사항</h2>
-        <p><strong>1. 만료 시간(exp) 필수</strong></p>
-        <p class="text-gray-600 dark:text-gray-400 mb-4">토큰에 만료 시간을 설정하세요. 영구 토큰은 위험합니다. 보통 15분~1시간.</p>
-
-        <p><strong>2. Refresh Token 사용</strong></p>
-        <p class="text-gray-600 dark:text-gray-400 mb-4">Access Token은 짧게, Refresh Token으로 갱신하는 방식이 안전합니다.</p>
-
-        <p><strong>3. HTTPS 필수</strong></p>
-        <p class="text-gray-600 dark:text-gray-400 mb-4">HTTP에서는 토큰이 그대로 노출됩니다.</p>
-
-        <p><strong>4. localStorage vs httpOnly 쿠키</strong></p>
-        <p class="text-gray-600 dark:text-gray-400">localStorage는 XSS에 취약하고, 쿠키는 CSRF에 취약합니다. httpOnly 쿠키 + CSRF 토큰 조합이 가장 안전합니다.</p>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="언제-jwt를-쓸까">언제 JWT를 쓸까?</h2>
-        <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-          <li>마이크로서비스 아키텍처 (서버 간 인증 공유)</li>
-          <li>모바일 앱 (쿠키 대신)</li>
-          <li>Single Sign-On (SSO)</li>
-          <li>API 인증</li>
-        </ul>
-        <p class="mt-4">단순한 웹사이트라면 세션이 더 간단할 수 있습니다. 적재적소에 사용하세요.</p>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="클레임claim-종류-상세">클레임(Claim) 종류 상세</h2>
-        <p class="text-gray-700 dark:text-gray-300">JWT 페이로드에 담기는 정보를 클레임이라고 합니다. 클레임은 세 가지로 나뉩니다.</p>
-
-        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">등록된 클레임 (Registered Claims)</h3>
-        <p class="text-gray-700 dark:text-gray-300">JWT 표준(RFC 7519)에서 미리 정의한 클레임입니다. 필수는 아니지만 사용이 권장됩니다.</p>
-        <div class="overflow-x-auto">
-          <table class="min-w-full text-sm mt-4">
-            <thead>
-              <tr class="bg-gray-100 dark:bg-gray-800">
-                <th class="px-4 py-2 text-left">클레임</th>
-                <th class="px-4 py-2 text-left">이름</th>
-                <th class="px-4 py-2 text-left">설명</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
-              <tr>
-                <td class="px-4 py-2 font-mono">iss</td>
-                <td class="px-4 py-2">Issuer</td>
-                <td class="px-4 py-2">토큰 발급자</td>
-              </tr>
-              <tr>
-                <td class="px-4 py-2 font-mono">sub</td>
-                <td class="px-4 py-2">Subject</td>
-                <td class="px-4 py-2">토큰 주체 (보통 사용자 ID)</td>
-              </tr>
-              <tr>
-                <td class="px-4 py-2 font-mono">aud</td>
-                <td class="px-4 py-2">Audience</td>
-                <td class="px-4 py-2">토큰 대상자 (이 토큰을 사용할 서비스)</td>
-              </tr>
-              <tr>
-                <td class="px-4 py-2 font-mono">exp</td>
-                <td class="px-4 py-2">Expiration</td>
-                <td class="px-4 py-2">만료 시간 (Unix 타임스탬프)</td>
-              </tr>
-              <tr>
-                <td class="px-4 py-2 font-mono">iat</td>
-                <td class="px-4 py-2">Issued At</td>
-                <td class="px-4 py-2">발급 시간</td>
-              </tr>
-              <tr>
-                <td class="px-4 py-2 font-mono">nbf</td>
-                <td class="px-4 py-2">Not Before</td>
-                <td class="px-4 py-2">이 시간 이전에는 사용 불가</td>
-              </tr>
-              <tr>
-                <td class="px-4 py-2 font-mono">jti</td>
-                <td class="px-4 py-2">JWT ID</td>
-                <td class="px-4 py-2">토큰 고유 식별자 (재사용 방지)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">공개 클레임과 비공개 클레임</h3>
-        <p class="text-gray-700 dark:text-gray-300">공개 클레임(Public Claims)은 IANA에 등록하거나 URI 형태로 정의해서 충돌을 방지하는 클레임입니다. 비공개 클레임(Private Claims)은 서버와 클라이언트 간 합의된 커스텀 클레임입니다. 실무에서는 비공개 클레임을 주로 사용합니다.</p>
-        <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
-<pre>{
-  "sub": "user123",           // 등록된 클레임
-  "exp": 1706234567,          // 등록된 클레임
-  "role": "admin",            // 비공개 클레임
-  "permissions": ["read", "write"]  // 비공개 클레임
-}</pre>
-        </div>
+        <p>실제 서비스에서는 토큰을 하나만 쓰지 않고 두 종류를 조합해요. Access Token은 실제 API 요청에 쓰는 토큰이에요. 만료 시간을 짧게(보통 15분~1시간) 설정해서, 탈취되더라도 빨리 만료되어 피해를 줄여요.</p>
+        <p>Refresh Token은 Access Token이 만료되었을 때 새 Access Token을 받기 위한 토큰이에요. 만료 시간이 길고(7일~30일) 보통 데이터베이스에 저장해요. 서버에서 즉시 무효화할 수 있어서 "강제 로그아웃" 기능을 만들 수 있어요.</p>
+        <ol class="list-decimal list-inside space-y-2 text-gray-700 dark:text-gray-300">
+          <li>클라이언트가 Access Token으로 API 요청을 보내요.</li>
+          <li>서버가 "토큰 만료"(401 Unauthorized)로 응답해요.</li>
+          <li>클라이언트가 Refresh Token으로 새 Access Token을 요청해요.</li>
+          <li>서버가 Refresh Token을 검증하고 새 Access Token을 발급해요.</li>
+          <li>클라이언트가 새 Access Token으로 원래 요청을 다시 보내요.</li>
+        </ol>
+        <p class="mt-2">이 과정은 보통 HTTP 인터셉터(interceptor)로 자동화해서, 사용자는 토큰이 갱신되는 걸 느끼지 못해요.</p>
 
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="서명-알고리즘-hs256-vs-rs256">서명 알고리즘: HS256 vs RS256</h2>
-        <p class="text-gray-700 dark:text-gray-300">JWT에서 가장 많이 사용되는 서명 알고리즘은 HS256과 RS256입니다. 둘의 차이를 이해하는 것이 중요합니다.</p>
+        <p>JWT에서 가장 많이 쓰는 서명 알고리즘은 HS256과 RS256이에요.</p>
 
         <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">HS256 (HMAC + SHA-256)</h3>
-        <p class="text-gray-700 dark:text-gray-300">대칭키 방식입니다. 토큰을 생성하는 쪽과 검증하는 쪽이 같은 비밀키를 공유합니다. 구현이 간단하고 빠릅니다. 단일 서버나 신뢰할 수 있는 서버 간에 적합합니다.</p>
+        <p>대칭키 방식이에요. 토큰을 만드는 쪽과 검증하는 쪽이 같은 비밀키를 공유해요. 구현이 간단하고 빨라서 단일 서버나 신뢰할 수 있는 서버 간에 맞아요.</p>
         <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
 <pre>// HS256 서명 생성
 HMACSHA256(
@@ -396,15 +331,14 @@ HMACSHA256(
         </div>
 
         <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">RS256 (RSA + SHA-256)</h3>
-        <p class="text-gray-700 dark:text-gray-300">비대칭키 방식입니다. 개인키(private key)로 서명하고, 공개키(public key)로 검증합니다. 토큰을 검증하는 쪽이 비밀키를 알 필요가 없으므로, 여러 마이크로서비스가 토큰을 검증해야 하는 환경에 적합합니다.</p>
+        <p>비대칭키 방식이에요. 개인키(private key)로 서명하고 공개키(public key)로 검증해요. 검증하는 쪽이 비밀키를 알 필요가 없어서, 여러 마이크로서비스가 토큰을 검증해야 하는 환경에 맞아요.</p>
         <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
 <pre>// RS256 흐름
-인증 서버: 개인키로 서명 → JWT 발급
+인증 서버: 개인키로 서명해서 JWT 발급
 API 서버 A: 공개키로 검증 (개인키 모름)
 API 서버 B: 공개키로 검증 (개인키 모름)
 // 공개키가 유출돼도 위조할 수 없음</pre>
         </div>
-
         <div class="overflow-x-auto">
           <table class="min-w-full text-sm mt-4">
             <thead>
@@ -415,67 +349,37 @@ API 서버 B: 공개키로 검증 (개인키 모름)
               </tr>
             </thead>
             <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
-              <tr>
-                <td class="px-4 py-2 font-medium">방식</td>
-                <td class="px-4 py-2">대칭키</td>
-                <td class="px-4 py-2">비대칭키</td>
-              </tr>
-              <tr>
-                <td class="px-4 py-2 font-medium">키 관리</td>
-                <td class="px-4 py-2">하나의 비밀키 공유</td>
-                <td class="px-4 py-2">개인키/공개키 분리</td>
-              </tr>
-              <tr>
-                <td class="px-4 py-2 font-medium">속도</td>
-                <td class="px-4 py-2">빠름</td>
-                <td class="px-4 py-2">상대적으로 느림</td>
-              </tr>
-              <tr>
-                <td class="px-4 py-2 font-medium">적합한 환경</td>
-                <td class="px-4 py-2">단일 서버</td>
-                <td class="px-4 py-2">마이크로서비스</td>
-              </tr>
+              <tr><td class="px-4 py-2">방식</td><td class="px-4 py-2">대칭키</td><td class="px-4 py-2">비대칭키</td></tr>
+              <tr><td class="px-4 py-2">키 관리</td><td class="px-4 py-2">하나의 비밀키 공유</td><td class="px-4 py-2">개인키/공개키 분리</td></tr>
+              <tr><td class="px-4 py-2">속도</td><td class="px-4 py-2">빠름</td><td class="px-4 py-2">상대적으로 느림</td></tr>
+              <tr><td class="px-4 py-2">적합한 환경</td><td class="px-4 py-2">단일 서버</td><td class="px-4 py-2">마이크로서비스</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="access-token과-refresh-token">Access Token과 Refresh Token</h2>
-        <p class="text-gray-700 dark:text-gray-300">실제 서비스에서는 JWT를 하나만 사용하지 않고, 두 종류의 토큰을 조합합니다.</p>
-        <p class="text-gray-700 dark:text-gray-300 mt-2"><strong>Access Token</strong>은 실제 API 요청에 사용하는 토큰으로, 만료 시간을 짧게 설정합니다(보통 15분~1시간). 탈취되더라도 빨리 만료되므로 피해를 줄일 수 있습니다.</p>
-        <p class="text-gray-700 dark:text-gray-300 mt-2"><strong>Refresh Token</strong>은 Access Token이 만료되었을 때 새 Access Token을 발급받기 위한 토큰입니다. 만료 시간이 길고(7일~30일), 보통 데이터베이스에 저장합니다. Refresh Token은 서버에서 즉시 무효화할 수 있어서, "강제 로그아웃" 기능을 구현할 수 있습니다.</p>
-
-        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">토큰 갱신 플로우</h3>
-        <ol class="list-decimal list-inside space-y-2 text-gray-700 dark:text-gray-300">
-          <li>클라이언트가 Access Token으로 API 요청</li>
-          <li>서버가 "토큰 만료" 응답 (401 Unauthorized)</li>
-          <li>클라이언트가 Refresh Token으로 새 Access Token 요청</li>
-          <li>서버가 Refresh Token 검증 후 새 Access Token 발급</li>
-          <li>클라이언트가 새 Access Token으로 원래 요청 재시도</li>
-        </ol>
-        <p class="text-gray-700 dark:text-gray-300 mt-4">이 과정은 보통 HTTP 인터셉터(interceptor)로 자동화합니다. 사용자는 토큰이 갱신되는 것을 의식하지 못합니다.</p>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="jwt-보안-모범-사례">JWT 보안 모범 사례</h2>
-        <p class="text-gray-700 dark:text-gray-300">JWT를 안전하게 사용하기 위한 체크리스트를 정리했습니다.</p>
-        <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
-          <li><strong>페이로드에 민감한 정보 넣지 않기</strong>: 비밀번호, 주민번호 같은 정보는 절대 넣지 마세요. JWT는 서명될 뿐, 암호화되지 않습니다.</li>
-          <li><strong>충분히 긴 비밀키 사용</strong>: HS256에서는 최소 256비트(32자) 이상의 랜덤 문자열을 비밀키로 사용하세요.</li>
-          <li><strong>알고리즘을 명시적으로 지정</strong>: 토큰 검증 시 허용할 알고리즘을 서버에서 명시적으로 지정하세요. 토큰의 alg 헤더를 그대로 신뢰하면 "none" 알고리즘 공격에 취약합니다.</li>
-          <li><strong>토큰 크기 제한</strong>: JWT에 너무 많은 정보를 넣으면 토큰이 커지고, 매 요청마다 전송됩니다. 꼭 필요한 정보만 포함하세요.</li>
-          <li><strong>Refresh Token 로테이션</strong>: Refresh Token을 사용할 때마다 새 Refresh Token을 발급하고, 이전 것은 무효화합니다. 토큰 탈취 시 빠르게 감지할 수 있습니다.</li>
-        </ul>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="none-알고리즘-공격">"none" 알고리즘 공격</h2>
-        <p class="text-gray-700 dark:text-gray-300">JWT 표준에는 서명이 없는 "none" 알고리즘이 정의되어 있습니다. 초기 JWT 라이브러리들에는 심각한 취약점이 있었습니다. 공격자가 토큰의 알고리즘을 "none"으로 변경하고 서명을 제거하면, 서버가 서명 검증 없이 토큰을 수용하는 문제였습니다.</p>
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">"none" 알고리즘 공격</h3>
+        <p>JWT 표준에는 서명이 없는 "none" 알고리즘이 정의되어 있어요. 초기 JWT 라이브러리에는 심각한 취약점이 있었어요. 공격자가 토큰의 알고리즘을 "none"으로 바꾸고 서명을 지우면 서버가 서명 검증 없이 토큰을 받아들이는 문제였어요.</p>
         <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
 <pre>// 공격 시나리오
 원본 헤더: {"alg": "HS256", "typ": "JWT"}
 변조 헤더: {"alg": "none", "typ": "JWT"}
-
 // 페이로드를 원하는 대로 수정하고
 // 서명 부분을 비워둠
 변조된 토큰: eyJ...변조헤더.eyJ...변조페이로드.</pre>
         </div>
-        <p class="text-gray-700 dark:text-gray-300">현재 대부분의 JWT 라이브러리는 이 공격을 방어하지만, 토큰 검증 시 허용할 알고리즘을 명시적으로 지정하는 것이 여전히 중요합니다.</p>
+        <p>지금은 대부분의 JWT 라이브러리가 이 공격을 막지만, 토큰을 검증할 때 허용할 알고리즘을 서버에서 명시적으로 지정하는 건 여전히 중요해요. 토큰의 alg 헤더를 그대로 믿으면 취약해요.</p>
+
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="jwt-보안-주의사항">JWT 보안 주의사항</h2>
+        <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
+          <li>토큰에는 만료 시간(exp)을 꼭 설정하세요. 영구 토큰은 위험해요.</li>
+          <li>HTTP에서는 토큰이 그대로 노출되니 HTTPS를 쓰세요.</li>
+          <li>저장 위치는 httpOnly 쿠키가 가장 안전해요. localStorage는 XSS에 취약하고 일반 쿠키는 CSRF에 취약해요. httpOnly + Secure + SameSite 플래그를 설정한 쿠키에 CSRF 토큰을 조합하는 걸 권장해요.</li>
+          <li>비밀번호, 주민번호 같은 정보는 페이로드에 넣지 마세요. JWT는 서명될 뿐 암호화되지 않아요.</li>
+          <li>HS256에서는 최소 256비트(32자) 이상의 랜덤 문자열을 비밀키로 쓰세요.</li>
+          <li>JWT에 정보를 너무 많이 넣으면 토큰이 커지고 매 요청마다 전송돼요. 꼭 필요한 정보만 넣으세요.</li>
+          <li>Refresh Token을 쓸 때마다 새 Refresh Token을 발급하고 이전 것은 무효화하는 로테이션을 쓰면 탈취를 빨리 감지할 수 있어요.</li>
+          <li>토큰이 탈취되면 짧은 만료 시간, 토큰 블랙리스트, Refresh Token 로테이션으로 대응해요. 토큰에 사용자의 IP나 디바이스 정보를 넣어 검증하는 방법도 있어요.</li>
+        </ul>
 
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="실전-nodejs에서-jwt-사용하기">실전: Node.js에서 JWT 사용하기</h2>
         <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
@@ -502,66 +406,6 @@ function verifyToken(token) {
   }
 }</pre>
         </div>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="세션-vs-jwt-언제-무엇을-선택할까">세션 vs JWT: 언제 무엇을 선택할까</h2>
-        <p class="text-gray-700 dark:text-gray-300">세션과 JWT 중 무엇이 "더 좋다"고 단정할 수는 없습니다. 상황에 따라 선택이 달라집니다.</p>
-        <p class="text-gray-700 dark:text-gray-300 mt-2"><strong>세션이 적합한 경우:</strong> 단일 서버 환경, 즉시 로그아웃이 중요한 서비스(은행, 결제), 서버 측 렌더링(SSR) 위주의 전통적인 웹 애플리케이션. 세션은 서버에서 완전히 제어할 수 있으므로, 사용자를 즉시 강제 로그아웃시킬 수 있습니다.</p>
-        <p class="text-gray-700 dark:text-gray-300 mt-2"><strong>JWT가 적합한 경우:</strong> 마이크로서비스 아키텍처, 여러 도메인 간 인증 공유(SSO), 모바일 앱 백엔드, 서버리스(Serverless) 환경. JWT는 서버 상태 없이 인증이 가능하므로 수평 확장이 쉽습니다.</p>
-        <p class="text-gray-700 dark:text-gray-300 mt-2">실제로는 둘을 조합하는 경우도 많습니다. Refresh Token을 서버 데이터베이스에 저장하면 사실상 세션과 JWT의 장점을 모두 취할 수 있습니다. Access Token의 짧은 수명으로 매 요청의 DB 조회를 줄이면서, Refresh Token 관리를 통해 즉시 무효화 기능도 제공하는 방식입니다.</p>
-      </div>
-
-      
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="자주-묻는-질문">자주 묻는 질문</h2>
-        <div class="space-y-4">
-          <div>
-            <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">JWT는 암호화된 것인가요?</h3>
-            <p class="text-gray-700 dark:text-gray-300">JWT는 기본적으로 서명되어 있지만 암호화되지는 않습니다. Base64URL로 인코딩된 것이므로 누구나 내용을 읽을 수 있습니다. JWE(JSON Web Encryption)를 사용하면 페이로드를 암호화할 수 있지만, 일반적인 JWT는 서명만 포함합니다.</p>
-          </div>
-          <div>
-            <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">JWT의 만료 시간은 어떻게 설정하나요?</h3>
-            <p class="text-gray-700 dark:text-gray-300">exp(expiration) 클레임에 Unix 타임스탬프를 설정합니다. 일반적으로 액세스 토큰은 15분~1시간, 리프레시 토큰은 7일~30일로 설정합니다. 너무 길면 보안 위험이, 너무 짧으면 사용성이 저하됩니다.</p>
-          </div>
-          <div>
-            <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">JWT vs 세션 기반 인증, 어떤 것이 좋나요?</h3>
-            <p class="text-gray-700 dark:text-gray-300">JWT는 서버 상태가 없어 확장성이 좋고 마이크로서비스에 적합합니다. 세션은 서버에서 관리하므로 즉시 무효화가 가능합니다. 단일 서버 애플리케이션에는 세션이, 분산 시스템에는 JWT가 더 적합한 경우가 많습니다.</p>
-          </div>
-          <div>
-            <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">JWT를 어디에 저장해야 하나요?</h3>
-            <p class="text-gray-700 dark:text-gray-300">httpOnly 쿠키가 가장 안전합니다. localStorage는 XSS 공격에 취약하고, 일반 쿠키는 CSRF에 취약합니다. httpOnly + Secure + SameSite 플래그를 설정한 쿠키가 권장됩니다.</p>
-          </div>
-          <div>
-            <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">JWT 토큰이 탈취되면 어떻게 하나요?</h3>
-            <p class="text-gray-700 dark:text-gray-300">짧은 만료 시간을 설정하고, 토큰 블랙리스트를 구현하거나, 리프레시 토큰 로테이션을 사용합니다. 토큰에 사용자의 IP나 디바이스 정보를 포함시켜 검증하는 방법도 있습니다.</p>
-          </div>
-        </div>
-
-      <!-- 관련 도구 -->
-      <div class="mt-12 p-6 bg-blue-50 dark:bg-blue-900/20 rounded-2xl">
-        <h3 class="font-bold text-gray-900 dark:text-white mb-3">관련 도구</h3>
-        <div class="flex flex-col sm:flex-row gap-4">
-          <a href="/tools/dev/jwt-decoder" class="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:underline">
-            JWT 디코더로 토큰 분석하기
-          </a>
-          <a href="/tools/dev/jwt-generator" class="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:underline">
-            JWT 생성기로 테스트 토큰 만들기
-          </a>
-        </div>
-      </div>
-
-      <!-- 다른 글 -->
-      <div class="mt-8 pt-8 border-t border-gray-200 dark:border-gray-700">
-        <h3 class="font-bold text-gray-900 dark:text-white mb-4">다른 글 읽기</h3>
-        <div class="grid gap-4 sm:grid-cols-2">
-          <a href="/blog/hash-guide" class="block p-5 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 hover:border-blue-500 transition-colors">
-            <p class="font-medium text-gray-900 dark:text-white">해시 함수 완벽 가이드</p>
-            <p class="text-sm text-gray-500 mt-1">MD5부터 SHA-512까지</p>
-          </a>
-          <a href="/blog/base64-encoding" class="block p-5 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 hover:border-blue-500 transition-colors">
-            <p class="font-medium text-gray-900 dark:text-white">Base64 인코딩의 원리</p>
-            <p class="text-sm text-gray-500 mt-1">이진 데이터를 텍스트로</p>
-          </a>
-        </div>
-      </div>
       </article>
         <aside class="tn-rail"><nav class="tn-others" aria-label="이 글에 나온 도구"><h2>이 글에 나온 도구</h2><a href="/tools/dev/jwt-decoder">JWT 디코더</a><a href="/tools/dev/jwt-generator">JWT 생성기</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>광고</span><div></div></div></aside>
       </div>

@@ -706,9 +706,9 @@ const TOOLS_DATA = {
     {
       id: 'fake-chat',
       path: '/tools/life/fake-chat',
-      name: { ko: '가짜 카톡 생성기', en: 'Fake Chat Generator' },
-      description: { ko: '가짜 채팅 스크린샷 생성', en: 'Create fake chat screenshots' },
-      tags: ['fake', 'chat', 'kakao', 'message', '가짜', '카톡', '채팅', '메시지'],
+      name: { ko: '채팅 화면 만들기', en: 'Chat Mockup Maker' },
+      description: { ko: '채팅 화면 그림 만들기', en: 'Make chat screen mockups' },
+      tags: ['chat', 'mockup', 'message', '채팅', '메신저', '대화', '메시지'],
       icon: 'text'
     },
     {
@@ -860,11 +860,11 @@ const TOOLS_DATA = {
       icon: 'puzzle'
     },
     {
-      id: 'tetris',
-      path: '/tools/game/tetris',
-      name: { ko: '테트리스', en: 'Tetris' },
+      id: 'falling-blocks',
+      path: '/tools/game/falling-blocks',
+      name: { ko: '떨어지는 블록', en: 'Falling Blocks' },
       description: { ko: '블록을 쌓아 줄을 완성하세요', en: 'Stack blocks to complete lines' },
-      tags: ['game', 'tetris', 'puzzle', 'block', '게임', '테트리스', '블록'],
+      tags: ['game', 'falling blocks', 'puzzle', 'block', '게임', '블록', '낙하'],
       icon: 'puzzle'
     },
     {

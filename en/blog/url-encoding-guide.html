@@ -27,12 +27,12 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
 
-  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
+  <link rel="stylesheet" href="/assets/css/style.css?v=18f164ce">
 
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
-  <script src="/assets/js/tools-data.js?v=709bd272"></script>
+  <script src="/assets/js/tools-data.js?v=fa7cade3"></script>
   <script src="/assets/js/components.js?v=0d3e6437"></script>
   <script src="/assets/js/search.js?v=0eb82b2e" defer=""></script>
   <script src="/assets/js/tn.js?v=eb222d14" defer></script>
@@ -105,28 +105,48 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/blog">Blog</a></nav>
         <h1>Complete Guide to URL Encoding: How Percent Encoding Works</h1>
-        <p class="tn-lede">March 15, 2026 · 7 min read</p>
+        <p class="tn-lede">March 15, 2026 (6 min read)</p>
       </div>
     </div>
     <div class="container-main">
-      <nav class="tn-tocline" aria-label="In this post"><span>In this post</span><a href="#why-urls-need-encoding">Why URLs Need Encoding</a><a href="#how-percent-encoding-works">How Percent Encoding Works</a><a href="#reserved-vs-unreserved-characters">Reserved vs. Unreserved Characters</a><a href="#encodeuri-vs-encodeuricomponent-in-javas">encodeURI vs. encodeURIComponent in JavaScript</a><a href="#the-double-encoding-trap">The Double Encoding Trap</a><a href="#spaces-20-or">Spaces: %20 or +?</a><a href="#practical-uses-beyond-the-basics">Practical Uses Beyond the Basics</a><a href="#quick-reference">Quick Reference</a><a href="#url-structure-in-detail">URL Structure in Detail</a><a href="#non-ascii-and-unicode-in-urls">Non-ASCII and Unicode in URLs</a><a href="#url-encoding-in-other-languages">URL Encoding in Other Languages</a><a href="#the-space-encoding-problem-20-vs">The Space Encoding Problem: %20 vs. +</a><a href="#debugging-url-encoding-issues">Debugging URL Encoding Issues</a><a href="#security-implications-of-url-encoding">Security Implications of URL Encoding</a><a href="#frequently-asked-questions">Frequently Asked Questions</a></nav>
+      <nav class="tn-tocline" aria-label="In this post"><span>In this post</span><a href="#why-urls-need-encoding">Why URLs Need Encoding</a><a href="#how-percent-encoding-works">How Percent Encoding Works</a><a href="#encodeuri-vs-encodeuricomponent-in-javas">encodeURI vs. encodeURIComponent in JavaScript</a><a href="#the-double-encoding-trap">Double Encoding and Debugging</a><a href="#practical-uses-beyond-the-basics">Where Encoding Matters in Practice</a><a href="#security-implications-of-url-encoding">Security Implications of URL Encoding</a></nav>
       <div class="tn-body">
         <article class="tn-doc tn-article">
         <div class="prose dark:prose-invert max-w-none">
         <p class="text-lg text-gray-700 dark:text-gray-300">Have you ever pasted a link containing spaces or special characters and watched it break? Or noticed a URL full of strange %20 and %3D symbols? That weirdness has a name: URL encoding. And once you understand it, a lot of mysterious web behavior suddenly makes sense.</p>
 
+
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="why-urls-need-encoding">Why URLs Need Encoding</h2>
         <p>URLs were designed in the early days of the internet when character sets were limited. The original specification (RFC 3986) only allows a small set of ASCII characters in URLs. Letters, digits, hyphens, periods, underscores, and tildes are fine. Everything else needs to be encoded.</p>
         <p class="mt-2">Think about it: if a URL contains a <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">&amp;</code> character, how does the browser know whether it's part of the path or a query parameter separator? Encoding removes that ambiguity.</p>
+
+
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">Anatomy of a URL</h3>
+        <p>To truly understand URL encoding, you need to understand the anatomy of a URL as defined in RFC 3986.</p>
+        <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
+          <p class="text-blue-600 dark:text-blue-400">https://user:pass@example.com:8080/path/to/page?key=value&amp;q=test#section</p>
+          <p class="text-gray-600 dark:text-gray-400 mt-2">scheme: <span class="text-blue-600">https</span></p>
+          <p class="text-gray-600 dark:text-gray-400">authority: <span class="text-blue-600">user:pass@example.com:8080</span></p>
+          <p class="text-gray-600 dark:text-gray-400">path: <span class="text-blue-600">/path/to/page</span></p>
+          <p class="text-gray-600 dark:text-gray-400">query: <span class="text-blue-600">key=value&amp;q=test</span></p>
+          <p class="text-gray-600 dark:text-gray-400">fragment: <span class="text-blue-600">section</span></p>
+        </div>
+        <p><strong>Scheme:</strong> The protocol identifier. Common ones are http, https, ftp, and mailto. It is separated from the rest by a colon and double slashes.</p>
+        <p class="mt-2"><strong>Authority:</strong> Composed of optional user info, the hostname, and an optional port number. Including credentials in the URL is discouraged for security reasons.</p>
+        <p class="mt-2"><strong>Path:</strong> The hierarchical location of the resource on the server, separated by <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">/</code>. Special characters within individual path segments need encoding.</p>
+        <p class="mt-2"><strong>Query:</strong> Key-value pairs after the <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">?</code>, separated by <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">&amp;</code>. This is where encoding is most frequently needed.</p>
+        <p class="mt-2"><strong>Fragment:</strong> The part after <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">#</code>, pointing to a specific section within the page. It is processed only by the browser and never sent to the server.</p>
+        <p class="mt-2">Each component has subtly different encoding rules. For example, <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">/</code> is a valid separator in the path and should not be encoded there, but if it appears inside a query value, it must be encoded as <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%2F</code>. This context-dependence is what makes URL encoding tricky.</p>
+
 
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="how-percent-encoding-works">How Percent Encoding Works</h2>
         <p>The mechanism is straightforward. Each byte of the character is represented as <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%XX</code>, where XX is the hexadecimal value of that byte.</p>
 
         <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
-          <p class="text-gray-600 dark:text-gray-400">Space → <span class="text-blue-600 dark:text-blue-400">%20</span></p>
-          <p class="text-gray-600 dark:text-gray-400">! → <span class="text-blue-600 dark:text-blue-400">%21</span></p>
-          <p class="text-gray-600 dark:text-gray-400"># → <span class="text-blue-600 dark:text-blue-400">%23</span></p>
-          <p class="text-gray-600 dark:text-gray-400">@ → <span class="text-blue-600 dark:text-blue-400">%40</span></p>
+          <p class="text-gray-600 dark:text-gray-400">Space = <span class="text-blue-600 dark:text-blue-400">%20</span></p>
+          <p class="text-gray-600 dark:text-gray-400">! = <span class="text-blue-600 dark:text-blue-400">%21</span></p>
+          <p class="text-gray-600 dark:text-gray-400"># = <span class="text-blue-600 dark:text-blue-400">%23</span></p>
+          <p class="text-gray-600 dark:text-gray-400">@ = <span class="text-blue-600 dark:text-blue-400">%40</span></p>
         </div>
 
         <p>For non-ASCII characters like Chinese, Korean, or emoji, the character is first encoded as UTF-8 bytes, then each byte is percent-encoded individually. The Korean character "한" becomes <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%ED%95%9C</code> because its UTF-8 representation is three bytes: ED, 95, 9C.</p>
@@ -160,12 +180,13 @@
             <text x="409" y="146" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="currentColor" opacity="0.7">prefix each byte with "%"</text>
             <rect x="180" y="164" width="434" height="48" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"></rect>
             <text x="397" y="194" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16.5" fill="currentColor">%ED%95%9C%EA%B8%80</text>
-            <text x="380" y="246" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="currentColor" opacity="0.7">space → %20 · A–Z, a–z, 0–9, - _ . ~ stay as-is</text>
+            <text x="380" y="246" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="currentColor" opacity="0.7">space = %20, A–Z, a–z, 0–9, - _ . ~ stay as-is</text>
           </svg>
           <figcaption class="text-center text-sm text-gray-500 dark:text-gray-400 mt-3">Percent-encoding: the character is converted to UTF-8 bytes, and each byte is written as %XX in hexadecimal.</figcaption>
         </figure>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="reserved-vs-unreserved-characters">Reserved vs. Unreserved Characters</h2>
+
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">Reserved vs. Unreserved Characters</h3>
         <p>Not every character needs encoding. The spec splits them into two groups:</p>
 
         <div class="overflow-x-auto">
@@ -237,16 +258,29 @@
             <text x="468" y="135" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="currentColor">;</text>
             <text x="16" y="182" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="bold" fill="currentColor">Everything else — always encoded (space, non-ASCII, emoji …)</text>
             <rect x="16" y="192" width="130" height="32" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"></rect>
-            <text x="81" y="213" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="currentColor">space → %20</text>
+            <text x="81" y="213" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="currentColor">space = %20</text>
             <rect x="154" y="192" width="160" height="32" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"></rect>
-            <text x="234" y="213" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="currentColor">한 → %ED%95%9C</text>
+            <text x="234" y="213" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="currentColor">한 = %ED%95%9C</text>
             <rect x="322" y="192" width="100" height="32" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"></rect>
-            <text x="372" y="213" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="currentColor">" → %22</text>
+            <text x="372" y="213" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="currentColor">" = %22</text>
           </svg>
           <figcaption class="text-center text-sm text-gray-500 dark:text-gray-400 mt-3">Character classes from RFC 3986 — only unreserved characters are safe to use without encoding.</figcaption>
         </figure>
 
         <p class="mt-4">Reserved characters only need encoding when they appear outside their designated role. A <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">/</code> in the path is fine because it's serving as a path separator. But a <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">/</code> inside a query parameter value must be encoded as <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%2F</code>.</p>
+
+
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">Non-ASCII and Unicode</h3>
+        <p>Handling non-ASCII characters like Chinese, Korean, Japanese, Arabic, or emoji is a common challenge. These characters are not part of the original URL specification and must always be encoded.</p>
+        <p class="mt-3">As with "한" above, each non-ASCII character becomes UTF-8 bytes first. A single emoji can produce 12 or more characters in its encoded form.</p>
+        <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
+          <p class="text-gray-600 dark:text-gray-400">"cafe" becomes <span class="text-blue-600">cafe</span> (ASCII, no encoding needed)</p>
+          <p class="text-gray-600 dark:text-gray-400">"café" becomes <span class="text-blue-600">caf%C3%A9</span> (the accented e is 2 UTF-8 bytes)</p>
+          <p class="text-gray-600 dark:text-gray-400">"한" becomes <span class="text-blue-600">%ED%95%9C</span> (Korean character, 3 UTF-8 bytes)</p>
+        </div>
+        <p>Modern browsers display decoded Unicode in the address bar for readability, but the actual HTTP request always contains the encoded form. This is a presentation convenience, not how the data travels over the network.</p>
+        <p class="mt-2"><strong>Internationalized Domain Names (IDN):</strong> Domain names containing non-ASCII characters (like "example.de" with umlauts) use Punycode encoding rather than percent encoding. The path and query, however, use standard percent encoding.</p>
+
 
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="encodeuri-vs-encodeuricomponent-in-javas">encodeURI vs. encodeURIComponent in JavaScript</h2>
         <p>This is where most developers get confused. JavaScript gives you two functions, and picking the wrong one is a classic bug source.</p>
@@ -263,84 +297,41 @@
 
         <p><strong>Rule of thumb:</strong> Use <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">encodeURIComponent</code> for parameter values. Use <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">encodeURI</code> only when encoding an entire URL that already has proper structure.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="the-double-encoding-trap">The Double Encoding Trap</h2>
-        <p>This is the single most common mistake. Someone encodes a value, then passes it through another function that encodes it again. The <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%</code> character in <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%20</code> gets re-encoded to <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%2520</code>. Now your space shows up as a literal "%20" instead of an actual space.</p>
-        <p class="mt-2">If your URLs look weird with extra percent signs, double encoding is almost certainly the culprit. The fix is simple: encode once, at the point where you build the URL. Never encode something that's already encoded.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="spaces-20-or">Spaces: %20 or +?</h2>
-        <p>You'll see spaces represented two ways: <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%20</code> and <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">+</code>. The <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">+</code> convention comes from HTML form submissions (application/x-www-form-urlencoded). In the URL path, always use <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%20</code>. In query strings, both work, but <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%20</code> is universally safer.</p>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="practical-uses-beyond-the-basics">Practical Uses Beyond the Basics</h2>
-        <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
-          <li><strong>API requests</strong> - Query parameters with user input must be encoded to prevent injection and parsing errors.</li>
-          <li><strong>File downloads</strong> - Filenames with spaces or special characters in Content-Disposition headers need encoding.</li>
-          <li><strong>Email mailto links</strong> - Subject lines and body text in mailto: URLs require percent encoding.</li>
-          <li><strong>Internationalized domain names</strong> - Non-ASCII domain names use Punycode, but the path and query still use percent encoding.</li>
-        </ul>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="quick-reference">Quick Reference</h2>
-        <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-          <li>Encode parameter values with <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">encodeURIComponent</code></li>
-          <li>Never encode an already-encoded string</li>
-          <li>Use <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%20</code> for spaces in paths, <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">+</code> is only for form data</li>
-          <li>Non-ASCII characters are UTF-8 encoded first, then percent-encoded</li>
-          <li>When in doubt, encode it</li>
-        </ul>
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="url-structure-in-detail">URL Structure in Detail</h2>
-        <p>To truly understand URL encoding, you need to understand the anatomy of a URL as defined in RFC 3986.</p>
-        <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
-          <p class="text-blue-600 dark:text-blue-400">https://user:pass@example.com:8080/path/to/page?key=value&amp;q=test#section</p>
-          <p class="text-gray-600 dark:text-gray-400 mt-2">scheme: <span class="text-blue-600">https</span></p>
-          <p class="text-gray-600 dark:text-gray-400">authority: <span class="text-blue-600">user:pass@example.com:8080</span></p>
-          <p class="text-gray-600 dark:text-gray-400">path: <span class="text-blue-600">/path/to/page</span></p>
-          <p class="text-gray-600 dark:text-gray-400">query: <span class="text-blue-600">key=value&amp;q=test</span></p>
-          <p class="text-gray-600 dark:text-gray-400">fragment: <span class="text-blue-600">section</span></p>
-        </div>
-        <p><strong>Scheme:</strong> The protocol identifier. Common ones are http, https, ftp, and mailto. It is separated from the rest by a colon and double slashes.</p>
-        <p class="mt-2"><strong>Authority:</strong> Composed of optional user info, the hostname, and an optional port number. Including credentials in the URL is discouraged for security reasons.</p>
-        <p class="mt-2"><strong>Path:</strong> The hierarchical location of the resource on the server, separated by <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">/</code>. Special characters within individual path segments need encoding.</p>
-        <p class="mt-2"><strong>Query:</strong> Key-value pairs after the <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">?</code>, separated by <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">&amp;</code>. This is where encoding is most frequently needed.</p>
-        <p class="mt-2"><strong>Fragment:</strong> The part after <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">#</code>, pointing to a specific section within the page. It is processed only by the browser and never sent to the server.</p>
-        <p class="mt-2">Each component has subtly different encoding rules. For example, <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">/</code> is a valid separator in the path and should not be encoded there, but if it appears inside a query value, it must be encoded as <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%2F</code>. This context-dependence is what makes URL encoding tricky.</p>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="non-ascii-and-unicode-in-urls">Non-ASCII and Unicode in URLs</h2>
-        <p>Handling non-ASCII characters like Chinese, Korean, Japanese, Arabic, or emoji is a common challenge. These characters are not part of the original URL specification and must always be encoded.</p>
-        <p class="mt-2">The process works in two steps: first, the character is converted to its UTF-8 byte sequence, then each byte is percent-encoded individually. A single emoji can produce 12 or more characters in its encoded form.</p>
-        <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
-          <p class="text-gray-600 dark:text-gray-400">"cafe" → <span class="text-blue-600">cafe</span> (ASCII, no encoding needed)</p>
-          <p class="text-gray-600 dark:text-gray-400">"cafe" → <span class="text-blue-600">caf%C3%A9</span> (the accented e is 2 UTF-8 bytes)</p>
-          <p class="text-gray-600 dark:text-gray-400">"한" → <span class="text-blue-600">%ED%95%9C</span> (Korean character, 3 UTF-8 bytes)</p>
-        </div>
-        <p>Modern browsers display decoded Unicode in the address bar for readability, but the actual HTTP request always contains the encoded form. This is a presentation convenience, not how the data travels over the network.</p>
-        <p class="mt-2"><strong>Internationalized Domain Names (IDN):</strong> Domain names containing non-ASCII characters (like "example.de" with umlauts) use Punycode encoding rather than percent encoding. The path and query, however, use standard percent encoding.</p>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="url-encoding-in-other-languages">URL Encoding in Other Languages</h2>
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">URL Encoding in Other Languages</h3>
         <p>Beyond JavaScript, every major programming language offers URL encoding functions. The names and behaviors differ, so knowing the specifics of your language matters.</p>
         <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
           <p class="text-gray-600 dark:text-gray-400"># Python</p>
           <p class="text-gray-600 dark:text-gray-400">from urllib.parse import quote, quote_plus</p>
-          <p class="text-gray-600 dark:text-gray-400">quote("hello world") → <span class="text-blue-600">hello%20world</span></p>
-          <p class="text-gray-600 dark:text-gray-400">quote_plus("hello world") → <span class="text-blue-600">hello+world</span></p>
+          <p class="text-gray-600 dark:text-gray-400">quote("hello world") returns <span class="text-blue-600">hello%20world</span></p>
+          <p class="text-gray-600 dark:text-gray-400">quote_plus("hello world") returns <span class="text-blue-600">hello+world</span></p>
           <p class="text-gray-600 dark:text-gray-400 mt-3">// Java</p>
-          <p class="text-gray-600 dark:text-gray-400">URLEncoder.encode("hello world", "UTF-8") → <span class="text-blue-600">hello+world</span></p>
+          <p class="text-gray-600 dark:text-gray-400">URLEncoder.encode("hello world", "UTF-8") returns <span class="text-blue-600">hello+world</span></p>
           <p class="text-gray-600 dark:text-gray-400 mt-3">// PHP</p>
-          <p class="text-gray-600 dark:text-gray-400">urlencode("hello world") → <span class="text-blue-600">hello+world</span></p>
-          <p class="text-gray-600 dark:text-gray-400">rawurlencode("hello world") → <span class="text-blue-600">hello%20world</span></p>
+          <p class="text-gray-600 dark:text-gray-400">urlencode("hello world") returns <span class="text-blue-600">hello+world</span></p>
+          <p class="text-gray-600 dark:text-gray-400">rawurlencode("hello world") returns <span class="text-blue-600">hello%20world</span></p>
         </div>
         <p>A critical distinction: Python's <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">quote()</code> vs. <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">quote_plus()</code>, PHP's <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">urlencode()</code> vs. <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">rawurlencode()</code>, and Java's <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">URLEncoder.encode()</code> all handle spaces differently. The <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">+</code> vs. <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%20</code> difference can cause subtle bugs in API integrations between systems written in different languages.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="the-space-encoding-problem-20-vs">The Space Encoding Problem: %20 vs. +</h2>
-        <p>Two competing conventions for encoding spaces create one of the most common sources of confusion.</p>
-        <p class="mt-2"><code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%20</code> is the standard percent encoding defined in RFC 3986. It works everywhere in a URL: path, query, and fragment.</p>
-        <p class="mt-2"><code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">+</code> is specific to the <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">application/x-www-form-urlencoded</code> format used by HTML form submissions. When a browser submits a form, it replaces spaces with <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">+</code> signs.</p>
-        <p class="mt-2">The practical rule: always use <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%20</code> in URL paths. In query strings, both work, but <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%20</code> is universally safer. Only worry about <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">+</code> when you are specifically dealing with HTML form data.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="debugging-url-encoding-issues">Debugging URL Encoding Issues</h2>
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">Spaces: %20 or +</h3>
+        <p>Two conventions compete for spaces. <code>%20</code> is the standard percent encoding from RFC 3986 and works everywhere in a URL. <code>+</code> is specific to the <code>application/x-www-form-urlencoded</code> format that HTML forms use: when a browser submits a form, it replaces spaces with <code>+</code>. Always use <code>%20</code> in URL paths. In query strings both work, but <code>%20</code> is universally safer.</p>
+
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="the-double-encoding-trap">Double Encoding and Debugging</h2>
+        <p>This is the single most common mistake. Someone encodes a value, then passes it through another function that encodes it again. The <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%</code> character in <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%20</code> gets re-encoded to <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%2520</code>. Now your space shows up as a literal "%20" instead of an actual space.</p>
+        <p class="mt-2">If your URLs look weird with extra percent signs, double encoding is almost certainly the culprit. The fix is simple: encode once, at the point where you build the URL. Never encode something that's already encoded.</p>
+
+
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">Debugging Step by Step</h3>
         <p>When you hit a URL encoding bug, a systematic approach will find the root cause quickly.</p>
         <p class="mt-2"><strong>Step 1: Check the actual request URL.</strong> Open your browser's developer tools, go to the Network tab, and look at the raw URL being sent. The address bar display may differ from the actual request.</p>
-        <p class="mt-2"><strong>Step 2: Look for double encoding.</strong> If you see <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%25</code> in the URL, double encoding is the likely culprit. <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%2520</code> is a space that has been encoded twice.</p>
+        <p class="mt-2"><strong>Step 2: Look for double encoding.</strong> A <code >%25</code> in the URL is the giveaway. <code >%2520</code> is a space that has been encoded twice.</p>
         <p class="mt-2"><strong>Step 3: Trace encoding/decoding points.</strong> Identify every point in your code where encoding or decoding happens. Frameworks and libraries often encode or decode automatically. If you add your own encoding on top, you get double encoding.</p>
         <p class="mt-2"><strong>Step 4: Verify character set consistency.</strong> Confirm that both client and server use the same character encoding (usually UTF-8). If non-ASCII characters appear garbled, a charset mismatch between UTF-8 and another encoding (like ISO-8859-1 or EUC-KR) is the likely cause.</p>
+
+
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="practical-uses-beyond-the-basics">Where Encoding Matters in Practice</h2>
+        <p>Query parameters with user input in API requests must be encoded to prevent injection and parsing errors. Filenames with spaces or special characters in Content-Disposition headers need encoding, and so do the subject and body in mailto: links. Internationalized domain names use Punycode for the domain, while the path and query still use percent encoding.</p>
 
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="security-implications-of-url-encoding">Security Implications of URL Encoding</h2>
         <p>URL encoding is closely tied to web security. Incorrect handling can open serious vulnerabilities.</p>
@@ -348,23 +339,7 @@
         <p class="mt-2"><strong>Cross-Site Scripting (XSS):</strong> Script code can be hidden in URL-encoded parameters. When the server outputs URL parameters into HTML, it must apply HTML escaping separately. URL encoding and HTML escaping serve different purposes; forgetting the HTML escape after URL decoding creates a vulnerability.</p>
         <p class="mt-2"><strong>Open Redirect:</strong> An attacker can encode an external URL in a <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">redirect_url</code> parameter, sending users to a phishing site. Always validate redirect URLs against a whitelist of allowed domains.</p>
 
-        <p class="mt-4">URL encoding is one of those small things that, when done wrong, leads to hours of debugging. Get it right from the start, and you'll save yourself plenty of headaches.</p>
       </div>
-
-      
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="frequently-asked-questions">Frequently Asked Questions</h2>
-        <div class="space-y-4">
-          <div>
-            <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Why is URL encoding necessary?</h3>
-            <p class="text-gray-700 dark:text-gray-300">For detailed information on this topic, please refer to the article above or try our related tools.</p>
-          </div>
-          <div>
-            <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">What is the difference between encodeURI and encodeURIComponent?</h3>
-            <p class="text-gray-700 dark:text-gray-300">For detailed information on this topic, please refer to the article above or try our related tools.</p>
-          </div>
-          
-          
-        </div>
 
       <!-- Related Tools -->
       <div class="mt-12 p-6 bg-blue-50 dark:bg-blue-900/20 rounded-2xl">

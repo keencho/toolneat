@@ -37,7 +37,7 @@ const RULES = {
     [/(\.difficulty-btns button\.active \{[^}]*?background: )#3b82f6/g, `$1${P}`],
     [/(\.dark \.difficulty-btns button\.active \{ background: )#3b82f6/, `$1${P}`],
   ],
-  tetris: [
+  'falling-blocks': [
     // 남색 판 → 먹색 (네온 하늘색 빛은 게임 그림이라 둔다)
     [/linear-gradient\(135deg, #1e3a5f, #0f2744\)/g, 'linear-gradient(135deg, #2e3035, #1b1c1f)'],
     [/#0c1222(?![0-9a-fA-F])/gi, '#111214'],

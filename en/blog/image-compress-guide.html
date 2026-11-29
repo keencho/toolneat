@@ -27,12 +27,12 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
 
-  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
+  <link rel="stylesheet" href="/assets/css/style.css?v=18f164ce">
 
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
-  <script src="/assets/js/tools-data.js?v=709bd272"></script>
+  <script src="/assets/js/tools-data.js?v=fa7cade3"></script>
   <script src="/assets/js/components.js?v=0d3e6437"></script>
   <script src="/assets/js/search.js?v=0eb82b2e" defer=""></script>
   <script src="/assets/js/tn.js?v=eb222d14" defer></script>
@@ -107,46 +107,67 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/blog">Blog</a></nav>
         <h1>How to Compress Images: Reduce File Size Without Quality Loss</h1>
-        <p class="tn-lede">February 2, 2026 · 6 min read</p>
+        <p class="tn-lede">February 2, 2026 (6 min read)</p>
       </div>
     </div>
     <div class="container-main">
-      <nav class="tn-tocline" aria-label="In this post"><span>In this post</span><a href="#why-image-compression-matters">Why Image Compression Matters</a><a href="#understanding-image-formats">Understanding Image Formats</a><a href="#effective-compression-methods">Effective Compression Methods</a><a href="#recommended-settings-by-use-case">Recommended Settings by Use Case</a><a href="#how-image-compression-works">How Image Compression Works</a><a href="#next-generation-format-avif">Next-Generation Format: AVIF</a><a href="#impact-on-web-performance">Impact on Web Performance</a><a href="#responsive-image-strategy">Responsive Image Strategy</a><a href="#optimal-quality-settings-guide">Optimal Quality Settings Guide</a><a href="#automation-with-build-tools">Automation with Build Tools</a><a href="#lazy-loading-for-initial-load-optimizati">Lazy Loading for Initial Load Optimization</a><a href="#real-world-compression-comparison">Real-World Compression Comparison</a><a href="#common-mistakes-to-avoid">Common Mistakes to Avoid</a><a href="#important-warnings">Important Warnings</a></nav>
+      <nav class="tn-tocline" aria-label="In this post"><span>In this post</span><a href="#why-image-compression-matters">Why Image Compression Matters</a><a href="#understanding-image-formats">Image Formats and How Compression Works</a><a href="#effective-compression-methods">Effective Compression Methods</a><a href="#impact-on-web-performance">Impact on Web Performance</a><a href="#automation-with-build-tools">Automation with Build Tools</a><a href="#common-mistakes-to-avoid">Compression Mistakes</a></nav>
       <div class="tn-body">
         <article class="tn-doc tn-article">
-        <p>Email attachment limits, slow website loading, phone storage running out... We've all faced problems caused by large image files. The good news is that most images can be reduced by 50-80% with virtually no visible quality difference.</p>
+        <p>Large image files hit email attachment limits, slow down websites and fill phone storage. Most images can be reduced by 50-80% with virtually no visible quality difference.</p>
 
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="why-image-compression-matters">Why Image Compression Matters</h2>
         <p>Modern smartphone cameras produce photos that are 5-10MB or larger. The problem is that such large files are rarely necessary. Images displayed on the web need only 1-2MB, and 500KB is plenty for messaging apps or email attachments.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="understanding-image-formats">Understanding Image Formats</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="understanding-image-formats">Image Formats and How Compression Works</h2>
         <p><strong>JPG/JPEG</strong> is optimized for photographs. It uses lossy compression, meaning quality decreases slightly with each compression, but at 80% quality, the difference is virtually invisible to the human eye. It offers the best balance between file size and quality.</p>
         <p><strong>PNG</strong> is ideal for images requiring transparency or containing text. It uses lossless compression, so there's no quality degradation, but for photos, it results in much larger file sizes than JPG. Best used for logos and icons.</p>
         <p><strong>WebP</strong> is Google's next-generation format that combines the advantages of both JPG and PNG. It produces files 25-35% smaller at equivalent quality. However, some older programs don't support it yet.</p>
+
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">How Image Compression Works</h3>
+        <p>Compression comes in two kinds.</p>
+        <p class="mt-2"><strong>Lossy Compression:</strong> This removes data that the human eye can barely perceive. JPEG is the classic example. Consider a photo of a blue sky: by simplifying subtle variations in the blue tones, the file size drops dramatically while the image looks virtually identical. The tradeoff is permanent: once data is removed, it cannot be recovered, so always keep the original.</p>
+        <p class="mt-2"><strong>Lossless Compression:</strong> This reduces file size without discarding any data. PNG is the primary example. It works by finding and efficiently encoding repeating patterns. Instead of storing "blue pixel" 100 times, it stores "blue pixel x100." The original image can be perfectly reconstructed, but compression ratios are lower than lossy methods.</p>
+        <p class="mt-2"><strong>DCT (Discrete Cosine Transform):</strong> The core algorithm behind JPEG. It divides the image into 8x8 pixel blocks and converts the color changes in each block into frequency components. Reducing high-frequency components (sharp color transitions) shrinks the file, but this is also what causes the characteristic blockiness in heavily compressed JPEGs.</p>
+
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">Next-Generation Format: AVIF</h3>
+        <p>Beyond WebP, the AVIF format deserves attention. Derived from the AV1 video codec, AVIF can produce files 50% smaller than JPEG and 20% smaller than WebP at equivalent visual quality.</p>
+        <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 text-sm">
+          <p class="text-gray-600 dark:text-gray-400">JPEG 100KB = WebP <span class="text-blue-600 font-semibold">~70KB</span> = AVIF <span class="text-blue-600 font-semibold">~50KB</span> (same visual quality)</p>
+        </div>
+        <p>As of 2024, all major browsers (Chrome, Firefox, Safari, Edge) support AVIF. The main drawback is encoding speed, which is significantly slower than JPEG or WebP. This makes AVIF better suited for pre-processing pipelines rather than real-time conversion.</p>
 
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="effective-compression-methods">Effective Compression Methods</h2>
         <p>First, <strong>resize your images</strong>. There's no need to upload a 4000x3000 pixel photo to social media. 1920x1080 pixels looks perfectly sharp on most screens. Cutting resolution in half reduces file size by about 75%.</p>
         <p>Second, <strong>adjust quality settings</strong>. For JPG, the difference between 100% and 85% quality is nearly invisible, but the file size difference can be 2-3x. For web use, 70-80% quality is recommended.</p>
         <p>Third, <strong>remove metadata</strong>. Camera information, GPS location, and timestamps (EXIF data) can add hundreds of kilobytes. Removing this data is also good for privacy.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="recommended-settings-by-use-case">Recommended Settings by Use Case</h2>
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">Recommended Settings by Use Case</h3>
         <p><strong>Email attachments:</strong> 1024px max width, JPG 70% quality (target: under 200KB)</p>
         <p><strong>Blogs/websites:</strong> 1920px max width, JPG 80% or WebP (target: under 300KB)</p>
         <p><strong>Social media:</strong> Platforms auto-compress, so original quality is fine</p>
         <p><strong>Printing:</strong> Don't compress. You need original quality at 300dpi or higher.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="how-image-compression-works">How Image Compression Works</h2>
-        <p>Image compression falls into two fundamental categories. Understanding each helps you choose the right approach for your situation.</p>
-        <p class="mt-2"><strong>Lossy Compression:</strong> This removes data that the human eye can barely perceive. JPEG is the classic example. Consider a photo of a blue sky: by simplifying subtle variations in the blue tones, the file size drops dramatically while the image looks virtually identical. The tradeoff is permanent: once data is removed, it cannot be recovered, so always keep the original.</p>
-        <p class="mt-2"><strong>Lossless Compression:</strong> This reduces file size without discarding any data. PNG is the primary example. It works by finding and efficiently encoding repeating patterns. Instead of storing "blue pixel" 100 times, it stores "blue pixel x100." The original image can be perfectly reconstructed, but compression ratios are lower than lossy methods.</p>
-        <p class="mt-2"><strong>DCT (Discrete Cosine Transform):</strong> The core algorithm behind JPEG. It divides the image into 8x8 pixel blocks and converts the color changes in each block into frequency components. Reducing high-frequency components (sharp color transitions) shrinks the file, but this is also what causes the characteristic blockiness in heavily compressed JPEGs.</p>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="next-generation-format-avif">Next-Generation Format: AVIF</h2>
-        <p>Beyond WebP, the AVIF format deserves attention. Derived from the AV1 video codec, AVIF can produce files 50% smaller than JPEG and 20% smaller than WebP at equivalent visual quality.</p>
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">Optimal Quality Settings Guide</h3>
+        <p>The right quality level depends on the use case.</p>
         <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 text-sm">
-          <p class="text-gray-600 dark:text-gray-400">JPEG 100KB = WebP <span class="text-blue-600 font-semibold">~70KB</span> = AVIF <span class="text-blue-600 font-semibold">~50KB</span> (same visual quality)</p>
+          <p class="text-gray-600 dark:text-gray-400">JPEG quality <span class="text-blue-600 font-semibold">95-100%</span>: Print, portfolio (near-original)</p>
+          <p class="text-gray-600 dark:text-gray-400">JPEG quality <span class="text-blue-600 font-semibold">80-90%</span>: Blogs, news sites (optimal balance)</p>
+          <p class="text-gray-600 dark:text-gray-400">JPEG quality <span class="text-blue-600 font-semibold">60-75%</span>: Thumbnails, previews (size priority)</p>
+          <p class="text-gray-600 dark:text-gray-400">JPEG quality <span class="text-blue-600 font-semibold">below 50%</span>: Rarely used (visible degradation)</p>
         </div>
-        <p>As of 2024, all major browsers (Chrome, Firefox, Safari, Edge) support AVIF. The main drawback is encoding speed, which is significantly slower than JPEG or WebP. This makes AVIF better suited for pre-processing pipelines rather than real-time conversion.</p>
+        <p>In practice, the visual difference between JPEG 85% and 100% is nearly imperceptible, but file size can differ by 2-3x. For most websites, 80-85% quality hits the ideal balance between visual fidelity and file size.</p>
+
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">Real-World Compression Comparison</h3>
+        <p>The same photo saved in different formats and quality levels:</p>
+        <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 text-sm">
+          <p class="text-gray-600 dark:text-gray-400">Original (JPEG 100%): <span class="text-blue-600 font-semibold">2.4 MB</span></p>
+          <p class="text-gray-600 dark:text-gray-400">JPEG 85%: <span class="text-blue-600 font-semibold">890 KB</span> (63% reduction, virtually no visible difference)</p>
+          <p class="text-gray-600 dark:text-gray-400">JPEG 70%: <span class="text-blue-600 font-semibold">520 KB</span> (78% reduction, subtle difference when zoomed in)</p>
+          <p class="text-gray-600 dark:text-gray-400">WebP 80%: <span class="text-blue-600 font-semibold">380 KB</span> (84% reduction, equivalent quality to JPEG 85%)</p>
+          <p class="text-gray-600 dark:text-gray-400">AVIF 60%: <span class="text-blue-600 font-semibold">260 KB</span> (89% reduction, equivalent quality to JPEG 85%)</p>
+        </div>
+        <p>These numbers are based on a typical landscape photograph. Results vary by content: illustrations with flat colors compress better, while images with complex textures compress less.</p>
 
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="impact-on-web-performance">Impact on Web Performance</h2>
         <p>Images typically account for 50-70% of a web page's total weight. Image optimization is one of the most effective ways to improve web performance.</p>
@@ -154,7 +175,7 @@
         <p class="mt-2"><strong>Bandwidth savings:</strong> For mobile users, this translates directly to data costs. Compressing a 3MB image to 300KB means the user downloads one-tenth the data. This is especially significant for users in developing countries or on slow networks.</p>
         <p class="mt-2"><strong>Bounce rates:</strong> Google research shows that 53% of users abandon a page if it takes more than 3 seconds to load. Image optimization alone can often shave 1-2 seconds off load times.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="responsive-image-strategy">Responsive Image Strategy</h2>
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">Responsive Image Strategy</h3>
         <p>Serving the same large image to every device is wasteful. HTML's <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">srcset</code> and <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">sizes</code> attributes let you deliver the right image for each screen.</p>
         <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
           <p class="text-gray-600 dark:text-gray-400">&lt;img</p>
@@ -169,15 +190,12 @@
         <p>With this markup, smartphones load the 400px image, tablets load 800px, and desktops load 1200px. Compared to serving a single large image, mobile users save 70-80% or more in data transfer.</p>
         <p class="mt-2">The <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">&lt;picture&gt;</code> element allows format-based branching too. Serve AVIF to browsers that support it, fall back to WebP, and then to JPEG for maximum compatibility.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="optimal-quality-settings-guide">Optimal Quality Settings Guide</h2>
-        <p>The "optimal" quality level depends entirely on the use case. Higher is not always better, and lower is not always the answer.</p>
-        <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 text-sm">
-          <p class="text-gray-600 dark:text-gray-400">JPEG quality <span class="text-blue-600 font-semibold">95-100%</span>: Print, portfolio (near-original)</p>
-          <p class="text-gray-600 dark:text-gray-400">JPEG quality <span class="text-blue-600 font-semibold">80-90%</span>: Blogs, news sites (optimal balance)</p>
-          <p class="text-gray-600 dark:text-gray-400">JPEG quality <span class="text-blue-600 font-semibold">60-75%</span>: Thumbnails, previews (size priority)</p>
-          <p class="text-gray-600 dark:text-gray-400">JPEG quality <span class="text-blue-600 font-semibold">below 50%</span>: Rarely used (visible degradation)</p>
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">Lazy Loading for Initial Load Optimization</h3>
+        <p>Combined with compression, lazy loading maximizes performance gains. It defers loading images that are not visible on screen. In HTML, just add the <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">loading="lazy"</code> attribute.</p>
+        <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
+          <p class="text-gray-600 dark:text-gray-400">&lt;img src="photo.jpg" loading="lazy" alt="description" /&gt;</p>
         </div>
-        <p>In practice, the visual difference between JPEG 85% and 100% is nearly imperceptible, but file size can differ by 2-3x. For most websites, 80-85% quality hits the ideal balance between visual fidelity and file size.</p>
+        <p>This single attribute skips loading off-screen images until the user scrolls to them. On image-heavy pages, this can reduce initial page load time by 40-60% or more.</p>
 
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="automation-with-build-tools">Automation with Build Tools</h2>
         <p>Manually compressing images one by one is impractical for web projects. Integrating image optimization into your build pipeline automates the entire process.</p>
@@ -192,32 +210,12 @@
         <p class="mt-2"><strong>imagemin:</strong> A plugin-based image optimization tool that integrates with bundlers like Webpack and Vite. It optimizes images automatically on every build.</p>
         <p class="mt-2"><strong>CDN auto-optimization:</strong> Services like Cloudflare Images, Imgix, and Cloudinary let you specify size, quality, and format via URL parameters. Upload one original image and the service automatically delivers the optimized version for each user's device and browser.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="lazy-loading-for-initial-load-optimizati">Lazy Loading for Initial Load Optimization</h2>
-        <p>Combined with compression, lazy loading maximizes performance gains. It defers loading images that are not visible on screen. In HTML, just add the <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">loading="lazy"</code> attribute.</p>
-        <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
-          <p class="text-gray-600 dark:text-gray-400">&lt;img src="photo.jpg" loading="lazy" alt="description" /&gt;</p>
-        </div>
-        <p>This single attribute skips loading off-screen images until the user scrolls to them. On image-heavy pages, this can reduce initial page load time by 40-60% or more.</p>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="real-world-compression-comparison">Real-World Compression Comparison</h2>
-        <p>Comparing the same photo saved in different formats and quality levels makes the tradeoffs immediately clear.</p>
-        <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 text-sm">
-          <p class="text-gray-600 dark:text-gray-400">Original (JPEG 100%): <span class="text-blue-600 font-semibold">2.4 MB</span></p>
-          <p class="text-gray-600 dark:text-gray-400">JPEG 85%: <span class="text-blue-600 font-semibold">890 KB</span> (63% reduction, virtually no visible difference)</p>
-          <p class="text-gray-600 dark:text-gray-400">JPEG 70%: <span class="text-blue-600 font-semibold">520 KB</span> (78% reduction, subtle difference when zoomed in)</p>
-          <p class="text-gray-600 dark:text-gray-400">WebP 80%: <span class="text-blue-600 font-semibold">380 KB</span> (84% reduction, equivalent quality to JPEG 85%)</p>
-          <p class="text-gray-600 dark:text-gray-400">AVIF 60%: <span class="text-blue-600 font-semibold">260 KB</span> (89% reduction, equivalent quality to JPEG 85%)</p>
-        </div>
-        <p>These numbers are based on a typical landscape photograph. Results vary by content: illustrations with flat colors compress better, while images with complex textures compress less.</p>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="common-mistakes-to-avoid">Common Mistakes to Avoid</h2>
-        <p><strong>1. Re-compressing already compressed images:</strong> Opening a JPEG and saving it as JPEG again degrades quality each time. This is called "generation loss." Always start from the original when editing is needed.</p>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="common-mistakes-to-avoid">Compression Mistakes</h2>
+        <p><strong>1. Re-compressing already compressed images:</strong> Opening a JPEG and saving it as JPEG again degrades quality each time. This is called "generation loss." Always start from the original, compress once right before final use, and back up important photos first.</p>
         <p class="mt-2"><strong>2. Using PNG for photographs:</strong> PNG is lossless, so photos saved as PNG are 3-5x larger than JPEG. Unless you need transparency, use JPEG or WebP for photographs.</p>
         <p class="mt-2"><strong>3. Reducing resolution but not quality:</strong> Resizing a 2000px image to 1000px shrinks it, but if quality stays at 100%, the file is still unnecessarily large. Adjust both resolution and quality for optimal results.</p>
         <p class="mt-2"><strong>4. Ignoring metadata:</strong> EXIF data can contain GPS coordinates, which poses a privacy risk. Always strip metadata before sharing photos on social media or public websites.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="important-warnings">Important Warnings</h2>
-        <p>Compressing an already compressed image causes rapid quality degradation. Always keep your original files and compress only once, right before final use. Make it a habit to backup important photos before any compression.</p>
       </article>
         <aside class="tn-rail"><nav class="tn-others" aria-label="Tool categories"><h2>Tool categories</h2><a href="/en/tools/dev">Dev tools 35</a><a href="/en/tools/life">Life tools 58</a><a href="/en/tools/pdf">PDF tools 9</a><a href="/en/tools/game">Games 10</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>

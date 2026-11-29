@@ -30,12 +30,12 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
 
-  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
+  <link rel="stylesheet" href="/assets/css/style.css?v=18f164ce">
 
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
-  <script src="/assets/js/tools-data.js?v=709bd272"></script>
+  <script src="/assets/js/tools-data.js?v=fa7cade3"></script>
   <script src="/assets/js/components.js?v=0d3e6437"></script>
   <script src="/assets/js/search.js?v=0eb82b2e" defer></script>
   <script src="/assets/js/tn.js?v=eb222d14" defer></script>
@@ -108,22 +108,24 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/blog">Blog</a></nav>
         <h1>The Art of SQL Query Formatting</h1>
-        <p class="tn-lede">November 4, 2025 · 7 min read</p>
+        <p class="tn-lede">November 4, 2025 (3 min read)</p>
       </div>
     </div>
     <div class="container-main">
-      <nav class="tn-tocline" aria-label="In this post"><span>In this post</span><a href="#why-formatting-matters-more-than-you-thi">Why Formatting Matters More Than You Think</a><a href="#the-basics-one-clause-per-line">The Basics: One Clause per Line</a><a href="#formatting-joins-for-clarity">Formatting JOINs for Clarity</a><a href="#taming-subqueries">Taming Subqueries</a><a href="#ctes-your-best-friend-for-complex-querie">CTEs: Your Best Friend for Complex Queries</a><a href="#team-style-consistency">Team Style Consistency</a><a href="#wrapping-up">Wrapping Up</a></nav>
+      <nav class="tn-tocline" aria-label="In this post"><span>In this post</span><a href="#why-formatting-matters-more-than-you-thi">Why Formatting Matters More Than You Think</a><a href="#the-basics-one-clause-per-line">The Basics: One Clause per Line</a><a href="#formatting-joins-for-clarity">Formatting JOINs for Clarity</a><a href="#taming-subqueries">Taming Subqueries</a><a href="#ctes-your-best-friend-for-complex-querie">CTEs: Your Best Friend for Complex Queries</a><a href="#team-style-consistency">Team Style Consistency</a></nav>
       <div class="tn-body">
         <article class="tn-doc tn-article">
         <div class="prose dark:prose-invert max-w-none">
         <p class="text-lg text-gray-700 dark:text-gray-300">I once spent forty-five minutes debugging a query that turned out to have a misplaced closing parenthesis buried in a wall of unformatted SQL. That experience changed the way I write queries forever. If you've ever stared at a five-hundred-line SQL statement and felt your eyes glaze over, this post is for you.</p>
 
+
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="why-formatting-matters-more-than-you-thi">Why Formatting Matters More Than You Think</h2>
-        <p>SQL doesn't care about whitespace. The database engine will happily chew through a query crammed into a single line. But you're not writing for the database alone. In my experience, most SQL is read far more often than it's written, especially in team environments where someone else will inevitably need to modify your query six months from now.</p>
+        <p>SQL doesn't care about whitespace. The database engine will happily chew through a query crammed into a single line. But you're not writing for the database alone. Most SQL is read far more often than it's written, especially in team environments where someone else will inevitably need to modify your query six months from now.</p>
         <p class="mt-3">Poorly formatted SQL hides bugs. It makes code reviews painful. It turns a simple JOIN condition change into a twenty-minute archaeology expedition. Good formatting, on the other hand, makes the logic of a query visible at a glance.</p>
 
+
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="the-basics-one-clause-per-line">The Basics: One Clause per Line</h2>
-        <p>The single most impactful habit is putting each major clause on its own line. SELECT, FROM, WHERE, GROUP BY, ORDER BY, and HAVING should each start a new line at the same indentation level. I've found that this alone makes most queries twice as readable.</p>
+        <p>The single most impactful habit is putting each major clause on its own line. SELECT, FROM, WHERE, GROUP BY, ORDER BY, and HAVING should each start a new line at the same indentation level. This alone makes most queries much easier to read.</p>
 
         <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm overflow-x-auto">
           <pre class="text-gray-600 dark:text-gray-400">SELECT
@@ -139,6 +141,7 @@ ORDER BY order_count DESC;</pre>
 
         <p>Compare that to the same query on a single line and the difference is night and day. Each clause is instantly identifiable, and you can scan the structure of the query without reading every word.</p>
 
+
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="formatting-joins-for-clarity">Formatting JOINs for Clarity</h2>
         <p>JOINs are where things start getting messy in real-world queries. I like to keep each JOIN on its own line and indent the ON condition slightly. When you have multiple JOIN conditions, putting each one on a separate line with AND at the start makes it obvious what's being matched.</p>
 
@@ -153,12 +156,14 @@ LEFT JOIN products p
 
         <p>Some teams prefer putting AND at the end of the previous line. That's fine too. What matters is that the team agrees on one style and sticks with it. Consistency beats personal preference every time.</p>
 
+
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="taming-subqueries">Taming Subqueries</h2>
         <p>Subqueries deserve special attention because they're the number one source of formatting chaos. The approach that has worked best for me is indenting the entire subquery one level deeper than the surrounding code and keeping the opening parenthesis on the same line as the context.</p>
         <p class="mt-3">When a subquery gets longer than about ten lines, it's usually a sign that you should consider extracting it into a CTE instead. More on that in a moment.</p>
 
+
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="ctes-your-best-friend-for-complex-querie">CTEs: Your Best Friend for Complex Queries</h2>
-        <p>Common Table Expressions changed the way I think about complex SQL. Instead of nesting subqueries three levels deep, you can break the logic into named steps that read almost like pseudocode. I've found that even people who aren't SQL experts can follow a well-written CTE chain.</p>
+        <p>Common Table Expressions changed the way I think about complex SQL. Instead of nesting subqueries three levels deep, you can break the logic into named steps that read almost like pseudocode. Even people who aren't SQL experts can usually follow a well-written CTE chain.</p>
 
         <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm overflow-x-auto">
           <pre class="text-gray-600 dark:text-gray-400">WITH active_users AS (
@@ -183,13 +188,12 @@ ORDER BY ro.cnt DESC;</pre>
 
         <p>Each CTE has a descriptive name that tells you what it does. The final SELECT then reads like a simple join between two well-defined datasets. No nesting, no confusion.</p>
 
+
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="team-style-consistency">Team Style Consistency</h2>
-        <p>The hardest part of SQL formatting isn't learning the rules. It's getting everyone on the team to follow the same ones. I've been on teams where three different developers had three different indentation styles, and merging changes was a nightmare.</p>
-        <p class="mt-3">My recommendation is to pick an automated formatter and integrate it into your workflow. Whether you use an online tool or a CLI-based solution, having a shared configuration file that everyone runs before committing eliminates formatting debates entirely. The best style guide is one that's enforced automatically.</p>
+        <p>The hardest part of SQL formatting isn't learning the rules. It's getting everyone on the team to follow the same ones. On teams where three developers use three different indentation styles, merging changes becomes a nightmare.</p>
+        <p class="mt-3">My recommendation is to pick an automated formatter, such as our <a href="/en/tools/dev/sql-formatter" class="text-blue-600 dark:text-blue-400 hover:underline">SQL Formatter</a> or a CLI-based one, and integrate it into your workflow. Having a shared configuration file that everyone runs before committing eliminates formatting debates entirely. The best style guide is one that's enforced automatically.</p>
         <p class="mt-3">A few conventions worth agreeing on upfront: uppercase versus lowercase keywords, comma-first versus comma-last in SELECT lists, and whether to alias tables with meaningful abbreviations or single letters. Get these settled once and save your team hours of bikeshedding.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="wrapping-up">Wrapping Up</h2>
-        <p>Clean SQL formatting is one of those skills that pays compound interest over time. Every query you format well is a query that's easier to debug, review, and maintain later. Start with the basics - one clause per line, consistent indentation, descriptive CTE names - and you'll be surprised how much smoother your database work becomes.</p>
       </div>
 
       <!-- Related Tools -->

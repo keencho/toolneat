@@ -30,12 +30,12 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
 
-  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
+  <link rel="stylesheet" href="/assets/css/style.css?v=18f164ce">
 
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
-  <script src="/assets/js/tools-data.js?v=709bd272"></script>
+  <script src="/assets/js/tools-data.js?v=fa7cade3"></script>
   <script src="/assets/js/components.js?v=0d3e6437"></script>
   <script src="/assets/js/search.js?v=0eb82b2e" defer></script>
   <script src="/assets/js/tn.js?v=eb222d14" defer></script>
@@ -110,81 +110,46 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/blog">Blog</a></nav>
         <h1>Complete Guide to Open Graph Tags: Optimize Social Media Sharing</h1>
-        <p class="tn-lede">March 3, 2026 · 7 min read</p>
+        <p class="tn-lede">March 3, 2026 (3 min read)</p>
       </div>
     </div>
     <div class="container-main">
-      <nav class="tn-tocline" aria-label="In this post"><span>In this post</span><a href="#what-is-the-open-graph-protocol">What Is the Open Graph Protocol?</a><a href="#the-4-essential-og-tags">The 4 Essential OG Tags</a><a href="#image-specifications-1200x630-is-the-sta">Image Specifications: 1200x630 Is the Standard</a><a href="#twitter-card-tags">Twitter Card Tags</a><a href="#platform-specific-preview-behavior">Platform-Specific Preview Behavior</a><a href="#how-to-debug-og-tags">How to Debug OG Tags</a><a href="#common-mistakes-and-how-to-fix-them">Common Mistakes and How to Fix Them</a><a href="#the-relationship-between-og-tags-and-seo">The Relationship Between OG Tags and SEO</a><a href="#frequently-asked-questions">Frequently Asked Questions</a></nav>
+      <nav class="tn-tocline" aria-label="In this post"><span>In this post</span><a href="#what-is-the-open-graph-protocol">What Is the Open Graph Protocol?</a><a href="#the-4-essential-og-tags">The 4 Essential OG Tags</a><a href="#image-specifications-1200x630-is-the-sta">Image Specifications: 1200x630 Is the Standard</a><a href="#twitter-card-tags">Twitter Card Tags</a><a href="#platform-specific-preview-behavior">Platform Quirks and Debugging</a><a href="#common-mistakes-and-how-to-fix-them">Why a Preview Looks Wrong</a><a href="#the-relationship-between-og-tags-and-seo">OG Tags and SEO</a></nav>
       <div class="tn-body">
         <article class="tn-doc tn-article">
         <div class="prose dark:prose-invert max-w-none">
-        <p>Have you ever shared a link on social media only to find the title looks wrong and no image appears? Nine times out of ten, the culprit is missing or misconfigured Open Graph tags. If you run a website of any kind, OG tags are fundamental knowledge you simply cannot skip.</p>
+        <p class="text-lg text-gray-700 dark:text-gray-300">Have you ever shared a link on social media only to find the title looks wrong and no image appears? Nine times out of ten, the culprit is missing or misconfigured Open Graph tags.</p>
 
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="what-is-the-open-graph-protocol">What Is the Open Graph Protocol?</h2>
-        <p>Open Graph (OG) is a metadata protocol created by Facebook in 2010. By placing special meta tags inside the &lt;head&gt; section of your HTML document, social networks and messaging apps can display a rich preview with a title, description, and image when someone shares your page. Today, virtually every platform reads OG tags -- Facebook, Twitter/X, LinkedIn, Slack, Discord, iMessage, and more.</p>
-        <p>Think of OG tags as your webpage's business card. They tell visitors what your page is about before they even click through to visit it.</p>
+        <p>Open Graph (OG) is a metadata protocol created by Facebook in 2010. By placing special meta tags inside the &lt;head&gt; of your HTML document, you let social networks and messaging apps display a rich preview with a title, description, and image when someone shares your page. Today virtually every platform reads OG tags: Facebook, Twitter/X, LinkedIn, Slack, Discord, iMessage, and more. Think of them as your webpage's business card.</p>
 
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="the-4-essential-og-tags">The 4 Essential OG Tags</h2>
-        <p>There are many OG tag types, but getting these four right will produce a clean preview on most platforms.</p>
-        <p><strong>og:title</strong> -- The page title displayed on the social media preview card. Unlike the browser &lt;title&gt; tag, this is specifically for social sharing. Keep it under 60 characters and focus on the essentials.</p>
-        <p><strong>og:description</strong> -- The page description shown below the title in the preview card. Summarize your page content in one or two sentences. Around 155 characters is the sweet spot.</p>
-        <p><strong>og:image</strong> -- The image URL displayed in the preview. This must be an absolute path (starting with https://). Arguably the most important tag -- without it, your preview will look bare and uninviting.</p>
-        <p><strong>og:url</strong> -- The canonical URL of your page. When the same page is accessible through multiple addresses, this tells crawlers which URL is the authoritative one.</p>
+        <p>There are many OG tag types, but getting these four right produces a clean preview on most platforms.</p>
+        <p class="mt-3"><strong>og:title</strong> is the page title shown on the preview card. Unlike the browser &lt;title&gt; tag, it is meant for social sharing. Keep it under 60 characters.</p>
+        <p class="mt-3"><strong>og:description</strong> is the text below the title. Summarize the page in one or two sentences, around 155 characters.</p>
+        <p class="mt-3"><strong>og:image</strong> is the image URL shown in the preview. It must be an absolute URL starting with https://. Without it, your preview looks bare.</p>
+        <p class="mt-3"><strong>og:url</strong> is the canonical URL of the page. When the same page is reachable through several addresses, this tells crawlers which one is authoritative.</p>
 
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="image-specifications-1200x630-is-the-sta">Image Specifications: 1200x630 Is the Standard</h2>
-        <p>Different platforms display OG images in slightly different ways, but 1200 x 630 pixels works well almost everywhere. That is roughly a 1.91:1 aspect ratio.</p>
-        <p>Keep the file size under 5MB and stick with JPG or PNG format. Facebook requires a minimum of 200 x 200 pixels to recognize an image at all, and anything under 600 x 315 will display as a small thumbnail instead of a large card. Standardizing on 1200 x 630 saves you the hassle of maintaining multiple image sizes.</p>
-        <p>One thing to watch out for: if you place text on your image, leave generous padding on all sides. Some platforms crop the edges, which can cut off your text.</p>
+        <p>Platforms display OG images slightly differently, but 1200 x 630 pixels (roughly a 1.91:1 aspect ratio) works well almost everywhere. Keep the file under 5MB and use JPG or PNG. Facebook requires at least 200 x 200 pixels to recognize an image at all, and anything under 600 x 315 shows as a small thumbnail instead of a large card. Standardizing on 1200 x 630 saves you from maintaining multiple sizes.</p>
+        <p class="mt-3">If you put text on the image, leave generous padding on all sides. Some platforms crop the edges and cut the text off.</p>
 
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="twitter-card-tags">Twitter Card Tags</h2>
-        <p>Twitter (now X) has its own meta tag system, though it falls back to OG tags when its own are missing. Still, adding Twitter-specific tags gives you more reliable results.</p>
-        <p><strong>twitter:card</strong> -- Sets the card type. "summary" shows a small thumbnail, while "summary_large_image" displays a prominent image. For most use cases, "summary_large_image" is the way to go.</p>
-        <p><strong>twitter:title</strong> and <strong>twitter:description</strong> -- Same role as og:title and og:description, but you can set different values for Twitter if needed.</p>
-        <p><strong>twitter:image</strong> -- Twitter-specific image. If omitted, og:image is used instead.</p>
+        <p>Twitter (now X) has its own meta tag system, though it falls back to OG tags when its own are missing. Adding Twitter-specific tags still gives more reliable results.</p>
+        <p class="mt-3"><strong>twitter:card</strong> sets the card type. "summary" shows a small thumbnail and "summary_large_image" shows a prominent image, which is what most pages want. <strong>twitter:title</strong> and <strong>twitter:description</strong> play the same role as their OG counterparts, and you can give them different values if needed. <strong>twitter:image</strong> falls back to og:image when omitted.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="platform-specific-preview-behavior">Platform-Specific Preview Behavior</h2>
-        <p>While most platforms rely on OG tags, each one has quirks worth knowing about. LinkedIn, for instance, tends to cache previews aggressively and may take hours to reflect updates. Discord renders previews almost instantly but has strict size limits for embed images. Slack displays a compact preview by default and only shows the large image in expanded mode.</p>
-        <p>The key takeaway is to always test your previews on the platforms that matter most to your audience. What works perfectly on Facebook might look slightly off on LinkedIn or Discord.</p>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="platform-specific-preview-behavior">Platform Quirks and Debugging</h2>
+        <p>Each platform has quirks. LinkedIn caches previews aggressively and may take hours to reflect updates. Discord renders previews almost instantly but has strict size limits for embed images. Slack shows a compact preview by default and the large image only in expanded mode. Always test on the platforms that matter to your audience.</p>
+        <p class="mt-3">Each platform offers an official debugger. The Facebook Sharing Debugger (developers.facebook.com/tools/debug/) shows exactly what Facebook reads from your tags, and "Scrape Again" refreshes its cache. X (Twitter) removed the preview from its old Card Validator, so paste the link into a new post draft to see the card, and the LinkedIn Post Inspector (linkedin.com/post-inspector) checks and refreshes LinkedIn's preview. Toolneat's <a href="/en/tools/dev/og-preview" class="text-blue-600 dark:text-blue-400 hover:underline">OG Preview tool</a> lets you check several platforms in one place instead of visiting each debugger.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="how-to-debug-og-tags">How to Debug OG Tags</h2>
-        <p>Once you have written your tags, verify they work correctly using the official debugging tools provided by each platform.</p>
-        <p><strong>Facebook Sharing Debugger</strong> (developers.facebook.com/tools/debug/) -- Enter your URL and see exactly what Facebook reads from your OG tags. Hit "Scrape Again" to refresh the cache.</p>
-        <p><strong>Twitter Card Validator</strong> (cards-dev.twitter.com/validator) -- Preview how your card will look on Twitter before sharing.</p>
-        <p><strong>LinkedIn Post Inspector</strong> (linkedin.com/post-inspector) -- Check and refresh your page's preview on LinkedIn.</p>
-        <p>Of course, Toolneat's OG Preview tool lets you check previews for multiple platforms in one place, which is far more efficient than visiting each debugger individually.</p>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="common-mistakes-and-how-to-fix-them">Why a Preview Looks Wrong</h2>
+        <p>If og:image is a relative path like "/images/og.png", some crawlers fail to locate the image. Use an absolute URL like "https://example.com/images/og.png". If the image is too small, platforms may ignore it entirely: the minimum is 200 x 200 and the recommended size is 1200 x 630.</p>
+        <p class="mt-3">If you updated your tags but the preview has not changed, it is usually a cache problem. Use the platform's debugging tool to force a refresh. Finally, quotes, ampersands, and angle brackets in your title or description need HTML entity encoding, such as &amp;amp; and &amp;quot;.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="common-mistakes-and-how-to-fix-them">Common Mistakes and How to Fix Them</h2>
-        <p><strong>Using relative paths:</strong> If you set og:image to "/images/og.png", some crawlers will fail to locate the image. Always use absolute URLs like "https://example.com/images/og.png".</p>
-        <p><strong>Image too small:</strong> If the specified image is too small, platforms may ignore it entirely. Minimum is 200 x 200; recommended is 1200 x 630.</p>
-        <p><strong>Cache issues:</strong> You updated your OG tags but the preview has not changed? That is usually a cache problem. Use the platform's debugging tool to force a refresh.</p>
-        <p><strong>Unescaped special characters:</strong> Quotes, ampersands, and angle brackets in your title or description need HTML entity encoding. Use &amp;amp;, &amp;quot;, and similar entities.</p>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="the-relationship-between-og-tags-and-seo">The Relationship Between OG Tags and SEO</h2>
-        <p>OG tags themselves do not directly affect Google search rankings. Google reads &lt;title&gt; and meta description, not OG tags. However, the indirect impact is significant.</p>
-        <p>When your social media previews look attractive, people click more often, driving traffic to your site. Those shares and visits themselves contribute indirectly to SEO. In other words, well-configured OG tags help you capture both social and search engine traffic.</p>
-        <p>The best practice is to write &lt;title&gt;, meta description, og:title, and og:description as similar but slightly different from one another. Optimize each for its specific context and you will get the best results across all channels.</p>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="the-relationship-between-og-tags-and-seo">OG Tags and SEO</h2>
+        <p>OG tags do not directly affect Google rankings. Google reads &lt;title&gt; and the meta description, not OG tags. The indirect impact is real, though: attractive previews get more clicks, and the extra traffic and shares contribute indirectly to SEO.</p>
+        <p class="mt-3">Write &lt;title&gt;, the meta description, og:title, and og:description as similar but slightly different from one another, each tuned to its context.</p>
       </div>
-
-      
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="frequently-asked-questions">Frequently Asked Questions</h2>
-        <div class="space-y-4">
-          <div>
-            <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Why are OG tags not immediately reflected on social media?</h3>
-            <p class="text-gray-700 dark:text-gray-300">For detailed information on this topic, please refer to the article above or try our related tools.</p>
-          </div>
-          <div>
-            <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">What is the recommended OG image size?</h3>
-            <p class="text-gray-700 dark:text-gray-300">For detailed information on this topic, please refer to the article above or try our related tools.</p>
-          </div>
-          <div>
-            <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Difference between Twitter Cards and OG tags?</h3>
-            <p class="text-gray-700 dark:text-gray-300">For detailed information on this topic, please refer to the article above or try our related tools.</p>
-          </div>
-          <div>
-            <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">How to debug OG tags?</h3>
-            <p class="text-gray-700 dark:text-gray-300">For detailed information on this topic, please refer to the article above or try our related tools.</p>
-          </div>
-        </div>
 
       <!-- Related Tools -->
       <div class="mt-12 p-6 bg-blue-50 dark:bg-blue-900/20 rounded-2xl">

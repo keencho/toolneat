@@ -27,12 +27,12 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
 
-  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
+  <link rel="stylesheet" href="/assets/css/style.css?v=18f164ce">
 
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
-  <script src="/assets/js/tools-data.js?v=709bd272"></script>
+  <script src="/assets/js/tools-data.js?v=fa7cade3"></script>
   <script src="/assets/js/components.js?v=0d3e6437"></script>
   <script src="/assets/js/search.js?v=0eb82b2e" defer=""></script>
   <script src="/assets/js/tn.js?v=eb222d14" defer></script>
@@ -103,25 +103,26 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/blog">Blog</a></nav>
         <h1>Complete Guide to Hash Functions: From MD5 to SHA-512</h1>
-        <p class="tn-lede">January 15, 2026 · 8 min read</p>
+        <p class="tn-lede">January 15, 2026 (2 min read)</p>
       </div>
     </div>
     <div class="container-main">
-      <nav class="tn-tocline" aria-label="In this post"><span>In this post</span><a href="#what-exactly-is-a-hash">What Exactly is a Hash?</a><a href="#three-key-properties-of-hash-functions">Three Key Properties of Hash Functions</a><a href="#md5---fast-but-ready-for-retirement">MD5 - Fast but Ready for Retirement</a><a href="#sha-1---legacy-compatibility">SHA-1 - Legacy Compatibility</a><a href="#sha-256---the-current-standard">SHA-256 - The Current Standard</a><a href="#sha-512---when-you-need-extra-security">SHA-512 - When You Need Extra Security</a><a href="#practical-guide-when-to-use-what">Practical Guide: When to Use What</a><a href="#common-mistakes">Common Mistakes</a><a href="#summary">Summary</a><a href="#frequently-asked-questions">Frequently Asked Questions</a></nav>
+      <nav class="tn-tocline" aria-label="In this post"><span>In this post</span><a href="#what-exactly-is-a-hash">What Exactly is a Hash?</a><a href="#md5---fast-but-ready-for-retirement">The Common Algorithms</a><a href="#practical-guide-when-to-use-what">Practical Guide: When to Use What</a><a href="#common-mistakes">Common Mistakes</a></nav>
       <div class="tn-body">
         <article class="tn-doc tn-article">
         <div class="prose dark:prose-invert max-w-none">
-        <p class="text-lg text-gray-700 dark:text-gray-300">When I first started programming, someone told me "always hash your passwords" and I just nodded along, having no idea what a hash actually was. This guide covers everything I wish I'd known back then.</p>
+        <p class="text-lg text-gray-700 dark:text-gray-300">"Always hash your passwords" is common advice. This guide explains what a hash is, how MD5, SHA-1, SHA-256 and SHA-512 differ, and which one to use.</p>
 
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="what-exactly-is-a-hash">What Exactly is a Hash?</h2>
         <p>Simply put, a hash function transforms any data into a fixed-length "fingerprint." Like human fingerprints, even a tiny change in input produces a completely different result.</p>
 
         <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
-          <p class="text-gray-600 dark:text-gray-400">"hello" → <span class="text-blue-600">5d41402abc4b2a76b9719d911017c592</span></p>
-          <p class="text-gray-600 dark:text-gray-400">"hello!" → <span class="text-blue-600">9a2b7f2a7c8e9f0d1b2c3d4e5f6a7b8c</span></p>
+          <p class="text-gray-600 dark:text-gray-400">"hello": <span class="text-blue-600">5d41402abc4b2a76b9719d911017c592</span></p>
+          <p class="text-gray-600 dark:text-gray-400">"hello!": <span class="text-blue-600">5a8dd3ad0756a93ded72b823b19dd877</span></p>
         </div>
 
-        <p>Just one exclamation mark, and the result is completely different. That's the essence of hashing.</p>
+        <p>One exclamation mark changes the whole result.</p>
+        <p>Hashing is not encryption. A hash is one-way and cannot recover the original data, while encryption uses a key and can be reversed with the right key. Hashes are used to verify integrity and to store passwords; encryption protects confidentiality.</p>
 
         <figure class="my-8">
           <svg viewBox="0 0 760 365" class="w-full h-auto" role="img" aria-label="Hash function properties: inputs of different lengths all produce fixed-length SHA-256 digests, and the one-letter difference between hello and hallo yields completely different hashes, known as the avalanche effect">
@@ -163,12 +164,12 @@
             <text x="66" y="313" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="currentColor">hallo</text>
             <line x1="120" y1="308" x2="164" y2="308" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" marker-end="url(#hash-arrow)"></line>
             <text x="176" y="313" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="currentColor">d3751d33f9cd5049c4af2b462735457e4d3baf13…</text>
-            <text x="16" y="352" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="currentColor" opacity="0.7">The inputs differ by a single letter (e→a), yet the two hashes share nothing.</text>
+            <text x="16" y="352" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="currentColor" opacity="0.7">The inputs differ by a single letter (e to a), yet the two hashes share nothing.</text>
           </svg>
           <figcaption class="text-center text-sm text-gray-500 dark:text-gray-400 mt-3">A hash function turns input of any length into a fixed-length fingerprint — and the slightest change flips the entire result.</figcaption>
         </figure>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="three-key-properties-of-hash-functions">Three Key Properties of Hash Functions</h2>
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">Three Key Properties of Hash Functions</h3>
         <p>Hash functions are useful because of these three properties:</p>
         <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
           <li><strong>One-way</strong>: You can't reverse a hash to get the original input. Just like you can't clone a person from their fingerprint.</li>
@@ -176,20 +177,21 @@
           <li><strong>Collision resistant</strong>: It's (theoretically) nearly impossible for different inputs to produce the same hash.</li>
         </ul>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="md5---fast-but-ready-for-retirement">MD5 - Fast but Ready for Retirement</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="md5---fast-but-ready-for-retirement">The Common Algorithms</h2>
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">MD5: fast but retired for security</h3>
         <p>MD5 was created in 1991. It produces a 128-bit (32 character) hash and it's fast.</p>
         <p class="mt-2">The problem? Collisions were found in 2004. That means different inputs can produce the same hash. Don't use it for security anymore.</p>
         <p class="mt-2"><strong>Where it's still okay:</strong> File checksums, cache keys, duplicate detection—anywhere security doesn't matter. It's fast, after all.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="sha-1---legacy-compatibility">SHA-1 - Legacy Compatibility</h2>
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">SHA-1: legacy compatibility</h3>
         <p>SHA-1 produces a 160-bit (40 character) hash. It was thought to be more secure than MD5, but Google successfully demonstrated a collision attack in 2017.</p>
         <p class="mt-2">Git famously uses SHA-1, but not for security—just to identify commits. Though Git is transitioning to SHA-256.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="sha-256---the-current-standard">SHA-256 - The Current Standard</h2>
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">SHA-256: the current standard</h3>
         <p>SHA-256 produces a 256-bit (64 character) hash. Bitcoin, SSL certificates, and most security systems use it. It's the current standard.</p>
         <p class="mt-2">No successful collision attacks yet, and it's expected to remain secure for the foreseeable future. <strong>If you're not sure what to use, use SHA-256.</strong></p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="sha-512---when-you-need-extra-security">SHA-512 - When You Need Extra Security</h2>
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">SHA-512: extra margin</h3>
         <p>512-bit (128 character) hash. Longer than SHA-256, and sometimes even faster on 64-bit systems.</p>
         <p class="mt-2">Overkill for most purposes, but useful for long-term storage or extremely high-security requirements.</p>
 
@@ -241,69 +243,9 @@
         <p class="text-gray-600 dark:text-gray-400 mb-4">The SHA-256 hash of "password123" is the same for everyone. Rainbow tables can reverse it. Always add a random salt before hashing.</p>
 
         <p><strong>3. Using MD5 for security</strong></p>
-        <p class="text-gray-600 dark:text-gray-400">Using MD5 for authentication or signatures in 2024? Just don't. Checksums only.</p>
+        <p class="text-gray-600 dark:text-gray-400">MD5 is fine for checksums, not for authentication or signatures.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="summary">Summary</h2>
-        <p>Quick reference:</p>
-        <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-          <li>Passwords → bcrypt/Argon2</li>
-          <li>Security-sensitive hashing → SHA-256</li>
-          <li>Quick checksums → MD5 (non-security only)</li>
-        </ul>
-        <p class="mt-4">Hashing is a simple concept, but understanding it properly can prevent a lot of problems.</p>
-
-        
-        
-        
-        
-
-        
-        
-
-        
-        
-        
-        
-
-        
-        
-        
-        
-
-        
-        
-        
-
-        
-
-        
-        
-
-        
-        
-
-        
-        
-        
-        
       </div>
-
-      
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="frequently-asked-questions">Frequently Asked Questions</h2>
-        <div class="space-y-4">
-          <div>
-            <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">What is the difference between hashing and encryption?</h3>
-            <p class="text-gray-700 dark:text-gray-300">Hashing is a one-way function that cannot recover original data. Encryption uses keys to transform data and can be reversed with the correct key. Hashing is used for data integrity verification and password storage, while encryption protects data confidentiality.</p>
-          </div>
-          <div>
-            <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Why is MD5 considered insecure?</h3>
-            <p class="text-gray-700 dark:text-gray-300">MD5 is vulnerable to collision attacks. In 2004, researchers discovered methods to quickly find different inputs producing the same hash. MD5 should only be used for non-security purposes like file checksums. For security applications, SHA-256 or higher is recommended.</p>
-          </div>
-          
-          
-          
-        </div>
-
       <!-- Related Tool -->
       <div class="mt-12 p-6 bg-blue-50 dark:bg-blue-900/20 rounded-2xl">
         <h3 class="font-bold text-gray-900 dark:text-white mb-3">Related Tool</h3>

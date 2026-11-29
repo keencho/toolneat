@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>테트리스 - Toolneat</title>
+  <title>떨어지는 블록 - Toolneat</title>
   <meta name="robots" content="noindex, follow">
-  <link rel="canonical" href="https://toolneat.com/tools/game/tetris">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
+  <link rel="canonical" href="https://toolneat.com/tools/game/falling-blocks">
+  <link rel="icon" href="/favicon.ico?v=efd170bd" sizes="any">
+  <link rel="stylesheet" href="/assets/css/style.css?v=18f164ce">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XFC6R4YHXS"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XFC6R4YHXS',{page_path:'/embed/tetris',page_referrer:document.referrer});</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XFC6R4YHXS',{page_path:'/embed/falling-blocks',page_referrer:document.referrer});</script>
   <style>
     .game-container {
       touch-action: none;
@@ -307,7 +307,7 @@
             <div class="game-board-wrapper">
               <canvas id="gameCanvas" width="240" height="480"></canvas>
               <div id="gameOverlay" class="game-overlay">
-                <div class="text-3xl font-bold mb-2">🧱 테트리스</div>
+                <div class="text-3xl font-bold mb-2">🧱 떨어지는 블록</div>
                 <div class="text-lg mb-4 text-gray-300" id="overlayMessage">스페이스바 또는 터치로 시작</div>
                 <button onclick="startGame()">시작하기</button>
               </div>
@@ -382,7 +382,7 @@
         </div>
       </div>
   </div>
-  <div class="embed-bar"><a href="https://toolneat.com/tools/game/tetris?utm_source=embed&amp;utm_medium=widget" target="_blank" rel="noopener">Toolneat에서 크게 하기 ↗</a></div>
+  <div class="embed-bar"><a href="https://toolneat.com/tools/game/falling-blocks?utm_source=embed&amp;utm_medium=widget" target="_blank" rel="noopener">Toolneat에서 크게 하기 ↗</a></div>
   <script>
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
@@ -1273,7 +1273,7 @@
         var h = Math.ceil(bar.getBoundingClientRect().bottom + window.scrollY) + 4;
         if (Math.abs(h - last) < 2) return;
         last = h;
-        window.parent.postMessage({ toolneatEmbed: 'tetris', height: h }, '*');
+        window.parent.postMessage({ toolneatEmbed: 'falling-blocks', height: h }, '*');
       }
       if (window.ResizeObserver) new ResizeObserver(send).observe(document.body);
       window.addEventListener('load', send);

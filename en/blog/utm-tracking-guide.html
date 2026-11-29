@@ -30,12 +30,12 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
 
-  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
+  <link rel="stylesheet" href="/assets/css/style.css?v=18f164ce">
 
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
-  <script src="/assets/js/tools-data.js?v=709bd272"></script>
+  <script src="/assets/js/tools-data.js?v=fa7cade3"></script>
   <script src="/assets/js/components.js?v=0d3e6437"></script>
   <script src="/assets/js/search.js?v=0eb82b2e" defer></script>
   <script src="/assets/js/tn.js?v=eb222d14" defer></script>
@@ -108,15 +108,16 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/blog">Blog</a></nav>
         <h1>Track Marketing Performance with UTM Parameters</h1>
-        <p class="tn-lede">December 27, 2025 · 7 min read</p>
+        <p class="tn-lede">December 27, 2025 (4 min read)</p>
       </div>
     </div>
     <div class="container-main">
-      <nav class="tn-tocline" aria-label="In this post"><span>In this post</span><a href="#what-are-utm-parameters-anyway">What Are UTM Parameters, Anyway?</a><a href="#the-five-utm-parameters">The Five UTM Parameters</a><a href="#naming-conventions-will-save-you">Naming Conventions Will Save You</a><a href="#building-utm-urls-without-typos">Building UTM URLs Without Typos</a><a href="#reading-the-data-in-google-analytics">Reading the Data in Google Analytics</a><a href="#pitfalls-i-have-seen-and-made">Pitfalls I Have Seen (and Made)</a><a href="#wrapping-up">Wrapping Up</a></nav>
+      <nav class="tn-tocline" aria-label="In this post"><span>In this post</span><a href="#what-are-utm-parameters-anyway">What Are UTM Parameters, Anyway?</a><a href="#the-five-utm-parameters">The Five UTM Parameters</a><a href="#naming-conventions-will-save-you">Naming Conventions Will Save You</a><a href="#building-utm-urls-without-typos">Building UTM URLs Without Typos</a><a href="#reading-the-data-in-google-analytics">Reading the Data in Google Analytics</a><a href="#pitfalls-i-have-seen-and-made">Pitfalls I Have Seen (and Made)</a></nav>
       <div class="tn-body">
         <article class="tn-doc tn-article">
         <div class="prose dark:prose-invert max-w-none">
-        <p class="text-lg text-gray-700 dark:text-gray-300">A few years ago, I ran a product launch campaign across email, social media, and a handful of paid ads. The traffic numbers looked great in Google Analytics, but I had no way to tell which channel actually drove the conversions. That was the week I finally sat down and learned about UTM parameters, and honestly, it changed how I think about every link I share.</p>
+        <p class="text-lg text-gray-700 dark:text-gray-300">A product launch campaign across email, social media, and a handful of paid ads can show great traffic numbers in Google Analytics while giving no way to tell which channel actually drove the conversions. UTM parameters solve exactly that problem, and they change how you think about every link you share.</p>
+
 
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="what-are-utm-parameters-anyway">What Are UTM Parameters, Anyway?</h2>
         <p>UTM stands for Urchin Tracking Module, a holdover name from the analytics company Google acquired back in 2005. In practice, UTM parameters are short tags you attach to the end of a URL so your analytics platform can tell exactly where a visitor came from. They ride along quietly in the address bar and do not affect the page that loads.</p>
@@ -126,6 +127,7 @@
         </div>
         <p>When someone clicks that link, Google Analytics (or whatever tool you use) reads those tags and files the visit under the right source, medium, and campaign. No guessing required.</p>
 
+
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="the-five-utm-parameters">The Five UTM Parameters</h2>
         <p>There are five parameters in total, but only three are truly essential. Here is what each one does:</p>
         <p class="mt-4"><strong>utm_source</strong> identifies where the traffic is coming from. Think "google," "facebook," "newsletter," or "partner_blog." This is the most important tag because it answers the basic question: who sent this visitor?</p>
@@ -134,25 +136,27 @@
         <p class="mt-4"><strong>utm_term</strong> was originally designed for paid search keywords. If you are running Google Ads, this is where the keyword goes. Most people skip it for non-search campaigns, and that is perfectly fine.</p>
         <p class="mt-4"><strong>utm_content</strong> helps differentiate between multiple links in the same campaign. Say you have two call-to-action buttons in one email: tag one as "hero_button" and the other as "footer_link." Now you know which placement gets more clicks.</p>
 
+
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="naming-conventions-will-save-you">Naming Conventions Will Save You</h2>
         <p>I learned this the hard way. During one quarter, our team used "Facebook," "facebook," "fb," and "FB" as source values across different campaigns. In the analytics dashboard, those showed up as four separate sources. We spent an afternoon manually combining them in a spreadsheet, and I vowed never again.</p>
         <p class="mt-2">Pick a convention and stick to it. Lowercase everything. Use underscores instead of spaces. Document your naming rules in a shared spreadsheet so everyone on the team stays aligned. It sounds tedious, but future-you will be grateful.</p>
 
+
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="building-utm-urls-without-typos">Building UTM URLs Without Typos</h2>
-        <p>Manually typing UTM parameters into a URL is a recipe for mistakes. One misplaced ampersand or a stray space can break the tracking entirely. That is why using a dedicated UTM builder tool makes sense. You fill in each field, the tool constructs the URL, and you copy the result. Clean, consistent, error-free.</p>
+        <p>Manually typing UTM parameters into a URL is a recipe for mistakes. One misplaced ampersand or a stray space can break the tracking entirely. That is why a dedicated tool such as our <a href="/en/tools/dev/utm-generator" class="text-blue-600 dark:text-blue-400 hover:underline">UTM builder</a> makes sense. You fill in each field, the tool constructs the URL, and you copy the result. Clean, consistent, error-free.</p>
         <p class="mt-2">It is also worth shortening the final URL before sharing it, especially on social media. A link loaded with UTM tags can look intimidating and might discourage clicks. Most URL shorteners preserve the parameters while hiding the visual clutter.</p>
 
+
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="reading-the-data-in-google-analytics">Reading the Data in Google Analytics</h2>
-        <p>Once your tagged links are live, head to the Acquisition section of Google Analytics. Under "All Traffic," you will find Campaign reports that break down visits by source, medium, and campaign name. This is where the payoff happens. You can see exactly how many visitors came from that Tuesday newsletter versus the LinkedIn post you published on Thursday.</p>
+        <p>Once your tagged links are live, head to the Google Analytics. In GA4, open Reports, then Acquisition, then Traffic acquisition, and switch the table to Session campaign or Session source / medium to break down visits by campaign, source and medium. This is where the payoff happens. You can see exactly how many visitors came from that Tuesday newsletter versus the LinkedIn post you published on Thursday.</p>
         <p class="mt-2">If you set up goals or e-commerce tracking, you can trace conversions back to specific campaigns. That data lets you make informed decisions: double down on the channels that convert, and stop wasting budget on the ones that do not.</p>
+
 
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="pitfalls-i-have-seen-and-made">Pitfalls I Have Seen (and Made)</h2>
         <p>Tagging internal links is a common beginner mistake. If you add UTM parameters to links within your own site, you will overwrite the original source data. A visitor who arrived via email will suddenly look like they came from "homepage_banner" instead. Only tag links that point to your site from external sources.</p>
         <p class="mt-2">Another one: forgetting to URL-encode special characters. If your campaign name includes spaces or symbols, the browser might misread the parameters. Encoding takes care of that by converting problematic characters into safe representations.</p>
         <p class="mt-2">Finally, do not stuff too much information into one parameter. Keep values short and meaningful. "spring_sale" is better than "spring_sale_2026_version3_final_FINAL." You are writing labels, not novels.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="wrapping-up">Wrapping Up</h2>
-        <p>UTM parameters are one of those small things that make a huge difference once you start using them consistently. They cost nothing, take seconds to add, and give you clarity that is impossible to get otherwise. If you are running any kind of marketing campaign and not tagging your links, you are essentially flying blind.</p>
       </div>
 
       <!-- Related Tools -->

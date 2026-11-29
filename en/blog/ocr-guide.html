@@ -30,12 +30,12 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
 
-  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
+  <link rel="stylesheet" href="/assets/css/style.css?v=18f164ce">
 
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
-  <script src="/assets/js/tools-data.js?v=709bd272"></script>
+  <script src="/assets/js/tools-data.js?v=fa7cade3"></script>
   <script src="/assets/js/components.js?v=0d3e6437"></script>
   <script src="/assets/js/search.js?v=0eb82b2e" defer></script>
   <script src="/assets/js/tn.js?v=eb222d14" defer></script>
@@ -108,40 +108,36 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/blog">Blog</a></nav>
         <h1>How to Extract Text from Images with OCR</h1>
-        <p class="tn-lede">November 14, 2025 · 6 min read</p>
+        <p class="tn-lede">November 14, 2025 (3 min read)</p>
       </div>
     </div>
     <div class="container-main">
-      <nav class="tn-tocline" aria-label="In this post"><span>In this post</span><a href="#how-ocr-actually-works">How OCR Actually Works</a><a href="#real-world-uses-you-might-not-expect">Real-World Uses You Might Not Expect</a><a href="#getting-better-results-from-your-images">Getting Better Results from Your Images</a><a href="#handling-different-types-of-content">Handling Different Types of Content</a><a href="#browser-based-ocr-privacy-and-convenienc">Browser-Based OCR: Privacy and Convenience</a><a href="#final-thoughts">Final Thoughts</a></nav>
+      <nav class="tn-tocline" aria-label="In this post"><span>In this post</span><a href="#how-ocr-actually-works">How OCR Actually Works</a><a href="#real-world-uses-you-might-not-expect">Real-World Uses</a><a href="#getting-better-results-from-your-images">Getting Better Results from Your Images</a><a href="#handling-different-types-of-content">Handling Different Types of Content</a><a href="#browser-based-ocr-privacy-and-convenienc">Browser-Based OCR: Privacy and Convenience</a></nav>
       <div class="tn-body">
         <article class="tn-doc tn-article">
         <div class="prose dark:prose-invert max-w-none">
-        <p class="text-lg text-gray-700 dark:text-gray-300">A few months ago, a colleague handed me a stack of scanned contracts and asked if I could "just pull the text out real quick." Thirty pages of slightly tilted, low-resolution scans. That was the day I truly appreciated what OCR can and can't do, and learned the tricks to get the best results.</p>
-
+        <p class="text-lg text-gray-700 dark:text-gray-300">A few months ago, a colleague handed me a stack of scanned contracts and asked if I could "just pull the text out real quick." Thirty pages of slightly tilted, low-resolution scans. That was the day I learned what OCR can and can't do, and which tricks get the best results.</p>
+        
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="how-ocr-actually-works">How OCR Actually Works</h2>
-        <p>OCR stands for Optical Character Recognition, and the name is more literal than you might think. The software looks at an image, identifies shapes that resemble letters, and converts them into machine-readable text. Modern OCR engines don't just match shapes to a font table, though. They use neural networks trained on millions of text samples, which is why they can handle messy handwriting, unusual fonts, and even slightly damaged documents.</p>
-        <p class="mt-3">The process typically involves several stages. First, the image gets preprocessed: converted to grayscale, contrast-enhanced, and deskewed if the scan came through at an angle. Then the engine identifies text regions, segments them into lines and individual characters, and finally recognizes each character. Post-processing might apply spell-checking or language models to correct errors. All of this happens in seconds, which still feels a bit like magic to me.</p>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="real-world-uses-you-might-not-expect">Real-World Uses You Might Not Expect</h2>
-        <p>The obvious use case is scanning paper documents, but OCR reaches much further than that. I've used it to extract text from screenshots of error messages that someone pasted into a chat as an image (we've all been there). Grabbing recipe text from a photo so I can save it in plain text has saved me more time than I'd like to admit.</p>
-        <p class="mt-3">Business cards are another great example. Instead of manually typing out someone's contact info, snap a photo and let OCR do the work. Receipts and invoices follow the same pattern. If you need to expense a pile of paper receipts, OCR can pull out vendor names, dates, and amounts far faster than manual entry.</p>
-        <p class="mt-3">Students and researchers use it to make scanned textbooks searchable. Historians digitize old manuscripts. Government agencies convert decades of paper records into searchable databases. The applications keep multiplying.</p>
-
+        <p>OCR stands for Optical Character Recognition, and the name is quite literal. The software looks at an image, identifies shapes that resemble letters, and converts them into machine-readable text. Modern engines don't just match shapes to a font table. They use neural networks trained on millions of text samples, which is why they can handle messy handwriting, unusual fonts, and slightly damaged documents.</p>
+        <p class="mt-3">The process has several stages. First, the image gets preprocessed: converted to grayscale, contrast-enhanced, and deskewed if the scan came through at an angle. Then the engine finds text regions, segments them into lines and characters, and recognizes each character. Post-processing may apply spell-checking or language models to correct errors. All of this happens in seconds.</p>
+        
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="real-world-uses-you-might-not-expect">Real-World Uses</h2>
+        <p>The obvious use is scanning paper documents, but OCR reaches further. It also works for extracting text from screenshots of error messages pasted into a chat as an image, or for grabbing recipe text from a photo to save as plain text.</p>
+        <p class="mt-3">Business cards and receipts follow the same pattern. Snap a photo instead of typing contact details, or pull vendor names, dates, and amounts from a pile of paper receipts far faster than manual entry. Students make scanned textbooks searchable, historians digitize old manuscripts, and government agencies convert decades of paper records into searchable databases.</p>
+        
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="getting-better-results-from-your-images">Getting Better Results from Your Images</h2>
-        <p>OCR accuracy depends heavily on image quality, and there are practical steps you can take to improve results dramatically. I've found that the single biggest factor is resolution. Anything below 200 DPI tends to produce unreliable results. For clean printed text, 300 DPI is the sweet spot. Going higher doesn't usually help much and just makes the files bigger.</p>
-        <p class="mt-3">Lighting matters more than most people realize. Shadows across a page create dark bands that confuse the recognition engine. If you're photographing a document with your phone, try to get even lighting across the entire surface. Natural diffused light works well. Flash can cause glare on glossy paper, which is even worse than shadows.</p>
-        <p class="mt-3">Straighten the image before running OCR. A page photographed at an angle loses accuracy because the text lines aren't horizontal. Many OCR tools have built-in deskewing, but starting with a straight image gives you a head start. Cropping out everything except the text region also helps, because the engine won't waste processing power trying to interpret decorative borders or background patterns.</p>
-
+        <p>Accuracy depends heavily on image quality. The single biggest factor is resolution. Anything below 200 DPI tends to produce unreliable results. For clean printed text, 300 DPI is the sweet spot. Going higher doesn't usually help much and just makes the files bigger.</p>
+        <p class="mt-3">Lighting matters more than most people realize. Shadows across a page create dark bands that confuse the engine. If you're photographing a document with your phone, get even lighting across the whole surface. Natural diffused light works well. Flash can cause glare on glossy paper, which is even worse than shadows.</p>
+        <p class="mt-3">Straighten the image before running OCR, because text lines that aren't horizontal lose accuracy. Many tools have built-in deskewing, but starting with a straight image gives you a head start. Cropping out everything except the text region also helps, since the engine won't waste effort on decorative borders or background patterns.</p>
+        
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="handling-different-types-of-content">Handling Different Types of Content</h2>
-        <p>Not all text is created equal from an OCR perspective. Clean, black-on-white printed text in a common font is the easiest scenario. Handwriting is much harder, though modern engines handle neat handwriting reasonably well. Stylized fonts, watermarked backgrounds, and colored text on colored backgrounds all reduce accuracy.</p>
-        <p class="mt-3">Tables and structured layouts present their own challenges. The OCR engine might recognize every character correctly but scramble the column alignment. In my experience, keeping the original image alongside the extracted text is always a good idea so you can verify the structure.</p>
-
+        <p>Clean, black-on-white printed text in a common font is the easiest case. Handwriting is much harder, though modern engines handle neat handwriting reasonably well. Stylized fonts, watermarked backgrounds, and colored text on colored backgrounds all reduce accuracy.</p>
+        <p class="mt-3">Tables and structured layouts have their own problems. The engine might recognize every character correctly but scramble the column alignment. It helps to keep the original image next to the extracted text so you can verify the structure.</p>
+        
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="browser-based-ocr-privacy-and-convenienc">Browser-Based OCR: Privacy and Convenience</h2>
-        <p>One thing that concerns people about online OCR tools is privacy, and rightfully so. Uploading sensitive documents to a server means trusting that server with your data. That's why browser-based OCR tools that process everything locally are worth paying attention to. The image never leaves your computer. The recognition runs entirely in your browser using JavaScript libraries like Tesseract.js.</p>
-        <p class="mt-3">The tradeoff is speed. Server-side OCR with powerful hardware is faster, especially on large batches. But for a handful of pages, the browser approach works perfectly and keeps your data under your control.</p>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="final-thoughts">Final Thoughts</h2>
-        <p>OCR has gone from a specialized technology to something we use casually every day. Your phone's camera app probably uses it when you point at a sign. Search engines use it to index text inside images. The key to getting good results is preparing your images well: high resolution, good lighting, straight alignment, and clean contrast. Get those right, and OCR will save you hours of tedious manual transcription.</p>
+        <p>Uploading sensitive documents to a server means trusting that server with your data, which is a fair concern with online OCR tools. Browser-based tools that process everything locally avoid it. The image never leaves your computer, and recognition runs in your browser using JavaScript libraries like Tesseract.js.</p>
+        <p class="mt-3">The tradeoff is speed. Server-side OCR on strong hardware is faster, especially on large batches. For a handful of pages, the browser approach works fine and keeps your data under your control. Our <a href="/en/tools/life/ocr" class="text-blue-600 dark:text-blue-400 hover:underline">OCR text extractor</a> works this way.</p>
       </div>
 
       <!-- Related Tools -->

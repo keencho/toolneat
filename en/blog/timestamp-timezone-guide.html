@@ -30,12 +30,12 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
 
-  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
+  <link rel="stylesheet" href="/assets/css/style.css?v=18f164ce">
 
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
-  <script src="/assets/js/tools-data.js?v=709bd272"></script>
+  <script src="/assets/js/tools-data.js?v=fa7cade3"></script>
   <script src="/assets/js/components.js?v=0d3e6437"></script>
   <script src="/assets/js/search.js?v=0eb82b2e" defer></script>
   <script src="/assets/js/tn.js?v=eb222d14" defer></script>
@@ -108,7 +108,7 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/blog">Blog</a></nav>
         <h1>Understanding Timestamps and Time Zones</h1>
-        <p class="tn-lede">March 28, 2026 · 8 min read</p>
+        <p class="tn-lede">March 28, 2026 (4 min read)</p>
       </div>
     </div>
     <div class="container-main">
@@ -160,11 +160,11 @@
 
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="practical-rules-i-follow">Practical Rules I Follow</h2>
         <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
-          <li><strong>Store in UTC, display in local time.</strong> Keep all server-side timestamps in UTC. Convert to the user's local timezone only when rendering the UI.</li>
-          <li><strong>Use timezone names, not offsets.</strong> Store "America/Los_Angeles" instead of "UTC-8" so daylight saving transitions are handled correctly.</li>
-          <li><strong>Be explicit about units.</strong> Name your variables and database columns clearly: <code class="bg-gray-100 dark:bg-gray-700 px-1 rounded">created_at_unix_seconds</code> is much clearer than <code class="bg-gray-100 dark:bg-gray-700 px-1 rounded">created_at</code>.</li>
-          <li><strong>Test with time zone edge cases.</strong> Test your app with users in UTC+12, UTC-12, and UTC+5:30 (India uses a half-hour offset). Also test during daylight saving transitions.</li>
-          <li><strong>Never calculate time differences manually.</strong> Use your language's date library. There are too many edge cases -- leap seconds, DST transitions, varying month lengths -- for manual arithmetic to be reliable.</li>
+          <li>Store in UTC, display in local time. Keep all server-side timestamps in UTC. Convert to the user's local timezone only when rendering the UI.</li>
+          <li>Use timezone names, not offsets. Store "America/Los_Angeles" instead of "UTC-8" so daylight saving transitions are handled correctly.</li>
+          <li>Be explicit about units. Name your variables and database columns clearly: <code class="bg-gray-100 dark:bg-gray-700 px-1 rounded">created_at_unix_seconds</code> is much clearer than <code class="bg-gray-100 dark:bg-gray-700 px-1 rounded">created_at</code>.</li>
+          <li>Test with time zone edge cases. Test your app with users in UTC+12, UTC-12, and UTC+5:30 (India uses a half-hour offset). Also test during daylight saving transitions.</li>
+          <li>Never calculate time differences manually. Use your language's date library. There are too many edge cases -- leap seconds, DST transitions, varying month lengths -- for manual arithmetic to be reliable.</li>
         </ul>
       </div>
 

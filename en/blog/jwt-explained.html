@@ -27,12 +27,12 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
 
-  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
+  <link rel="stylesheet" href="/assets/css/style.css?v=18f164ce">
 
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
-  <script src="/assets/js/tools-data.js?v=709bd272"></script>
+  <script src="/assets/js/tools-data.js?v=fa7cade3"></script>
   <script src="/assets/js/components.js?v=0d3e6437"></script>
   <script src="/assets/js/search.js?v=0eb82b2e" defer=""></script>
   <script src="/assets/js/tn.js?v=eb222d14" defer></script>
@@ -103,18 +103,18 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/blog">Blog</a></nav>
         <h1>Understanding JWT Tokens: The Core of Web Authentication</h1>
-        <p class="tn-lede">January 22, 2026 · 9 min read</p>
+        <p class="tn-lede">January 22, 2026 (7 min read)</p>
       </div>
     </div>
     <div class="container-main">
-      <nav class="tn-tocline" aria-label="In this post"><span>In this post</span><a href="#first-understanding-sessions">First, Understanding Sessions</a><a href="#jwt-the-server-doesnt-need-to-remember">JWT: The Server Doesn't Need to Remember</a><a href="#jwt-structure-three-parts-separated-by-d">JWT Structure: Three Parts Separated by Dots</a><a href="#jwt-authentication-flow">JWT Authentication Flow</a><a href="#sessions-vs-jwt">Sessions vs JWT</a><a href="#jwt-security-considerations">JWT Security Considerations</a><a href="#when-to-use-jwt">When to Use JWT</a><a href="#jwt-claims-in-detail">JWT Claims in Detail</a><a href="#signing-algorithms-hs256-vs-rs256">Signing Algorithms: HS256 vs RS256</a><a href="#the-complete-authentication-flow">The Complete Authentication Flow</a><a href="#access-tokens-vs-refresh-tokens">Access Tokens vs Refresh Tokens</a><a href="#security-best-practices">Security Best Practices</a><a href="#jwt-vs-session-based-auth-a-deeper-look">JWT vs Session-Based Auth: A Deeper Look</a><a href="#frequently-asked-questions">Frequently Asked Questions</a></nav>
+      <nav class="tn-tocline" aria-label="In this post"><span>In this post</span><a href="#first-understanding-sessions">From Sessions to JWT</a><a href="#jwt-structure-three-parts-separated-by-d">JWT Structure: Three Parts Separated by Dots</a><a href="#jwt-authentication-flow">JWT Authentication Flow</a><a href="#sessions-vs-jwt">Sessions vs JWT</a><a href="#access-tokens-vs-refresh-tokens">Access Tokens vs Refresh Tokens</a><a href="#security-best-practices">Security Best Practices</a></nav>
       <div class="tn-body">
         <article class="tn-doc tn-article">
         <div class="prose dark:prose-invert max-w-none">
-        <p class="text-lg text-gray-700 dark:text-gray-300">"How does staying logged in work?" That was my question when I first learned web development. HTTP is stateless—how does the server remember me?</p>
+        <p class="text-lg text-gray-700 dark:text-gray-300">HTTP is stateless, so how does a server remember that you are logged in? Sessions are the traditional answer and JWT is the alternative.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="first-understanding-sessions">First, Understanding Sessions</h2>
-        <p>To understand JWT, you need to know the traditional session approach.</p>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="first-understanding-sessions">From Sessions to JWT</h2>
+        <p>The traditional session approach works like this:</p>
         <ol class="list-decimal list-inside space-y-2 text-gray-700 dark:text-gray-300">
           <li>User logs in</li>
           <li>Server creates a session ID and stores it in memory/database</li>
@@ -124,7 +124,7 @@
         </ol>
         <p class="mt-4"><strong>The problem:</strong> The server must remember all sessions. Multiple servers? You need session synchronization. That's complicated.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="jwt-the-server-doesnt-need-to-remember">JWT: The Server Doesn't Need to Remember</h2>
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">JWT: The Server Doesn't Need to Remember</h3>
         <p>JWT (JSON Web Token) takes a different approach. Instead of the server storing user info, it <strong>puts the information in the token itself</strong> and gives it to the client.</p>
         <p class="mt-2">The token includes the server's signature, so later when it receives the token, it can verify "yep, I made this."</p>
 
@@ -196,7 +196,7 @@
           <p>  "exp": 1706234567</p>
           <p>}</p>
         </div>
-        <p class="text-red-600 dark:text-red-400 text-sm">⚠️ Important: The payload is NOT encrypted! Anyone can decode it. Don't put sensitive data here.</p>
+        <p class="text-red-600 dark:text-red-400 text-sm">⚠️ Important: The payload is NOT encrypted! Anyone can decode it. Don't put sensitive data here. JWE (JSON Web Encryption) can encrypt a payload, but a standard JWT only has a signature.</p>
 
         <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">3. Signature</h3>
         <p>Created by combining header + payload + secret key.</p>
@@ -208,14 +208,40 @@
         </div>
         <p>This signature lets the server detect if the token was tampered with.</p>
 
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">JWT Claims in Detail</h3>
+        <p class="text-gray-700 dark:text-gray-300">The payload section of a JWT contains claims, which are statements about the user and metadata about the token. The JWT specification (RFC 7519) defines a set of registered claims that are not mandatory but strongly recommended.</p>
+        <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
+          <li><strong>iss (Issuer):</strong> Who created and signed the token. Typically a URL identifying your auth server, like <code>"https://auth.example.com"</code>.</li>
+          <li><strong>sub (Subject):</strong> The user or entity the token represents. Usually a user ID like <code>"user-12345"</code>.</li>
+          <li><strong>aud (Audience):</strong> The intended recipient of the token. An API server can reject tokens where the audience claim does not match its own identifier.</li>
+          <li><strong>exp (Expiration Time):</strong> A Unix timestamp after which the token is no longer valid. The server must reject expired tokens.</li>
+          <li><strong>iat (Issued At):</strong> When the token was created. Useful for determining token age.</li>
+          <li><strong>nbf (Not Before):</strong> The token should not be accepted before this timestamp. Rarely used but available for scheduled access.</li>
+          <li><strong>jti (JWT ID):</strong> A unique identifier for the token, useful for preventing replay attacks by tracking which tokens have been used.</li>
+        </ul>
+        <p class="text-gray-700 dark:text-gray-300 mt-4">Beyond registered claims, you can add custom claims for your application. Common examples include user roles, permissions, or tenant IDs in multi-tenant systems. Keep the payload lean, though. Every byte in the JWT is sent with every request, and large tokens waste bandwidth and slow down parsing.</p>
+
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">Signing Algorithms: HS256 vs RS256</h3>
+        <p class="text-gray-700 dark:text-gray-300">The two most common signing algorithms are HS256 and RS256.</p>
+
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">HS256 (HMAC + SHA-256)</h3>
+        <p class="text-gray-700 dark:text-gray-300">This is a symmetric algorithm. The same secret key is used to both sign and verify the token. It is simple to implement and fast to compute. The drawback is that every service that needs to verify tokens must have access to the secret key. If you have a single backend server, this works well. If you have multiple services, you need to distribute the secret securely, which introduces risk.</p>
+        <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
+<pre>// HS256: same key signs and verifies
+const token = jwt.sign(payload, "my-shared-secret", { algorithm: "HS256" });
+const decoded = jwt.verify(token, "my-shared-secret");</pre>
+        </div>
+
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">RS256 (RSA + SHA-256)</h3>
+        <p class="text-gray-700 dark:text-gray-300">This is an asymmetric algorithm using a public/private key pair. The auth server signs tokens with its private key. Any service can verify tokens using the public key, which can be distributed freely without security risk. This is the standard choice for microservices architectures and third-party integrations. OIDC (OpenID Connect) providers like Google and Auth0 use RS256 by default.</p>
+        <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
+<pre>// RS256: private key signs, public key verifies
+const token = jwt.sign(payload, privateKey, { algorithm: "RS256" });
+const decoded = jwt.verify(token, publicKey);</pre>
+        </div>
+        <p class="text-gray-700 dark:text-gray-300 mt-4">Other algorithms exist too. ES256 uses elliptic curve cryptography and produces shorter signatures than RS256. PS256 uses RSA-PSS padding. The <code>none</code> algorithm means no signature at all, and accepting it is a well-known security vulnerability that has led to real-world breaches. Always validate the algorithm in the header and reject <code>none</code>.</p>
+
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="jwt-authentication-flow">JWT Authentication Flow</h2>
-        <ol class="list-decimal list-inside space-y-2 text-gray-700 dark:text-gray-300">
-          <li>User logs in</li>
-          <li>Server creates and returns a JWT</li>
-          <li>Client stores JWT (usually localStorage or httpOnly cookie)</li>
-          <li>Subsequent requests include <code>Authorization: Bearer {token}</code> header</li>
-          <li>Server verifies signature and uses payload info</li>
-        </ol>
 
         <figure class="my-8">
           <svg viewBox="0 0 760 260" class="w-full h-auto" role="img" aria-label="JWT signature verification flow: the server signs with a secret key and issues the token, the client sends it back with each request, and the server re-computes the signature and compares it">
@@ -234,7 +260,7 @@
             <text x="125" y="80" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="bold" fill="currentColor">Server: issue token</text>
             <text x="125" y="103" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="currentColor">Signs header + payload</text>
             <text x="125" y="121" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="currentColor">with the secret key</text>
-            <text x="125" y="139" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="currentColor">→ JWT created</text>
+            <text x="125" y="139" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="currentColor">JWT created</text>
             <line x1="238" y1="108" x2="282" y2="108" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#jwt-flow-arrow)"></line>
             <rect x="288" y="56" width="184" height="104" rx="8" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.5"></rect>
             <text x="380" y="80" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="bold" fill="currentColor">Client</text>
@@ -250,13 +276,24 @@
             <line x1="590" y1="160" x2="490" y2="204" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#jwt-flow-arrow)"></line>
             <line x1="680" y1="160" x2="664" y2="204" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#jwt-flow-arrow)"></line>
             <rect x="400" y="208" width="170" height="36" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"></rect>
-            <text x="485" y="231" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="currentColor">Match → valid ✓</text>
+            <text x="485" y="231" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="currentColor">Match: valid ✓</text>
             <rect x="584" y="208" width="160" height="36" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"></rect>
-            <text x="664" y="231" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="currentColor">Mismatch → reject ✗</text>
+            <text x="664" y="231" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="currentColor">Mismatch: reject ✗</text>
             <text x="16" y="231" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="currentColor" opacity="0.7">Changing even one character of the payload changes the signature.</text>
           </svg>
           <figcaption class="text-center text-sm text-gray-500 dark:text-gray-400 mt-3">Signature verification — the server stores nothing; it simply re-computes the signature and compares.</figcaption>
         </figure>
+
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">The Complete Authentication Flow</h3>
+        <p class="text-gray-700 dark:text-gray-300">The full cycle, step by step:</p>
+        <ol class="list-decimal list-inside space-y-2 text-gray-700 dark:text-gray-300">
+          <li><strong>Login:</strong> The user sends their username and password to the auth endpoint (<code>POST /auth/login</code>).</li>
+          <li><strong>Validation:</strong> The server checks the credentials against the database. If they match, it creates a JWT containing the user's ID, role, and an expiration time.</li>
+          <li><strong>Token delivery:</strong> The server returns the JWT (and optionally a refresh token) to the client. The client stores it, typically in an httpOnly cookie or memory.</li>
+          <li><strong>Authenticated requests:</strong> On every subsequent API call, the client includes the token in the <code>Authorization: Bearer &lt;token&gt;</code> header.</li>
+          <li><strong>Verification:</strong> The server extracts the token, verifies the signature using its secret or public key, checks the expiration, and reads the claims. No database lookup is needed for basic auth checks.</li>
+          <li><strong>Token refresh:</strong> When the access token expires, the client sends the refresh token to a dedicated endpoint (<code>POST /auth/refresh</code>). The server issues a new access token without requiring the user to log in again.</li>
+        </ol>
 
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="sessions-vs-jwt">Sessions vs JWT</h2>
         <div class="overflow-x-auto">
@@ -293,20 +330,15 @@
           </table>
         </div>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="jwt-security-considerations">JWT Security Considerations</h2>
-        <p><strong>1. Expiration (exp) is a must</strong></p>
-        <p class="text-gray-600 dark:text-gray-400 mb-4">Set an expiration time. Permanent tokens are dangerous. Usually 15 minutes to 1 hour.</p>
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">JWT vs Session-Based Auth: A Deeper Look</h3>
+        <p class="text-gray-700 dark:text-gray-300">Each approach suits different architectures.</p>
+        <p class="text-gray-700 dark:text-gray-300 mt-4">Sessions shine when you need instant revocation. Deleting a session from the server immediately locks out the user. With JWT, the token remains valid until it expires, unless you implement a blacklist, which reintroduces server-side state and partially defeats the purpose of JWT.</p>
+        <p class="text-gray-700 dark:text-gray-300 mt-4">JWT shines in distributed systems. When you have 20 microservices behind a load balancer, sharing session state across all of them requires a centralized session store (like Redis). JWT tokens carry their own proof of identity, so any service can verify them independently using just the public key.</p>
+        <p class="text-gray-700 dark:text-gray-300 mt-4">A hybrid approach is also common: use JWT for service-to-service communication within your infrastructure, and sessions for user-facing web applications where you need fine-grained control over user state. Many production systems use both, choosing the right tool for each specific boundary.</p>
+      </div>
 
-        <p><strong>2. Use Refresh Tokens</strong></p>
-        <p class="text-gray-600 dark:text-gray-400 mb-4">Short-lived access tokens with refresh token rotation is safer.</p>
-
-        <p><strong>3. HTTPS is mandatory</strong></p>
-        <p class="text-gray-600 dark:text-gray-400 mb-4">Tokens are exposed in plain text over HTTP.</p>
-
-        <p><strong>4. localStorage vs httpOnly cookies</strong></p>
-        <p class="text-gray-600 dark:text-gray-400">localStorage is vulnerable to XSS; cookies to CSRF. httpOnly cookie + CSRF token is safest.</p>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="when-to-use-jwt">When to Use JWT</h2>
+      
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">When to Use JWT</h3>
         <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
           <li>Microservices architecture (shared auth between services)</li>
           <li>Mobile apps (instead of cookies)</li>
@@ -315,52 +347,8 @@
         </ul>
         <p class="mt-4">For simple websites, sessions might be simpler. Choose the right tool for the job.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="jwt-claims-in-detail">JWT Claims in Detail</h2>
-        <p class="text-gray-700 dark:text-gray-300">The payload section of a JWT contains claims, which are statements about the user and metadata about the token. The JWT specification (RFC 7519) defines a set of registered claims that are not mandatory but strongly recommended.</p>
-        <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
-          <li><strong>iss (Issuer):</strong> Who created and signed the token. Typically a URL identifying your auth server, like <code>"https://auth.example.com"</code>.</li>
-          <li><strong>sub (Subject):</strong> The user or entity the token represents. Usually a user ID like <code>"user-12345"</code>.</li>
-          <li><strong>aud (Audience):</strong> The intended recipient of the token. An API server can reject tokens where the audience claim does not match its own identifier.</li>
-          <li><strong>exp (Expiration Time):</strong> A Unix timestamp after which the token is no longer valid. The server must reject expired tokens.</li>
-          <li><strong>iat (Issued At):</strong> When the token was created. Useful for determining token age.</li>
-          <li><strong>nbf (Not Before):</strong> The token should not be accepted before this timestamp. Rarely used but available for scheduled access.</li>
-          <li><strong>jti (JWT ID):</strong> A unique identifier for the token, useful for preventing replay attacks by tracking which tokens have been used.</li>
-        </ul>
-        <p class="text-gray-700 dark:text-gray-300 mt-4">Beyond registered claims, you can add custom claims for your application. Common examples include user roles, permissions, or tenant IDs in multi-tenant systems. Keep the payload lean, though. Every byte in the JWT is sent with every request, and large tokens waste bandwidth and slow down parsing.</p>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="signing-algorithms-hs256-vs-rs256">Signing Algorithms: HS256 vs RS256</h2>
-        <p class="text-gray-700 dark:text-gray-300">The signing algorithm determines how the signature is created and verified. The two most common choices are HS256 and RS256, and they work quite differently.</p>
-
-        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">HS256 (HMAC + SHA-256)</h3>
-        <p class="text-gray-700 dark:text-gray-300">This is a symmetric algorithm. The same secret key is used to both sign and verify the token. It is simple to implement and fast to compute. The drawback is that every service that needs to verify tokens must have access to the secret key. If you have a single backend server, this works well. If you have multiple services, you need to distribute the secret securely, which introduces risk.</p>
-        <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
-<pre>// HS256: same key signs and verifies
-const token = jwt.sign(payload, "my-shared-secret", { algorithm: "HS256" });
-const decoded = jwt.verify(token, "my-shared-secret");</pre>
-        </div>
-
-        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">RS256 (RSA + SHA-256)</h3>
-        <p class="text-gray-700 dark:text-gray-300">This is an asymmetric algorithm using a public/private key pair. The auth server signs tokens with its private key. Any service can verify tokens using the public key, which can be distributed freely without security risk. This is the standard choice for microservices architectures and third-party integrations. OIDC (OpenID Connect) providers like Google and Auth0 use RS256 by default.</p>
-        <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
-<pre>// RS256: private key signs, public key verifies
-const token = jwt.sign(payload, privateKey, { algorithm: "RS256" });
-const decoded = jwt.verify(token, publicKey);</pre>
-        </div>
-        <p class="text-gray-700 dark:text-gray-300 mt-4">Other algorithms exist too. ES256 uses elliptic curve cryptography and produces shorter signatures than RS256. PS256 uses RSA-PSS padding. The <code>none</code> algorithm means no signature at all, and accepting it is a well-known security vulnerability that has led to real-world breaches. Always validate the algorithm in the header and reject <code>none</code>.</p>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="the-complete-authentication-flow">The Complete Authentication Flow</h2>
-        <p class="text-gray-700 dark:text-gray-300">Let's walk through a complete JWT authentication cycle, step by step, to see how all the pieces fit together.</p>
-        <ol class="list-decimal list-inside space-y-2 text-gray-700 dark:text-gray-300">
-          <li><strong>Login:</strong> The user sends their username and password to the auth endpoint (<code>POST /auth/login</code>).</li>
-          <li><strong>Validation:</strong> The server checks the credentials against the database. If they match, it creates a JWT containing the user's ID, role, and an expiration time.</li>
-          <li><strong>Token delivery:</strong> The server returns the JWT (and optionally a refresh token) to the client. The client stores it, typically in an httpOnly cookie or memory.</li>
-          <li><strong>Authenticated requests:</strong> On every subsequent API call, the client includes the token in the <code>Authorization: Bearer &lt;token&gt;</code> header.</li>
-          <li><strong>Verification:</strong> The server extracts the token, verifies the signature using its secret or public key, checks the expiration, and reads the claims. No database lookup is needed for basic auth checks.</li>
-          <li><strong>Token refresh:</strong> When the access token expires, the client sends the refresh token to a dedicated endpoint (<code>POST /auth/refresh</code>). The server issues a new access token without requiring the user to log in again.</li>
-        </ol>
-
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="access-tokens-vs-refresh-tokens">Access Tokens vs Refresh Tokens</h2>
-        <p class="text-gray-700 dark:text-gray-300">A common pattern splits authentication into two tokens with different lifetimes and purposes.</p>
+        <p class="text-gray-700 dark:text-gray-300">A common pattern splits authentication into two tokens with different lifetimes. Access tokens typically expire in 15 minutes to 1 hour and refresh tokens in 7 to 30 days: too long risks security, too short hurts usability.</p>
         <div class="overflow-x-auto">
           <table class="min-w-full text-sm mt-4">
             <thead>
@@ -402,39 +390,17 @@ const decoded = jwt.verify(token, publicKey);</pre>
         <p class="text-gray-700 dark:text-gray-300 mt-4">Refresh token rotation adds another layer of safety. Each time a refresh token is used, the server issues a new refresh token and invalidates the old one. If an attacker steals and uses a refresh token that the legitimate user has already rotated, the server detects the reuse and revokes the entire token family, forcing a fresh login.</p>
 
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="security-best-practices">Security Best Practices</h2>
-        <p class="text-gray-700 dark:text-gray-300">JWT security is not just about the token itself. It is about how you handle it throughout its lifecycle.</p>
+        <p class="text-gray-700 dark:text-gray-300"></p>
         <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
           <li><strong>Always validate the signature.</strong> Never decode a JWT and trust the payload without verifying the signature first. Libraries like <code>jsonwebtoken</code> (Node.js) do this automatically when you use <code>verify()</code> instead of <code>decode()</code>.</li>
           <li><strong>Check the algorithm.</strong> Pin the expected algorithm on the server side. Do not let the token's header dictate which algorithm to use. An attacker could set the algorithm to <code>none</code> and strip the signature.</li>
           <li><strong>Validate all relevant claims.</strong> Check <code>exp</code> (expiration), <code>iss</code> (issuer), and <code>aud</code> (audience) on every request. A token intended for Service A should not be accepted by Service B.</li>
           <li><strong>Keep the payload small.</strong> Do not store entire user profiles in the token. Include only what is needed for authorization decisions: user ID, roles, and permissions.</li>
+          <li><strong>Choose where the token lives.</strong> localStorage is vulnerable to XSS and cookies to CSRF. An httpOnly cookie plus a CSRF token is the safest combination.</li>
           <li><strong>Use HTTPS everywhere.</strong> JWTs transmitted over HTTP can be intercepted by anyone on the network. There is no workaround for this except TLS.</li>
           <li><strong>Implement token revocation.</strong> Despite JWT being stateless, you need a way to invalidate tokens in emergencies (compromised accounts, password changes). A short-lived access token combined with a server-side refresh token blacklist is the most practical approach.</li>
           <li><strong>Rotate signing keys.</strong> Periodically change your signing keys. Use the JWKS (JSON Web Key Set) endpoint to publish current and recent public keys, allowing a graceful transition.</li>
         </ul>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="jwt-vs-session-based-auth-a-deeper-look">JWT vs Session-Based Auth: A Deeper Look</h2>
-        <p class="text-gray-700 dark:text-gray-300">The choice between JWT and sessions is not simply "new vs old" or "better vs worse." Each approach has fundamental trade-offs that make it better suited to different architectures.</p>
-        <p class="text-gray-700 dark:text-gray-300 mt-4">Sessions shine when you need instant revocation. Deleting a session from the server immediately locks out the user. With JWT, the token remains valid until it expires, unless you implement a blacklist, which reintroduces server-side state and partially defeats the purpose of JWT.</p>
-        <p class="text-gray-700 dark:text-gray-300 mt-4">JWT shines in distributed systems. When you have 20 microservices behind a load balancer, sharing session state across all of them requires a centralized session store (like Redis). JWT tokens carry their own proof of identity, so any service can verify them independently using just the public key.</p>
-        <p class="text-gray-700 dark:text-gray-300 mt-4">A hybrid approach is also common: use JWT for service-to-service communication within your infrastructure, and sessions for user-facing web applications where you need fine-grained control over user state. Many production systems use both, choosing the right tool for each specific boundary.</p>
-      </div>
-
-      
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="frequently-asked-questions">Frequently Asked Questions</h2>
-        <div class="space-y-4">
-          <div>
-            <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Is JWT encrypted?</h3>
-            <p class="text-gray-700 dark:text-gray-300">JWT is signed but not encrypted by default. Since it uses Base64URL encoding, anyone can read the contents. JWE (JSON Web Encryption) can encrypt the payload, but standard JWT only includes a signature.</p>
-          </div>
-          <div>
-            <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">How should I set JWT expiration time?</h3>
-            <p class="text-gray-700 dark:text-gray-300">Set the exp (expiration) claim with a Unix timestamp. Access tokens typically expire in 15 minutes to 1 hour, refresh tokens in 7-30 days. Too long risks security, too short hurts usability.</p>
-          </div>
-          
-          
-          
-        </div>
 
       <!-- Related Tools -->
       <div class="mt-12 p-6 bg-blue-50 dark:bg-blue-900/20 rounded-2xl">

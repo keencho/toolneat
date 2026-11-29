@@ -27,12 +27,12 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
 
-  <link rel="stylesheet" href="/assets/css/style.css?v=74698ce6">
+  <link rel="stylesheet" href="/assets/css/style.css?v=18f164ce">
 
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
   <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
-  <script src="/assets/js/tools-data.js?v=709bd272"></script>
+  <script src="/assets/js/tools-data.js?v=fa7cade3"></script>
   <script src="/assets/js/components.js?v=0d3e6437"></script>
   <script src="/assets/js/search.js?v=0eb82b2e" defer=""></script>
   <script src="/assets/js/tn.js?v=eb222d14" defer></script>
@@ -103,11 +103,11 @@
       <div class="container-main">
         <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/blog">Blog</a></nav>
         <h1>JSON vs YAML vs XML: When to Use What?</h1>
-        <p class="tn-lede">January 26, 2026 · 8 min read</p>
+        <p class="tn-lede">January 26, 2026 (2 min read)</p>
       </div>
     </div>
     <div class="container-main">
-      <nav class="tn-tocline" aria-label="In this post"><span>In this post</span><a href="#side-by-side-comparison">Side-by-Side Comparison</a><a href="#json-the-web-standard">JSON: The Web Standard</a><a href="#yaml-human-friendly">YAML: Human-Friendly</a><a href="#xml-still-alive">XML: Still Alive</a><a href="#summary-table">Summary Table</a><a href="#frequently-asked-questions">Frequently Asked Questions</a></nav>
+      <nav class="tn-tocline" aria-label="In this post"><span>In this post</span><a href="#side-by-side-comparison">Side-by-Side Comparison</a><a href="#json-the-web-standard">JSON: The Web Standard</a><a href="#yaml-human-friendly">YAML: Human-Friendly</a><a href="#xml-still-alive">XML: Still Alive</a><a href="#summary-table">Summary Table</a></nav>
       <div class="tn-body">
         <article class="tn-doc tn-article">
         <div class="prose dark:prose-invert max-w-none">
@@ -214,6 +214,7 @@ address:
         </ul>
         <p class="mt-4"><strong>When to use:</strong> API responses, web data exchange, programmatic data storage</p>
 
+        <p class="mt-2">Standard JSON has no comments. JSONC and JSON5 allow them, and TypeScript's tsconfig.json and VS Code settings accept JSONC.</p>
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="yaml-human-friendly">YAML: Human-Friendly</h2>
         <p><strong>Pros:</strong></p>
         <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
@@ -230,6 +231,7 @@ address:
         </ul>
         <p class="mt-4"><strong>When to use:</strong> Config files (Docker Compose, Kubernetes, GitHub Actions), files humans edit frequently</p>
 
+        <p class="mt-2">To avoid indentation errors, use 2 spaces instead of tabs, install an EditorConfig or YAML extension in your IDE, and add yamllint to your CI pipeline.</p>
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="xml-still-alive">XML: Still Alive</h2>
         <p><strong>Pros:</strong></p>
         <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
@@ -246,6 +248,7 @@ address:
         </ul>
         <p class="mt-4"><strong>When to use:</strong> Legacy systems, SOAP APIs, when strict schemas are required, office document formats (docx is internally XML)</p>
 
+        <p class="mt-2">XML is still used in Android layouts, Maven/Gradle build files, SVG and Office documents (OOXML).</p>
         <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="summary-table">Summary Table</h2>
         <div class="overflow-x-auto">
           <table class="min-w-full text-sm mt-4">
@@ -280,7 +283,7 @@ address:
                 <td class="px-4 py-2 font-medium">Schema Validation</td>
                 <td class="px-4 py-2">JSON Schema</td>
                 <td class="px-4 py-2">Limited</td>
-                <td class="px-4 py-2">XSD (powerful)</td>
+                <td class="px-4 py-2">XSD (strict schemas)</td>
               </tr>
               <tr>
                 <td class="px-4 py-2 font-medium">Primary Use</td>
@@ -357,30 +360,6 @@ address:
       </div>
 
       
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="frequently-asked-questions">Frequently Asked Questions</h2>
-        <div class="space-y-4">
-          <div>
-            <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Which is better for config files, JSON or YAML?</h3>
-            <p class="text-gray-700 dark:text-gray-300">YAML supports comments and uses indentation, making it human-readable. Many tools like Docker Compose, Kubernetes, and GitHub Actions use YAML. However, be careful with indentation errors.</p>
-          </div>
-          <div>
-            <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Is XML still used today?</h3>
-            <p class="text-gray-700 dark:text-gray-300">Yes, XML is widely used in SOAP web services, Android layouts, Maven/Gradle build files, SVG graphics, and Office documents (OOXML). It excels in complex document structures requiring namespaces and schema validation.</p>
-          </div>
-          <div>
-            <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Can I use comments in JSON?</h3>
-            <p class="text-gray-700 dark:text-gray-300">Standard JSON does not support comments. Extended formats like JSONC (JSON with Comments) and JSON5 allow comments. TypeScript's tsconfig.json and VS Code settings support JSONC.</p>
-          </div>
-          <div>
-            <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">What format is best for API responses?</h3>
-            <p class="text-gray-700 dark:text-gray-300">JSON is the de facto standard. It parses quickly, has native support in most languages, and works well with web clients (JavaScript). Use JSON for REST APIs unless you have a specific reason not to.</p>
-          </div>
-          <div>
-            <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">How do I prevent YAML indentation errors?</h3>
-            <p class="text-gray-700 dark:text-gray-300">Use 2 spaces instead of tabs. Install EditorConfig or YAML extensions in your IDE for auto-validation. Adding a YAML linter (yamllint) to your CI pipeline also helps.</p>
-          </div>
-        </div>
-
       <!-- Related Tools -->
       <div class="mt-12 p-6 bg-blue-50 dark:bg-blue-900/20 rounded-2xl">
         <h3 class="font-bold text-gray-900 dark:text-white mb-3">Related Tools</h3>

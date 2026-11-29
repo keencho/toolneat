@@ -1,7 +1,7 @@
 // Toolneat Service Worker
 // Version 1.0.0
 
-const CACHE_NAME = 'toolneat-v3';
+const CACHE_NAME = 'toolneat-v4';
 const OFFLINE_URL = '/offline.html';
 
 // Assets to cache on install
