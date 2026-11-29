@@ -25,7 +25,7 @@ const GA_ID = 'G-XFC6R4YHXS';
 // 블로그가 스크립트를 지우면 이 값이 그대로 쓰인다. 폭 480~800px 에서 잰 최대값 + 여유.
 // (2026-11-29 측정: 폭이 좁으면 패널이 세로로 쌓여 높이가 2배까지 늘어난다)
 const GAMES = [
-  { id: 'falling-blocks', height: 1030, ko: '떨어지는 블록', en: 'Falling Blocks' },
+  { id: 'tetris', height: 1030, ko: '테트리스', en: 'Tetris' },
   { id: 'minesweeper', height: 520, ko: '지뢰찾기', en: 'Minesweeper' },
   { id: '2048', height: 720, ko: '2048', en: '2048' },
   { id: 'snake', height: 1070, ko: '스네이크', en: 'Snake' },
