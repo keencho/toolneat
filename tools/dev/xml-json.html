@@ -921,7 +921,7 @@
     }
 
     // Auto convert on input
-    document.getElementById('input-text').addEventListener('input', debounce(convert, 500));
+    document.getElementById('input-text').addEventListener('input', debounce(() => { if (document.getElementById('input-text').value.trim()) doConvert(); else hideError(); }, 500));
 
     function debounce(func, wait) {
       let timeout;

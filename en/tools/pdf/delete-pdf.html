@@ -753,7 +753,7 @@
         fileName = file.name;
         pdfBytes = await file.arrayBuffer();
 
-        const pdfDoc = await pdfjsLib.getDocument({ data: pdfBytes }).promise;
+        const pdfDoc = await pdfjsLib.getDocument({ data: pdfBytes.slice(0) }).promise;
         totalPages = pdfDoc.numPages;
 
         fileNameEl.textContent = fileName;
