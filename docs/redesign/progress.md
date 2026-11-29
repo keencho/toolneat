@@ -8,7 +8,7 @@
 배포 완료 상태. master = redesign = 7c697d5 이후. 작업 폴더에 안 올린 변경 없음.
 
 **준비**
-1. `git clone https://github.com/keencho/toolneat.git` (저장소 이름이 tooolneat → toolneat 으로 바뀜. 옛 주소도 넘어가지만 새 주소로)
+1. 원래 쓰던 저장소 그대로 (이름만 오타 tooolneat → toolneat 으로 바뀜, 옛 주소도 자동으로 넘어감). 받아 둔 폴더가 있으면 `git pull`, 없으면 `git clone https://github.com/keencho/toolneat.git`
 2. `npm install`
 3. 로컬 확인: `node scripts/qa/serve.mjs 4599` → http://localhost:4599
 4. 사용자 규칙은 docs/redesign/README.md "지켜야 할 사용자 규칙" (한국어 존댓말, 커밋에 AI 서명 금지, 커밋·푸시는 시킬 때만, TODO.md 커밋 금지, 초록·청록 주색 금지, 언어 페이지 삭제 제안 금지). Claude 기억 파일은 컴퓨터마다 따로라 이 문서가 기준.
