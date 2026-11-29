@@ -60,7 +60,9 @@ for (const cat of ['dev', 'life', 'pdf', 'game']) {
     $('nav.tn-tocline').remove();
     if (items.length >= 2) $('.tn-body').first().before(`<nav class="tn-tocline" aria-label="이 페이지에서"><span>이 페이지에서</span>${items.join('')}</nav>\n      `);
     if (lede) { const p = $('.tn-head .tn-lede').first(); p.removeAttr('data-i18n'); p.text(lede); }
-    const out = s.slice(0, m.index) + $.html() + s.slice(m.index + m[0].length);
+    // 목차 줄 앞 빈 줄이 돌릴 때마다 쌓이지 않게 하나로 줄인다
+    const main = $.html().replace(/(?:\n[ \t]*){2,}(<nav class="tn-tocline")/g, '\n      $1');
+    const out = s.slice(0, m.index) + main + s.slice(m.index + m[0].length);
     if (out !== s) { fs.writeFileSync(page, crlf ? out.replace(/\n/g, '\r\n') : out); n++; }
   }
 }

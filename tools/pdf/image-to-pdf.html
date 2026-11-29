@@ -9,14 +9,14 @@
   <link rel="alternate" hreflang="en" href="https://toolneat.com/en/tools/pdf/image-to-pdf">
   <link rel="alternate" hreflang="x-default" href="https://toolneat.com/tools/pdf/image-to-pdf">
   <link rel="icon" href="/favicon.ico?v=efd170bd" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg?v=86c3c4bd">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg?v=bec8b772">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png?v=00658def">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=e1095a5d">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6f46316e">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
-  <script src="/assets/js/common.js?v=1e117455"></script>
+  <script src="/assets/js/common.js?v=efd3ae46"></script>
   <script src="/assets/js/i18n.js?v=e2ac2725"></script>
   <script src="/assets/js/components.js?v=0d3e6437"></script>
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
@@ -49,8 +49,8 @@
     .image-thumb{width:60px;height:60px;object-fit:cover;border-radius:8px}
     .loading-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:100}.loading-overlay.show{display:flex}.spinner{width:48px;height:48px;border:4px solid #e1e1dd;border-top-color:#ff8a3d;border-radius:50%;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
   </style>  <script src="/assets/js/tools-data.js?v=709bd272"></script>
-  <script src="/assets/js/search.js?v=715d806a" defer=""></script>
-  <script src="/assets/js/tn.js?v=0f0ec9ad" defer></script>
+  <script src="/assets/js/search.js?v=0eb82b2e" defer=""></script>
+  <script src="/assets/js/tn.js?v=eb222d14" defer></script>
 </head>
 <body class="min-h-screen flex flex-col">
   <div id="header">
@@ -151,10 +151,6 @@
         </div>
       </div>
         </div></div>
-      
-      
-      
-      
       <nav class="tn-tocline" aria-label="이 페이지에서"><span>이 페이지에서</span><a href="#페이지-크기-세-가지를-고르면-생기는-차이">페이지 크기 세 가지를 고르면 생기는 차이</a><a href="#폰으로-찍은-서류를-pdf로-낼-때">폰으로 찍은 서류를 PDF로 낼 때</a><a href="#jpg와-png가-pdf-안에-담기는-방식">JPG와 PNG가 PDF 안에 담기는 방식</a><a href="#변환이-실패하거나-사진이-눕혀질-때">변환이 실패하거나 사진이 눕혀질 때</a><a href="#자주-묻는-질문">자주 묻는 질문</a></nav>
       <div class="tn-body">
         <div class="tn-doc">
@@ -192,7 +188,7 @@
 <tr><td>WEBP나 GIF를 넣으면 파일이 커져요</td><td>PDF에는 PNG와 JPG만 바로 들어가요. 그 밖의 형식은 이 페이지가 PNG로 바꿔 넣는데, PNG는 압축이 약해서 사진이면 크기가 몇 배로 늘 수 있어요. 사진은 JPG로 바꿔 올리면 PDF가 훨씬 작아져요.</td></tr>
 <tr><td>세로로 찍은 사진이 옆으로 누워 나와요</td><td>휴대폰은 사진을 눕힌 채 저장하고 EXIF에 "세로로 보여라"는 표시만 붙여요. 이 페이지는 그 표시를 읽어 사진을 바로 세운 뒤 넣어요. 그래도 누워 있다면 파일 자체가 눕힌 채 저장된 경우라, 만든 PDF를 <a href="/tools/pdf/rotate-pdf">PDF 페이지 회전</a>에서 그 쪽만 돌리면 돼요.</td></tr>
 <tr><td>목록 순서가 고른 순서와 달라요</td><td>여러 장을 한 번에 고르면 읽기가 먼저 끝난 이미지부터 목록에 들어가요. 끌어서 순서를 맞춘 뒤 만드세요.</td></tr>
-<tr><td>파일 선택 창이 안 열려요</td><td>라이브러리를 받는 동안은 "라이브러리 로딩 중..."이 보이고 선택이 잠겨요. "PDF 도구 준비 완료!"가 뜬 뒤 다시 누르세요.</td></tr>
+<tr><td>파일 선택 창이 안 열려요</td><td>라이브러리를 받는 동안은 "라이브러리 로딩 중..."이 보이고 선택이 잠겨요. 이 문구가 사라진 뒤 다시 누르세요.</td></tr>
 <tr><td>A4로 만들었더니 여백이 커요</td><td>가로 사진을 세로 A4에 넣어서 그래요. 여백 없이 쓰려면 "이미지 크기에 맞춤"을 고르세요.</td></tr>
 </tbody></table>
 
@@ -269,7 +265,7 @@
     const dropZone=document.getElementById('drop-zone'),fileInput=document.getElementById('file-input'),imagesList=document.getElementById('images-list'),imagesContainer=document.getElementById('images-container'),imageCount=document.getElementById('image-count'),options=document.getElementById('options'),convertBtn=document.getElementById('convert-btn'),addMoreBtn=document.getElementById('add-more'),loadingOverlay=document.getElementById('loading-overlay'),loadingText=document.getElementById('loading-text'),resultSection=document.getElementById('result-section'),resultPages=document.getElementById('result-pages'),resultSize=document.getElementById('result-size');
     let images=[],libReady=false,pdfBlob=null;
 
-    function checkLibrary(){if(typeof PDFLib!=='undefined'){libReady=true;fileInput.disabled=false;addMoreBtn.disabled=false;loadingText.classList.add('hidden');toast.success('PDF 도구 준비 완료!')}else{setTimeout(checkLibrary,100)}}checkLibrary();
+    function checkLibrary(){if(typeof PDFLib!=='undefined'){libReady=true;fileInput.disabled=false;addMoreBtn.disabled=false;loadingText.classList.add('hidden');void 0}else{setTimeout(checkLibrary,100)}}checkLibrary();
 
     dropZone.addEventListener('click',()=>{if(libReady)fileInput.click()});dropZone.addEventListener('dragover',e=>{e.preventDefault();if(libReady)dropZone.classList.add('drag-over')});dropZone.addEventListener('dragleave',()=>dropZone.classList.remove('drag-over'));
     dropZone.addEventListener('drop',e=>{e.preventDefault();dropZone.classList.remove('drag-over');if(!libReady)return;const files=Array.from(e.dataTransfer.files).filter(f=>f.type.startsWith('image/'));addImages(files)});
