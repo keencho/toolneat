@@ -18,23 +18,24 @@
   <meta property="og:url" content="https://toolneat.com/en/blog/base64-encoding">
   <meta property="og:image" content="https://toolneat.com/assets/images/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" content="#1c1f24">
 
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=efd170bd" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg?v=86c3c4bd">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png?v=00658def">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
 
-  <link rel="stylesheet" href="/assets/css/style.css?v=7d5728a4">
+  <link rel="stylesheet" href="/assets/css/style.css?v=e1095a5d">
 
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
-  <script src="/assets/js/common.js?v=338bc603"></script>
-  <script src="/assets/js/i18n.js?v=647adffb"></script>
-  <script src="/assets/js/tools-data.js?v=5e92ef17"></script>
-  <script src="/assets/js/components.js?v=0d20fa83"></script>
-  <script src="/assets/js/search.js?v=f1d6fd93" defer=""></script>
+  <script src="/assets/js/common.js?v=1e117455"></script>
+  <script src="/assets/js/i18n.js?v=e2ac2725"></script>
+  <script src="/assets/js/tools-data.js?v=709bd272"></script>
+  <script src="/assets/js/components.js?v=0d3e6437"></script>
+  <script src="/assets/js/search.js?v=715d806a" defer=""></script>
+  <script src="/assets/js/tn.js?v=0f0ec9ad" defer></script>
 
   <script type="application/ld+json">
   {
@@ -51,489 +52,72 @@
 </head>
 <body class="min-h-screen flex flex-col">
   <div id="header">
-<header class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-b border-gray-200/60 dark:border-gray-700/60">
-  <div class="container-main">
-    <div class="flex items-center justify-between h-16">
-      <!-- Logo -->
-      <a href="/en" class="nav-link text-xl font-bold text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-        Toolneat
-      </a>
+<header class="tn-top">
+  <div class="container-main tn-bar">
+    <a href="/en" class="nav-link tn-logo" aria-label="toolneat 홈">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--tn-primary)"/><path d="M9 11.5h14M16 11.5V24" stroke="var(--tn-primary-ink)" stroke-width="3.4" stroke-linecap="round"/></svg>toolneat
+    </a>
 
-      <!-- Desktop Nav - 오버레이 트리거 버튼들 -->
-      <nav class="hidden md:flex items-center gap-2">
-        <button class="tools-overlay-trigger nav-dropdown-btn" data-category="dev">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
-          </svg>
-          <span data-i18n="nav.dev">Dev Tools</span>
-        </button>
-
-        <button class="tools-overlay-trigger nav-dropdown-btn" data-category="pdf">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-          </svg>
-          <span data-i18n="nav.pdf">PDF Tools</span>
-        </button>
-
-        <button class="tools-overlay-trigger nav-dropdown-btn" data-category="life">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-          </svg>
-          <span data-i18n="nav.life">Life Tools</span>
-        </button>
-
-        <button class="tools-overlay-trigger nav-dropdown-btn" data-category="game">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
-          <span data-i18n="nav.game">Games</span>
-        </button>
-
-        <a href="/blog" class="nav-link nav-dropdown-btn">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
-          </svg>
-          <span data-i18n="nav.blog">Blog</span>
-        </a>
-      </nav>
-
-      <!-- Actions -->
-      <div class="flex items-center gap-2">
-        <!-- Search Button -->
-        <button id="header-search-btn" class="hidden sm:flex items-center gap-2 px-3 py-1.5 text-sm text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-          </svg>
-          <span class="hidden lg:inline" data-i18n="nav.search">Search</span>
-          <kbd class="hidden lg:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-medium bg-gray-200 dark:bg-gray-700 rounded">
-            <span class="text-[9px]">Ctrl</span>K
-          </kbd>
-        </button>
-
-        <!-- Language Toggle -->
-        <div class="hidden sm:flex items-center gap-1 text-sm">
-          <button data-lang="ko" class="px-2 py-1 rounded text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all">KO</button>
-          <span class="text-gray-300 dark:text-gray-600">|</span>
-          <button data-lang="en" class="px-2 py-1 rounded text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all">EN</button>
-        </div>
-
-        <!-- Theme Toggle -->
-        <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
-          <svg id="sun-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-          </svg>
-          <svg id="moon-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
-          </svg>
-        </button>
-
-        <!-- Mobile Menu Button -->
-        <button id="menu-toggle" class="icon-btn md:hidden" aria-label="Menu">
-          <svg id="menu-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-          <svg id="close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Menu (2-level accordion) -->
-    <nav id="mobile-menu" class="hidden md:hidden pb-4 max-h-[calc(100vh-4rem)] overflow-y-auto">
-      <!-- Mobile Search Button -->
-      <button id="mobile-search-btn" class="w-full flex items-center gap-3 py-3 px-3 mb-2 bg-gray-100 dark:bg-gray-800 rounded-xl text-gray-500 dark:text-gray-400">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-        </svg>
-        <span data-i18n="nav.search">Search</span>
-      </button>
-
-      <!-- Language (Mobile) -->
-      <div class="flex items-center gap-2 py-3 border-b border-gray-100 dark:border-gray-800 mb-2">
-        <span class="text-sm text-gray-500">Language:</span>
-        <button data-lang="ko" class="px-3 py-1 rounded text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">KO</button>
-        <button data-lang="en" class="px-3 py-1 rounded text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">EN</button>
-      </div>
-
-      <!-- Dev Tools (Mobile - 2-level) -->
-      <div class="mobile-accordion">
-        <button class="mobile-accordion-btn w-full flex items-center justify-between py-3 text-gray-900 dark:text-white font-medium">
-          <span class="flex items-center gap-2">
-            <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
-            </svg>
-            <span data-i18n="nav.dev">Dev Tools</span>
-          </span>
-          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-          </svg>
-        </button>
-        <div class="mobile-accordion-content hidden pl-4">
-          <!-- Encoding/Decoding -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.encoding">Encoding</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/en/tools/dev/base64" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.base64.title">Base64 Encode/Decode</a>
-              <a href="/en/tools/dev/url-encoder" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.urlEncoder.title">URL Encode/Decode</a>
-              <a href="/en/tools/dev/html-entity" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.htmlEntity.title">HTML Entity Encoder</a>
-              <a href="/en/tools/dev/text-escape" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400">텍스트 이스케이프</a>
-            </div>
-          </div>
-          <!-- Generators -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.generators">Generators</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/en/tools/dev/uuid-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.uuidGenerator.title">UUID Generator</a>
-              <a href="/en/tools/dev/hash-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.hashGenerator.title">Hash Generator</a>
-              <a href="/en/tools/dev/lorem-ipsum" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.loremIpsum.title">Lorem Ipsum Generator</a>
-              <a href="/en/tools/dev/jwt-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jwtGenerator.title">JWT Generator</a>
-              <a href="/en/tools/dev/password-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.passwordGenerator.title">Password Generator</a>
-              <a href="/en/tools/dev/cron-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.cronGenerator.title">Cron Expression Generator</a>
-              <a href="/en/tools/dev/gradient-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.gradientGenerator.title">Gradient Generator</a>
-              <a href="/en/tools/dev/meta-tag-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.metaTagGenerator.title">Meta Tag Generator</a>
-              <a href="/en/tools/dev/utm-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.utmGenerator.title">UTM Builder</a>
-              <a href="/en/tools/dev/robots-txt" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.robotsTxt.title">Robots.txt Generator</a>
-              <a href="/en/tools/dev/box-shadow" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.boxShadow.title">Box Shadow Generator</a>
-            </div>
-          </div>
-          <!-- Converters -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.converters">Converters</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/en/tools/dev/json-formatter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jsonFormatter.title">JSON Formatter</a>
-              <a href="/en/tools/dev/color-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.colorConverter.title">Color Converter</a>
-              <a href="/en/tools/dev/color-palette" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.colorPalette.title">Color Palette Extractor</a>
-              <a href="/en/tools/dev/timestamp-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.timestampConverter.title">Unix Timestamp Converter</a>
-              <a href="/en/tools/dev/yaml-json" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.yamlJson.title">YAML ↔ JSON Converter</a>
-              <a href="/en/tools/dev/xml-json" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.xmlJson.title">XML ↔ JSON Converter</a>
-              <a href="/en/tools/dev/markdown-preview" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.markdownPreview.title">Markdown Preview</a>
-              <a href="/en/tools/dev/case-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.caseConverter.title">Case Converter</a>
-              <a href="/en/tools/dev/sql-formatter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.sqlFormatter.title">SQL Formatter</a>
-              <a href="/en/tools/dev/css-minifier" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.cssMinifier.title">CSS Minifier/Beautifier</a>
-              <a href="/en/tools/dev/line-ending" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.lineEnding.title">Line Ending Converter</a>
-              <a href="/en/tools/dev/json-csv" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jsonCsv.title">JSON CSV Converter</a>
-              <a href="/en/tools/dev/js-minifier" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jsMinifier.title">JavaScript Minifier</a>
-              <a href="/en/tools/dev/html-minifier" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.htmlMinifier.title">HTML Minifier</a>
-            </div>
-          </div>
-          <!-- Testers -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.testers">Testers</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/en/tools/dev/regex-tester" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.regexTester.title">Regex Tester</a>
-              <a href="/en/tools/dev/jwt-decoder" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jwtDecoder.title">JWT Decoder</a>
-              <a href="/en/tools/dev/diff-checker" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.diffChecker.title">Text Diff Checker</a>
-              <a href="/en/tools/dev/color-contrast" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.colorContrast.title">Color Contrast Checker</a>
-              <a href="/en/tools/dev/og-preview" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ogPreview.title">Open Graph Preview</a>
-              <a href="/en/tools/dev/json-validator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jsonValidator.title">JSON Validator</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- PDF Tools (Mobile - 2-level) -->
-      <div class="mobile-accordion">
-        <button class="mobile-accordion-btn w-full flex items-center justify-between py-3 text-gray-900 dark:text-white font-medium">
-          <span class="flex items-center gap-2">
-            <svg class="w-5 h-5 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-            </svg>
-            <span data-i18n="nav.pdf">PDF Tools</span>
-          </span>
-          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-          </svg>
-        </button>
-        <div class="mobile-accordion-content hidden pl-4">
-          <!-- PDF Edit -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.pdfEdit">PDF Edit</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/en/tools/pdf/merge-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.mergePdf.title">Merge PDF</a>
-              <a href="/en/tools/pdf/split-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.splitPdf.title">Split PDF</a>
-              <a href="/en/tools/pdf/compress-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.compressPdf.title">Compress PDF</a>
-              <a href="/en/tools/pdf/rotate-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.rotatePdf.title">Rotate PDF</a>
-              <a href="/en/tools/pdf/watermark-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.watermarkPdf.title">PDF Watermark</a>
-              <a href="/en/tools/pdf/delete-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.deletePdf.title">Delete PDF Pages</a>
-              <a href="/en/tools/pdf/reorder-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.reorderPdf.title">Reorder PDF Pages</a>
-            </div>
-          </div>
-          <!-- PDF Convert -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.pdfConvert">PDF Convert</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/en/tools/pdf/pdf-to-image" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.pdfToImage.title">PDF to Image</a>
-              <a href="/en/tools/pdf/image-to-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageToPdf.title">Image to PDF</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Life Tools (Mobile - 2-level) -->
-      <div class="mobile-accordion">
-        <button class="mobile-accordion-btn w-full flex items-center justify-between py-3 text-gray-900 dark:text-white font-medium">
-          <span class="flex items-center gap-2">
-            <svg class="w-5 h-5 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-            </svg>
-            <span data-i18n="nav.life">Life Tools</span>
-          </span>
-          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-          </svg>
-        </button>
-        <div class="mobile-accordion-content hidden pl-4">
-          <!-- Calculators -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.calculators">Calculators</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/en/tools/life/salary-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.salaryCalculator.title">Salary Calculator (Korea)</a>
-              <a href="/en/tools/life/dday-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ddayCalculator.title">D-day Calculator</a>
-              <a href="/en/tools/life/bmi-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.bmiCalculator.title">BMI Calculator</a>
-              <a href="/en/tools/life/loan-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.loanCalculator.title">Loan Calculator</a>
-              <a href="/en/tools/life/age-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ageCalculator.title">Age Calculator</a>
-              <a href="/en/tools/life/percent-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.percentCalculator.title">Percentage Calculator</a>
-              <a href="/en/tools/life/compound-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.compoundCalculator.title">Compound Interest Calculator</a>
-              <a href="/en/tools/life/tip-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.tipCalculator.title">Tip Calculator</a>
-              <a href="/en/tools/life/sleep-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.sleepCalculator.title">Sleep Calculator</a>
-            </div>
-          </div>
-          <!-- Media & AI -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.mediaAi">Media & AI</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/en/tools/life/background-remover" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.backgroundRemover.title">Background Remover AI</a>
-              <a href="/en/tools/life/video-to-gif" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.videoToGif.title">Video to GIF</a>
-              <a href="/en/tools/life/screen-recorder" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.screenRecorder.title">Screen Recorder</a>
-              <a href="/en/tools/life/ocr" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ocr.title">OCR Text Extractor</a>
-              <a href="/en/tools/life/meme-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.memeGenerator.title">Meme Generator</a>
-              <a href="/en/tools/life/speech-to-text" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.speechToText.title">Speech to Text</a>
-              <a href="/en/tools/life/text-to-speech" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.textToSpeech.title">Text to Speech</a>
-            </div>
-          </div>
-          <!-- Utilities -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.utilities">Utilities</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/en/tools/life/character-counter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.characterCounter.title">Character Counter</a>
-              <a href="/en/tools/life/unit-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.unitConverter.title">Unit Converter</a>
-              <a href="/en/tools/life/qr-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.qrGenerator.title">QR Code Generator</a>
-              <a href="/en/tools/life/qr-scanner" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.qrScanner.title">QR Code Scanner</a>
-              <a href="/en/tools/life/barcode-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.barcodeGenerator.title">Barcode Generator</a>
-              <a href="/en/tools/life/favicon-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.faviconGenerator.title">Favicon Generator</a>
-              <a href="/en/tools/life/image-compressor" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageCompressor.title">Image Compressor</a>
-              <a href="/en/tools/life/image-resizer" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageResizer.title">Image Resizer</a>
-              <a href="/en/tools/life/image-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageConverter.title">Image Format Converter</a>
-              <a href="/en/tools/life/image-watermark" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageWatermark.title">Image Watermark</a>
-              <a href="/en/tools/life/image-crop" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageCrop.title">Image Crop</a>
-              <a href="/en/tools/life/image-rotate" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageRotate.title">Image Rotate</a>
-              <a href="/en/tools/life/exif-remover" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.exifRemover.title">EXIF Remover</a>
-              <a href="/en/tools/life/color-picker" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.colorPicker.title">Color Picker (EyeDropper)</a>
-              <a href="/en/tools/life/pomodoro-timer" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.pomodoroTimer.title">Pomodoro Timer</a>
-              <a href="/en/tools/life/base-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.baseConverter.title">Number Base Converter</a>
-              <a href="/en/tools/life/ascii-unicode" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.asciiUnicode.title">ASCII/Unicode Converter</a>
-              <a href="/en/tools/life/emoji-picker" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.emojiPicker.title">Emoji Picker</a>
-              <a href="/en/tools/life/countdown-timer" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.countdownTimer.title">Countdown Timer</a>
-              <a href="/en/tools/life/aspect-ratio" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.aspectRatio.title">Aspect Ratio Calculator</a>
-              <a href="/en/tools/life/ip-lookup" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ipLookup.title">IP Address Lookup</a>
-              <a href="/en/tools/life/ai-detector" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.aiDetector.title">AI Text Detector</a>
-              <a href="/en/tools/life/youtube-thumbnail" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.youtubeThumbnail.title">YouTube Thumbnail Downloader</a>
-              <a href="/en/tools/life/morse-code" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.morseCode.title">Morse Code Converter</a>
-              <a href="/en/tools/life/noise-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.noiseGenerator.title">Noise Generator</a>
-              <a href="/en/tools/life/fake-chat" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.fakeChat.title">Fake Chat Generator</a>
-              <a href="/en/tools/life/fancy-text" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.fancyText.title">Fancy Text Generator</a>
-              <a href="/en/tools/life/webcam-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.webcamTest.title">Webcam Test</a>
-              <a href="/en/tools/life/mic-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.micTest.title">Microphone Test</a>
-              <a href="/en/tools/life/image-blur" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageBlur.title">Image Blur/Mosaic</a>
-              <a href="/en/tools/life/korean-name-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.koreanNameGenerator.title">Korean Name Generator</a>
-            </div>
-          </div>
-          <!-- Monitor Test -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.monitorTest">Monitor Test</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/en/tools/life/dead-pixel-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.deadPixelTest.title">Dead Pixel Test</a>
-              <a href="/en/tools/life/pixel-fixer" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.pixelFixer.title">Pixel Fixer</a>
-              <a href="/en/tools/life/screen-burn-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.screenBurnTest.title">Screen Burn-In Test</a>
-              <a href="/en/tools/life/screen-color-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.screenColorTest.title">Screen Color Test</a>
-            </div>
-          </div>
-          <!-- Fun & Games -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.funGames">Fun & Games</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/en/tools/life/lottery-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.lotteryGenerator.title">Lottery Number Generator</a>
-              <a href="/en/tools/life/roulette" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.roulette.title">Roulette Wheel</a>
-              <a href="/en/tools/life/dice-roller" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.diceRoller.title">Dice Roller</a>
-              <a href="/en/tools/life/coin-flip" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.coinFlip.title">Coin Flip</a>
-              <a href="/en/tools/life/typing-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.typingTest.title">Typing Test</a>
-              <a href="/en/tools/life/reaction-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.reactionTest.title">Reaction Time Test</a>
-              <a href="/en/tools/life/stopwatch" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.stopwatch.title">Stopwatch</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Game (Mobile) -->
-      <div class="mobile-accordion">
-        <button class="mobile-accordion-btn w-full flex items-center justify-between py-3 text-gray-900 dark:text-white font-medium">
-          <span class="flex items-center gap-2">
-            <svg class="w-5 h-5 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
-            <span data-i18n="nav.game">Games</span>
-          </span>
-          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-          </svg>
-        </button>
-        <div class="mobile-accordion-content hidden pl-4 space-y-1">
-          <a href="/en/tools/game/2048" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.2048.title">2048</a>
-          <a href="/en/tools/game/minesweeper" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.minesweeper.title">Minesweeper</a>
-          <a href="/en/tools/game/snake" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.snake.title">Snake</a>
-          <a href="/en/tools/game/memory-game" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.memoryGame.title">Memory Game</a>
-          <a href="/en/tools/game/tetris" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.tetris.title">Tetris</a>
-        </div>
-      </div>
-
-      <!-- Blog (Mobile) -->
-      <a href="/blog" class="nav-link flex items-center gap-2 py-3 text-gray-900 dark:text-white font-medium">
-        <svg class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
-        </svg>
-        <span data-i18n="nav.blog">Blog</span>
-      </a>
+    <nav class="tn-nav" aria-label="분류">
+      <a href="/en/tools/dev" class="nav-link" data-nav="dev" data-i18n="nav.dev">Dev Tools</a>
+      <a href="/en/tools/life" class="nav-link" data-nav="life" data-i18n="nav.life">Life Tools</a>
+      <a href="/en/tools/pdf" class="nav-link" data-nav="pdf" data-i18n="nav.pdf">PDF Tools</a>
+      <a href="/en/tools/game" class="nav-link" data-nav="game" data-i18n="nav.game">Games</a>
+      <a href="/blog" class="nav-link" data-nav="blog" data-i18n="nav.blog">Blog</a>
     </nav>
+
+    <div class="tn-right">
+      <button id="header-search-btn" class="tn-find" type="button">
+        <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 4 4"/></svg>
+        <span data-i18n="nav.searchPlaceholder">Search tools...</span>
+        <kbd class="tn-kbd">Ctrl K</kbd>
+      </button>
+      <span class="tn-lang" role="group" aria-label="언어">
+        <a href="#" data-lang="ko">한국어</a><a href="#" data-lang="en">EN</a>
+      </span>
+      <button id="theme-toggle" class="tn-iconbtn" type="button" aria-label="화면 밝기 바꾸기">
+        <svg id="sun-icon" class="hidden" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg id="moon-icon" class="hidden" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="menu-toggle" class="tn-iconbtn tn-menubtn" type="button" aria-label="메뉴">
+        <svg id="menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg id="close-icon" class="hidden" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 4 10 10M14 4 4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
   </div>
+
+  <nav id="mobile-menu" class="hidden tn-mobile" aria-label="메뉴">
+    <div class="container-main">
+      <a href="/en/tools/dev" class="nav-link" data-i18n="nav.dev">Dev Tools</a>
+      <a href="/en/tools/life" class="nav-link" data-i18n="nav.life">Life Tools</a>
+      <a href="/en/tools/pdf" class="nav-link" data-i18n="nav.pdf">PDF Tools</a>
+      <a href="/en/tools/game" class="nav-link" data-i18n="nav.game">Games</a>
+      <a href="/tools" class="nav-link" data-i18n="nav.allTools">All Tools</a>
+      <a href="/blog" class="nav-link" data-i18n="nav.blog">Blog</a>
+    </div>
+  </nav>
 </header>
 
-<!-- Tools Dropdown (PC Only - 헤더 바로 아래 붙는 방식) -->
-<div id="tools-dropdown" class="hidden fixed left-0 right-0 top-16 z-[60] bg-white dark:bg-gray-900 shadow-2xl border-b border-gray-200 dark:border-gray-700">
-  <div class="container-main py-4">
-    <!-- Header: Tabs + Search + Close -->
-    <div class="flex items-center justify-between gap-4 mb-4">
-      <!-- Category Tabs -->
-      <div class="flex items-center gap-1">
-        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="all">
-          <span data-i18n="nav.all">All</span>
-        </button>
-        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="dev">
-          <span data-i18n="nav.dev">Dev Tools</span>
-        </button>
-        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="pdf">
-          <span data-i18n="nav.pdf">PDF Tools</span>
-        </button>
-        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="life">
-          <span data-i18n="nav.life">Life Tools</span>
-        </button>
-        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="game">
-          <span data-i18n="nav.game">Games</span>
-        </button>
-      </div>
-
-      <!-- Search + Close -->
-      <div class="flex items-center gap-2">
-        <div class="relative">
-          <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-          </svg>
-          <input type="text" id="tools-dropdown-search" class="w-64 pl-9 pr-4 py-1.5 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="도구 검색..." data-i18n-placeholder="nav.searchPlaceholder">
-        </div>
-        <button id="tools-dropdown-close" class="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
+</div><main class="flex-1 tn-page">
+    <div class="tn-head tn-flat">
+      <div class="container-main">
+        <nav class="tn-crumb" aria-label="Breadcrumb"><a href="/en">Home</a><span aria-hidden="true">/</span><a href="/en/blog">Blog</a></nav>
+        <h1>How Base64 Encoding Works and When to Use It</h1>
+        <p class="tn-lede">January 12, 2026 · 7 min read</p>
       </div>
     </div>
-
-    <!-- Tools Grid (고정 높이 + 스크롤) -->
-    <div class="max-h-[420px] overflow-y-auto">
-      <div id="tools-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 gap-2">
-        <!-- Tools will be populated by JS -->
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Dropdown Backdrop (헤더 아래부터 시작) -->
-<div id="tools-dropdown-backdrop" class="hidden fixed inset-0 top-16 z-[55] bg-black/60"></div>
-
-</div><main class="flex-1 mt-16 py-10 md:py-14">
-    <article class="container-main max-w-3xl">
-      <div class="mb-10">
-        <a href="/en/blog" class="text-sm text-blue-600 dark:text-blue-400 hover:underline">← Blog</a>
-        <h1 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mt-4 mb-2">How Base64 Encoding Works and When to Use It</h1>
-        <p class="text-gray-500 dark:text-gray-400 text-sm">January 12, 2026 · 7 min read</p>
-      </div>
-
-      <div class="prose dark:prose-invert max-w-none">
+    <div class="container-main">
+      <nav class="tn-tocline" aria-label="In this post"><span>In this post</span><a href="#the-problem-sending-binary-data-as-text">The Problem: Sending Binary Data as Text</a><a href="#how-base64-works">How Base64 Works</a><a href="#real-world-use-cases">Real-World Use Cases</a><a href="#the-downsides">The Downsides</a><a href="#when-to-use-and-when-not-to">When to Use (and When Not To)</a><a href="#using-base64-in-javascript">Using Base64 in JavaScript</a><a href="#a-brief-history-of-base64">A Brief History of Base64</a><a href="#base64-vs-other-encodings">Base64 vs Other Encodings</a><a href="#encoding-comparison-table">Encoding Comparison Table</a><a href="#performance-considerations">Performance Considerations</a><a href="#security-misconceptions">Security Misconceptions</a><a href="#handling-unicode-in-base64">Handling Unicode in Base64</a><a href="#base64-in-modern-web-development">Base64 in Modern Web Development</a></nav>
+      <div class="tn-body">
+        <article class="tn-doc tn-article">
         <p class="text-lg text-gray-700 dark:text-gray-300">If you've done any web development, you've probably encountered Base64. Embedding images as strings, creating API auth headers... But why do we actually need it?</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">The Problem: Sending Binary Data as Text</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="the-problem-sending-binary-data-as-text">The Problem: Sending Binary Data as Text</h2>
         <p>All computer data is ultimately 0s and 1s. Images, audio files, compressed files—all binary data.</p>
         <p class="mt-2">The problem? Systems like email and JSON only handle text. Put raw binary in there and things break.</p>
         <p class="mt-2"><strong>The solution?</strong> Convert binary data into safe text characters. That's Base64.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">How Base64 Works</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="how-base64-works">How Base64 Works</h2>
         <p>The name "Base64" means it uses 64 characters.</p>
         <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
           <p class="text-gray-600 dark:text-gray-400">A-Z (26) + a-z (26) + 0-9 (10) + '+' + '/' = 64</p>
@@ -552,48 +136,48 @@
           <svg viewBox="0 0 760 290" class="w-full h-auto" role="img" aria-label="Base64 mechanics: the three bytes of Man become 24 bits, re-split into four 6-bit groups with values 19, 22, 5, and 46, which map to the characters TWFu">
             <defs>
               <marker id="b64-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                <path d="M0,0 L8,4 L0,8 Z" fill="currentColor" opacity="0.6"/>
+                <path d="M0,0 L8,4 L0,8 Z" fill="currentColor" opacity="0.6"></path>
               </marker>
             </defs>
             <text x="16" y="38" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="currentColor" opacity="0.65">ASCII</text>
-            <rect x="94" y="14" width="140" height="34" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"/>
+            <rect x="94" y="14" width="140" height="34" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"></rect>
             <text x="164" y="36" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" fill="currentColor">'M' = 77</text>
-            <rect x="318" y="14" width="140" height="34" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"/>
+            <rect x="318" y="14" width="140" height="34" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"></rect>
             <text x="388" y="36" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" fill="currentColor">'a' = 97</text>
-            <rect x="542" y="14" width="140" height="34" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"/>
+            <rect x="542" y="14" width="140" height="34" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"></rect>
             <text x="612" y="36" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" fill="currentColor">'n' = 110</text>
             <text x="744" y="70" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="currentColor" opacity="0.65">3 × 8 = 24 bits</text>
-            <line x1="164" y1="48" x2="164" y2="76" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5"/>
-            <line x1="388" y1="48" x2="388" y2="76" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5"/>
-            <line x1="612" y1="48" x2="612" y2="76" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5"/>
+            <line x1="164" y1="48" x2="164" y2="76" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5"></line>
+            <line x1="388" y1="48" x2="388" y2="76" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5"></line>
+            <line x1="612" y1="48" x2="612" y2="76" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5"></line>
             <text x="16" y="101" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="currentColor" opacity="0.65">Bits</text>
-            <rect x="52" y="80" width="168" height="32" rx="6" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.5"/>
-            <rect x="220" y="80" width="168" height="32" rx="6" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"/>
-            <rect x="388" y="80" width="168" height="32" rx="6" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.5"/>
-            <rect x="556" y="80" width="168" height="32" rx="6" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"/>
+            <rect x="52" y="80" width="168" height="32" rx="6" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.5"></rect>
+            <rect x="220" y="80" width="168" height="32" rx="6" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"></rect>
+            <rect x="388" y="80" width="168" height="32" rx="6" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.5"></rect>
+            <rect x="556" y="80" width="168" height="32" rx="6" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"></rect>
             <text x="66 94 122 150 178 206" y="101" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="currentColor">010011</text>
             <text x="234 262 290 318 346 374" y="101" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="currentColor">010110</text>
             <text x="402 430 458 486 514 542" y="101" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="currentColor">000101</text>
             <text x="570 598 626 654 682 710" y="101" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="currentColor">101110</text>
-            <line x1="276" y1="72" x2="276" y2="120" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="4 3"/>
-            <line x1="500" y1="72" x2="500" y2="120" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="276" y1="72" x2="276" y2="120" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="4 3"></line>
+            <line x1="500" y1="72" x2="500" y2="120" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="4 3"></line>
             <text x="16" y="144" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="currentColor" opacity="0.65">Value</text>
             <text x="136" y="144" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="currentColor">010011 = 19</text>
             <text x="304" y="144" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="currentColor">010110 = 22</text>
             <text x="472" y="144" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="currentColor">000101 = 5</text>
             <text x="640" y="144" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="currentColor">101110 = 46</text>
-            <line x1="136" y1="152" x2="136" y2="172" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" marker-end="url(#b64-arrow)"/>
-            <line x1="304" y1="152" x2="304" y2="172" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" marker-end="url(#b64-arrow)"/>
-            <line x1="472" y1="152" x2="472" y2="172" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" marker-end="url(#b64-arrow)"/>
-            <line x1="640" y1="152" x2="640" y2="172" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" marker-end="url(#b64-arrow)"/>
+            <line x1="136" y1="152" x2="136" y2="172" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" marker-end="url(#b64-arrow)"></line>
+            <line x1="304" y1="152" x2="304" y2="172" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" marker-end="url(#b64-arrow)"></line>
+            <line x1="472" y1="152" x2="472" y2="172" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" marker-end="url(#b64-arrow)"></line>
+            <line x1="640" y1="152" x2="640" y2="172" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" marker-end="url(#b64-arrow)"></line>
             <text x="16" y="202" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="currentColor" opacity="0.65">Char</text>
-            <rect x="91" y="176" width="90" height="40" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+            <rect x="91" y="176" width="90" height="40" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"></rect>
             <text x="136" y="202" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" font-weight="bold" fill="currentColor">T</text>
-            <rect x="259" y="176" width="90" height="40" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+            <rect x="259" y="176" width="90" height="40" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"></rect>
             <text x="304" y="202" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" font-weight="bold" fill="currentColor">W</text>
-            <rect x="427" y="176" width="90" height="40" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+            <rect x="427" y="176" width="90" height="40" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"></rect>
             <text x="472" y="202" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" font-weight="bold" fill="currentColor">F</text>
-            <rect x="595" y="176" width="90" height="40" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+            <rect x="595" y="176" width="90" height="40" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"></rect>
             <text x="640" y="202" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" font-weight="bold" fill="currentColor">u</text>
             <text x="380" y="250" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14.5" fill="currentColor">"Man" → "TWFu"</text>
             <text x="380" y="274" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="currentColor" opacity="0.7">3 bytes (24 bits) → four 6-bit groups → 4 characters · ~33% larger</text>
@@ -609,7 +193,7 @@
           <p>→ SGk=</p>
         </div>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Real-World Use Cases</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="real-world-use-cases">Real-World Use Cases</h2>
 
         <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">1. Data URLs (Inline Images)</h3>
         <p>Embed small images directly in HTML/CSS without HTTP requests.</p>
@@ -632,14 +216,14 @@
         <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">4. JWT Tokens</h3>
         <p>JWT header and payload are Base64Url encoded (similar to Base64 but URL-safe characters).</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">The Downsides</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="the-downsides">The Downsides</h2>
         <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
           <li><strong>Size increase</strong>: ~33% larger than original (3 bytes → 4 characters)</li>
           <li><strong>Not encryption</strong>: Just obfuscation, anyone can decode</li>
           <li><strong>Processing overhead</strong>: Encoding/decoding uses CPU</li>
         </ul>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">When to Use (and When Not To)</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="when-to-use-and-when-not-to">When to Use (and When Not To)</h2>
         <div class="overflow-x-auto">
           <table class="min-w-full text-sm mt-4">
             <thead>
@@ -665,7 +249,7 @@
           </table>
         </div>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Using Base64 in JavaScript</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="using-base64-in-javascript">Using Base64 in JavaScript</h2>
         <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
           <p class="text-gray-500">// Encode</p>
           <p>btoa("Hello") // "SGVsbG8="</p>
@@ -674,12 +258,12 @@
         </div>
         <p class="text-sm text-gray-600 dark:text-gray-400">Note: <code>btoa</code>/<code>atob</code> only support ASCII. Unicode (like emojis) requires extra handling.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">A Brief History of Base64</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="a-brief-history-of-base64">A Brief History of Base64</h2>
         <p class="text-gray-700 dark:text-gray-300">Base64 encoding did not appear out of thin air. It evolved over decades as email systems matured. The earliest formal specification was RFC 989 (1987), which defined Privacy Enhanced Mail (PEM) and included a base64 encoding for binary data within email messages. That spec was revised through RFC 1421, then RFC 2045 (MIME), and finally RFC 4648 (2006), which is the current authoritative reference.</p>
         <p class="text-gray-700 dark:text-gray-300 mt-4">The reason for this long evolution is that email was originally a 7-bit ASCII system. The Simple Mail Transfer Protocol (SMTP) could only reliably transmit characters in the 0-127 range. Binary attachments, characters from non-English alphabets, and even some control characters would get corrupted in transit. Base64 solved this by mapping arbitrary bytes to a safe 64-character alphabet that every mail relay could handle without modification.</p>
         <p class="text-gray-700 dark:text-gray-300 mt-4">RFC 4648 formalized not just Base64 but also Base32 and Base16 (hex), giving each a clear specification. It also defined the "URL-safe" Base64 alphabet, which replaced <code>+</code> with <code>-</code> and <code>/</code> with <code>_</code> to avoid conflicts in URLs and filenames.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Base64 vs Other Encodings</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="base64-vs-other-encodings">Base64 vs Other Encodings</h2>
         <p class="text-gray-700 dark:text-gray-300">Base64 is not the only way to represent binary data as text. Each alternative has trade-offs in size, readability, and compatibility.</p>
 
         <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">Hexadecimal (Base16)</h3>
@@ -702,7 +286,7 @@
         <h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">Base58</h3>
         <p class="text-gray-700 dark:text-gray-300">Base58 was invented by Satoshi Nakamoto for Bitcoin addresses. It uses 58 characters, removing visually ambiguous ones: no zero (0), no uppercase O, no lowercase l, and no uppercase I. This reduces human transcription errors when typing or reading addresses. Base58 also avoids <code>+</code> and <code>/</code>, making the output URL-safe without modification. Ripple and IPFS also use Base58-based encodings.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Encoding Comparison Table</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="encoding-comparison-table">Encoding Comparison Table</h2>
         <div class="overflow-x-auto">
           <table class="min-w-full text-sm mt-4">
             <thead>
@@ -748,17 +332,17 @@
           </table>
         </div>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Performance Considerations</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="performance-considerations">Performance Considerations</h2>
         <p class="text-gray-700 dark:text-gray-300">Base64 encoding and decoding are fast operations. On modern hardware, a well-optimized implementation can process several gigabytes per second. The bottleneck is rarely the encoding itself but rather the 33% size increase and its downstream effects.</p>
         <p class="text-gray-700 dark:text-gray-300 mt-4">Consider a 1 MB image. Base64-encoded, it becomes roughly 1.37 MB of text. If you embed that in an HTML page, the browser must download the extra 370 KB, parse it as text, then decode it back to binary before rendering. A separate image file, on the other hand, can be cached independently, served from a CDN, and loaded in parallel with other resources. For images larger than a few kilobytes, separate files almost always win on performance.</p>
         <p class="text-gray-700 dark:text-gray-300 mt-4">In API contexts, sending large binary payloads as Base64 inside JSON is common but not always ideal. If the payload is large (several megabytes or more), consider multipart form uploads instead. The server avoids the decoding overhead and the network transfers fewer bytes.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Security Misconceptions</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="security-misconceptions">Security Misconceptions</h2>
         <p class="text-gray-700 dark:text-gray-300">This cannot be stated enough: Base64 is not encryption, not obfuscation, not protection. It is a transport encoding. Every Base64 string can be decoded instantly by anyone with access to it. There is no key, no secret, no security whatsoever.</p>
         <p class="text-gray-700 dark:text-gray-300 mt-4">Yet developers regularly make mistakes here. Storing API keys as Base64 in source code does not hide them. Sending passwords as Base64 in HTTP headers (as in Basic Auth) does not protect them. Using Base64-encoded tokens without HTTPS transmits credentials in plaintext.</p>
         <p class="text-gray-700 dark:text-gray-300 mt-4">If you need to protect data in transit, use TLS (HTTPS). If you need to protect data at rest, use proper encryption (AES-256-GCM, for example). Base64 is a tool for encoding, not for securing.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Handling Unicode in Base64</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="handling-unicode-in-base64">Handling Unicode in Base64</h2>
         <p class="text-gray-700 dark:text-gray-300">The JavaScript functions <code>btoa()</code> and <code>atob()</code> only work with characters in the Latin-1 range (0-255). Passing a string with characters outside that range, such as emoji or CJK characters, throws an error. The standard workaround is to encode the string as UTF-8 first, then Base64-encode the resulting bytes.</p>
         <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
 <pre>// Encoding Unicode to Base64
@@ -783,39 +367,46 @@ atou("SGVsbG8gV29ybGQh") // "Hello World!"</pre>
         </div>
         <p class="text-gray-700 dark:text-gray-300">In Node.js, the <code>Buffer</code> class handles this more cleanly: <code>Buffer.from(str, 'utf8').toString('base64')</code>. Python's <code>base64</code> module works with bytes objects, so you encode the string to UTF-8 first: <code>base64.b64encode(text.encode('utf-8'))</code>.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Base64 in Modern Web Development</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="base64-in-modern-web-development">Base64 in Modern Web Development</h2>
         <p class="text-gray-700 dark:text-gray-300">Despite being a decades-old standard, Base64 remains deeply embedded in modern web workflows. CSS background images can be inlined as data URIs for critical above-the-fold icons. Source maps in bundled JavaScript files often contain Base64-encoded original source code. Web fonts can be embedded inline to avoid FOIT (flash of invisible text). And practically every authentication system on the web uses Base64 somewhere in its token chain.</p>
         <p class="text-gray-700 dark:text-gray-300 mt-4">The key takeaway is knowing when Base64 adds value and when it adds waste. Small assets that block rendering benefit from inlining. Large assets, cacheable resources, and anything that changes independently from the HTML document should be kept as separate files. Understanding the encoding's mechanics and trade-offs lets you make that call with confidence.</p>
+      </article>
+        <aside class="tn-rail"><nav class="tn-others" aria-label="Tool categories"><h2>Tool categories</h2><a href="/en/tools/dev">Dev tools 35</a><a href="/en/tools/life">Life tools 58</a><a href="/en/tools/pdf">PDF tools 9</a><a href="/en/tools/game">Games 10</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>Advertisement</span><div></div></div></aside>
       </div>
-
-      
-        
-        
-
-      <!-- Related Tool -->
-      
-
-      <!-- Other Posts -->
-      
-    </article>
+    </div>
   </main>
 
   <div id="footer">
-<footer class="mt-auto py-10 border-t border-gray-200/60 dark:border-gray-700/60">
-  <div class="container-main">
-    <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-500 dark:text-gray-400">
-      <div class="flex flex-col items-center md:items-start gap-1">
-        <p>&copy; 2026 Toolneat. All rights reserved.</p>
-        <a href="mailto:contact@toolneat.com" class="hover:text-gray-900 dark:hover:text-white transition-colors">contact@toolneat.com</a>
-      </div>
-      <div class="flex items-center gap-4">
-        <a href="/en/pages/about" class="nav-link hover:text-gray-900 dark:hover:text-white transition-colors" data-i18n="footer.about">About</a>
-        <a href="/en/pages/contact" class="nav-link hover:text-gray-900 dark:hover:text-white transition-colors" data-i18n="footer.contact">Contact</a>
-        <a href="/en/pages/privacy" class="nav-link hover:text-gray-900 dark:hover:text-white transition-colors" data-i18n="footer.privacy">Privacy</a>
-        <a href="/en/pages/terms" class="nav-link hover:text-gray-900 dark:hover:text-white transition-colors" data-i18n="footer.terms">Terms</a>
-      </div>
+<footer class="tn-foot">
+  <div class="container-main tn-cols">
+    <div>
+      <a href="/en" class="nav-link tn-logo tn-logo-sm">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--tn-primary)"/><path d="M9 11.5h14M16 11.5V24" stroke="var(--tn-primary-ink)" stroke-width="3.4" stroke-linecap="round"/></svg>toolneat
+      </a>
+      <p data-i18n="footer.note">Free web tools you can use right away, no sign-up.</p>
+    </div>
+    <div>
+      <h2 data-i18n="footer.categories">Categories</h2>
+      <a href="/en/tools/dev" class="nav-link" data-i18n="nav.dev">Dev Tools</a>
+      <a href="/en/tools/life" class="nav-link" data-i18n="nav.life">Life Tools</a>
+      <a href="/en/tools/pdf" class="nav-link" data-i18n="nav.pdf">PDF Tools</a>
+      <a href="/en/tools/game" class="nav-link" data-i18n="nav.game">Games</a>
+    </div>
+    <div>
+      <h2 data-i18n="footer.site">Site</h2>
+      <a href="/tools" class="nav-link" data-i18n="nav.allTools">All Tools</a>
+      <a href="/blog" class="nav-link" data-i18n="nav.blog">Blog</a>
+      <a href="/en/pages/about" class="nav-link" data-i18n="footer.about">About</a>
+    </div>
+    <div>
+      <h2 data-i18n="footer.contact">Contact</h2>
+      <a href="/en/pages/contact" class="nav-link" data-i18n="footer.contactPage">Contact form</a>
+      <a href="mailto:contact@toolneat.com">contact@toolneat.com</a>
+      <a href="/en/pages/privacy" class="nav-link" data-i18n="footer.privacy">Privacy</a>
+      <a href="/en/pages/terms" class="nav-link" data-i18n="footer.terms">Terms</a>
     </div>
   </div>
+  <div class="container-main tn-copy">&copy; 2026 toolneat</div>
 </footer>
 
 </div>

@@ -53,11 +53,11 @@ const LANGS = {
     linkText: (name) => `무료 온라인 ${name}`,
     iframeTitle: (name) => `${name} 게임`,
     section: (name, code) => `
-      <section class="mt-8 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700" id="embed-share">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">내 블로그에 ${name} 넣기</h2>
-        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">아래 코드를 복사해서 글쓰기 화면의 HTML 모드에 붙여 넣으면, 이 게임을 글 안에서 바로 할 수 있습니다. 티스토리, 워드프레스, 개인 홈페이지에서 됩니다. 네이버 블로그는 외부 게임 삽입을 막고 있어서 링크만 남습니다.</p>
-        <textarea id="embed-code" readonly rows="6" class="w-full font-mono text-xs p-3 rounded-lg bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200" onclick="this.select()">${escapeHtml(code)}</textarea>
-        <button type="button" class="btn btn-primary text-sm mt-3" onclick="(function(b){var t=document.getElementById('embed-code');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(function(){document.execCommand('copy')}).finally(function(){var o=b.textContent;b.textContent='복사했습니다';setTimeout(function(){b.textContent=o},1500)})})(this)">코드 복사</button>
+      <section class="tn-embed" id="embed-share">
+        <h2>내 블로그에 ${name} 넣기</h2>
+        <p class="tn-hint">코드를 복사해 글쓰기 화면의 HTML 모드에 붙여 넣으면 글 안에서 바로 할 수 있습니다. 티스토리, 워드프레스, 개인 홈페이지에서 됩니다. 네이버 블로그는 외부 게임을 막아서 링크만 남습니다.</p>
+        <textarea id="embed-code" class="tn-area" readonly rows="4" aria-label="퍼가기 코드">${escapeHtml(code)}</textarea>
+        <button type="button" class="tn-btn" data-copy="#embed-code"><svg class="tn-check" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 7.5 2.5 2.5L11 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tn-label">코드 복사</span></button>
       </section>`,
   },
   en: {
@@ -70,11 +70,11 @@ const LANGS = {
     linkText: (name) => `Free online ${name}`,
     iframeTitle: (name) => `${name} game`,
     section: (name, code) => `
-      <section class="mt-8 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700" id="embed-share">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Embed ${name} on your site</h2>
-        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Copy the code below and paste it into the HTML view of your post or page. It works on WordPress, Blogger and most site builders that allow iframes.</p>
-        <textarea id="embed-code" readonly rows="6" class="w-full font-mono text-xs p-3 rounded-lg bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200" onclick="this.select()">${escapeHtml(code)}</textarea>
-        <button type="button" class="btn btn-primary text-sm mt-3" onclick="(function(b){var t=document.getElementById('embed-code');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(function(){document.execCommand('copy')}).finally(function(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},1500)})})(this)">Copy code</button>
+      <section class="tn-embed" id="embed-share">
+        <h2>Embed ${name} on your site</h2>
+        <p class="tn-hint">Paste the code into the HTML view of your post or page. It works on WordPress, Blogger and most site builders that allow iframes.</p>
+        <textarea id="embed-code" class="tn-area" readonly rows="4" aria-label="Embed code">${escapeHtml(code)}</textarea>
+        <button type="button" class="tn-btn" data-copy="#embed-code" data-done="Copied"><svg class="tn-check" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 7.5 2.5 2.5L11 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tn-label">Copy code</span></button>
       </section>`,
   },
 };

@@ -6,8 +6,8 @@
   <title>Sudoku - Toolneat</title>
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://toolneat.com/en/tools/game/sudoku">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/assets/css/style.css?v=7d5728a4">
+  <link rel="icon" href="/favicon.ico?v=efd170bd" sizes="any">
+  <link rel="stylesheet" href="/assets/css/style.css?v=e1095a5d">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XFC6R4YHXS"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XFC6R4YHXS',{page_path:'/en/embed/sudoku',page_referrer:document.referrer});</script>
   <style>
@@ -16,37 +16,37 @@
       -webkit-user-select: none;
       touch-action: manipulation;
       --sd-bg: #ffffff;
-      --sd-line: #cbd5e1;
-      --sd-strong: #334155;
-      --sd-given: #0f172a;
+      --sd-line: #c9cac5;
+      --sd-strong: #2e3035;
+      --sd-given: #111214;
       --sd-user: #2563eb;
-      --sd-peer: #eff3fa;
+      --sd-peer: #f1f1ee;
       --sd-sel: #bfdbfe;
       --sd-same: #dbeafe;
       --sd-err: #dc2626;
       --sd-errbg: #fee2e2;
-      --sd-note: #64748b;
-      --sd-btn: #e2e8f0;
-      --sd-btn-hover: #cbd5e1;
-      --sd-btn-text: #1e293b;
-      --sd-muted: #64748b;
+      --sd-note: #74777d;
+      --sd-btn: #e1e1dd;
+      --sd-btn-hover: #c9cac5;
+      --sd-btn-text: #1b1c1f;
+      --sd-muted: #74777d;
     }
     .dark .game-container {
-      --sd-bg: #1e293b;
-      --sd-line: #475569;
-      --sd-strong: #cbd5e1;
-      --sd-given: #f1f5f9;
+      --sd-bg: #1b1c1f;
+      --sd-line: #5d6067;
+      --sd-strong: #c9cac5;
+      --sd-given: #eeeeeb;
       --sd-user: #60a5fa;
-      --sd-peer: #273449;
+      --sd-peer: #25272b;
       --sd-sel: #1e4f8f;
       --sd-same: #2c4a73;
       --sd-err: #f87171;
       --sd-errbg: #4c1d1d;
-      --sd-note: #94a3b8;
-      --sd-btn: #475569;
-      --sd-btn-hover: #64748b;
-      --sd-btn-text: #e5e7eb;
-      --sd-muted: #94a3b8;
+      --sd-note: #9a9ca1;
+      --sd-btn: #5d6067;
+      --sd-btn-hover: #74777d;
+      --sd-btn-text: #e1e1dd;
+      --sd-muted: #9a9ca1;
     }
     .sd-wrap { max-width: 500px; margin: 0 auto; }
     .sd-diff { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
@@ -61,7 +61,7 @@
     }
     .sd-diff button { padding: 6px 14px; }
     .sd-diff button:hover, .sd-tool:hover:not(:disabled), .sd-ov-btn:hover { background: var(--sd-btn-hover); }
-    .sd-diff button.active, .sd-tool.on { background: #3b82f6; color: #fff; }
+    .sd-diff button.active, .sd-tool.on { background: #d9480f; color: #fff; }
     .sd-diff .sd-newbtn { margin-left: auto; }
     .sd-info {
       display: flex;
@@ -130,16 +130,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(15, 23, 42, 0.82);
+      background: rgba(17, 18, 20, 0.82);
       z-index: 5;
     }
     .sd-overlay[hidden] { display: none; }
     .sd-ov-box { text-align: center; color: #fff; padding: 16px; }
     .sd-ov-title { font-size: 30px; font-weight: 700; margin-bottom: 6px; }
     .sd-ov-time { font-size: 38px; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .sd-ov-sub, .sd-ov-best { font-size: 14px; margin-top: 6px; color: #cbd5e1; }
-    .sd-ov-btn { margin-top: 16px; padding: 10px 22px; background: #3b82f6; color: #fff; font-size: 15px; }
-    .sd-ov-btn:hover { background: #2563eb; }
+    .sd-ov-sub, .sd-ov-best { font-size: 14px; margin-top: 6px; color: #c9cac5; }
+    .sd-ov-btn { margin-top: 16px; padding: 10px 22px; background: #d9480f; color: #fff; font-size: 15px; }
+    .sd-ov-btn:hover { background: #bf3f0c; }
     .sd-tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
     .sd-tool { padding: 10px 4px; }
     .sd-tool:disabled { opacity: 0.45; cursor: default; }
@@ -198,7 +198,7 @@
           <div class="sd-msg" id="sd-msg" aria-live="polite"></div>
           <div class="sd-boardwrap">
             <div class="sd-board" id="sd-board" role="grid"></div>
-            <div class="sd-overlay" id="sd-overlay" hidden>
+            <div class="sd-overlay" id="sd-overlay" hidden="">
               <div class="sd-ov-box">
                 <div class="sd-ov-title">Solved</div>
                 <div class="sd-ov-time" id="sd-ov-time">00:00</div>

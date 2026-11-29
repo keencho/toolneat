@@ -20,23 +20,24 @@
   <meta property="og:url" content="https://toolneat.com/blog/url-encoding-guide">
   <meta property="og:image" content="https://toolneat.com/assets/images/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" content="#1c1f24">
 
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=efd170bd" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg?v=86c3c4bd">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png?v=00658def">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
 
-  <link rel="stylesheet" href="/assets/css/style.css?v=7d5728a4">
+  <link rel="stylesheet" href="/assets/css/style.css?v=e1095a5d">
 
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
-  <script src="/assets/js/common.js?v=338bc603"></script>
-  <script src="/assets/js/i18n.js?v=647adffb"></script>
-  <script src="/assets/js/tools-data.js?v=5e92ef17"></script>
-  <script src="/assets/js/components.js?v=0d20fa83"></script>
-  <script src="/assets/js/search.js?v=f1d6fd93" defer></script>
+  <script src="/assets/js/common.js?v=1e117455"></script>
+  <script src="/assets/js/i18n.js?v=e2ac2725"></script>
+  <script src="/assets/js/tools-data.js?v=709bd272"></script>
+  <script src="/assets/js/components.js?v=0d3e6437"></script>
+  <script src="/assets/js/search.js?v=715d806a" defer></script>
+  <script src="/assets/js/tn.js?v=0f0ec9ad" defer></script>
 
   <script type="application/ld+json">
   {
@@ -55,493 +56,76 @@
 </head>
 <body class="min-h-screen flex flex-col">
   <div id="header">
-<header class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-b border-gray-200/60 dark:border-gray-700/60">
-  <div class="container-main">
-    <div class="flex items-center justify-between h-16">
-      <!-- Logo -->
-      <a href="/" class="nav-link text-xl font-bold text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-        Toolneat
-      </a>
+<header class="tn-top">
+  <div class="container-main tn-bar">
+    <a href="/" class="nav-link tn-logo" aria-label="toolneat 홈">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--tn-primary)"/><path d="M9 11.5h14M16 11.5V24" stroke="var(--tn-primary-ink)" stroke-width="3.4" stroke-linecap="round"/></svg>toolneat
+    </a>
 
-      <!-- Desktop Nav - 오버레이 트리거 버튼들 -->
-      <nav class="hidden md:flex items-center gap-2">
-        <button class="tools-overlay-trigger nav-dropdown-btn" data-category="dev">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
-          </svg>
-          <span data-i18n="nav.dev">개발 도구</span>
-        </button>
-
-        <button class="tools-overlay-trigger nav-dropdown-btn" data-category="pdf">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-          </svg>
-          <span data-i18n="nav.pdf">PDF 도구</span>
-        </button>
-
-        <button class="tools-overlay-trigger nav-dropdown-btn" data-category="life">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-          </svg>
-          <span data-i18n="nav.life">생활 도구</span>
-        </button>
-
-        <button class="tools-overlay-trigger nav-dropdown-btn" data-category="game">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
-          <span data-i18n="nav.game">게임</span>
-        </button>
-
-        <a href="/blog" class="nav-link nav-dropdown-btn">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
-          </svg>
-          <span data-i18n="nav.blog">블로그</span>
-        </a>
-      </nav>
-
-      <!-- Actions -->
-      <div class="flex items-center gap-2">
-        <!-- Search Button -->
-        <button id="header-search-btn" class="hidden sm:flex items-center gap-2 px-3 py-1.5 text-sm text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-          </svg>
-          <span class="hidden lg:inline" data-i18n="nav.search">검색</span>
-          <kbd class="hidden lg:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-medium bg-gray-200 dark:bg-gray-700 rounded">
-            <span class="text-[9px]">Ctrl</span>K
-          </kbd>
-        </button>
-
-        <!-- Language Toggle -->
-        <div class="hidden sm:flex items-center gap-1 text-sm">
-          <button data-lang="ko" class="px-2 py-1 rounded text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all">KO</button>
-          <span class="text-gray-300 dark:text-gray-600">|</span>
-          <button data-lang="en" class="px-2 py-1 rounded text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all">EN</button>
-        </div>
-
-        <!-- Theme Toggle -->
-        <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
-          <svg id="sun-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-          </svg>
-          <svg id="moon-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
-          </svg>
-        </button>
-
-        <!-- Mobile Menu Button -->
-        <button id="menu-toggle" class="icon-btn md:hidden" aria-label="Menu">
-          <svg id="menu-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-          <svg id="close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Menu (2-level accordion) -->
-    <nav id="mobile-menu" class="hidden md:hidden pb-4 max-h-[calc(100vh-4rem)] overflow-y-auto">
-      <!-- Mobile Search Button -->
-      <button id="mobile-search-btn" class="w-full flex items-center gap-3 py-3 px-3 mb-2 bg-gray-100 dark:bg-gray-800 rounded-xl text-gray-500 dark:text-gray-400">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-        </svg>
-        <span data-i18n="nav.search">검색</span>
-      </button>
-
-      <!-- Language (Mobile) -->
-      <div class="flex items-center gap-2 py-3 border-b border-gray-100 dark:border-gray-800 mb-2">
-        <span class="text-sm text-gray-500">Language:</span>
-        <button data-lang="ko" class="px-3 py-1 rounded text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">KO</button>
-        <button data-lang="en" class="px-3 py-1 rounded text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">EN</button>
-      </div>
-
-      <!-- Dev Tools (Mobile - 2-level) -->
-      <div class="mobile-accordion">
-        <button class="mobile-accordion-btn w-full flex items-center justify-between py-3 text-gray-900 dark:text-white font-medium">
-          <span class="flex items-center gap-2">
-            <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
-            </svg>
-            <span data-i18n="nav.dev">개발 도구</span>
-          </span>
-          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-          </svg>
-        </button>
-        <div class="mobile-accordion-content hidden pl-4">
-          <!-- Encoding/Decoding -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.encoding">인코딩/디코딩</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/tools/dev/base64" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.base64.title">Base64 인코딩/디코딩</a>
-              <a href="/tools/dev/url-encoder" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.urlEncoder.title">URL 인코딩/디코딩</a>
-              <a href="/tools/dev/html-entity" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.htmlEntity.title">HTML 엔티티 변환기</a>
-              <a href="/tools/dev/text-escape" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400">텍스트 이스케이프</a>
-            </div>
-          </div>
-          <!-- Generators -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.generators">생성기</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/tools/dev/uuid-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.uuidGenerator.title">UUID 생성기</a>
-              <a href="/tools/dev/hash-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.hashGenerator.title">해시 생성기</a>
-              <a href="/tools/dev/lorem-ipsum" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.loremIpsum.title">Lorem Ipsum 생성기</a>
-              <a href="/tools/dev/jwt-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jwtGenerator.title">JWT 생성기</a>
-              <a href="/tools/dev/password-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.passwordGenerator.title">비밀번호 생성기</a>
-              <a href="/tools/dev/cron-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.cronGenerator.title">Cron 표현식 생성기</a>
-              <a href="/tools/dev/gradient-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.gradientGenerator.title">그라데이션 생성기</a>
-              <a href="/tools/dev/meta-tag-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.metaTagGenerator.title">메타 태그 생성기</a>
-              <a href="/tools/dev/utm-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.utmGenerator.title">UTM 파라미터 생성기</a>
-              <a href="/tools/dev/robots-txt" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.robotsTxt.title">Robots.txt Generator</a>
-              <a href="/tools/dev/box-shadow" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.boxShadow.title">Box Shadow Generator</a>
-            </div>
-          </div>
-          <!-- Converters -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.converters">변환기</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/tools/dev/json-formatter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jsonFormatter.title">JSON 포맷터</a>
-              <a href="/tools/dev/color-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.colorConverter.title">색상 변환기</a>
-              <a href="/tools/dev/color-palette" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.colorPalette.title">색상 팔레트 추출</a>
-              <a href="/tools/dev/timestamp-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.timestampConverter.title">Unix Timestamp 변환기</a>
-              <a href="/tools/dev/yaml-json" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.yamlJson.title">YAML ↔ JSON 변환기</a>
-              <a href="/tools/dev/xml-json" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.xmlJson.title">XML ↔ JSON 변환기</a>
-              <a href="/tools/dev/markdown-preview" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.markdownPreview.title">마크다운 미리보기</a>
-              <a href="/tools/dev/case-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.caseConverter.title">대소문자 변환기</a>
-              <a href="/tools/dev/sql-formatter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.sqlFormatter.title">SQL 포맷터</a>
-              <a href="/tools/dev/css-minifier" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.cssMinifier.title">CSS 압축/정리</a>
-              <a href="/tools/dev/line-ending" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.lineEnding.title">개행문자 변환기</a>
-              <a href="/tools/dev/json-csv" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jsonCsv.title">JSON CSV 변환기</a>
-              <a href="/tools/dev/js-minifier" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jsMinifier.title">JavaScript 압축기</a>
-              <a href="/tools/dev/html-minifier" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.htmlMinifier.title">HTML Minifier</a>
-            </div>
-          </div>
-          <!-- Testers -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.testers">테스터</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/tools/dev/regex-tester" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.regexTester.title">정규표현식 테스터</a>
-              <a href="/tools/dev/jwt-decoder" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jwtDecoder.title">JWT 디코더</a>
-              <a href="/tools/dev/diff-checker" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.diffChecker.title">텍스트 비교</a>
-              <a href="/tools/dev/color-contrast" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.colorContrast.title">색상 대비 검사기</a>
-              <a href="/tools/dev/og-preview" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ogPreview.title">OG Preview</a>
-              <a href="/tools/dev/json-validator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jsonValidator.title">JSON 유효성 검사기</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- PDF Tools (Mobile - 2-level) -->
-      <div class="mobile-accordion">
-        <button class="mobile-accordion-btn w-full flex items-center justify-between py-3 text-gray-900 dark:text-white font-medium">
-          <span class="flex items-center gap-2">
-            <svg class="w-5 h-5 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-            </svg>
-            <span data-i18n="nav.pdf">PDF 도구</span>
-          </span>
-          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-          </svg>
-        </button>
-        <div class="mobile-accordion-content hidden pl-4">
-          <!-- PDF Edit -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.pdfEdit">PDF 편집</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/tools/pdf/merge-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.mergePdf.title">PDF 병합</a>
-              <a href="/tools/pdf/split-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.splitPdf.title">PDF 분할</a>
-              <a href="/tools/pdf/compress-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.compressPdf.title">PDF 압축</a>
-              <a href="/tools/pdf/rotate-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.rotatePdf.title">PDF 회전</a>
-              <a href="/tools/pdf/watermark-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.watermarkPdf.title">PDF 워터마크</a>
-              <a href="/tools/pdf/delete-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.deletePdf.title">PDF 페이지 삭제</a>
-              <a href="/tools/pdf/reorder-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.reorderPdf.title">PDF 페이지 재정렬</a>
-            </div>
-          </div>
-          <!-- PDF Convert -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.pdfConvert">PDF 변환</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/tools/pdf/pdf-to-image" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.pdfToImage.title">PDF → 이미지</a>
-              <a href="/tools/pdf/image-to-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageToPdf.title">이미지 → PDF</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Life Tools (Mobile - 2-level) -->
-      <div class="mobile-accordion">
-        <button class="mobile-accordion-btn w-full flex items-center justify-between py-3 text-gray-900 dark:text-white font-medium">
-          <span class="flex items-center gap-2">
-            <svg class="w-5 h-5 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-            </svg>
-            <span data-i18n="nav.life">생활 도구</span>
-          </span>
-          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-          </svg>
-        </button>
-        <div class="mobile-accordion-content hidden pl-4">
-          <!-- Calculators -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.calculators">계산기</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/tools/life/salary-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.salaryCalculator.title">연봉 실수령액 계산기</a>
-              <a href="/tools/life/dday-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ddayCalculator.title">D-day 계산기</a>
-              <a href="/tools/life/bmi-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.bmiCalculator.title">BMI 계산기</a>
-              <a href="/tools/life/loan-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.loanCalculator.title">대출 이자 계산기</a>
-              <a href="/tools/life/age-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ageCalculator.title">나이 계산기</a>
-              <a href="/tools/life/percent-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.percentCalculator.title">퍼센트 계산기</a>
-              <a href="/tools/life/compound-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.compoundCalculator.title">복리 계산기</a>
-              <a href="/tools/life/tip-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.tipCalculator.title">팁 계산기</a>
-              <a href="/tools/life/sleep-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.sleepCalculator.title">수면 계산기</a>
-            </div>
-          </div>
-          <!-- Media & AI -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.mediaAi">미디어/AI</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/tools/life/background-remover" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.backgroundRemover.title">배경 제거 AI</a>
-              <a href="/tools/life/video-to-gif" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.videoToGif.title">비디오 → GIF</a>
-              <a href="/tools/life/screen-recorder" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.screenRecorder.title">화면 녹화</a>
-              <a href="/tools/life/ocr" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ocr.title">OCR 텍스트 추출</a>
-              <a href="/tools/life/meme-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.memeGenerator.title">밈 생성기</a>
-              <a href="/tools/life/speech-to-text" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.speechToText.title">음성을 텍스트로</a>
-              <a href="/tools/life/text-to-speech" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.textToSpeech.title">텍스트를 음성으로</a>
-            </div>
-          </div>
-          <!-- Utilities -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.utilities">유틸리티</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/tools/life/character-counter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.characterCounter.title">글자수 세기</a>
-              <a href="/tools/life/unit-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.unitConverter.title">단위 변환기</a>
-              <a href="/tools/life/qr-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.qrGenerator.title">QR 코드 생성기</a>
-              <a href="/tools/life/qr-scanner" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.qrScanner.title">QR 코드 스캐너</a>
-              <a href="/tools/life/barcode-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.barcodeGenerator.title">바코드 생성기</a>
-              <a href="/tools/life/favicon-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.faviconGenerator.title">파비콘 생성기</a>
-              <a href="/tools/life/image-compressor" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageCompressor.title">이미지 압축</a>
-              <a href="/tools/life/image-resizer" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageResizer.title">이미지 리사이즈</a>
-              <a href="/tools/life/image-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageConverter.title">이미지 형식 변환</a>
-              <a href="/tools/life/image-watermark" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageWatermark.title">이미지 워터마크</a>
-              <a href="/tools/life/image-crop" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageCrop.title">이미지 자르기</a>
-              <a href="/tools/life/image-rotate" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageRotate.title">이미지 회전</a>
-              <a href="/tools/life/exif-remover" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.exifRemover.title">EXIF 정보 제거</a>
-              <a href="/tools/life/color-picker" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.colorPicker.title">색상 피커 (스포이드)</a>
-              <a href="/tools/life/pomodoro-timer" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.pomodoroTimer.title">뽀모도로 타이머</a>
-              <a href="/tools/life/base-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.baseConverter.title">진법 변환기</a>
-              <a href="/tools/life/ascii-unicode" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.asciiUnicode.title">ASCII/유니코드 변환기</a>
-              <a href="/tools/life/emoji-picker" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.emojiPicker.title">이모지 검색</a>
-              <a href="/tools/life/countdown-timer" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.countdownTimer.title">카운트다운 타이머</a>
-              <a href="/tools/life/aspect-ratio" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.aspectRatio.title">화면 비율 계산기</a>
-              <a href="/tools/life/ip-lookup" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ipLookup.title">IP Lookup</a>
-              <a href="/tools/life/ai-detector" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.aiDetector.title">AI 글 감지기</a>
-              <a href="/tools/life/youtube-thumbnail" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.youtubeThumbnail.title">유튜브 썸네일 다운로더</a>
-              <a href="/tools/life/morse-code" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.morseCode.title">모스 부호 변환기</a>
-              <a href="/tools/life/noise-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.noiseGenerator.title">노이즈 생성기</a>
-              <a href="/tools/life/fake-chat" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.fakeChat.title">가짜 카톡 생성기</a>
-              <a href="/tools/life/fancy-text" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.fancyText.title">예쁜 글씨 생성기</a>
-              <a href="/tools/life/webcam-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.webcamTest.title">웹캠 테스트</a>
-              <a href="/tools/life/mic-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.micTest.title">마이크 테스트</a>
-              <a href="/tools/life/image-blur" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageBlur.title">이미지 모자이크</a>
-              <a href="/tools/life/korean-name-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.koreanNameGenerator.title">한국 이름 생성기</a>
-            </div>
-          </div>
-          <!-- Monitor Test -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.monitorTest">모니터 테스트</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/tools/life/dead-pixel-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.deadPixelTest.title">불량화소 테스트</a>
-              <a href="/tools/life/pixel-fixer" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.pixelFixer.title">픽셀 수리</a>
-              <a href="/tools/life/screen-burn-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.screenBurnTest.title">번인 테스트</a>
-              <a href="/tools/life/screen-color-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.screenColorTest.title">화면 색상 테스트</a>
-            </div>
-          </div>
-          <!-- Fun & Games -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.funGames">재미/게임</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/tools/life/lottery-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.lotteryGenerator.title">로또 번호 생성기</a>
-              <a href="/tools/life/roulette" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.roulette.title">룰렛 돌리기</a>
-              <a href="/tools/life/dice-roller" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.diceRoller.title">주사위 굴리기</a>
-              <a href="/tools/life/coin-flip" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.coinFlip.title">동전 던지기</a>
-              <a href="/tools/life/typing-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.typingTest.title">타자 연습</a>
-              <a href="/tools/life/reaction-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.reactionTest.title">반응속도 테스트</a>
-              <a href="/tools/life/stopwatch" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.stopwatch.title">스톱워치</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Game (Mobile) -->
-      <div class="mobile-accordion">
-        <button class="mobile-accordion-btn w-full flex items-center justify-between py-3 text-gray-900 dark:text-white font-medium">
-          <span class="flex items-center gap-2">
-            <svg class="w-5 h-5 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
-            <span data-i18n="nav.game">게임</span>
-          </span>
-          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-          </svg>
-        </button>
-        <div class="mobile-accordion-content hidden pl-4 space-y-1">
-          <a href="/tools/game/2048" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.2048.title">2048</a>
-          <a href="/tools/game/minesweeper" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.minesweeper.title">지뢰찾기</a>
-          <a href="/tools/game/snake" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.snake.title">스네이크</a>
-          <a href="/tools/game/memory-game" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.memoryGame.title">기억력 테스트</a>
-          <a href="/tools/game/tetris" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.tetris.title">테트리스</a>
-        </div>
-      </div>
-
-      <!-- Blog (Mobile) -->
-      <a href="/blog" class="nav-link flex items-center gap-2 py-3 text-gray-900 dark:text-white font-medium">
-        <svg class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
-        </svg>
-        <span data-i18n="nav.blog">블로그</span>
-      </a>
+    <nav class="tn-nav" aria-label="분류">
+      <a href="/tools/dev" class="nav-link" data-nav="dev" data-i18n="nav.dev">개발 도구</a>
+      <a href="/tools/life" class="nav-link" data-nav="life" data-i18n="nav.life">생활 도구</a>
+      <a href="/tools/pdf" class="nav-link" data-nav="pdf" data-i18n="nav.pdf">PDF 도구</a>
+      <a href="/tools/game" class="nav-link" data-nav="game" data-i18n="nav.game">게임</a>
+      <a href="/blog" class="nav-link" data-nav="blog" data-i18n="nav.blog">블로그</a>
     </nav>
+
+    <div class="tn-right">
+      <button id="header-search-btn" class="tn-find" type="button">
+        <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 4 4"/></svg>
+        <span data-i18n="nav.searchPlaceholder">도구 검색...</span>
+        <kbd class="tn-kbd">Ctrl K</kbd>
+      </button>
+      <span class="tn-lang" role="group" aria-label="언어">
+        <a href="#" data-lang="ko">한국어</a><a href="#" data-lang="en">EN</a>
+      </span>
+      <button id="theme-toggle" class="tn-iconbtn" type="button" aria-label="화면 밝기 바꾸기">
+        <svg id="sun-icon" class="hidden" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg id="moon-icon" class="hidden" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="menu-toggle" class="tn-iconbtn tn-menubtn" type="button" aria-label="메뉴">
+        <svg id="menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg id="close-icon" class="hidden" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 4 10 10M14 4 4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
   </div>
+
+  <nav id="mobile-menu" class="hidden tn-mobile" aria-label="메뉴">
+    <div class="container-main">
+      <a href="/tools/dev" class="nav-link" data-i18n="nav.dev">개발 도구</a>
+      <a href="/tools/life" class="nav-link" data-i18n="nav.life">생활 도구</a>
+      <a href="/tools/pdf" class="nav-link" data-i18n="nav.pdf">PDF 도구</a>
+      <a href="/tools/game" class="nav-link" data-i18n="nav.game">게임</a>
+      <a href="/tools" class="nav-link" data-i18n="nav.allTools">모든 도구</a>
+      <a href="/blog" class="nav-link" data-i18n="nav.blog">블로그</a>
+    </div>
+  </nav>
 </header>
 
-<!-- Tools Dropdown (PC Only - 헤더 바로 아래 붙는 방식) -->
-<div id="tools-dropdown" class="hidden fixed left-0 right-0 top-16 z-[60] bg-white dark:bg-gray-900 shadow-2xl border-b border-gray-200 dark:border-gray-700">
-  <div class="container-main py-4">
-    <!-- Header: Tabs + Search + Close -->
-    <div class="flex items-center justify-between gap-4 mb-4">
-      <!-- Category Tabs -->
-      <div class="flex items-center gap-1">
-        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="all">
-          <span data-i18n="nav.all">전체</span>
-        </button>
-        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="dev">
-          <span data-i18n="nav.dev">개발 도구</span>
-        </button>
-        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="pdf">
-          <span data-i18n="nav.pdf">PDF 도구</span>
-        </button>
-        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="life">
-          <span data-i18n="nav.life">생활 도구</span>
-        </button>
-        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="game">
-          <span data-i18n="nav.game">게임</span>
-        </button>
-      </div>
-
-      <!-- Search + Close -->
-      <div class="flex items-center gap-2">
-        <div class="relative">
-          <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-          </svg>
-          <input type="text" id="tools-dropdown-search" class="w-64 pl-9 pr-4 py-1.5 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="도구 검색..." data-i18n-placeholder="nav.searchPlaceholder">
-        </div>
-        <button id="tools-dropdown-close" class="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
+</div><main class="flex-1 tn-page">
+    <div class="tn-head tn-flat">
+      <div class="container-main">
+        <nav class="tn-crumb" aria-label="위치"><a href="/">홈</a><span aria-hidden="true">/</span><a href="/blog">블로그</a></nav>
+        <h1>URL 인코딩 완벽 가이드: 퍼센트 인코딩의 원리와 활용</h1>
+        <p class="tn-lede">2026년 3월 15일</p>
       </div>
     </div>
-
-    <!-- Tools Grid (고정 높이 + 스크롤) -->
-    <div class="max-h-[420px] overflow-y-auto">
-      <div id="tools-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 gap-2">
-        <!-- Tools will be populated by JS -->
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Dropdown Backdrop (헤더 아래부터 시작) -->
-<div id="tools-dropdown-backdrop" class="hidden fixed inset-0 top-16 z-[55] bg-black/60"></div>
-
-</div><main class="flex-1 mt-16 py-10 md:py-14">
-    <article class="container-main max-w-3xl">
-      <div class="mb-10">
-        <a href="/blog" class="text-sm text-blue-600 dark:text-blue-400 hover:underline mb-4 inline-block">&#8592; 블로그</a>
-        <span class="inline-block px-3 py-1 text-sm font-medium bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-full">개발</span>
-        <h1 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mt-4 mb-2">URL 인코딩 완벽 가이드: 퍼센트 인코딩의 원리와 활용</h1>
-        <p class="text-gray-500 dark:text-gray-400 text-sm">2026년 3월 15일</p>
-      </div>
-
-      <div class="prose dark:prose-invert max-w-none">
+    <div class="container-main">
+      <nav class="tn-tocline" aria-label="이 글의 순서"><span>이 글의 순서</span><a href="#url-인코딩이란">URL 인코딩이란?</a><a href="#왜-url-인코딩이-필요할까">왜 URL 인코딩이 필요할까?</a><a href="#퍼센트-인코딩의-원리">퍼센트 인코딩의 원리</a><a href="#예약-문자와-비예약-문자">예약 문자와 비예약 문자</a><a href="#javascript에서의-url-인코딩">JavaScript에서의 URL 인코딩</a><a href="#흔히-하는-실수들">흔히 하는 실수들</a><a href="#실전-활용-사례">실전 활용 사례</a><a href="#url-구조-상세-분석">URL 구조 상세 분석</a><a href="#한글과-유니코드-url-인코딩">한글과 유니코드 URL 인코딩</a><a href="#다른-프로그래밍-언어에서의-url-인코딩">다른 프로그래밍 언어에서의 URL 인코딩</a><a href="#공백-인코딩-20-vs">공백 인코딩: %20 vs +</a><a href="#실전-디버깅-가이드">실전 디버깅 가이드</a><a href="#보안과-url-인코딩">보안과 URL 인코딩</a><a href="#정리">정리</a><a href="#자주-묻는-질문">자주 묻는 질문</a></nav>
+      <div class="tn-body">
+        <article class="tn-doc tn-article">
+        <div class="prose dark:prose-invert max-w-none">
         <p class="text-lg text-gray-700 dark:text-gray-300">웹 개발을 하다 보면 한번쯤은 URL에 한글이나 특수문자를 넣었다가 이상한 문자열로 바뀌는 걸 경험하게 됩니다. 처음에는 당황스럽지만, 이건 URL 인코딩이라는 아주 중요한 메커니즘이 작동한 결과입니다. 오늘은 이 URL 인코딩이 왜 필요한지, 어떤 원리로 작동하는지 하나씩 풀어보겠습니다.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">URL 인코딩이란?</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="url-인코딩이란">URL 인코딩이란?</h2>
         <p>URL(Uniform Resource Locator)은 웹에서 자원의 위치를 나타내는 주소입니다. 그런데 URL에는 사용할 수 있는 문자가 제한되어 있습니다. ASCII 문자 중에서도 일부만 허용되고, 한글이나 중국어 같은 비ASCII 문자는 그대로 쓸 수 없습니다. URL 인코딩은 이런 문자들을 URL에서 안전하게 전송할 수 있는 형태로 바꿔주는 과정입니다.</p>
         <p class="mt-2">공식적으로는 퍼센트 인코딩(Percent-encoding)이라고 부릅니다. 이름에서 알 수 있듯이 퍼센트 기호(%)를 사용해서 문자를 표현하기 때문입니다.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">왜 URL 인코딩이 필요할까?</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="왜-url-인코딩이-필요할까">왜 URL 인코딩이 필요할까?</h2>
         <p>URL에는 구조적으로 특별한 의미를 가진 문자들이 있습니다. 예를 들어 <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">/</code>는 경로 구분자이고, <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">?</code>는 쿼리 문자열의 시작을 알리며, <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">&amp;</code>는 파라미터 사이의 구분자입니다. 만약 검색어에 <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">&amp;</code>가 포함되어 있다면? 브라우저는 이걸 파라미터 구분자로 해석해버리겠죠. 이런 혼동을 방지하기 위해 인코딩이 필요합니다.</p>
         <p class="mt-2">또 하나의 이유는 국제화입니다. URL 표준은 원래 영어 알파벳 기반으로 설계되었기 때문에, 한글이나 일본어 같은 문자를 직접 넣으면 서버가 제대로 인식하지 못할 수 있습니다. 인코딩을 통해 모든 문자를 안전한 ASCII 형태로 변환하면 이 문제가 해결됩니다.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">퍼센트 인코딩의 원리</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="퍼센트-인코딩의-원리">퍼센트 인코딩의 원리</h2>
         <p>퍼센트 인코딩 방식은 단순합니다. 인코딩이 필요한 문자를 UTF-8로 변환한 뒤, 각 바이트를 <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%XX</code> 형식으로 표현합니다. XX는 해당 바이트의 16진수 값입니다.</p>
 
         <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
@@ -556,37 +140,37 @@
           <svg viewBox="0 0 760 265" class="w-full h-auto" role="img" aria-label="퍼센트 인코딩 과정: 한글이라는 문자열이 UTF-8 바이트 ED 95 9C EA B8 80으로 변환된 뒤 각 바이트 앞에 퍼센트 기호가 붙어 %ED%95%9C%EA%B8%80이 되는 과정">
             <defs>
               <marker id="url-flow-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                <path d="M0,0 L8,4 L0,8 Z" fill="currentColor" opacity="0.6"/>
+                <path d="M0,0 L8,4 L0,8 Z" fill="currentColor" opacity="0.6"></path>
               </marker>
             </defs>
-            <rect x="24" y="48" width="100" height="44" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"/>
+            <rect x="24" y="48" width="100" height="44" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"></rect>
             <text x="74" y="76" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" fill="currentColor">한글</text>
             <text x="162" y="56" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="currentColor" opacity="0.7">UTF-8 인코딩</text>
-            <line x1="124" y1="70" x2="200" y2="70" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#url-flow-arrow)"/>
-            <rect x="208" y="48" width="56" height="44" rx="8" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.5"/>
+            <line x1="124" y1="70" x2="200" y2="70" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#url-flow-arrow)"></line>
+            <rect x="208" y="48" width="56" height="44" rx="8" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.5"></rect>
             <text x="236" y="76" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14.5" fill="currentColor">ED</text>
-            <rect x="270" y="48" width="56" height="44" rx="8" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.5"/>
+            <rect x="270" y="48" width="56" height="44" rx="8" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.5"></rect>
             <text x="298" y="76" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14.5" fill="currentColor">95</text>
-            <rect x="332" y="48" width="56" height="44" rx="8" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.5"/>
+            <rect x="332" y="48" width="56" height="44" rx="8" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.5"></rect>
             <text x="360" y="76" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14.5" fill="currentColor">9C</text>
-            <rect x="406" y="48" width="56" height="44" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"/>
+            <rect x="406" y="48" width="56" height="44" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"></rect>
             <text x="434" y="76" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14.5" fill="currentColor">EA</text>
-            <rect x="468" y="48" width="56" height="44" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"/>
+            <rect x="468" y="48" width="56" height="44" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"></rect>
             <text x="496" y="76" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14.5" fill="currentColor">B8</text>
-            <rect x="530" y="48" width="56" height="44" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"/>
+            <rect x="530" y="48" width="56" height="44" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"></rect>
             <text x="558" y="76" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14.5" fill="currentColor">80</text>
             <text x="298" y="114" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="currentColor" opacity="0.7">"한" = 3바이트</text>
             <text x="496" y="114" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="currentColor" opacity="0.7">"글" = 3바이트</text>
-            <line x1="397" y1="126" x2="397" y2="158" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#url-flow-arrow)"/>
+            <line x1="397" y1="126" x2="397" y2="158" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#url-flow-arrow)"></line>
             <text x="409" y="146" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="currentColor" opacity="0.7">각 바이트 앞에 "%"</text>
-            <rect x="180" y="164" width="434" height="48" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+            <rect x="180" y="164" width="434" height="48" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"></rect>
             <text x="397" y="194" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16.5" fill="currentColor">%ED%95%9C%EA%B8%80</text>
             <text x="380" y="246" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="currentColor" opacity="0.7">공백 → %20 · A–Z, a–z, 0–9, - _ . ~ 는 인코딩하지 않습니다</text>
           </svg>
           <figcaption class="text-center text-sm text-gray-500 dark:text-gray-400 mt-3">퍼센트 인코딩: 문자를 UTF-8 바이트로 바꾼 뒤, 각 바이트를 %XX(16진수) 형태로 표기합니다.</figcaption>
         </figure>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">예약 문자와 비예약 문자</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="예약-문자와-비예약-문자">예약 문자와 비예약 문자</h2>
         <p>URL에서 사용되는 문자는 크게 두 종류로 나뉩니다.</p>
         <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
           <li><strong>비예약 문자(Unreserved)</strong>: 인코딩 없이 쓸 수 있는 문자들입니다. A-Z, a-z, 0-9, 그리고 <code class="bg-gray-100 dark:bg-gray-800 px-1 rounded text-sm">- _ . ~</code> 네 가지 특수문자가 여기에 해당합니다.</li>
@@ -596,53 +180,53 @@
         <figure class="my-8">
           <svg viewBox="0 0 760 240" class="w-full h-auto" role="img" aria-label="URL 문자 분류: 비예약 문자는 그대로 사용, 예약 문자는 데이터로 쓸 때 인코딩, 그 외 문자는 항상 인코딩">
             <text x="16" y="26" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="bold" fill="currentColor">비예약 문자 — 그대로 사용</text>
-            <rect x="16" y="36" width="64" height="32" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+            <rect x="16" y="36" width="64" height="32" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"></rect>
             <text x="48" y="57" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="currentColor">A–Z</text>
-            <rect x="88" y="36" width="64" height="32" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+            <rect x="88" y="36" width="64" height="32" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"></rect>
             <text x="120" y="57" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="currentColor">a–z</text>
-            <rect x="160" y="36" width="64" height="32" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+            <rect x="160" y="36" width="64" height="32" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"></rect>
             <text x="192" y="57" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="currentColor">0–9</text>
-            <rect x="232" y="36" width="40" height="32" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+            <rect x="232" y="36" width="40" height="32" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"></rect>
             <text x="252" y="57" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="currentColor">-</text>
-            <rect x="280" y="36" width="40" height="32" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+            <rect x="280" y="36" width="40" height="32" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"></rect>
             <text x="300" y="57" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="currentColor">_</text>
-            <rect x="328" y="36" width="40" height="32" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+            <rect x="328" y="36" width="40" height="32" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"></rect>
             <text x="348" y="57" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="currentColor">.</text>
-            <rect x="376" y="36" width="40" height="32" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+            <rect x="376" y="36" width="40" height="32" rx="8" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"></rect>
             <text x="396" y="57" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="currentColor">~</text>
             <text x="16" y="104" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="bold" fill="currentColor">예약 문자 — URL 구분자, 데이터로 쓸 땐 인코딩 필요</text>
-            <rect x="16" y="114" width="40" height="32" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"/>
+            <rect x="16" y="114" width="40" height="32" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"></rect>
             <text x="36" y="135" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="currentColor">:</text>
-            <rect x="64" y="114" width="40" height="32" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"/>
+            <rect x="64" y="114" width="40" height="32" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"></rect>
             <text x="84" y="135" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="currentColor">/</text>
-            <rect x="112" y="114" width="40" height="32" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"/>
+            <rect x="112" y="114" width="40" height="32" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"></rect>
             <text x="132" y="135" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="currentColor">?</text>
-            <rect x="160" y="114" width="40" height="32" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"/>
+            <rect x="160" y="114" width="40" height="32" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"></rect>
             <text x="180" y="135" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="currentColor">#</text>
-            <rect x="208" y="114" width="40" height="32" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"/>
+            <rect x="208" y="114" width="40" height="32" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"></rect>
             <text x="228" y="135" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="currentColor">&amp;</text>
-            <rect x="256" y="114" width="40" height="32" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"/>
+            <rect x="256" y="114" width="40" height="32" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"></rect>
             <text x="276" y="135" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="currentColor">=</text>
-            <rect x="304" y="114" width="40" height="32" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"/>
+            <rect x="304" y="114" width="40" height="32" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"></rect>
             <text x="324" y="135" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="currentColor">+</text>
-            <rect x="352" y="114" width="40" height="32" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"/>
+            <rect x="352" y="114" width="40" height="32" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"></rect>
             <text x="372" y="135" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="currentColor">@</text>
-            <rect x="400" y="114" width="40" height="32" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"/>
+            <rect x="400" y="114" width="40" height="32" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"></rect>
             <text x="420" y="135" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="currentColor">,</text>
-            <rect x="448" y="114" width="40" height="32" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"/>
+            <rect x="448" y="114" width="40" height="32" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"></rect>
             <text x="468" y="135" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="currentColor">;</text>
             <text x="16" y="182" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="bold" fill="currentColor">그 외 문자 — 항상 인코딩 (공백, 한글, 이모지 …)</text>
-            <rect x="16" y="192" width="120" height="32" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"/>
+            <rect x="16" y="192" width="120" height="32" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"></rect>
             <text x="76" y="213" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="currentColor">공백 → %20</text>
-            <rect x="144" y="192" width="160" height="32" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"/>
+            <rect x="144" y="192" width="160" height="32" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"></rect>
             <text x="224" y="213" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="currentColor">한 → %ED%95%9C</text>
-            <rect x="312" y="192" width="100" height="32" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"/>
+            <rect x="312" y="192" width="100" height="32" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"></rect>
             <text x="362" y="213" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="currentColor">" → %22</text>
           </svg>
           <figcaption class="text-center text-sm text-gray-500 dark:text-gray-400 mt-3">RFC 3986의 문자 분류 — 비예약 문자만 인코딩 없이 안전하게 쓸 수 있습니다.</figcaption>
         </figure>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">JavaScript에서의 URL 인코딩</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="javascript에서의-url-인코딩">JavaScript에서의 URL 인코딩</h2>
         <p>JavaScript에는 URL 인코딩을 위한 함수가 두 개 있는데, 용도가 다릅니다. 이 차이를 모르면 버그가 생기기 쉽습니다.</p>
         <p class="mt-2"><strong>encodeURI()</strong>는 전체 URL을 인코딩할 때 사용합니다. URL 구조를 유지해야 하므로 <code class="bg-gray-100 dark:bg-gray-800 px-1 rounded text-sm">: / ? # &amp;</code> 같은 예약 문자는 인코딩하지 않습니다. 반면 <strong>encodeURIComponent()</strong>는 URL의 개별 파라미터 값을 인코딩할 때 사용하며, 예약 문자까지 전부 인코딩합니다.</p>
 
@@ -653,7 +237,7 @@
           <p class="text-blue-600">→ key%3Dvalue%26name%3Dtest</p>
         </div>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">흔히 하는 실수들</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="흔히-하는-실수들">흔히 하는 실수들</h2>
         <p><strong>1. 이중 인코딩</strong></p>
         <p class="text-gray-600 dark:text-gray-400 mb-4">이미 인코딩된 문자열을 다시 인코딩하는 실수입니다. %20이 %2520으로 바뀌는 거죠. %의 16진수 코드가 25이기 때문입니다. API를 여러 번 거치는 구조에서 특히 자주 발생합니다. 디버깅할 때 URL을 직접 확인해보면 쉽게 찾을 수 있습니다.</p>
 
@@ -663,11 +247,11 @@
         <p><strong>3. 서버와 클라이언트의 인코딩 불일치</strong></p>
         <p class="text-gray-600 dark:text-gray-400 mb-4">클라이언트에서 UTF-8로 인코딩했는데 서버가 EUC-KR로 디코딩하면 한글이 깨집니다. 요즘은 대부분 UTF-8을 사용하지만, 레거시 시스템을 다룰 때는 여전히 주의가 필요합니다.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">실전 활용 사례</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="실전-활용-사례">실전 활용 사례</h2>
         <p>URL 인코딩은 생각보다 많은 곳에서 쓰입니다. API 호출 시 쿼리 파라미터에 사용자 입력을 넣을 때, HTML 폼 데이터를 전송할 때(application/x-www-form-urlencoded), OAuth 인증에서 콜백 URL을 전달할 때, 그리고 파일명에 특수문자가 포함된 다운로드 링크를 만들 때 등 다양합니다.</p>
         <p class="mt-2">특히 검색 기능을 구현할 때 주의해야 합니다. 사용자가 검색창에 입력한 한글이나 특수문자가 URL 파라미터로 전달되는 과정에서 제대로 인코딩되지 않으면, 검색 결과가 엉뚱하게 나오거나 아예 서버 오류가 발생할 수 있습니다.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">URL 구조 상세 분석</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="url-구조-상세-분석">URL 구조 상세 분석</h2>
         <p>URL 인코딩을 제대로 이해하려면 먼저 URL의 구조를 알아야 합니다. RFC 3986에 정의된 URL의 구성 요소를 하나씩 살펴보겠습니다.</p>
         <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
           <p class="text-blue-600 dark:text-blue-400">https://user:pass@example.com:8080/path/to/page?key=value&amp;q=test#section</p>
@@ -684,7 +268,7 @@
         <p class="mt-2"><strong>Fragment(프래그먼트):</strong> <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">#</code> 뒤에 오며, 페이지 내 특정 위치를 가리킵니다. 브라우저에서만 처리되고 서버로 전송되지 않습니다.</p>
         <p class="mt-2">각 구성 요소마다 인코딩 규칙이 미묘하게 다릅니다. 예를 들어 <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">/</code>는 경로에서는 구분자이므로 인코딩하지 않지만, 쿼리 값에 포함되면 <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%2F</code>로 인코딩해야 합니다. 이 맥락 의존성이 URL 인코딩을 까다롭게 만드는 핵심 원인입니다.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">한글과 유니코드 URL 인코딩</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="한글과-유니코드-url-인코딩">한글과 유니코드 URL 인코딩</h2>
         <p>한글 URL은 특히 한국 개발자들이 자주 마주치는 문제입니다. 한글은 ASCII가 아니므로 반드시 인코딩되어야 하는데, 이 과정에서 몇 가지 주의점이 있습니다.</p>
         <p class="mt-2">한글은 UTF-8에서 한 글자당 3바이트를 사용합니다. 따라서 "한글"이라는 두 글자는 6바이트, 즉 6개의 퍼센트 인코딩 토큰으로 변환됩니다.</p>
         <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
@@ -695,7 +279,7 @@
         <p>최신 브라우저들은 주소창에 한글을 그대로 표시해주지만, 실제 HTTP 요청에서는 인코딩된 형태로 전송됩니다. 브라우저가 사용자 편의를 위해 디코딩해서 보여주는 것일 뿐입니다.</p>
         <p class="mt-2"><strong>국제화 도메인 이름(IDN):</strong> 도메인에 한글을 쓰는 경우(예: 한글.kr)는 퍼센트 인코딩이 아닌 퓨니코드(Punycode) 방식을 사용합니다. "한글.kr"은 "xn--bj0bj06e.kr"로 변환됩니다. 경로와 쿼리 부분은 일반적인 퍼센트 인코딩을 그대로 사용합니다.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">다른 프로그래밍 언어에서의 URL 인코딩</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="다른-프로그래밍-언어에서의-url-인코딩">다른 프로그래밍 언어에서의 URL 인코딩</h2>
         <p>JavaScript 외에 다른 언어들도 URL 인코딩 함수를 제공합니다. 언어마다 함수명과 동작이 조금씩 다르므로 주의가 필요합니다.</p>
         <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl my-4 font-mono text-sm">
           <p class="text-gray-600 dark:text-gray-400">// Python</p>
@@ -710,13 +294,13 @@
         </div>
         <p>주의할 점은 Python의 <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">quote()</code>와 <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">quote_plus()</code>, PHP의 <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">urlencode()</code>와 <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">rawurlencode()</code>가 공백 처리 방식이 다르다는 것입니다. <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">+</code>로 바꾸느냐 <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%20</code>으로 바꾸느냐의 차이인데, API 연동 시 이 차이가 버그를 일으킬 수 있습니다.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">공백 인코딩: %20 vs +</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="공백-인코딩-20-vs">공백 인코딩: %20 vs +</h2>
         <p>공백 처리는 URL 인코딩에서 가장 혼란스러운 부분 중 하나입니다. 두 가지 방식이 공존하기 때문입니다.</p>
         <p class="mt-2"><code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%20</code>은 RFC 3986에 정의된 표준 퍼센트 인코딩입니다. URL의 모든 부분(경로, 쿼리, 프래그먼트)에서 사용할 수 있습니다.</p>
         <p class="mt-2"><code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">+</code>는 HTML 폼의 <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">application/x-www-form-urlencoded</code> 형식에서만 사용되는 규칙입니다. HTML 폼을 제출하면 브라우저가 공백을 <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">+</code>로 바꿔서 전송합니다.</p>
         <p class="mt-2">실무 규칙은 간단합니다. URL 경로에서는 항상 <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%20</code>을 사용하고, 쿼리 문자열에서는 둘 다 작동하지만 <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%20</code>이 더 안전합니다. 폼 데이터를 직접 처리할 때만 <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">+</code>를 고려하면 됩니다.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">실전 디버깅 가이드</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="실전-디버깅-가이드">실전 디버깅 가이드</h2>
         <p>URL 인코딩 관련 버그를 만났을 때, 체계적으로 접근하면 빠르게 원인을 찾을 수 있습니다.</p>
         <p class="mt-2"><strong>1단계: 원본 URL 확인</strong></p>
         <p class="text-gray-600 dark:text-gray-400 mb-2">브라우저 개발자 도구의 Network 탭에서 실제로 전송되는 URL을 확인합니다. 주소창에 보이는 것과 실제 요청 URL이 다를 수 있습니다.</p>
@@ -727,18 +311,18 @@
         <p class="mt-2"><strong>4단계: 문자셋 확인</strong></p>
         <p class="text-gray-600 dark:text-gray-400 mb-2">서버와 클라이언트가 동일한 문자 인코딩(보통 UTF-8)을 사용하는지 확인합니다. 한글이 깨진다면 EUC-KR과 UTF-8 간의 불일치를 의심해보세요.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">보안과 URL 인코딩</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="보안과-url-인코딩">보안과 URL 인코딩</h2>
         <p>URL 인코딩은 보안과도 밀접한 관계가 있습니다. 제대로 처리하지 않으면 심각한 취약점이 발생할 수 있습니다.</p>
         <p class="mt-2"><strong>경로 순회 공격(Path Traversal):</strong> 공격자가 <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">%2e%2e%2f</code>(../의 인코딩)를 사용해 서버의 상위 디렉토리에 접근하려 할 수 있습니다. 서버는 디코딩 후 경로를 검증해야 합니다.</p>
         <p class="mt-2"><strong>XSS(Cross-Site Scripting):</strong> URL 파라미터에 스크립트 코드를 인코딩해서 삽입하는 공격입니다. 서버에서 URL 파라미터를 HTML에 출력할 때 반드시 별도의 HTML 이스케이프 처리가 필요합니다. URL 인코딩과 HTML 이스케이프는 목적이 다르므로, URL 디코딩만 하고 HTML 이스케이프를 빠뜨리면 취약점이 생깁니다.</p>
         <p class="mt-2"><strong>오픈 리다이렉트:</strong> <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">redirect_url</code> 파라미터에 외부 URL을 인코딩해 넣으면 사용자가 피싱 사이트로 이동할 수 있습니다. 리다이렉트 URL은 화이트리스트 기반으로 검증해야 합니다.</p>
 
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">정리</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="정리">정리</h2>
         <p>URL 인코딩은 웹의 기본 중에서도 기본입니다. 한번 제대로 이해해두면 API 연동, 폼 처리, 리다이렉트 등 수많은 상황에서 버그를 예방할 수 있습니다. 핵심만 기억하면 됩니다: 비예약 문자는 그대로, 나머지는 퍼센트 인코딩. 파라미터 값에는 encodeURIComponent, 전체 URL에는 encodeURI.</p>
       </div>
 
       
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">자주 묻는 질문</h2>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4" id="자주-묻는-질문">자주 묻는 질문</h2>
         <div class="space-y-4">
           <div>
             <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">URL 인코딩은 왜 필요한가요?</h3>
@@ -764,13 +348,13 @@
         <div class="flex flex-wrap gap-4">
           <a href="/tools/dev/url-encoder" class="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:underline">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
             </svg>
             URL 인코딩/디코딩
           </a>
           <a href="/tools/dev/base64" class="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:underline">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
             </svg>
             Base64 인코딩/디코딩
           </a>
@@ -791,25 +375,43 @@
           </a>
         </div>
       </div>
-    </article>
+      </article>
+        <aside class="tn-rail"><nav class="tn-others" aria-label="이 글에 나온 도구"><h2>이 글에 나온 도구</h2><a href="/tools/dev/url-encoder">URL 인코딩</a><a href="/tools/dev/base64">Base64 인코딩</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>광고</span><div></div></div></aside>
+      </div>
+    </div>
   </main>
 
   <div id="footer">
-<footer class="mt-auto py-10 border-t border-gray-200/60 dark:border-gray-700/60">
-  <div class="container-main">
-    <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-500 dark:text-gray-400">
-      <div class="flex flex-col items-center md:items-start gap-1">
-        <p>&copy; 2026 Toolneat. All rights reserved.</p>
-        <a href="mailto:contact@toolneat.com" class="hover:text-gray-900 dark:hover:text-white transition-colors">contact@toolneat.com</a>
-      </div>
-      <div class="flex items-center gap-4">
-        <a href="/pages/about" class="nav-link hover:text-gray-900 dark:hover:text-white transition-colors" data-i18n="footer.about">소개</a>
-        <a href="/pages/contact" class="nav-link hover:text-gray-900 dark:hover:text-white transition-colors" data-i18n="footer.contact">문의</a>
-        <a href="/pages/privacy" class="nav-link hover:text-gray-900 dark:hover:text-white transition-colors" data-i18n="footer.privacy">개인정보처리방침</a>
-        <a href="/pages/terms" class="nav-link hover:text-gray-900 dark:hover:text-white transition-colors" data-i18n="footer.terms">이용약관</a>
-      </div>
+<footer class="tn-foot">
+  <div class="container-main tn-cols">
+    <div>
+      <a href="/" class="nav-link tn-logo tn-logo-sm">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--tn-primary)"/><path d="M9 11.5h14M16 11.5V24" stroke="var(--tn-primary-ink)" stroke-width="3.4" stroke-linecap="round"/></svg>toolneat
+      </a>
+      <p data-i18n="footer.note">가입 없이 바로 쓰는 무료 웹 도구 모음입니다.</p>
+    </div>
+    <div>
+      <h2 data-i18n="footer.categories">분류</h2>
+      <a href="/tools/dev" class="nav-link" data-i18n="nav.dev">개발 도구</a>
+      <a href="/tools/life" class="nav-link" data-i18n="nav.life">생활 도구</a>
+      <a href="/tools/pdf" class="nav-link" data-i18n="nav.pdf">PDF 도구</a>
+      <a href="/tools/game" class="nav-link" data-i18n="nav.game">게임</a>
+    </div>
+    <div>
+      <h2 data-i18n="footer.site">사이트</h2>
+      <a href="/tools" class="nav-link" data-i18n="nav.allTools">모든 도구</a>
+      <a href="/blog" class="nav-link" data-i18n="nav.blog">블로그</a>
+      <a href="/pages/about" class="nav-link" data-i18n="footer.about">소개</a>
+    </div>
+    <div>
+      <h2 data-i18n="footer.contact">문의</h2>
+      <a href="/pages/contact" class="nav-link" data-i18n="footer.contactPage">문의하기</a>
+      <a href="mailto:contact@toolneat.com">contact@toolneat.com</a>
+      <a href="/pages/privacy" class="nav-link" data-i18n="footer.privacy">개인정보처리방침</a>
+      <a href="/pages/terms" class="nav-link" data-i18n="footer.terms">이용약관</a>
     </div>
   </div>
+  <div class="container-main tn-copy">&copy; 2026 toolneat</div>
 </footer>
 
 </div></body>

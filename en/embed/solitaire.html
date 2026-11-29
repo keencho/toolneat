@@ -6,8 +6,8 @@
   <title>Solitaire - Toolneat</title>
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://toolneat.com/en/tools/game/solitaire">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/assets/css/style.css?v=7d5728a4">
+  <link rel="icon" href="/favicon.ico?v=efd170bd" sizes="any">
+  <link rel="stylesheet" href="/assets/css/style.css?v=e1095a5d">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XFC6R4YHXS"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XFC6R4YHXS',{page_path:'/en/embed/solitaire',page_referrer:document.referrer});</script>
   <style>
@@ -19,21 +19,21 @@
     .sol-modes, .sol-actions { display: flex; flex-wrap: wrap; gap: 6px; }
     .sol-mode, .sol-btn {
       padding: 6px 12px; border-radius: 6px; font-size: 14px; border: none; cursor: pointer;
-      background: #e5e7eb; color: #1f2937; transition: background 0.15s;
+      background: #e1e1dd; color: #1b1c1f; transition: background 0.15s;
     }
-    .sol-mode:hover, .sol-btn:hover:not(:disabled) { background: #d1d5db; }
-    .sol-mode.active { background: #3b82f6; color: #fff; }
+    .sol-mode:hover, .sol-btn:hover:not(:disabled) { background: #c9cac5; }
+    .sol-mode.active { background: #d9480f; color: #fff; }
     .sol-btn-accent { background: #16a34a; color: #fff; }
     .sol-btn-accent:hover:not(:disabled) { background: #15803d; }
     .sol-btn:disabled { opacity: 0.45; cursor: default; }
-    .dark .sol-mode, .dark .sol-btn { background: #4b5563; color: #e5e7eb; }
-    .dark .sol-mode:hover, .dark .sol-btn:hover:not(:disabled) { background: #6b7280; }
-    .dark .sol-mode.active { background: #3b82f6; color: #fff; }
+    .dark .sol-mode, .dark .sol-btn { background: #5d6067; color: #e1e1dd; }
+    .dark .sol-mode:hover, .dark .sol-btn:hover:not(:disabled) { background: #74777d; }
+    .dark .sol-mode.active { background: #d9480f; color: #fff; }
     .dark .sol-btn-accent { background: #16a34a; color: #fff; }
-    .sol-stats { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 10px; font-size: 13px; color: #4b5563; }
-    .sol-stats b { color: #111827; font-variant-numeric: tabular-nums; margin-left: 4px; }
-    .dark .sol-stats { color: #9ca3af; }
-    .dark .sol-stats b { color: #f3f4f6; }
+    .sol-stats { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 10px; font-size: 13px; color: #5d6067; }
+    .sol-stats b { color: #111214; font-variant-numeric: tabular-nums; margin-left: 4px; }
+    .dark .sol-stats { color: #9a9ca1; }
+    .dark .sol-stats b { color: #eeeeeb; }
     .sol-stage { position: relative; overflow: hidden; border-radius: 10px; background: var(--sol-felt); border: 1px solid var(--sol-felt-line); }
     .sol-board { position: relative; width: 100%; --cw: 48px; --ch: 67px; font-size: calc(var(--cw) * 0.3); touch-action: manipulation; }
     .sol-slot {
@@ -49,7 +49,7 @@
     .sol-tslot.show { visibility: visible; }
     .sol-card {
       position: absolute; left: 0; top: 0; width: var(--cw); height: var(--ch); box-sizing: border-box;
-      border-radius: 6%; border: 1px solid #b6c0cc; background: #fff; color: #111827;
+      border-radius: 6%; border: 1px solid #b6c0cc; background: #fff; color: #111214;
       box-shadow: 0 1px 2px rgba(0,0,0,0.18);
       transition: transform 0.16s ease; touch-action: none; cursor: grab; will-change: transform;
     }
@@ -58,8 +58,8 @@
     .sol-card .cf-tl { position: absolute; left: 0.28em; top: 0.12em; font-weight: 700; line-height: 1.1; white-space: nowrap; }
     .sol-card .cf-c { position: absolute; right: 0.22em; bottom: 0.05em; font-size: 2em; line-height: 1; }
     .sol-card:not(.up) {
-      cursor: default; border-color: #1e3a8a;
-      background: repeating-linear-gradient(45deg, #2563eb 0 5px, #1d4ed8 5px 10px);
+      cursor: default; border-color: #842c0b;
+      background: repeating-linear-gradient(45deg, #d9480f 0 5px, #bf3f0c 5px 10px);
     }
     .sol-card:not(.up) > span { visibility: hidden; }
     .sol-card.inert { pointer-events: none; }
@@ -68,13 +68,13 @@
     @keyframes solnope { 0%, 100% { filter: none; } 50% { filter: brightness(0.78); } }
     .sol-win {
       position: absolute; inset: 0; z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 6px; text-align: center; padding: 16px; background: rgba(15,23,42,0.78); color: #fff;
+      gap: 6px; text-align: center; padding: 16px; background: rgba(17,18,20,0.78); color: #fff;
     }
     .sol-win h2 { font-size: 24px; font-weight: 700; margin: 0; }
     .sol-win p { margin: 0; font-size: 15px; }
     .sol-win .rec { color: #86efac; font-weight: 600; min-height: 1.4em; }
-    .sol-win .sol-btn { margin-top: 8px; padding: 8px 20px; background: #3b82f6; color: #fff; }
-    .sol-win .sol-btn:hover { background: #2563eb !important; }
+    .sol-win .sol-btn { margin-top: 8px; padding: 8px 20px; background: #d9480f; color: #fff; }
+    .sol-win .sol-btn:hover { background: #bf3f0c !important; }
 </style>
   <style>
     html, body { margin: 0; background: transparent; }
@@ -97,8 +97,8 @@
               <button type="button" id="solMode3" class="sol-mode">Draw 3</button>
             </div>
             <div class="sol-actions">
-              <button type="button" id="solUndo" class="sol-btn" disabled>Undo</button>
-              <button type="button" id="solAuto" class="sol-btn sol-btn-accent" hidden>Auto Complete</button>
+              <button type="button" id="solUndo" class="sol-btn" disabled="">Undo</button>
+              <button type="button" id="solAuto" class="sol-btn sol-btn-accent" hidden="">Auto Complete</button>
               <button type="button" id="solNew" class="sol-btn">New Game</button>
             </div>
           </div>
@@ -110,7 +110,7 @@
           </div>
           <div class="sol-stage">
             <div class="sol-board" id="solBoard" aria-label="Solitaire board"></div>
-            <div class="sol-win" id="solWin" hidden>
+            <div class="sol-win" id="solWin" hidden="">
               <h2>You won</h2>
               <p id="solWinStats"></p>
               <p class="rec" id="solWinRec"></p>

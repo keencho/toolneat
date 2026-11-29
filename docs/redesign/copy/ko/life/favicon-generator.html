@@ -1,0 +1,42 @@
+<!-- lede: 이미지 한 장을 넣으면 16픽셀부터 512픽셀까지 파비콘 PNG 8개를 만들어 줘요. -->
+<p>파비콘은 브라우저 탭과 북마크, 휴대폰 홈 화면에 뜨는 사이트 아이콘이에요. 그림 하나를 넣으면 16, 32, 48, 64, 128, 180, 192, 512픽셀 정사각형 PNG를 한꺼번에 만들어요.</p>
+<p>크기 줄이기는 브라우저 캔버스로 이 페이지 안에서 해요. 묶음 파일을 만드는 JSZip 라이브러리 코드만 cdnjs에서 받아 오고, 넣은 그림은 어디로도 올라가지 않아요.</p>
+
+<h2>512픽셀 로고 하나로 받는 파일 목록</h2>
+<p>PNG, JPG, SVG 같은 이미지 파일을 끌어다 놓거나 눌러서 고르면 원본 크기와 함께 8개 결과가 바로 나와요. 크기마다 다운로드 버튼이 있고, 전체 다운로드 (ZIP)을 누르면 <code>favicons.zip</code> 하나로 받아요.</p>
+<table>
+<tr><th>파일 이름</th><th>주로 쓰는 자리</th></tr>
+<tr><td><code>favicon-16x16.png</code></td><td>데스크톱 브라우저 탭</td></tr>
+<tr><td><code>favicon-32x32.png</code></td><td>고해상도 화면의 탭, 북마크 목록</td></tr>
+<tr><td><code>favicon-48x48.png</code>, <code>favicon-64x64.png</code></td><td>Windows 바로 가기, 검색 결과 아이콘</td></tr>
+<tr><td><code>favicon-128x128.png</code></td><td>브라우저 확장 프로그램 아이콘</td></tr>
+<tr><td><code>favicon-180x180.png</code></td><td>iPhone, iPad 홈 화면에 추가했을 때</td></tr>
+<tr><td><code>favicon-192x192.png</code>, <code>favicon-512x512.png</code></td><td>Android 홈 화면, 웹 앱 매니페스트</td></tr>
+</table>
+<p>받은 파일을 사이트 폴더에 올린 뒤 HTML <code>&lt;head&gt;</code> 안에 아래처럼 적으면 돼요. 경로는 파일을 올린 위치에 맞게 바꿔요.</p>
+<pre><code>&lt;link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"&gt;
+&lt;link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"&gt;
+&lt;link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png"&gt;</code></pre>
+
+<h2>16픽셀에서 알아볼 수 있게 원본 고르기</h2>
+<p>결과 미리보기는 픽셀이 보이게 확대해서 보여 줘요. 16x16 칸을 보고 무슨 모양인지 바로 알 수 있는지 확인해 보세요. 탭에 실제로 뜨는 크기가 그 정도예요.</p>
+<p>로고 전체를 그대로 줄이면 글자와 가는 선이 뭉개지기 쉬워요. 머리글자 하나나 굵은 도형 하나만 남긴 그림이 작은 크기에서 잘 보여요. 배경이 투명한 PNG를 넣으면 결과도 투명하게 나와서, 밝은 탭과 어두운 탭 모두에서 어색하지 않아요.</p>
+<p>정사각형이 아닌 그림은 늘이지 않고 가운데를 정사각형으로 잘라 써요. 1200 × 800 그림이라면 가운데 800 × 800만 남고 양옆 200픽셀씩이 빠져요. 로고가 한쪽에 치우쳐 있으면 먼저 <a href="/tools/life/image-crop">이미지 자르기</a>로 원하는 부분을 1:1로 잘라 넣으세요. 512픽셀보다 작은 원본을 넣으면 큰 크기는 늘려서 만들기 때문에 흐려져요.</p>
+
+<h2>파비콘이 안 바뀌거나 이상하게 보일 때</h2>
+<table>
+<tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
+<tr><td>로고 양 끝이 잘렸어요</td><td>원본이 정사각형이 아니면 가운데만 남겨요. 로고 둘레에 여백을 두고 1:1로 잘라 다시 넣어요.</td></tr>
+<tr><td>ICO 다운로드로 받은 파일 크기가 하나뿐이라고 나와요</td><td>이 버튼은 16, 32, 48픽셀 PNG 세 장을 담은 <code>favicon.ico</code>를 만들어요. 프로그램에 따라 가장 큰 48픽셀 하나만 보여 주기도 해요. Windows XP처럼 PNG가 든 ICO를 못 읽는 아주 오래된 환경에서는 안 열릴 수 있어요.</td></tr>
+<tr><td>사이트에 올렸는데 탭 아이콘이 예전 그대로예요</td><td>브라우저가 이전 파비콘을 오래 기억해요. 파일 이름을 <code>favicon-32x32-v2.png</code>처럼 바꾸고 HTML 경로도 함께 고치면 새로 받아 와요.</td></tr>
+<tr><td>홈 화면에 추가한 아이콘이 흐려요</td><td>180이나 192 파일을 연결했는지 보세요. 연결이 없으면 기기가 작은 파일을 키워 써요.</td></tr>
+<tr><td>SVG를 넣었는데 결과가 비어 있어요</td><td>SVG 파일에 가로세로 크기가 적혀 있지 않으면 브라우저가 그림 크기를 0으로 읽을 수 있어요. SVG를 PNG로 내보낸 뒤 넣어 보세요.</td></tr>
+<tr><td>이미지 파일만 지원한다고 나와요</td><td>PDF나 문서 파일은 받지 않아요. 그림 파일로 저장한 뒤 넣어요.</td></tr>
+</table>
+
+<h2>자주 묻는 질문</h2>
+<div class="tn-qa">
+  <details open><summary>favicon.ico 파일은 꼭 있어야 하나요?</summary><p>요즘 브라우저는 위처럼 PNG를 연결하면 그걸 써요. 다만 일부 프로그램은 사이트 맨 위의 <code>/favicon.ico</code>를 먼저 찾아서, 하나 두면 404 오류 기록이 줄어요.</p></details>
+  <details><summary>원본 이미지에 배경색을 넣어 주나요?</summary><p>넣지 않아요. 원본에 있는 투명 영역은 그대로 투명하게 남아요. JPG는 투명이 없어서 원래 배경색이 함께 들어가요.</p></details>
+  <details><summary>여백을 두려면 어떻게 하나요?</summary><p>이 도구에는 여백 설정이 없어요. 원본 그림을 만들 때 가장자리에 조금 빈 공간을 두면 결과에도 그 비율대로 남아요.</p></details>
+</div>

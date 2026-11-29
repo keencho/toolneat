@@ -16,7 +16,7 @@ const ROOT_DIR = path.join(__dirname, '..', '..');
 // 애드센스 "가치가 별로 없는 콘텐츠" 대응: EN 페이지를 색인 대상에서 제외하는 동안
 // sitemap에서도 빼둔다. EN 페이지는 noindex 상태이므로 hreflang alternate도 함께 뺀다.
 // KO 승인 후 되돌리기: 이 값을 true로 바꾸고 재생성 + node scripts/auto/en-noindex.js --remove
-// 참고: docs/adsense-plan.md Phase 0-2
+// 참고: docs/redesign/adsense-seo.md (영어 페이지 색인 제외 결정)
 const INCLUDE_EN = false;
 
 // Configuration for different page types

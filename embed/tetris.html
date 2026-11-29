@@ -6,8 +6,8 @@
   <title>테트리스 - Toolneat</title>
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://toolneat.com/tools/game/tetris">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/assets/css/style.css?v=7d5728a4">
+  <link rel="icon" href="/favicon.ico?v=efd170bd" sizes="any">
+  <link rel="stylesheet" href="/assets/css/style.css?v=e1095a5d">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XFC6R4YHXS"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XFC6R4YHXS',{page_path:'/embed/tetris',page_referrer:document.referrer});</script>
   <style>
@@ -21,7 +21,7 @@
       justify-content: center;
       align-items: flex-start;
       padding: 20px;
-      background: linear-gradient(135deg, #0c1222, #1a1a2e);
+      background: linear-gradient(135deg, #111214, #1b1c1f);
       border-radius: 16px;
     }
     .left-panel, .right-panel {
@@ -39,14 +39,14 @@
     .game-board-wrapper {
       position: relative;
       padding: 8px;
-      background: linear-gradient(135deg, #1e3a5f, #0f2744);
+      background: linear-gradient(135deg, #2e3035, #1b1c1f);
       border-radius: 12px;
       box-shadow: 0 0 30px rgba(6, 182, 212, 0.3), inset 0 0 20px rgba(0,0,0,0.5);
     }
     #gameCanvas {
       border: 3px solid #06b6d4;
       border-radius: 8px;
-      background: linear-gradient(180deg, #0a0f1a, #0f172a);
+      background: linear-gradient(180deg, #0b0c0e, #111214);
       display: block;
     }
     @media (max-width: 768px) {
@@ -90,7 +90,7 @@
       }
     }
     .info-box {
-      background: linear-gradient(135deg, #1e3a5f, #0f2744);
+      background: linear-gradient(135deg, #2e3035, #1b1c1f);
       color: white;
       padding: 12px 16px;
       border-radius: 12px;
@@ -112,7 +112,7 @@
       text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
     }
     .preview-canvas {
-      background: linear-gradient(180deg, #0a0f1a, #0f172a);
+      background: linear-gradient(180deg, #0b0c0e, #111214);
       border: 2px solid rgba(6, 182, 212, 0.5);
       border-radius: 8px;
       display: block;
@@ -166,7 +166,7 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        background: linear-gradient(135deg, #1e3a5f, #0f2744);
+        background: linear-gradient(135deg, #2e3035, #1b1c1f);
         color: white;
         border-radius: 12px;
         font-size: 20px;
@@ -195,7 +195,7 @@
       color: #c4b5fd;
     }
     .options-panel {
-      background: linear-gradient(135deg, #1e293b, #0f172a);
+      background: linear-gradient(135deg, #1b1c1f, #111214);
       border-radius: 12px;
       padding: 12px;
       border: 1px solid rgba(255,255,255,0.1);
@@ -204,7 +204,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      color: #94a3b8;
+      color: #9a9ca1;
       font-size: 13px;
       cursor: pointer;
       margin-bottom: 8px;
@@ -215,9 +215,9 @@
       accent-color: #06b6d4;
     }
     .options-panel select {
-      background: #0f172a;
+      background: #111214;
       color: white;
-      border: 1px solid #334155;
+      border: 1px solid #2e3035;
       border-radius: 6px;
       padding: 6px 10px;
       font-size: 13px;
@@ -248,7 +248,7 @@
       align-items: center;
       gap: 6px;
       padding: 8px 16px;
-      background: linear-gradient(135deg, #1e3a5f, #0f2744);
+      background: linear-gradient(135deg, #2e3035, #1b1c1f);
       border: 2px solid rgba(6, 182, 212, 0.4);
       border-radius: 8px;
       color: white;
@@ -618,13 +618,13 @@
     function draw() {
       // Clear with gradient background
       const bgGradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      bgGradient.addColorStop(0, '#0a0f1a');
-      bgGradient.addColorStop(1, '#0f172a');
+      bgGradient.addColorStop(0, '#0b0c0e');
+      bgGradient.addColorStop(1, '#111214');
       ctx.fillStyle = bgGradient;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       // Grid with subtle lines
-      ctx.strokeStyle = 'rgba(30, 41, 59, 0.5)';
+      ctx.strokeStyle = 'rgba(27, 28, 31, 0.5)';
       ctx.lineWidth = 1;
       for (let r = 0; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
@@ -671,13 +671,13 @@
     function drawSmooth() {
       // Clear with gradient background
       const bgGradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      bgGradient.addColorStop(0, '#0a0f1a');
-      bgGradient.addColorStop(1, '#0f172a');
+      bgGradient.addColorStop(0, '#0b0c0e');
+      bgGradient.addColorStop(1, '#111214');
       ctx.fillStyle = bgGradient;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       // Grid with subtle lines
-      ctx.strokeStyle = 'rgba(30, 41, 59, 0.5)';
+      ctx.strokeStyle = 'rgba(27, 28, 31, 0.5)';
       ctx.lineWidth = 1;
       for (let r = 0; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
@@ -847,7 +847,7 @@
     }
 
     function drawNext() {
-      nextCtx.fillStyle = '#0a0f1a';
+      nextCtx.fillStyle = '#0b0c0e';
       nextCtx.fillRect(0, 0, nextCanvas.width, nextCanvas.height);
 
       if (nextPiece) {
@@ -866,7 +866,7 @@
     }
 
     function drawHold() {
-      holdCtx.fillStyle = '#0a0f1a';
+      holdCtx.fillStyle = '#0b0c0e';
       holdCtx.fillRect(0, 0, holdCanvas.width, holdCanvas.height);
 
       if (holdPieceData !== null) {
@@ -1259,9 +1259,9 @@
     }, { passive: true });
 
     // Initial draw
-    ctx.fillStyle = '#0f172a';
+    ctx.fillStyle = '#111214';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    holdCtx.fillStyle = '#0f172a';
+    holdCtx.fillStyle = '#111214';
     holdCtx.fillRect(0, 0, holdCanvas.width, holdCanvas.height);
   </script>
   <script>

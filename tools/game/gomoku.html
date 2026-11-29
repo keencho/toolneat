@@ -8,19 +8,20 @@
   <link rel="alternate" hreflang="ko" href="https://toolneat.com/tools/game/gomoku">
   <link rel="alternate" hreflang="en" href="https://toolneat.com/en/tools/game/gomoku">
   <link rel="alternate" hreflang="x-default" href="https://toolneat.com/tools/game/gomoku">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=efd170bd" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg?v=86c3c4bd">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png?v=00658def">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=7d73600f">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=aa30e983">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=7d5728a4">
+  <link rel="stylesheet" href="/assets/css/style.css?v=e1095a5d">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
-  <script src="/assets/js/common.js?v=338bc603"></script>
-  <script src="/assets/js/i18n.js?v=647adffb"></script>
-  <script src="/assets/js/tools-data.js?v=5e92ef17"></script>
-  <script src="/assets/js/components.js?v=0d20fa83"></script>
-  <script src="/assets/js/search.js?v=f1d6fd93" defer=""></script>
+  <script src="/assets/js/common.js?v=1e117455"></script>
+  <script src="/assets/js/i18n.js?v=e2ac2725"></script>
+  <script src="/assets/js/tools-data.js?v=709bd272"></script>
+  <script src="/assets/js/components.js?v=0d3e6437"></script>
+  <script src="/assets/js/search.js?v=715d806a" defer=""></script>
+  <script src="/assets/js/tn.js?v=0f0ec9ad" defer></script>
 
   <script type="application/ld+json">
   {
@@ -46,47 +47,47 @@
 
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#2563eb">  <style>
+  <meta name="theme-color" content="#1c1f24">  <style>
     .game-container { user-select: none; }
     .gm-row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 10px; }
     .gm-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .gm-label { font-size: 13px; color: #4b5563; }
-    .dark .gm-label { color: #9ca3af; }
-    .gm-seg { display: inline-flex; border-radius: 8px; overflow: hidden; border: 1px solid #d1d5db; }
-    .dark .gm-seg { border-color: #4b5563; }
-    .gm-seg button { padding: 6px 12px; font-size: 14px; border: none; cursor: pointer; background: #f3f4f6; color: #333; }
-    .gm-seg button + button { border-left: 1px solid #d1d5db; }
-    .dark .gm-seg button { background: #374151; color: #e5e7eb; }
-    .dark .gm-seg button + button { border-left-color: #4b5563; }
-    .gm-seg button:hover { background: #e5e7eb; }
-    .dark .gm-seg button:hover { background: #4b5563; }
-    .gm-seg button.active, .dark .gm-seg button.active { background: #3b82f6; color: #fff; }
-    .gm-check { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #374151; cursor: pointer; }
-    .dark .gm-check { color: #d1d5db; }
-    .gm-status { font-size: 15px; font-weight: 600; margin: 4px 0 8px; color: #111827; min-height: 22px; }
-    .dark .gm-status { color: #f3f4f6; }
+    .gm-label { font-size: 13px; color: #5d6067; }
+    .dark .gm-label { color: #9a9ca1; }
+    .gm-seg { display: inline-flex; border-radius: 8px; overflow: hidden; border: 1px solid #c9cac5; }
+    .dark .gm-seg { border-color: #5d6067; }
+    .gm-seg button { padding: 6px 12px; font-size: 14px; border: none; cursor: pointer; background: #eeeeeb; color: #333; }
+    .gm-seg button + button { border-left: 1px solid #c9cac5; }
+    .dark .gm-seg button { background: #2e3035; color: #e1e1dd; }
+    .dark .gm-seg button + button { border-left-color: #5d6067; }
+    .gm-seg button:hover { background: #e1e1dd; }
+    .dark .gm-seg button:hover { background: #5d6067; }
+    .gm-seg button.active, .dark .gm-seg button.active { background: #d9480f; color: #fff; }
+    .gm-check { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #2e3035; cursor: pointer; }
+    .dark .gm-check { color: #c9cac5; }
+    .gm-status { font-size: 15px; font-weight: 600; margin: 4px 0 8px; color: #111214; min-height: 22px; }
+    .dark .gm-status { color: #eeeeeb; }
     .gm-boardwrap { position: relative; width: 100%; max-width: 600px; margin: 0 auto; }
     .gm-boardwrap canvas { display: block; width: 100%; border-radius: 6px; touch-action: manipulation; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
-    .gm-toast { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); background: rgba(17,24,39,0.92); color: #fff; font-size: 14px; padding: 6px 14px; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity 0.2s; white-space: nowrap; }
+    .gm-toast { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); background: rgba(17,18,20,0.92); color: #fff; font-size: 14px; padding: 6px 14px; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity 0.2s; white-space: nowrap; }
     .gm-toast.show { opacity: 1; }
     .gm-overlay { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,0.38); border-radius: 6px; }
-    .gm-overlay-box { background: #fff; color: #111827; border-radius: 12px; padding: 20px 24px; text-align: center; min-width: 220px; box-shadow: 0 6px 24px rgba(0,0,0,0.35); }
-    .dark .gm-overlay-box { background: #1f2937; color: #f3f4f6; }
+    .gm-overlay-box { background: #fff; color: #111214; border-radius: 12px; padding: 20px 24px; text-align: center; min-width: 220px; box-shadow: 0 6px 24px rgba(0,0,0,0.35); }
+    .dark .gm-overlay-box { background: #1b1c1f; color: #eeeeeb; }
     .gm-overlay-title { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
-    .gm-overlay-sub { font-size: 14px; color: #6b7280; margin-bottom: 14px; }
-    .dark .gm-overlay-sub { color: #9ca3af; }
+    .gm-overlay-sub { font-size: 14px; color: #74777d; margin-bottom: 14px; }
+    .dark .gm-overlay-sub { color: #9a9ca1; }
     .gm-overlay-btns, .gm-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
     .gm-actions { margin-top: 12px; }
-    .gm-btn { padding: 8px 16px; border-radius: 8px; font-size: 14px; border: 1px solid #d1d5db; cursor: pointer; background: #f3f4f6; color: #333; }
-    .gm-btn:hover { background: #e5e7eb; }
+    .gm-btn { padding: 8px 16px; border-radius: 8px; font-size: 14px; border: 1px solid #c9cac5; cursor: pointer; background: #eeeeeb; color: #333; }
+    .gm-btn:hover { background: #e1e1dd; }
     .gm-btn:disabled { opacity: 0.45; cursor: default; }
-    .gm-btn.primary { background: #3b82f6; border-color: #3b82f6; color: #fff; }
-    .gm-btn.primary:hover { background: #2563eb; }
-    .dark .gm-btn { background: #374151; border-color: #4b5563; color: #e5e7eb; }
-    .dark .gm-btn:hover { background: #4b5563; }
-    .dark .gm-btn.primary { background: #3b82f6; border-color: #3b82f6; color: #fff; }
-    .gm-stats { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: center; font-size: 13px; color: #4b5563; }
-    .dark .gm-stats { color: #9ca3af; }
+    .gm-btn.primary { background: #d9480f; border-color: #d9480f; color: #fff; }
+    .gm-btn.primary:hover { background: #bf3f0c; }
+    .dark .gm-btn { background: #2e3035; border-color: #5d6067; color: #e1e1dd; }
+    .dark .gm-btn:hover { background: #5d6067; }
+    .dark .gm-btn.primary { background: #d9480f; border-color: #d9480f; color: #fff; }
+    .gm-stats { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: center; font-size: 13px; color: #5d6067; }
+    .dark .gm-stats { color: #9a9ca1; }
     .gm-stats-title { font-weight: 700; }
     @media (max-width: 400px) {
       .gm-seg button { padding: 6px 9px; font-size: 13px; }
@@ -95,480 +96,63 @@
 </head>
 <body class="bg-gray-50 dark:bg-gray-900 min-h-screen flex flex-col">
   <div id="header">
-<header class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-b border-gray-200/60 dark:border-gray-700/60">
-  <div class="container-main">
-    <div class="flex items-center justify-between h-16">
-      <!-- Logo -->
-      <a href="/" class="nav-link text-xl font-bold text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-        Toolneat
-      </a>
+<header class="tn-top">
+  <div class="container-main tn-bar">
+    <a href="/" class="nav-link tn-logo" aria-label="toolneat 홈">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--tn-primary)"/><path d="M9 11.5h14M16 11.5V24" stroke="var(--tn-primary-ink)" stroke-width="3.4" stroke-linecap="round"/></svg>toolneat
+    </a>
 
-      <!-- Desktop Nav - 오버레이 트리거 버튼들 -->
-      <nav class="hidden md:flex items-center gap-2">
-        <button class="tools-overlay-trigger nav-dropdown-btn" data-category="dev">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
-          </svg>
-          <span data-i18n="nav.dev">개발 도구</span>
-        </button>
-
-        <button class="tools-overlay-trigger nav-dropdown-btn" data-category="pdf">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-          </svg>
-          <span data-i18n="nav.pdf">PDF 도구</span>
-        </button>
-
-        <button class="tools-overlay-trigger nav-dropdown-btn" data-category="life">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-          </svg>
-          <span data-i18n="nav.life">생활 도구</span>
-        </button>
-
-        <button class="tools-overlay-trigger nav-dropdown-btn" data-category="game">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
-          <span data-i18n="nav.game">게임</span>
-        </button>
-
-        <a href="/blog" class="nav-link nav-dropdown-btn">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
-          </svg>
-          <span data-i18n="nav.blog">블로그</span>
-        </a>
-      </nav>
-
-      <!-- Actions -->
-      <div class="flex items-center gap-2">
-        <!-- Search Button -->
-        <button id="header-search-btn" class="hidden sm:flex items-center gap-2 px-3 py-1.5 text-sm text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-          </svg>
-          <span class="hidden lg:inline" data-i18n="nav.search">검색</span>
-          <kbd class="hidden lg:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-medium bg-gray-200 dark:bg-gray-700 rounded">
-            <span class="text-[9px]">Ctrl</span>K
-          </kbd>
-        </button>
-
-        <!-- Language Toggle -->
-        <div class="hidden sm:flex items-center gap-1 text-sm">
-          <button data-lang="ko" class="px-2 py-1 rounded text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all">KO</button>
-          <span class="text-gray-300 dark:text-gray-600">|</span>
-          <button data-lang="en" class="px-2 py-1 rounded text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all">EN</button>
-        </div>
-
-        <!-- Theme Toggle -->
-        <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
-          <svg id="sun-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-          </svg>
-          <svg id="moon-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
-          </svg>
-        </button>
-
-        <!-- Mobile Menu Button -->
-        <button id="menu-toggle" class="icon-btn md:hidden" aria-label="Menu">
-          <svg id="menu-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-          <svg id="close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Menu (2-level accordion) -->
-    <nav id="mobile-menu" class="hidden md:hidden pb-4 max-h-[calc(100vh-4rem)] overflow-y-auto">
-      <!-- Mobile Search Button -->
-      <button id="mobile-search-btn" class="w-full flex items-center gap-3 py-3 px-3 mb-2 bg-gray-100 dark:bg-gray-800 rounded-xl text-gray-500 dark:text-gray-400">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-        </svg>
-        <span data-i18n="nav.search">검색</span>
-      </button>
-
-      <!-- Language (Mobile) -->
-      <div class="flex items-center gap-2 py-3 border-b border-gray-100 dark:border-gray-800 mb-2">
-        <span class="text-sm text-gray-500">Language:</span>
-        <button data-lang="ko" class="px-3 py-1 rounded text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">KO</button>
-        <button data-lang="en" class="px-3 py-1 rounded text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">EN</button>
-      </div>
-
-      <!-- Dev Tools (Mobile - 2-level) -->
-      <div class="mobile-accordion">
-        <button class="mobile-accordion-btn w-full flex items-center justify-between py-3 text-gray-900 dark:text-white font-medium">
-          <span class="flex items-center gap-2">
-            <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
-            </svg>
-            <span data-i18n="nav.dev">개발 도구</span>
-          </span>
-          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-          </svg>
-        </button>
-        <div class="mobile-accordion-content hidden pl-4">
-          <!-- Encoding/Decoding -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.encoding">인코딩/디코딩</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/tools/dev/base64" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.base64.title">Base64 인코딩/디코딩</a>
-              <a href="/tools/dev/url-encoder" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.urlEncoder.title">URL 인코딩/디코딩</a>
-              <a href="/tools/dev/html-entity" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.htmlEntity.title">HTML 엔티티 변환기</a>
-              <a href="/tools/dev/text-escape" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400">텍스트 이스케이프</a>
-            </div>
-          </div>
-          <!-- Generators -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.generators">생성기</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/tools/dev/uuid-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.uuidGenerator.title">UUID 생성기</a>
-              <a href="/tools/dev/hash-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.hashGenerator.title">해시 생성기</a>
-              <a href="/tools/dev/lorem-ipsum" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.loremIpsum.title">Lorem Ipsum 생성기</a>
-              <a href="/tools/dev/jwt-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jwtGenerator.title">JWT 생성기</a>
-              <a href="/tools/dev/password-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.passwordGenerator.title">비밀번호 생성기</a>
-              <a href="/tools/dev/cron-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.cronGenerator.title">Cron 표현식 생성기</a>
-              <a href="/tools/dev/gradient-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.gradientGenerator.title">그라데이션 생성기</a>
-              <a href="/tools/dev/meta-tag-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.metaTagGenerator.title">메타 태그 생성기</a>
-              <a href="/tools/dev/utm-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.utmGenerator.title">UTM 파라미터 생성기</a>
-              <a href="/tools/dev/robots-txt" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.robotsTxt.title">Robots.txt Generator</a>
-              <a href="/tools/dev/box-shadow" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.boxShadow.title">Box Shadow Generator</a>
-            </div>
-          </div>
-          <!-- Converters -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.converters">변환기</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/tools/dev/json-formatter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jsonFormatter.title">JSON 포맷터</a>
-              <a href="/tools/dev/color-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.colorConverter.title">색상 변환기</a>
-              <a href="/tools/dev/color-palette" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.colorPalette.title">색상 팔레트 추출</a>
-              <a href="/tools/dev/timestamp-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.timestampConverter.title">Unix Timestamp 변환기</a>
-              <a href="/tools/dev/yaml-json" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.yamlJson.title">YAML ↔ JSON 변환기</a>
-              <a href="/tools/dev/xml-json" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.xmlJson.title">XML ↔ JSON 변환기</a>
-              <a href="/tools/dev/markdown-preview" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.markdownPreview.title">마크다운 미리보기</a>
-              <a href="/tools/dev/case-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.caseConverter.title">대소문자 변환기</a>
-              <a href="/tools/dev/sql-formatter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.sqlFormatter.title">SQL 포맷터</a>
-              <a href="/tools/dev/css-minifier" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.cssMinifier.title">CSS 압축/정리</a>
-              <a href="/tools/dev/line-ending" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.lineEnding.title">개행문자 변환기</a>
-              <a href="/tools/dev/json-csv" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jsonCsv.title">JSON CSV 변환기</a>
-              <a href="/tools/dev/js-minifier" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jsMinifier.title">JavaScript 압축기</a>
-              <a href="/tools/dev/html-minifier" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.htmlMinifier.title">HTML Minifier</a>
-            </div>
-          </div>
-          <!-- Testers -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.testers">테스터</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/tools/dev/regex-tester" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.regexTester.title">정규표현식 테스터</a>
-              <a href="/tools/dev/jwt-decoder" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jwtDecoder.title">JWT 디코더</a>
-              <a href="/tools/dev/diff-checker" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.diffChecker.title">텍스트 비교</a>
-              <a href="/tools/dev/color-contrast" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.colorContrast.title">색상 대비 검사기</a>
-              <a href="/tools/dev/og-preview" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ogPreview.title">OG Preview</a>
-              <a href="/tools/dev/json-validator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.jsonValidator.title">JSON 유효성 검사기</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- PDF Tools (Mobile - 2-level) -->
-      <div class="mobile-accordion">
-        <button class="mobile-accordion-btn w-full flex items-center justify-between py-3 text-gray-900 dark:text-white font-medium">
-          <span class="flex items-center gap-2">
-            <svg class="w-5 h-5 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-            </svg>
-            <span data-i18n="nav.pdf">PDF 도구</span>
-          </span>
-          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-          </svg>
-        </button>
-        <div class="mobile-accordion-content hidden pl-4">
-          <!-- PDF Edit -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.pdfEdit">PDF 편집</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/tools/pdf/merge-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.mergePdf.title">PDF 병합</a>
-              <a href="/tools/pdf/split-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.splitPdf.title">PDF 분할</a>
-              <a href="/tools/pdf/compress-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.compressPdf.title">PDF 압축</a>
-              <a href="/tools/pdf/rotate-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.rotatePdf.title">PDF 회전</a>
-              <a href="/tools/pdf/watermark-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.watermarkPdf.title">PDF 워터마크</a>
-              <a href="/tools/pdf/delete-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.deletePdf.title">PDF 페이지 삭제</a>
-              <a href="/tools/pdf/reorder-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.reorderPdf.title">PDF 페이지 재정렬</a>
-            </div>
-          </div>
-          <!-- PDF Convert -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.pdfConvert">PDF 변환</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/tools/pdf/pdf-to-image" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.pdfToImage.title">PDF → 이미지</a>
-              <a href="/tools/pdf/image-to-pdf" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageToPdf.title">이미지 → PDF</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Life Tools (Mobile - 2-level) -->
-      <div class="mobile-accordion">
-        <button class="mobile-accordion-btn w-full flex items-center justify-between py-3 text-gray-900 dark:text-white font-medium">
-          <span class="flex items-center gap-2">
-            <svg class="w-5 h-5 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-            </svg>
-            <span data-i18n="nav.life">생활 도구</span>
-          </span>
-          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-          </svg>
-        </button>
-        <div class="mobile-accordion-content hidden pl-4">
-          <!-- Calculators -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.calculators">계산기</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/tools/life/salary-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.salaryCalculator.title">연봉 실수령액 계산기</a>
-              <a href="/tools/life/dday-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ddayCalculator.title">D-day 계산기</a>
-              <a href="/tools/life/bmi-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.bmiCalculator.title">BMI 계산기</a>
-              <a href="/tools/life/loan-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.loanCalculator.title">대출 이자 계산기</a>
-              <a href="/tools/life/age-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ageCalculator.title">나이 계산기</a>
-              <a href="/tools/life/percent-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.percentCalculator.title">퍼센트 계산기</a>
-              <a href="/tools/life/compound-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.compoundCalculator.title">복리 계산기</a>
-              <a href="/tools/life/tip-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.tipCalculator.title">팁 계산기</a>
-              <a href="/tools/life/sleep-calculator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.sleepCalculator.title">수면 계산기</a>
-            </div>
-          </div>
-          <!-- Media & AI -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.mediaAi">미디어/AI</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/tools/life/background-remover" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.backgroundRemover.title">배경 제거 AI</a>
-              <a href="/tools/life/video-to-gif" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.videoToGif.title">비디오 → GIF</a>
-              <a href="/tools/life/screen-recorder" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.screenRecorder.title">화면 녹화</a>
-              <a href="/tools/life/ocr" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ocr.title">OCR 텍스트 추출</a>
-              <a href="/tools/life/meme-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.memeGenerator.title">밈 생성기</a>
-              <a href="/tools/life/speech-to-text" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.speechToText.title">음성을 텍스트로</a>
-              <a href="/tools/life/text-to-speech" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.textToSpeech.title">텍스트를 음성으로</a>
-            </div>
-          </div>
-          <!-- Utilities -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.utilities">유틸리티</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/tools/life/character-counter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.characterCounter.title">글자수 세기</a>
-              <a href="/tools/life/unit-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.unitConverter.title">단위 변환기</a>
-              <a href="/tools/life/qr-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.qrGenerator.title">QR 코드 생성기</a>
-              <a href="/tools/life/qr-scanner" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.qrScanner.title">QR 코드 스캐너</a>
-              <a href="/tools/life/barcode-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.barcodeGenerator.title">바코드 생성기</a>
-              <a href="/tools/life/favicon-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.faviconGenerator.title">파비콘 생성기</a>
-              <a href="/tools/life/image-compressor" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageCompressor.title">이미지 압축</a>
-              <a href="/tools/life/image-resizer" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageResizer.title">이미지 리사이즈</a>
-              <a href="/tools/life/image-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageConverter.title">이미지 형식 변환</a>
-              <a href="/tools/life/image-watermark" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageWatermark.title">이미지 워터마크</a>
-              <a href="/tools/life/image-crop" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageCrop.title">이미지 자르기</a>
-              <a href="/tools/life/image-rotate" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageRotate.title">이미지 회전</a>
-              <a href="/tools/life/exif-remover" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.exifRemover.title">EXIF 정보 제거</a>
-              <a href="/tools/life/color-picker" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.colorPicker.title">색상 피커 (스포이드)</a>
-              <a href="/tools/life/pomodoro-timer" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.pomodoroTimer.title">뽀모도로 타이머</a>
-              <a href="/tools/life/base-converter" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.baseConverter.title">진법 변환기</a>
-              <a href="/tools/life/ascii-unicode" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.asciiUnicode.title">ASCII/유니코드 변환기</a>
-              <a href="/tools/life/emoji-picker" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.emojiPicker.title">이모지 검색</a>
-              <a href="/tools/life/countdown-timer" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.countdownTimer.title">카운트다운 타이머</a>
-              <a href="/tools/life/aspect-ratio" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.aspectRatio.title">화면 비율 계산기</a>
-              <a href="/tools/life/ip-lookup" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.ipLookup.title">IP Lookup</a>
-              <a href="/tools/life/ai-detector" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.aiDetector.title">AI 글 감지기</a>
-              <a href="/tools/life/youtube-thumbnail" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.youtubeThumbnail.title">유튜브 썸네일 다운로더</a>
-              <a href="/tools/life/morse-code" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.morseCode.title">모스 부호 변환기</a>
-              <a href="/tools/life/noise-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.noiseGenerator.title">노이즈 생성기</a>
-              <a href="/tools/life/fake-chat" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.fakeChat.title">가짜 카톡 생성기</a>
-              <a href="/tools/life/fancy-text" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.fancyText.title">예쁜 글씨 생성기</a>
-              <a href="/tools/life/webcam-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.webcamTest.title">웹캠 테스트</a>
-              <a href="/tools/life/mic-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.micTest.title">마이크 테스트</a>
-              <a href="/tools/life/image-blur" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.imageBlur.title">이미지 모자이크</a>
-              <a href="/tools/life/korean-name-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.koreanNameGenerator.title">한국 이름 생성기</a>
-            </div>
-          </div>
-          <!-- Monitor Test -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.monitorTest">모니터 테스트</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/tools/life/dead-pixel-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.deadPixelTest.title">불량화소 테스트</a>
-              <a href="/tools/life/pixel-fixer" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.pixelFixer.title">픽셀 수리</a>
-              <a href="/tools/life/screen-burn-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.screenBurnTest.title">번인 테스트</a>
-              <a href="/tools/life/screen-color-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.screenColorTest.title">화면 색상 테스트</a>
-            </div>
-          </div>
-          <!-- Fun & Games -->
-          <div class="mobile-sub-accordion">
-            <button class="mobile-sub-accordion-btn w-full flex items-center justify-between py-2 text-gray-700 dark:text-gray-300 text-sm font-medium">
-              <span data-i18n="nav.funGames">재미/게임</span>
-              <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div class="mobile-sub-content hidden pl-4 space-y-1">
-              <a href="/tools/life/lottery-generator" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.lotteryGenerator.title">로또 번호 생성기</a>
-              <a href="/tools/life/roulette" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.roulette.title">룰렛 돌리기</a>
-              <a href="/tools/life/dice-roller" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.diceRoller.title">주사위 굴리기</a>
-              <a href="/tools/life/coin-flip" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.coinFlip.title">동전 던지기</a>
-              <a href="/tools/life/typing-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.typingTest.title">타자 연습</a>
-              <a href="/tools/life/reaction-test" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.reactionTest.title">반응속도 테스트</a>
-              <a href="/tools/life/stopwatch" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.stopwatch.title">스톱워치</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Game (Mobile) -->
-      <div class="mobile-accordion">
-        <button class="mobile-accordion-btn w-full flex items-center justify-between py-3 text-gray-900 dark:text-white font-medium">
-          <span class="flex items-center gap-2">
-            <svg class="w-5 h-5 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
-            <span data-i18n="nav.game">게임</span>
-          </span>
-          <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-          </svg>
-        </button>
-        <div class="mobile-accordion-content hidden pl-4 space-y-1">
-          <a href="/tools/game/2048" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.2048.title">2048</a>
-          <a href="/tools/game/minesweeper" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.minesweeper.title">지뢰찾기</a>
-          <a href="/tools/game/snake" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.snake.title">스네이크</a>
-          <a href="/tools/game/memory-game" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.memoryGame.title">기억력 테스트</a>
-          <a href="/tools/game/tetris" class="nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400" data-i18n="tools.tetris.title">테트리스</a>
-        </div>
-      </div>
-
-      <!-- Blog (Mobile) -->
-      <a href="/blog" class="nav-link flex items-center gap-2 py-3 text-gray-900 dark:text-white font-medium">
-        <svg class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
-        </svg>
-        <span data-i18n="nav.blog">블로그</span>
-      </a>
+    <nav class="tn-nav" aria-label="분류">
+      <a href="/tools/dev" class="nav-link" data-nav="dev" data-i18n="nav.dev">개발 도구</a>
+      <a href="/tools/life" class="nav-link" data-nav="life" data-i18n="nav.life">생활 도구</a>
+      <a href="/tools/pdf" class="nav-link" data-nav="pdf" data-i18n="nav.pdf">PDF 도구</a>
+      <a href="/tools/game" class="nav-link" data-nav="game" data-i18n="nav.game">게임</a>
+      <a href="/blog" class="nav-link" data-nav="blog" data-i18n="nav.blog">블로그</a>
     </nav>
+
+    <div class="tn-right">
+      <button id="header-search-btn" class="tn-find" type="button">
+        <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 4 4"/></svg>
+        <span data-i18n="nav.searchPlaceholder">도구 검색...</span>
+        <kbd class="tn-kbd">Ctrl K</kbd>
+      </button>
+      <span class="tn-lang" role="group" aria-label="언어">
+        <a href="#" data-lang="ko">한국어</a><a href="#" data-lang="en">EN</a>
+      </span>
+      <button id="theme-toggle" class="tn-iconbtn" type="button" aria-label="화면 밝기 바꾸기">
+        <svg id="sun-icon" class="hidden" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg id="moon-icon" class="hidden" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="menu-toggle" class="tn-iconbtn tn-menubtn" type="button" aria-label="메뉴">
+        <svg id="menu-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg id="close-icon" class="hidden" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 4 10 10M14 4 4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
   </div>
+
+  <nav id="mobile-menu" class="hidden tn-mobile" aria-label="메뉴">
+    <div class="container-main">
+      <a href="/tools/dev" class="nav-link" data-i18n="nav.dev">개발 도구</a>
+      <a href="/tools/life" class="nav-link" data-i18n="nav.life">생활 도구</a>
+      <a href="/tools/pdf" class="nav-link" data-i18n="nav.pdf">PDF 도구</a>
+      <a href="/tools/game" class="nav-link" data-i18n="nav.game">게임</a>
+      <a href="/tools" class="nav-link" data-i18n="nav.allTools">모든 도구</a>
+      <a href="/blog" class="nav-link" data-i18n="nav.blog">블로그</a>
+    </div>
+  </nav>
 </header>
 
-<!-- Tools Dropdown (PC Only - 헤더 바로 아래 붙는 방식) -->
-<div id="tools-dropdown" class="hidden fixed left-0 right-0 top-16 z-[60] bg-white dark:bg-gray-900 shadow-2xl border-b border-gray-200 dark:border-gray-700">
-  <div class="container-main py-4">
-    <!-- Header: Tabs + Search + Close -->
-    <div class="flex items-center justify-between gap-4 mb-4">
-      <!-- Category Tabs -->
-      <div class="flex items-center gap-1">
-        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="all">
-          <span data-i18n="nav.all">전체</span>
-        </button>
-        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="dev">
-          <span data-i18n="nav.dev">개발 도구</span>
-        </button>
-        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="pdf">
-          <span data-i18n="nav.pdf">PDF 도구</span>
-        </button>
-        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="life">
-          <span data-i18n="nav.life">생활 도구</span>
-        </button>
-        <button class="tools-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700" data-tab="game">
-          <span data-i18n="nav.game">게임</span>
-        </button>
-      </div>
-
-      <!-- Search + Close -->
-      <div class="flex items-center gap-2">
-        <div class="relative">
-          <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-          </svg>
-          <input type="text" id="tools-dropdown-search" class="w-64 pl-9 pr-4 py-1.5 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="도구 검색..." data-i18n-placeholder="nav.searchPlaceholder">
-        </div>
-        <button id="tools-dropdown-close" class="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
+</div><main class="flex-1 tn-page">
+    <div class="tn-head tn-flat">
+      <div class="container-main">
+        <nav class="tn-crumb" aria-label="위치"><a href="/">홈</a><span aria-hidden="true">/</span><a href="/tools/game">게임</a></nav>
+        <h1 data-i18n="tools.gomoku.title">오목</h1>
+        <p class="tn-lede">15×15 판에서 같은 색 돌 다섯 개를 먼저 이어요. 컴퓨터와 두거나 한 화면에서 둘이 둬요.</p>
       </div>
     </div>
-
-    <!-- Tools Grid (고정 높이 + 스크롤) -->
-    <div class="max-h-[420px] overflow-y-auto">
-      <div id="tools-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 gap-2">
-        <!-- Tools will be populated by JS -->
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Dropdown Backdrop (헤더 아래부터 시작) -->
-<div id="tools-dropdown-backdrop" class="hidden fixed inset-0 top-16 z-[55] bg-black/60"></div>
-
-</div><main class="flex-1 mt-16 py-10 md:py-14">
     <div class="container-main">
-      <div class="mb-6">
-        <h1 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2" data-i18n="tools.gomoku.title">오목</h1>
-        <p class="text-gray-600 dark:text-gray-400" data-i18n="tools.gomoku.description">15×15 판에서 정확히 다섯 개를 먼저 이어 보세요</p>
-      </div>
-
-      <div class="card game-container">
+      <div class="tn-solo">
+        <div class="card game-container">
         <div class="gm-row">
           <div class="gm-seg" id="gmMode">
             <button type="button" class="active" data-mode="cpu">컴퓨터 대전</button>
@@ -628,102 +212,117 @@
           </ul>
         </div>
       </div>
-
-
-      <!-- embed-share:start -->
-      <section class="mt-8 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700" id="embed-share">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">내 블로그에 오목 넣기</h2>
-        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">아래 코드를 복사해서 글쓰기 화면의 HTML 모드에 붙여 넣으면, 이 게임을 글 안에서 바로 할 수 있습니다. 티스토리, 워드프레스, 개인 홈페이지에서 됩니다. 네이버 블로그는 외부 게임 삽입을 막고 있어서 링크만 남습니다.</p>
-        <textarea id="embed-code" readonly rows="6" class="w-full font-mono text-xs p-3 rounded-lg bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200" onclick="this.select()">&lt;iframe src=&quot;https://toolneat.com/embed/gomoku&quot; data-toolneat=&quot;gomoku&quot; width=&quot;100%&quot; height=&quot;920&quot; style=&quot;max-width:800px;border:0;border-radius:12px;display:block&quot; loading=&quot;lazy&quot; title=&quot;오목 게임&quot;&gt;&lt;/iframe&gt;
+        <!-- embed-share:start -->
+      <section class="tn-embed" id="embed-share">
+        <h2>내 블로그에 오목 넣기</h2>
+        <p class="tn-hint">코드를 복사해 글쓰기 화면의 HTML 모드에 붙여 넣으면 글 안에서 바로 할 수 있습니다. 티스토리, 워드프레스, 개인 홈페이지에서 됩니다. 네이버 블로그는 외부 게임을 막아서 링크만 남습니다.</p>
+        <textarea id="embed-code" class="tn-area" readonly rows="4" aria-label="퍼가기 코드">&lt;iframe src=&quot;https://toolneat.com/embed/gomoku&quot; data-toolneat=&quot;gomoku&quot; width=&quot;100%&quot; height=&quot;920&quot; style=&quot;max-width:800px;border:0;border-radius:12px;display:block&quot; loading=&quot;lazy&quot; title=&quot;오목 게임&quot;&gt;&lt;/iframe&gt;
 &lt;p style=&quot;font-size:13px;margin-top:6px&quot;&gt;&lt;a href=&quot;https://toolneat.com/tools/game/gomoku&quot;&gt;무료 온라인 오목&lt;/a&gt; · Toolneat&lt;/p&gt;
 &lt;script&gt;addEventListener(&quot;message&quot;,function(e){var d=e.data;if(e.origin!==&quot;https://toolneat.com&quot;||!d||!d.toolneatEmbed)return;document.querySelectorAll('iframe[data-toolneat=&quot;'+d.toolneatEmbed+'&quot;]').forEach(function(f){if(f.contentWindow===e.source)f.style.height=d.height+&quot;px&quot;})});&lt;/script&gt;</textarea>
-        <button type="button" class="btn btn-primary text-sm mt-3" onclick="(function(b){var t=document.getElementById('embed-code');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(function(){document.execCommand('copy')}).finally(function(){var o=b.textContent;b.textContent='복사했습니다';setTimeout(function(){b.textContent=o},1500)})})(this)">코드 복사</button>
+        <button type="button" class="tn-btn" data-copy="#embed-code"><svg class="tn-check" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m3 7.5 2.5 2.5L11 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tn-label">코드 복사</span></button>
       </section>
       <!-- embed-share:end -->
 
-      <!-- Description Section -->
-      <section class="mt-8 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">오목이란?</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <p>오목은 흑과 백이 판 위에 번갈아 돌을 하나씩 놓고, 가로, 세로, 대각선 중 한 방향으로 같은 색 돌을 먼저 다섯 개 이은 쪽이 이기는 게임입니다. 이 페이지는 15×15 판을 쓰고 흑이 먼저 둡니다. 컴퓨터와 겨루거나, 한 기기에서 둘이 번갈아 둘 수 있습니다.</p>
+      </div>
+      
+      
+      
+      <nav class="tn-tocline" aria-label="이 페이지에서"><span>이 페이지에서</span><a href="#다섯-개가-정확히-이어져야-이겨요">다섯 개가 정확히 이어져야 이겨요</a><a href="#금수-규칙을-켜면-달라지는-것">금수 규칙을 켜면 달라지는 것</a><a href="#쉬움-보통-어려움-컴퓨터의-차이">쉬움, 보통, 어려움 컴퓨터의 차이</a><a href="#돌-두기-무르기-수순-보기">돌 두기, 무르기, 수순 보기</a><a href="#자주-묻는-질문">자주 묻는 질문</a></nav>
+      <div class="tn-body">
+        <div class="tn-doc">
+        <p class="tn-by">toolneat에서 만들고 직접 확인했어요. 마지막 확인 2026년 11월 29일</p>
+        <p>흑과 백이 번갈아 돌을 하나씩 놓고, 가로나 세로나 대각선으로 같은 색 다섯 개를 먼저 이은 쪽이 이기는 게임이에요. 이 페이지는 15×15 판을 쓰고 흑이 먼저 둬요.</p>
+<p>컴퓨터와 겨룰 때는 난이도 셋 중 하나와 내 돌 색을 골라요. 컴퓨터의 수 계산은 모두 이 페이지 안에서 돌아가요.</p>
 
-          <h3 class="text-lg font-semibold mt-6 mb-3">이 페이지의 규칙</h3>
-          <ul class="list-disc list-inside space-y-2">
-            <li><strong>승리:</strong> 같은 색 돌이 정확히 5개 이어지면 이깁니다. 이긴 줄은 빨간 선으로 표시됩니다.</li>
-            <li><strong>장목(6개 이상):</strong> 6개 이상 이어진 것은 승리로 치지 않습니다. 6개 이상도 이기는 자유룰과 다른 점입니다. 6목이 되어도 게임은 그대로 이어지고, 이 규칙은 흑과 백 모두에게 적용됩니다.</li>
-            <li><strong>금수 옵션:</strong> 기본은 꺼져 있습니다. 켜면 흑은 쌍삼(열린 3을 한 수로 둘 만드는 수)과 사사(4를 한 수로 둘 만드는 수)를 둘 수 없습니다. 둘 수 없는 자리는 판 위에 빨간 X로 표시됩니다. 백에게는 제한이 없고, 5목을 완성하는 수는 금수가 아닙니다.</li>
-            <li><strong>무승부:</strong> 판이 가득 차면 비깁니다.</li>
-          </ul>
+<h2 id="다섯-개가-정확히-이어져야-이겨요">다섯 개가 정확히 이어져야 이겨요</h2>
+<p>같은 색 돌이 딱 다섯 개 이어진 순간 승부가 나고, 이긴 줄에 빨간 선이 그어져요. 여섯 개 이상 이어진 장목은 이긴 것으로 치지 않아요. 이 규칙은 흑과 백 모두에게 똑같이 적용되고, 장목이 생겨도 게임은 그대로 이어져요.</p>
+<table>
+<tbody><tr><th>한 줄의 모습</th><th>결과</th></tr>
+<tr><td>● ● ● ● ● (다섯)</td><td>승리</td></tr>
+<tr><td>● ● ● ● ● ● (여섯)</td><td>승리 아님, 계속 둬요</td></tr>
+<tr><td>● ● ● ● ○ (넷 뒤에 상대 돌)</td><td>아직 아님, 반대쪽이 열려 있으면 다섯을 노려요</td></tr>
+<tr><td>판 225칸이 다 차서 놓을 곳이 없음</td><td>무승부</td></tr>
+</tbody></table>
+<p>돌을 둔 자리를 기준으로 네 방향을 세어서 판정해요. 그래서 원래 있던 넷 옆에 하나를 더 놓아 다섯이 되면 바로 끝나지만, 여섯이 되면 아무 일도 없어요.</p>
 
-          <h3 class="text-lg font-semibold mt-6 mb-3">조작법</h3>
-          <ul class="list-disc list-inside space-y-2">
-            <li><strong>모드:</strong> 컴퓨터 대전에서는 난이도(쉬움, 보통, 어려움)와 내 돌(흑, 백)을 고릅니다. 백을 고르면 컴퓨터가 먼저 둡니다. 둘이서 하기는 한 화면에서 번갈아 둡니다.</li>
-            <li><strong>마우스:</strong> 칸 위에 올리면 돌이 연하게 보이고, 클릭하면 둡니다.</li>
-            <li><strong>터치:</strong> 칸을 한 번 탭하면 미리보기 돌이 나타나고, 같은 칸을 다시 탭하면 둡니다. 다른 칸을 탭하면 미리보기가 옮겨 갑니다. 손가락에 가려 잘못 두는 일을 줄이기 위한 방식입니다.</li>
-            <li><strong>무르기:</strong> 컴퓨터전에서는 내 수와 컴퓨터 수를 함께 무릅니다. 둘이서 하기에서는 한 수만 무릅니다. 게임이 끝난 뒤에는 쓸 수 없습니다.</li>
-            <li><strong>표시:</strong> 마지막 수에는 빨간 점이 찍히고, 수순 번호를 켜면 돌마다 번호가 나옵니다.</li>
-            <li><strong>전적:</strong> 컴퓨터전의 난이도별 승패는 이 브라우저(localStorage)에 저장됩니다.</li>
-          </ul>
+<h2 id="금수-규칙을-켜면-달라지는-것">금수 규칙을 켜면 달라지는 것</h2>
+<p>판 위의 "금수 규칙" 상자는 기본으로 꺼져 있어요. 켜면 흑만 두 가지 수를 둘 수 없어요. 한 수로 열린 3을 두 개 만드는 3-3과, 한 수로 4를 두 개 만드는 4-4예요. 백에게는 제한이 없어요.</p>
+<table>
+<tbody><tr><th>상황</th><th>금수 끔</th><th>금수 켬</th></tr>
+<tr><td>흑이 3-3 자리에 둠</td><td>둘 수 있어요</td><td>"금수 자리입니다 (3-3)" 안내가 뜨고 안 놓여요</td></tr>
+<tr><td>흑이 4-4 자리에 둠</td><td>둘 수 있어요</td><td>"금수 자리입니다 (4-4)" 안내가 뜨고 안 놓여요</td></tr>
+<tr><td>그 수로 흑이 다섯을 완성함</td><td>승리</td><td>승리, 금수로 보지 않아요</td></tr>
+<tr><td>백이 같은 모양을 만듦</td><td>둘 수 있어요</td><td>둘 수 있어요</td></tr>
+</tbody></table>
+<p>흑 차례이고 흑을 사람이 둘 때는 둘 수 없는 자리에 빨간 X가 미리 표시돼요. 상자는 게임 중에도 켜고 끌 수 있고, 바꿔도 판은 새로 시작하지 않아요.</p>
 
-          <h3 class="text-lg font-semibold mt-6 mb-3">컴퓨터는 어떻게 두나요?</h3>
-          <p>모든 난이도에서 이길 수 있는 수가 있으면 반드시 둡니다. 쉬움은 수비가 느슨하고 가끔 엉뚱한 곳에 두며, 상대의 4도 가끔 못 막습니다. 보통은 상대의 4는 항상 막지만, 열린 3은 가끔 놓치고 자기 공격을 먼저 볼 때가 있습니다. 어려움은 점수가 높은 후보 열두 곳 안팎만 골라 몇 수 앞까지 따져 보며, 한 수에 0.5초를 넘기지 않습니다.</p>
-        </div>
-      </section>
+<h2 id="쉬움-보통-어려움-컴퓨터의-차이">쉬움, 보통, 어려움 컴퓨터의 차이</h2>
+<p>세 난이도 모두 한 수로 이길 자리가 있으면 반드시 그 자리에 둬요. 차이는 막는 힘과 고르는 방식에서 나요.</p>
+<table>
+<tbody><tr><th>난이도</th><th>상대 4 막기</th><th>수 고르는 방식</th></tr>
+<tr><td>쉬움</td><td>대략 85%만 막아요</td><td>수비를 덜 보고 상위 다섯 곳 중 무작위, 가끔 더 넓은 후보에서 엉뚱한 곳</td></tr>
+<tr><td>보통</td><td>항상 막아요</td><td>점수가 비슷한 상위 후보 중 무작위, 열린 3은 가끔 놓쳐요</td></tr>
+<tr><td>어려움</td><td>항상 막아요</td><td>후보 열두 곳을 골라 몇 수 앞까지 따져 봐요, 한 수에 0.25초 안팎</td></tr>
+</tbody></table>
+<p>내 돌을 백으로 고르면 컴퓨터가 흑으로 먼저 두고, 첫 수는 판 한가운데예요. 난이도, 모드, 돌 색 중 하나라도 바꾸면 새 게임이 시작돼요.</p>
 
-      <section class="mt-8 bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">오목 기본 전략</h2>
-        <div class="prose prose-gray dark:prose-invert max-w-none text-sm">
-          <h3 class="text-lg font-semibold mt-6 mb-3">열린 3과 4</h3>
-          <p>같은 색 돌이 세 개 이어지고 양쪽 끝이 비어 있으면 열린 3입니다. 그대로 두면 다음 수에 양쪽이 열린 4가 되고, 열린 4는 한 수로 두 끝을 모두 막을 수 없어 결국 5목이 됩니다. 그래서 상대의 열린 3은 양 끝 중 한 곳을 막아 두어야 합니다. 한쪽이 막힌 4는 5목이 되는 자리가 하나뿐이므로 그 자리를 바로 막으면 됩니다. 돌 사이가 한 칸 떨어진 모양(●●_●)도 같은 힘을 가집니다.</p>
+<h2 id="돌-두기-무르기-수순-보기">돌 두기, 무르기, 수순 보기</h2>
+<p>마우스는 칸 위에 올리면 돌이 연하게 보이고, 누르면 놓여요. 터치 화면은 한 번 탭하면 파란 테두리의 미리보기 돌이 나오고, 같은 칸을 다시 탭해야 놓여요. 손가락에 가려 엉뚱한 칸에 두는 일을 줄이려는 방식이에요.</p>
+<p>무르기는 컴퓨터전에서 내 수와 컴퓨터 수를 한꺼번에 되돌려요. 둘이서 하기에서는 한 수만 되돌려요. 게임이 끝난 뒤에는 쓸 수 없어요. 마지막 수에는 빨간 점이 찍히고, "수순 번호"를 켜면 돌마다 둔 순서가 숫자로 나와요.</p>
+<table>
+<tbody><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
+<tr><td>탭했는데 돌이 안 놓여요</td><td>첫 탭은 미리보기예요. 같은 칸을 한 번 더 탭하세요.</td></tr>
+<tr><td>흑인데 어떤 자리에 안 놓여요</td><td>금수 규칙이 켜져 있으면 3-3, 4-4 자리예요. 빨간 X가 있는지 보세요.</td></tr>
+<tr><td>여섯 개를 이었는데 안 끝나요</td><td>장목은 승리가 아니에요. 다른 곳에서 정확히 다섯을 만들어야 해요.</td></tr>
+<tr><td>내 차례인데 눌러도 반응이 없어요</td><td>상태 줄에 "컴퓨터가 생각 중"이 떠 있으면 잠깐 기다리세요. 어려움도 1초 안에 둬요.</td></tr>
+<tr><td>결과 창을 닫고 판을 보고 싶어요</td><td>결과 창의 "판 보기"를 누르세요. "결과 보기"로 다시 열 수 있어요.</td></tr>
+</tbody></table>
 
-          <h3 class="text-lg font-semibold mt-6 mb-3">쌍삼과 사삼으로 이기는 원리</h3>
-          <p>한 수로 열린 3을 두 개 만들면(쌍삼) 상대는 한 수로 둘 다 막지 못합니다. 4와 열린 3을 함께 만드는 사삼, 4를 두 개 만드는 사사도 같은 원리입니다. 4가 생기면 상대는 반드시 그 자리를 막아야 하므로, 4를 이어 두며 상대의 수를 정해 놓고 줄이 겹치는 곳에서 두 갈래를 동시에 만드는 것이 기본 공격입니다. 수비할 때는 상대 돌이 모인 곳에서 두 줄이 겹칠 자리를 미리 차지해 두는 편이 안전합니다.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">흑이 유리한 이유와 금수가 생긴 배경</h3>
-          <p>흑은 한 수 먼저 두기 때문에 같은 속도로 공격하면 먼저 4와 5에 닿습니다. 제한이 없는 규칙에서는 흑이 이긴다는 것이 컴퓨터 분석으로 밝혀져 있습니다. 이 불균형을 줄이려고 렌주 규칙은 흑에게만 쌍삼, 사사, 장목을 금지합니다. 백에게는 제한이 없습니다. 이 페이지에서 금수 옵션을 켜면 쌍삼과 사사가 적용되고, 장목은 옵션과 관계없이 승리로 치지 않습니다.</p>
-
-          <h3 class="text-lg font-semibold mt-6 mb-3">이런 도구도 추천</h3>
-          <ul class="list-disc list-inside space-y-2">
-            <li><a href="/tools/game/minesweeper" class="text-blue-600 dark:text-blue-400 hover:underline">지뢰찾기</a> - 숫자 단서로 지뢰 위치를 추론하는 퍼즐</li>
-            <li><a href="/tools/game/2048" class="text-blue-600 dark:text-blue-400 hover:underline">2048</a> - 같은 숫자 블록을 합치는 퍼즐</li>
-            <li><a href="/tools/game/memory-game" class="text-blue-600 dark:text-blue-400 hover:underline">기억력 테스트</a> - 카드를 뒤집어 같은 짝을 찾는 게임</li>
-          </ul>
-
-          <h2 class="text-xl font-bold mt-8 mb-3">자주 묻는 질문</h2>
-          <h3 class="text-lg font-semibold mt-6 mb-3">6개가 이어지면 이기나요?</h3>
-          <p>아닙니다. 정확히 5개일 때만 이깁니다. 5개를 만들려고 둔 돌이 줄을 6개로 늘리면 승리가 아니고 게임이 계속됩니다.</p>
-          <h3 class="text-lg font-semibold mt-6 mb-3">금수는 백에게도 적용되나요?</h3>
-          <p>아닙니다. 흑에게만 적용됩니다. 옵션은 게임 도중에도 켜고 끌 수 있고, 켜 둔 상태에서 금수 자리를 누르면 돌이 놓이지 않고 어떤 금수인지 안내됩니다.</p>
-          <h3 class="text-lg font-semibold mt-6 mb-3">터치로 탭했는데 돌이 놓이지 않아요.</h3>
-          <p>터치에서는 첫 번째 탭이 미리보기입니다. 같은 칸을 한 번 더 탭하면 돌이 놓입니다.</p>
-          <h3 class="text-lg font-semibold mt-6 mb-3">전적이 사라졌어요.</h3>
-          <p>전적은 브라우저에 저장되므로 사이트 데이터를 지우거나 다른 브라우저나 기기에서 열면 보이지 않습니다. 둘이서 하기의 결과는 기록하지 않습니다.</p>
-          <h3 class="text-lg font-semibold mt-6 mb-3">어려움 난이도를 이기려면 어떻게 해야 하나요?</h3>
-          <p>어려움은 몇 수 앞을 보고 막기 때문에 한 줄로만 밀어붙이는 공격은 통하지 않습니다. 흑을 잡고 초반에 돌을 모아 두 줄이 겹칠 자리를 만든 뒤, 사삼이나 쌍삼을 노려 보세요.</p>
-          <h3 class="text-lg font-semibold mt-6 mb-3">무르기를 쓰면 전적에 영향이 있나요?</h3>
-          <p>무르기는 진행 중인 판에서만 쓸 수 있고, 전적에는 끝난 판의 결과만 기록됩니다.</p>
-        </div>
-      </section>
-
+<h2 id="자주-묻는-질문">자주 묻는 질문</h2>
+<div class="tn-qa">
+  <details open=""><summary>전적은 어디에 저장되나요?</summary><p>컴퓨터전의 난이도별 승패만 브라우저 localStorage에 <code>gomoku-stats</code>라는 이름으로 남아요. 둘이서 하기 결과와 진행 중인 판은 저장하지 않아요.</p></details>
+  <details><summary>어려움도 이길 수 있나요?</summary><p>이길 수 있어요. 어려움은 몇 수 앞만 보기 때문에 열린 3을 두 개 동시에 만드는 식의 수에는 막을 방법이 없어요. 금수가 꺼져 있으면 흑으로 두는 편이 유리해요.</p></details>
+  <details><summary>판 크기는 바꿀 수 있나요?</summary><p>바꿀 수 없어요. 15×15 한 가지예요.</p></details>
+  <details><summary>혼자 차분히 푸는 퍼즐도 있나요?</summary><p>상대 없이 생각하는 게임을 찾는다면 <a href="/tools/game/sudoku">스도쿠</a>가 맞아요.</p></details>
+</div>
+      </div>
+        <aside class="tn-rail"><nav class="tn-others" aria-label="다른 게임"><h2>다른 게임</h2><a href="/tools/game/block-puzzle">블록 퍼즐</a><a href="/tools/game/2048">2048</a><a href="/tools/game/minesweeper">지뢰찾기</a><a href="/tools/game/snake">스네이크</a><a href="/tools/game/memory-game">기억력 테스트</a><a href="/tools/game/tetris">테트리스</a></nav><div class="tn-ad tn-tall" aria-hidden="true"><span>광고</span><div></div></div></aside>
+      </div>
+      
     </div>
   </main>
 
   <div id="footer">
-<footer class="mt-auto py-10 border-t border-gray-200/60 dark:border-gray-700/60">
-  <div class="container-main">
-    <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-500 dark:text-gray-400">
-      <div class="flex flex-col items-center md:items-start gap-1">
-        <p>&copy; 2026 Toolneat. All rights reserved.</p>
-        <a href="mailto:contact@toolneat.com" class="hover:text-gray-900 dark:hover:text-white transition-colors">contact@toolneat.com</a>
-      </div>
-      <div class="flex items-center gap-4">
-        <a href="/pages/about" class="nav-link hover:text-gray-900 dark:hover:text-white transition-colors" data-i18n="footer.about">소개</a>
-        <a href="/pages/contact" class="nav-link hover:text-gray-900 dark:hover:text-white transition-colors" data-i18n="footer.contact">문의</a>
-        <a href="/pages/privacy" class="nav-link hover:text-gray-900 dark:hover:text-white transition-colors" data-i18n="footer.privacy">개인정보처리방침</a>
-        <a href="/pages/terms" class="nav-link hover:text-gray-900 dark:hover:text-white transition-colors" data-i18n="footer.terms">이용약관</a>
-      </div>
+<footer class="tn-foot">
+  <div class="container-main tn-cols">
+    <div>
+      <a href="/" class="nav-link tn-logo tn-logo-sm">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--tn-primary)"/><path d="M9 11.5h14M16 11.5V24" stroke="var(--tn-primary-ink)" stroke-width="3.4" stroke-linecap="round"/></svg>toolneat
+      </a>
+      <p data-i18n="footer.note">가입 없이 바로 쓰는 무료 웹 도구 모음입니다.</p>
+    </div>
+    <div>
+      <h2 data-i18n="footer.categories">분류</h2>
+      <a href="/tools/dev" class="nav-link" data-i18n="nav.dev">개발 도구</a>
+      <a href="/tools/life" class="nav-link" data-i18n="nav.life">생활 도구</a>
+      <a href="/tools/pdf" class="nav-link" data-i18n="nav.pdf">PDF 도구</a>
+      <a href="/tools/game" class="nav-link" data-i18n="nav.game">게임</a>
+    </div>
+    <div>
+      <h2 data-i18n="footer.site">사이트</h2>
+      <a href="/tools" class="nav-link" data-i18n="nav.allTools">모든 도구</a>
+      <a href="/blog" class="nav-link" data-i18n="nav.blog">블로그</a>
+      <a href="/pages/about" class="nav-link" data-i18n="footer.about">소개</a>
+    </div>
+    <div>
+      <h2 data-i18n="footer.contact">문의</h2>
+      <a href="/pages/contact" class="nav-link" data-i18n="footer.contactPage">문의하기</a>
+      <a href="mailto:contact@toolneat.com">contact@toolneat.com</a>
+      <a href="/pages/privacy" class="nav-link" data-i18n="footer.privacy">개인정보처리방침</a>
+      <a href="/pages/terms" class="nav-link" data-i18n="footer.terms">이용약관</a>
     </div>
   </div>
+  <div class="container-main tn-copy">&copy; 2026 toolneat</div>
 </footer>
 
 </div>
@@ -1367,7 +966,6 @@
   })();
   </script>
 
-  <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8846557285079359" crossorigin="anonymous"></script>
 
 
 </body></html>

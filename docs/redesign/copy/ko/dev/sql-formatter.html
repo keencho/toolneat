@@ -1,0 +1,37 @@
+<!-- lede: 한 줄로 뭉친 SQL을 줄 바꿈과 들여쓰기로 정리하거나, 반대로 한 줄로 줄여요. -->
+<p>쿼리를 입력 칸에 붙이고 정리 버튼이나 Ctrl+Enter를 누르면 절마다 줄을 나눠 오른쪽에 보여 줘요. 정리는 오픈소스 라이브러리 sql-formatter가 맡고, 라이브러리 파일만 CDN에서 받아 올 뿐 넣은 쿼리는 이 페이지 밖으로 나가지 않아요.</p>
+
+<h2>정리 버튼 옆 세 가지 설정</h2>
+<p>설정을 바꾸면 입력이 있을 때 바로 다시 정리돼요. 기본값은 들여쓰기 4칸, 표준 SQL, 키워드 대문자 켜짐이에요.</p>
+<table><tr><th>설정</th><th>고를 수 있는 값</th><th>바뀌는 것</th></tr>
+<tr><td>들여쓰기</td><td>2칸, 4칸, Tab</td><td><code>SELECT</code> 아래 열 이름, <code>AND</code> 조건 줄의 앞 공백</td></tr>
+<tr><td>방언</td><td>표준 SQL, MySQL, PostgreSQL, MariaDB, SQLite, SQL Server, Oracle PL/SQL, BigQuery</td><td>그 DB에만 있는 키워드, 따옴표, 연산자를 알아보는 방식</td></tr>
+<tr><td>키워드 대문자</td><td>켜기, 끄기</td><td>켜면 <code>select</code>가 <code>SELECT</code>가 돼요. 끄면 입력한 대소문자를 그대로 둬요</td></tr></table>
+<p>키워드 대문자를 꺼도 소문자로 바꿔 주지는 않아요. 입력에 <code>Select</code>라고 적었다면 결과도 <code>Select</code>예요. 표 이름과 열 이름은 어느 쪽이든 건드리지 않아요.</p>
+<p>샘플 SQL 버튼을 누르면 JOIN과 GROUP BY가 들어간 SELECT, INSERT, UPDATE, DELETE, CREATE TABLE 다섯 문장이 들어가고 바로 정리돼요. 설정을 바꿔 가며 결과가 어떻게 달라지는지 보기 좋아요.</p>
+
+<h2>압축 버튼이 쿼리를 줄이는 규칙</h2>
+<p>압축은 라이브러리를 쓰지 않고 정해진 규칙으로 글자를 지워요. 먼저 따옴표로 감싼 문자열과 주석을 가려낸 뒤, 그 바깥에서만 주석을 없애고, 공백을 한 칸으로 모으고, 쉼표와 괄호, <code>= &lt; &gt; ! + - * /</code> 앞뒤 공백을 지워요.</p>
+<table><tr><th>입력</th><th>압축 결과</th></tr>
+<tr><td><pre>SELECT id, name -- 이름
+FROM users
+WHERE status = 'active'
+  AND age &gt;= 20;</pre></td><td><code>SELECT id,name FROM users WHERE status='active' AND age&gt;=20;</code></td></tr></table>
+<p>73자가 60자로 줄었어요. 로그 한 줄에 쿼리를 남기거나 코드 문자열에 넣을 때 쓰기 좋아요. 작은따옴표, 큰따옴표, 백틱, PostgreSQL의 <code>$$</code> 안쪽은 공백 한 칸까지 그대로 남아요.</p>
+
+<h2>정리 결과가 예상과 다를 때</h2>
+<table><tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
+<tr><td>정리하자 "SQL 포맷팅 중 오류" 문구가 떠요</td><td>고른 방언이 모르는 표기가 있을 수 있어요. MySQL의 백틱이나 SQL Server의 대괄호를 썼다면 방언을 그 DB로 바꿔 보세요.</td></tr>
+<tr><td>압축했는데 쿼리 뒤쪽은 줄지 않고 그대로예요</td><td>따옴표가 짝이 맞지 않으면 그 뒤를 모두 문자열로 보고 손대지 않아요. MySQL에서 <code>\'</code>로 따옴표를 넣었다면 방언을 MySQL로 골라야 역슬래시를 이스케이프로 읽어요.</td></tr>
+<tr><td><code>a - -1</code>이 <code>a- -1</code>로 나와요</td><td>공백을 다 지우면 <code>--</code>가 되어 DB가 주석으로 읽어요. 그래서 두 빼기 사이 공백 한 칸은 일부러 남겨요. <code>/*</code>, <code>*/</code>가 생기는 자리도 같아요.</td></tr>
+<tr><td>대문자로 바꿨는데 일부 낱말이 그대로예요</td><td>그 방언에서 키워드가 아닌 낱말이에요. 함수 이름이나 열 이름은 바뀌지 않아요.</td></tr>
+<tr><td>정리 결과가 안 바뀌어요</td><td>입력 칸에 글자를 쳐도 자동으로 정리되지는 않아요. 정리 버튼이나 Ctrl+Enter를 누르세요.</td></tr></table>
+<p>정리 전과 후가 정말 같은 쿼리인지 확인하고 싶으면 두 결과를 <a href="/tools/dev/diff-checker">텍스트 비교</a>에 넣고 공백 말고 다른 차이가 있는지 보면 돼요.</p>
+
+<h2>자주 묻는 질문</h2>
+<div class="tn-qa">
+  <details open><summary>정리하면 쿼리 결과가 달라지나요?</summary><p>정리 버튼은 줄 바꿈, 들여쓰기, 키워드 대소문자만 바꿔요. 실행 결과는 같아요. 압축 버튼은 문자열 바깥의 공백과 주석만 지워서 실행 결과는 같아요.</p></details>
+  <details><summary>회사 쿼리를 붙여도 괜찮나요?</summary><p>입력한 쿼리는 서버로 보내지 않아요. 처음 열 때 sql-formatter 라이브러리 파일을 jsDelivr CDN에서 받는 것 말고는 외부 요청이 없어요.</p></details>
+  <details><summary>주석은 정리 후에도 남나요?</summary><p>정리 버튼은 주석을 남겨요. 압축 버튼은 <code>--</code>와 <code>/* */</code> 주석을 모두 지워요.</p></details>
+  <details><summary>입력 칸 위 숫자는 무엇인가요?</summary><p>입력과 출력의 크기를 UTF-8 바이트로 센 값이에요. 한글 한 글자는 3바이트로 잡혀요.</p></details>
+</div>

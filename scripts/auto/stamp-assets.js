@@ -26,6 +26,13 @@ const TARGETS = [
   '/assets/js/tools-data.js',
   '/assets/js/components.js',
   '/assets/js/search.js',
+  '/assets/js/tn.js',
+  // 파비콘은 _headers 에서 1년 고정 캐시라 바뀌면 꼬리표로 새로 받게 한다
+  '/favicon.ico',
+  '/assets/icons/favicon.svg',
+  '/assets/icons/favicon-32x32.png',
+  '/assets/icons/favicon-16x16.png',
+  '/assets/icons/apple-touch-icon.png',
 ];
 
 function hashOf(sitePath) {

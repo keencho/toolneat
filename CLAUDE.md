@@ -1,5 +1,7 @@
 # Toolneat 도구 추가 가이드
 
+> **2026-11 리디자인 진행 중 (브랜치 `redesign`).** 디자인·배치·문구·애드센스 규칙은 [`docs/redesign/README.md`](docs/redesign/README.md) 가 기준이다. 아래 가이드의 본문 틀(작업대 + 옆 칸, 760px 설명 칸)은 시안 E 로 바뀔 예정이니, 새 페이지를 만들 때는 `docs/redesign/design.md` 와 `docs/redesign/writing.md` 를 먼저 본다. `docs/` 는 빌드 때 지워지므로 배포되지 않는다.
+
 ## 현재 도구 수
 | 카테고리 | 수량 | 색상 |
 |---------|-----|------|
@@ -58,7 +60,7 @@
   <link rel="manifest" href="/manifest.json">
 
   <!-- 6. CSS -->
-  <link rel="stylesheet" href="/assets/css/output.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
 
   <!-- 7. JS -->
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
@@ -67,6 +69,7 @@
   <script src="/assets/js/tools-data.js"></script>
   <script src="/assets/js/components.js"></script>
   <script src="/assets/js/search.js" defer></script>
+  <script src="/assets/js/tn.js" defer></script>
 
   <!-- 8. JSON-LD Schema -->
   <script type="application/ld+json">
@@ -85,8 +88,35 @@
 </head>
 ```
 
-**Body 필수:**
-- `<main class="flex-1 mt-16 ...">` ← mt-16 필수 (fixed 헤더 공간)
+**Body 필수 (2026-11 새 틀, 디자인 부품은 `src/tn.css`):**
+- `<script src="/assets/js/tn.js" defer></script>` 를 search.js 다음에 넣는다 (탭·복사·메뉴 표시)
+- 본문은 아래 틀을 따른다. 처음엔 옛 틀(`main > .container-main > div.mb-6[h1] > div.card > section…`)로 만들고 `node scripts/redesign-tool-pages.js --only {tool-id}` 를 돌려도 된다 (여러 번 돌려도 같은 결과)
+
+```html
+<main class="flex-1 tn-page">
+  <div class="tn-head">                      <!-- 게임은 class="tn-head tn-flat" -->
+    <div class="container-main">
+      <nav class="tn-crumb" aria-label="위치"><a href="/">홈</a><span aria-hidden="true">/</span><a href="/tools/{category}">개발 도구</a></nav>
+      <h1 data-i18n="tools.{toolId}.title">도구 이름</h1>
+      <p class="tn-lede" data-i18n="tools.{toolId}.description">한 줄 설명</p>
+    </div>
+  </div>
+  <div class="container-main tn-lift">
+    <div class="tn-work">
+      <div class="tn-main tn-panel"><div class="tn-panel-body"> 도구 화면 </div></div>
+      <aside class="tn-aside">
+        <nav class="tn-others">…같은 분류 다른 도구 링크…</nav>
+        <div class="tn-ad tn-side" aria-hidden="true"><span>광고</span><div></div></div>
+      </aside>
+    </div>
+    <div class="tn-doc"> <section class="tn-sec">설명 글</section> … </div>
+    <div class="tn-ad tn-rect" aria-hidden="true"><span>광고</span><div></div></div>
+  </div>
+</main>
+```
+- 게임은 옆 칸(tn-aside) 없이 `<div class="tn-solo">` 안에 `div.card.game-container` 와 그 바로 뒤 `<!-- embed-share:start --><!-- embed-share:end -->` 를 둔다. build-embeds.js 가 이 순서로 퍼가기 페이지를 만든다
+- 광고 자리(`tn-ad`)는 `<html data-ads="on">` 일 때만 보인다. 애드센스 승인 뒤 켠다. 게임 화면 옆에는 두지 않는다
+- 새 색은 Tailwind `blue/purple/indigo` 가 주황 단계로, `gray` 가 새 중립색으로 다시 매핑돼 있다 (`src/input.css` @theme). 초록·청록을 주색으로 쓰지 않는다
 
 ---
 
@@ -94,25 +124,26 @@
 
 | 파일 | 수정 위치 |
 |-----|----------|
-| `/index.html` | 카테고리 카드 숫자, 총 도구 수 |
-| `/en/index.html` | 카테고리 카드 숫자, 총 도구 수 |
-| `/tools/index.html` | h1 숫자, meta description |
-| `/en/tools/index.html` | h1 숫자, meta description |
-| `/tools/{category}/index.html` | h1 숫자, meta description |
-| `/en/tools/{category}/index.html` | h1 숫자, meta description |
+| `/index.html`, `/en.html` | `.tn-cat-hd small` 의 분류별 개수 |
+| `/tools.html`, `/en/tools.html` | lede 문장 속 숫자, meta description |
+| `/tools/{category}.html`, `/en/tools/{category}.html` | lede 숫자, 묶음 버튼(`.tn-filter`) 개수, meta description |
 
 **검색 팁:** `grep -r "107\|35\|58\|9\|5" --include="*.html"` 로 숫자 위치 확인
 
 ---
 
-### 3. 카테고리 인덱스에 카드 추가
+### 3. 목록 페이지에 한 줄 추가
 
-| 파일 | 설명 |
+목록은 카드가 아니라 행(`a.tn-row`)이다. 아래 한 줄을 알맞은 자리에 넣는다.
+
+```html
+<a class="tn-row" href="/tools/{category}/{tool-id}"><svg …분류 아이콘…></svg><span class="tn-nm">도구 이름</span><span class="tn-ds">한 줄 설명</span><span></span></a>
+```
+
+| 파일 | 자리 |
 |-----|------|
-| `/tools/index.html` | 해당 카테고리 섹션에 도구 카드 추가 |
-| `/en/tools/index.html` | 영어 버전 카드 추가 |
-| `/tools/{category}/index.html` | 카테고리 목록에 카드 추가 |
-| `/en/tools/{category}/index.html` | 영어 버전 카드 추가 |
+| `/tools/{category}.html` (+ en) | 맞는 묶음 `section.tn-group` 의 `.tn-rows` |
+| `/tools.html` (+ en) | 이름 첫 글자 섹션(초성 또는 영문). 그 글자 섹션이 없으면 섹션과 `.tn-index-bar` 링크를 같이 만든다 |
 
 ---
 
@@ -130,9 +161,12 @@
 }
 ```
 
+검색창(Ctrl+K 명령 팔레트, 초성 검색 지원)은 이 데이터만 보고 동작한다.
+
 **새 카테고리 추가 시 추가 수정:**
-- `/assets/js/search.js` → `categoryIcons`, `categoryLabels`, `categoryColors`
+- `/assets/js/search.js` → `CATS`, `ICONS`
 - `/assets/js/components.js` → `colorMap`
+- `/components/header.html` → `.tn-nav` 와 모바일 메뉴 링크, `/assets/js/tn.js` 의 `markNav` 는 `data-nav` 값으로 지금 분류를 표시한다
 
 ---
 
@@ -167,9 +201,8 @@
 
 ### 8. 홈페이지 프리뷰 섹션 (선택)
 
-인기 도구로 추가할 경우:
-- `/index.html` → 해당 카테고리 프리뷰 섹션
-- `/en/index.html` → 영어 버전
+홈에 노출할 경우:
+- `/index.html`, `/en.html` → 분류 칸(`.tn-cat ul`) 링크, 또는 "많이 쓰는 도구"/"새로 들어온 것" 행(`.tn-pair .tn-row`)
 
 ---
 
@@ -313,7 +346,7 @@ Tailwind CSS v4의 `oklch()` 색상을 파싱 못함 → Canvas API 직접 사�
   <link rel="manifest" href="/manifest.json">
 
   <!-- 6. CSS -->
-  <link rel="stylesheet" href="/assets/css/output.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
 
   <!-- 7. JS -->
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
@@ -322,6 +355,7 @@ Tailwind CSS v4의 `oklch()` 색상을 파싱 못함 → Canvas API 직접 사�
   <script src="/assets/js/tools-data.js"></script>
   <script src="/assets/js/components.js"></script>
   <script src="/assets/js/search.js" defer></script>
+  <script src="/assets/js/tn.js" defer></script>
 
   <!-- 8. JSON-LD Schema (BlogPosting) -->
   <script type="application/ld+json">
@@ -343,67 +377,37 @@ Tailwind CSS v4의 `oklch()` 색상을 파싱 못함 → Canvas API 직접 사�
 
 ---
 
-### 2. 블로그 본문 구조
+### 2. 블로그 본문 구조 (2026-11 새 틀)
 ```html
-<main class="flex-1 mt-16">
-  <article class="max-w-3xl mx-auto px-4 py-12">
-    <!-- 메타 정보 -->
-    <div class="mb-8">
-      <span class="inline-block px-3 py-1 text-sm font-medium bg-blue-100 ... rounded-full">개발</span>
-      <h1 class="text-3xl font-bold mt-4 mb-2">블로그 제목</h1>
-      <time class="text-sm text-gray-500">2025년 1월 25일</time>
+<main class="flex-1 tn-page">
+  <div class="tn-head tn-flat">
+    <div class="container-main">
+      <nav class="tn-crumb" aria-label="위치"><a href="/">홈</a><span aria-hidden="true">/</span><a href="/blog">블로그</a></nav>
+      <h1>블로그 제목</h1>
+      <p class="tn-lede">2026년 1월 25일 · 6분 읽기</p>
     </div>
-
-    <!-- 본문 (~1500자 이상 권장) -->
-    <div class="prose dark:prose-invert max-w-none">
-      <p>본문 내용...</p>
+  </div>
+  <div class="container-main">
+    <article class="tn-doc tn-article">
+      <p>본문 내용... (~1500자 이상 권장)</p>
       <h2>섹션 제목</h2>
       <p>섹션 내용...</p>
-    </div>
-
-    <!-- 관련 도구 (⚠️ 화살표 → 사용 금지!) -->
-    <div class="mt-12 pt-8 border-t">
-      <h3 class="text-lg font-semibold mb-4">관련 도구</h3>
-      <div class="flex flex-wrap gap-3">
-        <a href="/tools/category/tool-id" class="text-blue-600 hover:underline">도구 이름</a>
-        <a href="/tools/category/tool-id2" class="text-blue-600 hover:underline">도구 이름2</a>
-      </div>
-    </div>
-  </article>
+      <!-- 관련 도구 (⚠️ 화살표 → 사용 금지!) -->
+      <h2>관련 도구</h2>
+      <ul><li><a href="/tools/category/tool-id">도구 이름</a></li></ul>
+    </article>
+  </div>
 </main>
 ```
 
 ---
 
-### 3. 블로그 목록에 카드 추가
-블로그 글 추가 시 목록 페이지에 카드 추가 필수:
+### 3. 블로그 목록에 한 줄 추가
+블로그 글 추가 시 `/blog.html`, `/en/blog.html` 의 `.tn-posts` 맨 위에 넣는다:
 
-| 파일 | 설명 |
-|-----|------|
-| `/blog.html` | 한글 블로그 목록에 카드 추가 |
-| `/en/blog.html` | 영어 블로그 목록에 카드 추가 |
-
-**카드 템플릿 (전체 클릭 가능):**
 ```html
-<a href="/blog/{post-id}" class="block">
-  <article class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden hover:shadow-md hover:border-blue-300 dark:hover:border-blue-600 transition-all cursor-pointer h-full">
-    <div class="p-6">
-      <span class="inline-block px-2 py-1 text-xs font-medium bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-full mb-3">개발</span>
-      <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-2">블로그 제목</h2>
-      <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">블로그 요약 설명...</p>
-      <div class="flex items-center justify-between text-xs text-gray-500 dark:text-gray-500">
-        <span>2025년 1월 25일</span>
-        <span class="text-blue-600 dark:text-blue-400">자세히 보기 →</span>
-      </div>
-    </div>
-  </article>
-</a>
+<a class="tn-post" href="/blog/{post-id}"><span class="tn-meta"><span class="tn-badge">개발</span><time>2026년 1월 25일</time></span><h2>블로그 제목</h2><p>블로그 요약 설명...</p></a>
 ```
-
-**카테고리 색상:**
-- 개발 (Dev): `bg-blue-100 text-blue-700` / `bg-blue-900 text-blue-300`
-- 생활 (Life): `bg-orange-100 text-orange-700` / `bg-orange-900 text-orange-300`
-- 일반: `bg-gray-100 text-gray-700` / `bg-gray-900 text-gray-300`
 
 ---
 
@@ -494,8 +498,5 @@ Tailwind CSS v4의 `oklch()` 색상을 파싱 못함 → Canvas API 직접 사�
 
 ---
 
-### 8. AdSense 승인 팁
-- 각 글 **1300자 이상** 작성
-- **관련 도구 링크** 필수 포함
-- AI 생성 느낌 최소화 (다양한 시작 문장, 개인적 톤)
-- SEO 최적화: JSON-LD BlogPosting 스키마
+### 8. AdSense
+애드센스 반려 이력, 판정, 광고 배치 규칙, 검토 요청 전 체크리스트는 `docs/redesign/adsense-seo.md`, 문구 규칙은 `docs/redesign/writing.md`.

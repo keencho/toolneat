@@ -6,51 +6,51 @@
   <title>오목 - Toolneat</title>
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://toolneat.com/tools/game/gomoku">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/assets/css/style.css?v=7d5728a4">
+  <link rel="icon" href="/favicon.ico?v=efd170bd" sizes="any">
+  <link rel="stylesheet" href="/assets/css/style.css?v=e1095a5d">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XFC6R4YHXS"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XFC6R4YHXS',{page_path:'/embed/gomoku',page_referrer:document.referrer});</script>
   <style>
     .game-container { user-select: none; }
     .gm-row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 10px; }
     .gm-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .gm-label { font-size: 13px; color: #4b5563; }
-    .dark .gm-label { color: #9ca3af; }
-    .gm-seg { display: inline-flex; border-radius: 8px; overflow: hidden; border: 1px solid #d1d5db; }
-    .dark .gm-seg { border-color: #4b5563; }
-    .gm-seg button { padding: 6px 12px; font-size: 14px; border: none; cursor: pointer; background: #f3f4f6; color: #333; }
-    .gm-seg button + button { border-left: 1px solid #d1d5db; }
-    .dark .gm-seg button { background: #374151; color: #e5e7eb; }
-    .dark .gm-seg button + button { border-left-color: #4b5563; }
-    .gm-seg button:hover { background: #e5e7eb; }
-    .dark .gm-seg button:hover { background: #4b5563; }
-    .gm-seg button.active, .dark .gm-seg button.active { background: #3b82f6; color: #fff; }
-    .gm-check { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #374151; cursor: pointer; }
-    .dark .gm-check { color: #d1d5db; }
-    .gm-status { font-size: 15px; font-weight: 600; margin: 4px 0 8px; color: #111827; min-height: 22px; }
-    .dark .gm-status { color: #f3f4f6; }
+    .gm-label { font-size: 13px; color: #5d6067; }
+    .dark .gm-label { color: #9a9ca1; }
+    .gm-seg { display: inline-flex; border-radius: 8px; overflow: hidden; border: 1px solid #c9cac5; }
+    .dark .gm-seg { border-color: #5d6067; }
+    .gm-seg button { padding: 6px 12px; font-size: 14px; border: none; cursor: pointer; background: #eeeeeb; color: #333; }
+    .gm-seg button + button { border-left: 1px solid #c9cac5; }
+    .dark .gm-seg button { background: #2e3035; color: #e1e1dd; }
+    .dark .gm-seg button + button { border-left-color: #5d6067; }
+    .gm-seg button:hover { background: #e1e1dd; }
+    .dark .gm-seg button:hover { background: #5d6067; }
+    .gm-seg button.active, .dark .gm-seg button.active { background: #d9480f; color: #fff; }
+    .gm-check { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #2e3035; cursor: pointer; }
+    .dark .gm-check { color: #c9cac5; }
+    .gm-status { font-size: 15px; font-weight: 600; margin: 4px 0 8px; color: #111214; min-height: 22px; }
+    .dark .gm-status { color: #eeeeeb; }
     .gm-boardwrap { position: relative; width: 100%; max-width: 600px; margin: 0 auto; }
     .gm-boardwrap canvas { display: block; width: 100%; border-radius: 6px; touch-action: manipulation; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
-    .gm-toast { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); background: rgba(17,24,39,0.92); color: #fff; font-size: 14px; padding: 6px 14px; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity 0.2s; white-space: nowrap; }
+    .gm-toast { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); background: rgba(17,18,20,0.92); color: #fff; font-size: 14px; padding: 6px 14px; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity 0.2s; white-space: nowrap; }
     .gm-toast.show { opacity: 1; }
     .gm-overlay { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,0.38); border-radius: 6px; }
-    .gm-overlay-box { background: #fff; color: #111827; border-radius: 12px; padding: 20px 24px; text-align: center; min-width: 220px; box-shadow: 0 6px 24px rgba(0,0,0,0.35); }
-    .dark .gm-overlay-box { background: #1f2937; color: #f3f4f6; }
+    .gm-overlay-box { background: #fff; color: #111214; border-radius: 12px; padding: 20px 24px; text-align: center; min-width: 220px; box-shadow: 0 6px 24px rgba(0,0,0,0.35); }
+    .dark .gm-overlay-box { background: #1b1c1f; color: #eeeeeb; }
     .gm-overlay-title { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
-    .gm-overlay-sub { font-size: 14px; color: #6b7280; margin-bottom: 14px; }
-    .dark .gm-overlay-sub { color: #9ca3af; }
+    .gm-overlay-sub { font-size: 14px; color: #74777d; margin-bottom: 14px; }
+    .dark .gm-overlay-sub { color: #9a9ca1; }
     .gm-overlay-btns, .gm-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
     .gm-actions { margin-top: 12px; }
-    .gm-btn { padding: 8px 16px; border-radius: 8px; font-size: 14px; border: 1px solid #d1d5db; cursor: pointer; background: #f3f4f6; color: #333; }
-    .gm-btn:hover { background: #e5e7eb; }
+    .gm-btn { padding: 8px 16px; border-radius: 8px; font-size: 14px; border: 1px solid #c9cac5; cursor: pointer; background: #eeeeeb; color: #333; }
+    .gm-btn:hover { background: #e1e1dd; }
     .gm-btn:disabled { opacity: 0.45; cursor: default; }
-    .gm-btn.primary { background: #3b82f6; border-color: #3b82f6; color: #fff; }
-    .gm-btn.primary:hover { background: #2563eb; }
-    .dark .gm-btn { background: #374151; border-color: #4b5563; color: #e5e7eb; }
-    .dark .gm-btn:hover { background: #4b5563; }
-    .dark .gm-btn.primary { background: #3b82f6; border-color: #3b82f6; color: #fff; }
-    .gm-stats { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: center; font-size: 13px; color: #4b5563; }
-    .dark .gm-stats { color: #9ca3af; }
+    .gm-btn.primary { background: #d9480f; border-color: #d9480f; color: #fff; }
+    .gm-btn.primary:hover { background: #bf3f0c; }
+    .dark .gm-btn { background: #2e3035; border-color: #5d6067; color: #e1e1dd; }
+    .dark .gm-btn:hover { background: #5d6067; }
+    .dark .gm-btn.primary { background: #d9480f; border-color: #d9480f; color: #fff; }
+    .gm-stats { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: center; font-size: 13px; color: #5d6067; }
+    .dark .gm-stats { color: #9a9ca1; }
     .gm-stats-title { font-weight: 700; }
     @media (max-width: 400px) {
       .gm-seg button { padding: 6px 9px; font-size: 13px; }

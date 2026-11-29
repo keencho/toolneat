@@ -1,0 +1,54 @@
+<!-- lede: 색 하나를 넣으면 HEX, RGB, HSL과 투명도 형식까지 여섯 가지로 한꺼번에 바꿔 줘요. -->
+<p>색상 변환기는 입력 칸에 넣은 색을 RGB 숫자로 읽은 뒤 HEX, RGB, HSL, RGBA, HSLA, HEX8 여섯 형식으로 다시 적어 줘요. 계산은 이 페이지의 스크립트가 하고, 색 값을 밖으로 보내지 않아요.</p>
+
+<h2>파란색 #3b82f6 하나로 보는 여섯 형식</h2>
+<p>처음 열면 들어 있는 색이 <code>#3b82f6</code>이에요. 투명도 슬라이더를 100%와 50%에 두었을 때 각 칸에 나오는 값은 아래와 같아요.</p>
+<table>
+<tr><th>형식</th><th>투명도 100%</th><th>투명도 50%</th></tr>
+<tr><td>HEX</td><td><code>#3b82f6</code></td><td><code>#3b82f6</code></td></tr>
+<tr><td>RGB</td><td><code>rgb(59, 130, 246)</code></td><td><code>rgb(59, 130, 246)</code></td></tr>
+<tr><td>HSL</td><td><code>hsl(217, 91%, 60%)</code></td><td><code>hsl(217, 91%, 60%)</code></td></tr>
+<tr><td>RGBA</td><td><code>rgba(59, 130, 246, 1)</code></td><td><code>rgba(59, 130, 246, 0.5)</code></td></tr>
+<tr><td>HSLA</td><td><code>hsla(217, 91%, 60%, 1)</code></td><td><code>hsla(217, 91%, 60%, 0.5)</code></td></tr>
+<tr><td>HEX8</td><td><code>#3b82f6ff</code></td><td><code>#3b82f680</code></td></tr>
+</table>
+<p>투명도는 RGBA, HSLA, HEX8 세 칸에만 들어가요. HEX8의 마지막 두 자리는 투명도에 255를 곱해 16진수로 적은 값이에요. 50%면 127.5를 반올림한 128이라서 <code>80</code>이 붙고, 80%면 <code>cc</code>가 붙어요.</p>
+
+<h2>입력 칸이 알아듣는 표기</h2>
+<p>왼쪽 위 입력 칸에는 HEX만이 아니라 CSS에서 복사한 값도 그대로 붙여 넣을 수 있어요. 글자를 치고 잠깐 멈추면 아래 결과가 바뀌어요.</p>
+<table>
+<tr><th>넣은 값</th><th>읽는 방식</th></tr>
+<tr><td><code>#f00</code> 또는 <code>f00</code></td><td>세 자리 HEX는 각 자리를 두 번 써서 <code>#ff0000</code>으로 읽어요. <code>#</code>은 없어도 돼요.</td></tr>
+<tr><td><code>rgb(255, 107, 53)</code></td><td>세 숫자를 그대로 쓰고, 255를 넘으면 255로 잘라요.</td></tr>
+<tr><td><code>#3b82f680</code></td><td>8자리 HEX는 앞 6자리를 색으로, 뒤 2자리를 투명도로 읽어요. <code>80</code>은 128이라 슬라이더가 50%로 옮겨 가요.</td></tr>
+<tr><td><code>rgba(255, 107, 53, 0.4)</code></td><td>앞의 세 숫자만 읽어요. 투명도는 슬라이더로 따로 정해요.</td></tr>
+<tr><td><code>hsl(16, 100%, 60%)</code></td><td>정수만 읽어서 RGB로 바꿔요. 이 값은 <code>#ff6933</code>이 돼요.</td></tr>
+</table>
+<p>RGB 조절 칸의 R, G, B 슬라이더나 숫자 칸을 움직여도 모든 결과가 함께 바뀌어요. 빠른 선택에 있는 10가지 색을 누르면 그 색으로 바로 넘어가요. Chrome이나 Edge처럼 EyeDropper를 지원하는 브라우저에서는 입력 칸 옆에 스포이트 버튼이 생겨서 화면의 아무 곳이나 찍어 색을 가져올 수 있어요.</p>
+
+<h2>관련 색상 네 칸이 만들어지는 규칙</h2>
+<p>아래쪽 관련 색상은 HSL 값을 조금씩 옮겨서 만들어요. 칸을 누르면 그 색이 새 기준 색이 돼요.</p>
+<table>
+<tr><th>칸</th><th>바꾸는 값</th><th><code>#3b82f6</code>일 때</th></tr>
+<tr><td>보색</td><td>색상(H)에 180을 더해요</td><td><code>#f6af3c</code></td></tr>
+<tr><td>밝게</td><td>명도(L)에 15를 더해요</td><td><code>#85b2f9</code></td></tr>
+<tr><td>어둡게</td><td>명도(L)에서 15를 빼요</td><td><code>#0a5adb</code></td></tr>
+<tr><td>채도 높게</td><td>채도(S)에 20을 더해요, 100이 끝이에요</td><td><code>#3381ff</code></td></tr>
+</table>
+<p>버튼의 기본, 마우스를 올렸을 때, 눌렀을 때 색을 정할 때 밝게와 어둡게 칸을 차례로 누르면 같은 색 계열로 단계를 만들 수 있어요. 만든 색이 흰 배경에서 잘 읽히는지는 <a href="/tools/dev/color-contrast">색상 대비 검사기</a>로 확인해 보세요.</p>
+
+<h2>값이 이상하게 나올 때</h2>
+<table>
+<tr><th>이럴 때</th><th>이렇게 해 보세요</th></tr>
+<tr><td>8자리 HEX를 넣었더니 투명도가 넣은 값과 조금 달라요</td><td>슬라이더가 1% 단위라서 뒤 2자리를 가장 가까운 퍼센트로 맞춰요. <code>#3b82f601</code>처럼 아주 작은 값은 0%가 되고, HEX8 칸에는 <code>00</code>으로 다시 적혀요.</td></tr>
+<tr><td><code>red</code>, <code>rgb(59 130 246)</code>이 안 먹어요</td><td>색 이름과 쉼표 없는 새 CSS 표기는 읽지 못해요. HEX나 쉼표가 있는 <code>rgb()</code>로 넣어 주세요.</td></tr>
+<tr><td>HSL을 넣고 다시 보니 숫자가 1씩 달라요</td><td>HSL은 정수로 반올림해서 보여 줘요. <code>hsl(217, 91%, 60%)</code>을 넣으면 <code>#3c83f6</code>이 나와서 처음 색과 한 칸씩 달라요. 눈으로는 구별되지 않아요.</td></tr>
+<tr><td>스포이트 버튼이 안 보여요</td><td>Firefox와 Safari는 EyeDropper를 지원하지 않아요. 색상 선택 칸을 눌러 운영체제 색상 선택기를 쓰세요.</td></tr>
+</table>
+
+<h2>자주 묻는 질문</h2>
+<div class="tn-qa">
+<details open><summary>CMYK로도 바꿀 수 있나요?</summary><p>이 도구에는 없어요. 화면용 여섯 형식만 다뤄요. 인쇄용 색은 인쇄소가 쓰는 프로파일에 따라 달라서 인쇄소에 확인하는 편이 정확해요.</p></details>
+<details><summary>HEX와 HSL 중 CSS에는 무엇을 쓰면 되나요?</summary><p>둘 다 같은 색이 나와요. 디자인 파일에서 옮겨 적을 때는 HEX가 짧고, 밝기만 바꾼 변형을 손으로 만들 때는 HSL의 마지막 숫자만 고치면 돼서 편해요.</p></details>
+<details><summary>세 자리 HEX로 줄일 수 있는 색은 무엇인가요?</summary><p><code>#ff0000</code>처럼 두 자리씩 같은 글자가 반복되는 색만 <code>#f00</code>으로 줄일 수 있어요. 이 도구의 HEX 칸은 늘 여섯 자리로 보여 줘요.</p></details>
+</div>

@@ -1,0 +1,80 @@
+# 진행 상황
+
+마지막 갱신: 2026-11-29. 브랜치 `redesign`, **커밋 안 함** (작업 폴더에만 있음, 변경 약 395개). 배포 전 단계까지 끝남. 커밋·푸시는 사람이 한다.
+
+## 1. 지금 작업 폴더 상태 한눈에
+
+- **배치**: 도구·게임 312쪽(한·영)을 시안 E 로 옮김 (`scripts/redesign-e-layout.js`). 도구 판 전체 폭 → "이 페이지에서" 목차 줄 → 본문 + 오른쪽 칸(관련 도구, 300×600 광고, 끝까지 붙음). 분류·모든 도구·홈 12쪽도 E (`scripts/redesign-list-pages.js`).
+- **디자인 금지 항목 제거**: 왼쪽 색 띠, 알약 칩, 큰 모서리(4/6px 로), 상자, 그림자(`--tn-lift: none`).
+- **문구**: 한국어 도구·게임 112쪽과 분류·홈 5쪽에 새 설명 글 117개 (`docs/redesign/copy/ko`, `scripts/redesign-apply-copy.js`). 모두 `check-copy.js` 통과(1,500자 이상). **영어 페이지는 배치만 바뀌고 글은 예전 그대로** (지금 noindex).
+- **도구 동작 버그**: `code-bugs.md` 의 `확인 필요` 항목 전부 고침. 고친 동작에 맞춰 설명 글도 고침.
+- **연봉 계산기**: 2026년 요율, 소득세는 소득세법 시행령 별표2 간이세액표(2026. 2. 27. 개정)를 `assets/data/income-tax-2026.json` 으로 넣어 조회. 연봉 블로그 글 요율도 2026년으로.
+- **README.md** 새로 씀. 빌드는 마지막에 `docs src scripts CLAUDE.md README.md` 를 지운다 (CLAUDE.md 가 공개 주소로 열리던 것 막음).
+- 옛 문서 `docs/plan.md`, `docs/adsense-plan.md` 삭제.
+
+## 2. 끝난 일
+
+### 공통 틀
+- `src/input.css`: Tailwind 색 재매핑(blue·purple·indigo → 주황, gray → 새 중립색), Pretendard `@import` 를 맨 위로 옮김(전에는 중간에 있어 빌드에서 빠졌고 글꼴이 한 번도 적용되지 않았다).
+- `src/tn.css` (새 파일): 토큰과 `tn-` 부품. **E 기준으로 고칠 것**: 모서리 12px, 그림자, 알약 칩, 오른쪽 칸 상자, 목차 왼쪽 줄 (design.md 금지 목록).
+- `components/header.html`, `components/footer.html`: 새 머리 띠와 바닥글. 바닥글 문구는 "가입 없이 바로 쓰는 무료 웹 도구 모음"(예전 "모두 브라우저 안에서"는 외부 API 도구가 있어 사실과 달라 고침).
+- `assets/js/search.js`: Ctrl+K 명령 팔레트로 다시 씀. 초성 검색, 최근 연 도구, 기존 `openSearch`/`closeSearch` 와 버튼 ID 유지.
+- `assets/js/tn.js` (새 파일): 현재 메뉴 표시, 탭, `[data-copy]` 복사 버튼, 분류 페이지 묶음 거르기.
+- `assets/js/common.js`: 밝기 전환 원형 애니메이션(View Transition), 알림(`window.toast`)을 새 디자인으로.
+- 파비콘 새로 (주황 네모 안의 t, `scripts/make-favicons.js`), `manifest.json` 과 모든 페이지 theme-color 를 #1c1f24 로.
+- 소개·약관·404 페이지에 검색 스크립트가 빠져 헤더 검색이 안 되던 것 고침.
+
+### 페이지 변환 (스크립트, 모두 여러 번 돌려도 같은 결과)
+| 스크립트 | 하는 일 |
+|---|---|
+| `scripts/redesign-common.js` | theme-color, `tn.js` 와 검색 스크립트 넣기 |
+| `scripts/redesign-tool-pages.js` | 도구·게임 224쪽(한·영) 본문을 새 틀로. 게임은 퍼가기 표시 주석을 판 바로 뒤에 둔다 (build-embeds 가 찾음) |
+| `scripts/redesign-list-pages.js` | 홈, 분류 4개, 모든 도구(초성 색인) 한·영 12쪽을 `tools-data.js` 로 다시 만듦. 원본은 git HEAD 에서 읽음 |
+| `scripts/redesign-content-pages.js` | 블로그 84쪽, 블로그 목록, 소개·약관 |
+| `scripts/redesign-content-cleanup.js` | 말만 바꾼 관련 링크 제목 9종을 맨 끝 한 줄로, 무관한 링크 533개 제거, 빈 상위 제목 47개 제거 |
+| `scripts/redesign-hex-colors.js` | 도구 안에 직접 적힌 옛 파랑·남색·푸른 회색 색값을 새 색으로 (1,400곳 이상). 색 도구 5개는 `<style>` 틀 색만 |
+| `scripts/redesign-color-mentions.js` | 대출·글자수·JWT 등 색으로 뜻을 나누던 화면과 "파란색 카드" 같은 문장 맞추기 |
+| `scripts/redesign-game-ui.js` | 게임 판 바깥 UI(버튼, 선택 표시)를 주색으로, 테트리스 판·솔리테어 카드 뒷면·기억력 카드를 새 팔레트로 |
+| `scripts/auto/build-embeds.js` | 퍼가기 칸 문구와 모양을 새 부품으로 |
+| `scripts/auto/stamp-assets.js` | `tn.js` 와 파비콘에 버전 꼬리표 (파비콘은 1년 고정 캐시라 바꾸면 새로 받게) |
+| `sw.js` | 캐시 이름 v3 로 올림 (옛 CSS·파비콘이 섞여 보이지 않게) |
+
+### 도구 안쪽 손본 것 (크롬으로 하나씩 보며)
+- 남색 입력칸(사용자가 짚은 JSON 화면), 파란 버튼과 선택 표시, 슬라이더 브라우저 기본 파랑(`accent-color`)
+- 불량화소·화면 색 테스트의 "파랑" 견본을 진짜 파랑으로 (재매핑 때문에 주황이 됐었음)
+- 대출 범례와 그래프 색 맞춤, 복리 그래프 원금 막대를 범례에 맞춤, JWT Payload 카드 글자색
+- 스톱워치·음성 재생 초록 주 버튼, 룰렛 결과 상자, Cron 설명 칸을 주색으로
+- 색상 팔레트·주사위 칸이 라이트에서도 검게 남던 것, 마크다운 미리보기가 다크에서 흰 종이로 시작하던 것
+- 대소문자 변환기: 안내 글이 도구보다 위에 있던 순서
+- JS 압축기·JSON CSV·2048 버튼의 `btn` 클래스 누락(원래 버그)
+
+## 3. 검증한 것
+
+- 크롬에서 도구 112개를 다크·라이트로 열어 봄. 이미지·PDF 도구는 페이지 안에서 시험 파일을 만들어 확인.
+- 버그 수정 직접 확인(크롬): PDF 워터마크 한글(그림으로 들어감), pdf-to-image ZIP, PDF 압축 후 쪽 크기 A4 유지, 이미지 변환 GIF·BMP·ICO 를 브라우저가 실제로 읽음, diff 같은 글 안내, JWT 한글 클레임, 연봉 계산 결과가 글의 숫자와 같음(한·영).
+- 에이전트가 node 로 돌린 검증 스크립트는 세션 스크래치패드에만 있다(배포 대상 아님).
+- `seo-audit.js`: 새 noindex 0, canonical 누락 0, 광고 스크립트 중복 0. "h1 2개"(html-minifier 예시 textarea 안), "깨진 링크 6"(예시 코드 안의 `/favicon.svg`, `/about`)은 오탐.
+- 분류 페이지에 다른 분류 도구가 섞여 "전체 60"이던 것 → 생활 58.
+- 전체 캡처 `shoot.mjs` (한·영 × 라이트·다크 × PC·모바일, 1,320장): 문제 16건 → morse-code 부호표 칸 없음(원래 버그, 칸 추가), typing-test 모바일 문장이 줄바꿈 안 됨, 영어 base64 긴 code, 영어 memory-game 카드 격자. 모두 고친 뒤 다시 찍어 0건.
+- 임시 복사본 `npm run build` 성공. 결과물에 docs·src·scripts·CLAUDE.md·README.md 없음, `assets/data/income-tax-2026.json` 있음.
+
+## 4. 남은 것
+
+| 항목 | 메모 |
+|---|---|
+| 영어 페이지 설명 글 | 예전 글. 색인 제외 중이라 급하지 않음. 다시 열 때 한국어 조각을 기준으로 다시 씀 |
+| 연봉 계산기 | 간이세액표는 매년 바뀐다. 개정되면 `assets/data/income-tax-2026.json` 을 시행령 별표2 PDF 에서 다시 뽑는다 (월급여 천원 구간, 가족 1~11명 열). 국민연금 상·하한은 매년 7월 |
+| 옛 일회성 스크립트 | `scripts/cleanup-*.js`, `enhance-*.js` 등. 지금 흐름에서는 쓰지 않음 |
+
+## 5. 검사 도구 (`scripts/qa/`)
+
+| 파일 | 쓰는 법 |
+|---|---|
+| `serve.mjs` | `node scripts/qa/serve.mjs 4599` (저장소), `node scripts/qa/serve.mjs 4601 docs/redesign/mockup` (시안) |
+| `shoot.mjs` | headless Chrome 캡처와 가로 넘침·콘솔 오류 보고서. `--lang ko|en|all --themes light,dark --sizes desktop,mobile --paths /,/tools --resume 1`. 9333 포트에 Chrome 이 남아 있으면 시작하지 않는다 |
+| `seo-audit.js` | h1, noindex(HEAD 와 비교), canonical, 광고 스크립트 중복, 깨진 내부 링크 |
+| `survey-content.js` | 여러 쪽에 반복되는 제목·문장 |
+| `find-blue-hex.js` | 남은 파랑 계열 색값 |
+| `survey-layout.js` | 도구 페이지 본문 구조 유형 |
+
+Git Bash 에서 `/tools/...` 같은 인자는 윈도 경로로 바뀌므로 `MSYS_NO_PATHCONV=1` 을 붙인다.
