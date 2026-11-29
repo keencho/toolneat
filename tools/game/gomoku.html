@@ -666,7 +666,7 @@
           </ul>
 
           <h3 class="text-lg font-semibold mt-6 mb-3">컴퓨터는 어떻게 두나요?</h3>
-          <p>모든 난이도에서 이길 수 있는 수가 있으면 반드시 두고, 상대가 5목을 만들 수 있는 자리는 먼저 막습니다. 쉬움은 가끔 엉뚱한 곳에 두고 수비도 느슨합니다. 보통은 3과 4 같은 모양에 점수를 매겨 가장 높은 자리에 둡니다. 어려움은 점수가 높은 후보 열두 곳 안팎만 골라 몇 수 앞까지 따져 보며, 한 수에 0.5초를 넘기지 않습니다.</p>
+          <p>모든 난이도에서 이길 수 있는 수가 있으면 반드시 둡니다. 쉬움은 수비가 느슨하고 가끔 엉뚱한 곳에 두며, 상대의 4도 가끔 못 막습니다. 보통은 상대의 4는 항상 막지만, 열린 3은 자주 놓치고 자기 공격을 먼저 봅니다. 어려움은 점수가 높은 후보 열두 곳 안팎만 골라 몇 수 앞까지 따져 보며, 한 수에 0.5초를 넘기지 않습니다.</p>
         </div>
       </section>
 
@@ -1010,26 +1010,33 @@
     /* 컴퓨터가 둘 곳을 [r, c] 로 돌려준다. level: easy | normal | hard */
     function aiChoose(level, me, forbidOn, budgetMs) {
       if (stoneCount === 0) return [7, 7];
-      var defW = level === 'easy' ? 0.55 : (level === 'normal' ? 1.0 : 1.0);
-      var K = level === 'hard' ? 12 : 8;
-      var cands = genCands(me, level === 'hard' ? K : 20, defW, forbidOn);
+      // 난이도 조정값 (2026-11-29, 사람 흉내 봇과 수십 판씩 붙여 맞춤)
+      //  easy  : 수비를 덜 보고 상위 몇 곳 중 무작위, 가끔 엉뚱한 곳. 상대 4도 가끔 놓친다
+      //  normal: 상위 후보 중 점수가 비슷한 곳에서 무작위. 상대 4는 항상 막는다
+      var LV = {
+        easy:   { defW: 0.45, top: 5, wild: 0.2, wildTop: 12, blockFour: 0.85 },
+        normal: { defW: 0.6,  top: 4, ratio: 0.5, blockFour: 1, blind: 0.7 }
+      };
+      var cfg = LV[level];
+      var defW = cfg ? cfg.defW : 1.0;
+      var cands = genCands(me, level === 'hard' ? 12 : 20, defW, forbidOn);
       if (!cands.length) return null;
       var k, m;
       for (k = 0; k < cands.length; k++) if (cands[k].att >= 100000) return [cands[k].r, cands[k].c];
-      for (k = 0; k < cands.length; k++) if (cands[k].def >= 100000) return [cands[k].r, cands[k].c];
+      if (!cfg || Math.random() < cfg.blockFour) {
+        for (k = 0; k < cands.length; k++) if (cands[k].def >= 100000) return [cands[k].r, cands[k].c];
+      }
       if (level === 'easy') {
-        if (Math.random() < 0.15) {
-          m = cands[Math.floor(Math.random() * Math.min(cands.length, 12))];
-        } else {
-          var top = cands.slice(0, 4);
-          m = top[Math.floor(Math.random() * top.length)];
-        }
+        var pool = Math.random() < cfg.wild ? cands.slice(0, cfg.wildTop) : cands.slice(0, cfg.top);
+        m = pool[Math.floor(Math.random() * pool.length)];
         return [m.r, m.c];
       }
       if (level === 'normal') {
-        var ties = [cands[0]];
-        for (k = 1; k < cands.length && cands[k].s >= cands[0].s - 2; k++) ties.push(cands[k]);
-        m = ties[Math.floor(Math.random() * ties.length)];
+        // 가끔은 상대 수를 덜 보고 내 공격 위주로 둔다 (사람이 열린 3을 놓치는 것처럼)
+        if (Math.random() < cfg.blind) cands = genCands(me, 20, 0.25, forbidOn);
+        var near = [cands[0]];
+        for (k = 1; k < cands.length && near.length < cfg.top && cands[k].s >= cands[0].s * cfg.ratio; k++) near.push(cands[k]);
+        m = near[Math.floor(Math.random() * near.length)];
         return [m.r, m.c];
       }
       /* hard */
