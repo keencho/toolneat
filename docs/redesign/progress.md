@@ -3,6 +3,24 @@
 마지막 갱신: 2026-11-29. 브랜치 `redesign`, **커밋 안 함** (작업 폴더에만 있음, 변경 약 395개). 배포 전 단계까지 끝남. 커밋·푸시는 사람이 한다.
 
 
+## ★ 다른 컴퓨터·다른 세션에서 이어 할 때 (2026-11-29 마지막 상태)
+
+배포 완료 상태. master = redesign = 7c697d5 이후. 작업 폴더에 안 올린 변경 없음.
+
+**준비**
+1. `git clone https://github.com/keencho/toolneat.git` (저장소 이름이 tooolneat → toolneat 으로 바뀜. 옛 주소도 넘어가지만 새 주소로)
+2. `npm install`
+3. 로컬 확인: `node scripts/qa/serve.mjs 4599` → http://localhost:4599
+4. 사용자 규칙은 docs/redesign/README.md "지켜야 할 사용자 규칙" (한국어 존댓말, 커밋에 AI 서명 금지, 커밋·푸시는 시킬 때만, TODO.md 커밋 금지, 초록·청록 주색 금지, 언어 페이지 삭제 제안 금지). Claude 기억 파일은 컴퓨터마다 따로라 이 문서가 기준.
+
+**다음에 할 일 (순서대로)**
+1. **Search Console 색인 요청 마저 하기** (2026-11-30 부터, 하루 약 10개 한도): `/tools/dev/base64`, `/tools/dev/regex-tester`, `/tools/dev/jwt-decoder`, `/tools/dev/timestamp-converter`, `/tools/dev/cron-generator`, `/tools/life/loan-calculator`, `/tools/life/compound-calculator`, `/tools/life/image-converter`, `/tools/life/image-compressor`, `/tools/life/qr-generator`, `/tools/life/character-counter`, `/tools/pdf/compress-pdf`, `/tools/pdf/watermark-pdf`, `/tools/game/sudoku`, `/tools/game/tetris`, 그다음 `/en/tools/...` 주요 페이지. (11-29 에 한 것: 홈, 분류 4, /en, 연봉, PDF 병합, JSON 포매터)
+2. **색인 수 관찰** (12월 중순~말): Search Console "페이지" 보고서. 11-29 기준 색인 1, 발견됨-색인 안 됨 146, 크롤링됨-색인 안 됨 38.
+3. **애드센스 검토 요청**: 색인 50쪽 이상 + "크롤링됨-색인 안 됨" 감소 뒤. 체크리스트는 adsense-seo.md.
+4. **2026-12-06 쯤**: Cloudflare 리디렉션 규칙 "CLAUDE.md 남은 사본 막기" 삭제해도 됨 (`curl -I https://toolneat.com/CLAUDE.md?x=1` 404 이고, 규칙 끈 뒤 원래 주소도 404 면).
+5. 애드센스 승인 뒤: 다국어 (i18n.md), 언어 select.
+6. 여유 있을 때: 아래 4번 표의 7, 10, 11번과 블로그 그림 속 작은 글씨(모바일).
+
 ## 0. 2026-11-29 2차 (배포 뒤 바로 이어서)
 
 - **설명 글 다이어트**: 1,500자 하한 폐기. 한국어 평균 1,642자 → 662자. 자주 묻는 질문은 심화 17쪽(`copy/deep.json`)에만, 목차 줄은 소제목 4개 이상인 5쪽에만, "만든 곳" 줄은 전부 삭제. 근거는 adsense-seo.md "글 분량" 절.
