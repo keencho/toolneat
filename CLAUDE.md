@@ -49,7 +49,7 @@
   <meta property="og:url" content="https://toolneat.com/tools/{category}/{tool-id}">
   <meta property="og:image" content="https://toolneat.com/assets/images/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" content="#1c1f24">
 
   <!-- 5. Favicon (전부 필수!) -->
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -335,7 +335,7 @@ Tailwind CSS v4의 `oklch()` 색상을 파싱 못함 → Canvas API 직접 사�
   <meta property="og:url" content="https://toolneat.com/blog/{post-id}">
   <meta property="og:image" content="https://toolneat.com/assets/images/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" content="#1c1f24">
 
   <!-- 5. Favicon (전부 필수!) -->
   <link rel="icon" href="/favicon.ico" sizes="any">

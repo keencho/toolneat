@@ -33,6 +33,8 @@ const TARGETS = [
   '/assets/icons/favicon-32x32.png',
   '/assets/icons/favicon-16x16.png',
   '/assets/icons/apple-touch-icon.png',
+  // 공유 썸네일. 카톡·슬랙이 주소별로 오래 기억하므로 바뀌면 새 주소가 되게 (og:image 는 절대 주소)
+  '/assets/images/og-image.png',
 ];
 
 function hashOf(sitePath) {
@@ -66,8 +68,9 @@ for (const file of walk(ROOT)) {
 
   for (const [target, hash] of hashes) {
     // 기존 ?v=... 가 있으면 교체, 없으면 추가
-    const re = new RegExp('(["\'])' + target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:\\?v=[0-9a-f]+)?\\1', 'g');
-    out = out.replace(re, (m, q) => q + target + '?v=' + hash + q);
+    // 앞에 https://toolneat.com 이 붙은 절대 주소(og:image)도 같이
+    const re = new RegExp('(["\'])((?:https://toolneat\\.com)?)' + target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:\\?v=[0-9a-f]+)?\\1', 'g');
+    out = out.replace(re, (m, q, host) => q + host + target + '?v=' + hash + q);
   }
 
   if (out !== src) {
