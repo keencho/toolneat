@@ -17,7 +17,7 @@
 1. **Search Console 색인 요청 마저 하기** (2026-11-30 부터. 실제 한도는 하루 2~3개쯤 — 11-30 에 2개 넣고 "할당량 초과"): ~~`/tools/dev/base64`, `/tools/dev/regex-tester`~~ (11-30 함), `/tools/dev/jwt-decoder`, `/tools/dev/timestamp-converter`, `/tools/dev/cron-generator`, `/tools/life/loan-calculator`, `/tools/life/compound-calculator`, `/tools/life/image-converter`, `/tools/life/image-compressor`, `/tools/life/qr-generator`, `/tools/life/character-counter`, `/tools/pdf/compress-pdf`, `/tools/pdf/watermark-pdf`, `/tools/game/sudoku`, `/tools/game/tetris`, 그다음 `/en/tools/...` 주요 페이지. (11-29 에 한 것: 홈, 분류 4, /en, 연봉, PDF 병합, JSON 포매터)
 2. **색인 수 관찰** (12월 중순~말): Search Console "페이지" 보고서. 11-29 기준 색인 1, 발견됨-색인 안 됨 146, 크롤링됨-색인 안 됨 38.
 3. **애드센스 검토 요청**: 색인 50쪽 이상 + "크롤링됨-색인 안 됨" 감소 뒤. 체크리스트는 adsense-seo.md.
-4. **2026-12-06 쯤**: Cloudflare 리디렉션 규칙 "CLAUDE.md 남은 사본 막기" 삭제해도 됨 (`curl -I https://toolneat.com/CLAUDE.md?x=1` 404 이고, 규칙 끈 뒤 원래 주소도 404 면).
+4. ~~Cloudflare 리디렉션 규칙 "CLAUDE.md 남은 사본 막기" 삭제~~ 11-30 함 (캐시 모두 제거 뒤 규칙 끄고 원래 주소 404 확인 → 삭제).
 5. 애드센스 승인 뒤: 다국어 (i18n.md), 언어 select.
 6. 여유 있을 때: 아래 4번 표의 7, 10, 11번과 블로그 그림 속 작은 글씨(모바일).
 
